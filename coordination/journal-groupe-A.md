@@ -25,6 +25,7 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1438 réservée par A (26/12)** : une liasse rouverte reprend la balance corrigée.
 - **STORY-1437 réservée par A (26/12)** : corriger les dates d'un exercice, puis refuser les chevauchements.
 - **STORY-1436 réservée par A (26/12)** : deux exercices clos la même année portent deux noms.
 - **STORY-1435 réservée par A (26/12)** : une déclaration ne se vise qu'avec la liasse de son exercice.
