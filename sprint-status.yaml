@@ -4023,7 +4023,7 @@ reserved_ranges:
       le début du code. Backend requis : sinistres/pilotage/*, assurance MNV-1395 (STORY-1395).
 
   - range: "PRA-108"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran le contrôle et le dossier CRCA ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-108.md"
     reserved_on: "2026-12-25"
@@ -4033,6 +4033,8 @@ reserved_ranges:
       (§1.11 point 1). Branche de base `origin/dev` de prospera-app, PR non fusionnée, Integration Gate au poste 1.
       Maquette validée en entier par le PO le 25/12.
       Fiche fusionnée avant le code ; branche pra-108 sur pra-107.
+      🖥 code le 2026-12-26 : PR app #19 (base pra-107), non fusionnée ; vitest 832, Playwright 35. Backend requis :
+      sinistres/controle, journal, crca, livre.
 
   - range: "PRA-109"
     status: "code"
