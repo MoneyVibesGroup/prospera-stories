@@ -55,7 +55,9 @@ export const MANIFESTE_DECLARATIONS = {
   code: 'declarations',
   // 1.2.0 (2026-12-21, STORY-1276 et 1277, B) : la clause C11 — `ia` déclare `fiscal/controle-fiscal@1` et
   // `fiscal/optimisation-fiscale@1` (propositions, jamais opposables). Aucune route, aucun droit, aucun fait neuf.
-  version: '1.2.0',
+  // 1.3.0 (2026-12-26, STORY-1414, A) : `GET /echeances` retirée du service, donc de `routesLectureSeule` ; le service lit
+  // `dossier.axes.decides` (le régime décidé) pour calculer les échéances sans geste. Aucun droit neuf.
+  version: '1.3.0',
 
   // C1 : bilan est une dépendance DURE. La DSF, livrable principal du dépôt, est produite par bilan-service ;
   // fiscal-service l'obtient (liasse figée, contenu), la met au format du canal et la dépose. « Le service
@@ -107,6 +109,7 @@ export const MANIFESTE_DECLARATIONS = {
     'dossier.exercice.ouvert',
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
+    'dossier.axes.decides', // STORY-1414 : le régime fiscal en vigueur, pour le calcul automatique des échéances
     // bilan-service et dossier-service sont lus par endpoint documenté (liasse figée, contenu de liasse,
     // liasse déposée, portefeuille), par le proxy de l'espace (C5).
   ],
@@ -149,7 +152,6 @@ export const MANIFESTE_DECLARATIONS = {
   // déjà fait est un droit du client (C2 : une sanction commerciale ne crée pas de manquement).
   routesLectureSeule: [
     'GET /api/v1/instance/declarations/{organisationId}/export',
-    'GET /api/v1/echeances',
     'GET /api/v1/depots',
     'GET /api/v1/depots/{id}',
     'GET /api/v1/depots/{id}/fichier',
