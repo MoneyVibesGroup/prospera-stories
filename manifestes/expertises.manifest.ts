@@ -1,3 +1,4 @@
+// Amendé le 2026-12-26 (STORY-1429) : version 1.2.0 ; `routesLectureSeule` nomme les barèmes et la liste des notes d'honoraires. Aucun droit neuf.
 // Amendé le 2026-12-26 (STORY-1428) : version 1.1.0 ; droits `expertises:avis:rendre` (avis du médecin-conseil, FR-63) et `expertises:santeaffectee:consulter` (le gestionnaire lit la santé de ses dossiers, AD-8).
 // Amendé le 2026-11-17 (STORY-1014) : `routesLectureSeule` nomme la fiche d'un expert (`GET /api/v1/expertises/experts/{expertId}`, avec l'historique de ses agréments) ; `GET /api/v1/expertises/experts` est figée, avec ses filtres (`designablePour`, `actif`).
 // Amendé le 2026-11-14 : faits de l'IA commune (spine de l'IA commune, AD-14, AD-39, AD-47) : clause `ia` en `capacites` (`secteur/code@majeure`), fait `<module>.realite.constatee@1`, consommation de `ia.proposition.statut.change@1` et `ia.capacite.changed@1`.
@@ -72,7 +73,7 @@
 
 export const MANIFESTE_EXPERTISES = {
   code: 'expertises',
-  version: '1.1.0',
+  version: '1.2.0',
 
   // C1 : `sinistres` et `ged` sont des dépendances DURES, PROPOSÉES par l'annexe A.3, à valider par le PO.
   depends: [
@@ -239,6 +240,8 @@ export const MANIFESTE_EXPERTISES = {
     'GET /api/v1/expertises/missions/{id}', // [proposition]
     'GET /api/v1/expertises/experts', // liste, filtres `designablePour`, `actif` (STORY-1014)
     'GET /api/v1/expertises/experts/{expertId}', // fiche et historique des agréments (STORY-1014)
+    'GET /api/v1/expertises/baremes', // barèmes d'honoraires datés (STORY-1429)
+    'GET /api/v1/expertises/honoraires', // notes d'honoraires reçues (STORY-1429)
     'GET /api/v1/instance/expertises/{organisationId}/export',
   ],
 
