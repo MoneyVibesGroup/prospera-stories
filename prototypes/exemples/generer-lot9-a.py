@@ -269,79 +269,80 @@ def ouvrable(iso):
         x += dt.timedelta(days=1)
     return x.isoformat()
 
-# ───────────────────────── FE-094 : le calendrier de dépôt du portefeuille (STORY-539) ─────────────────────────
-# Dates du paquet (referentiels/procedures-fiscales-togo.json) : DSF société 30-04, états SMT 31-03 (LPF Art. 56),
-# acomptes 31-01 / 31-05 / 31-07 / 31-10 (Art. 114-116 CGI), retenues sur prestations le 15 du mois suivant (LPF Art. 99 ;
-# le référentiel écrit « Art. 99 CGI », le corpus range la retenue au LPF : écart signalé dans la fiche).
-# Pénalité chiffrée : la seule que le paquet publie pour un défaut de déclaration est la majoration de taxation d'office,
-# 30 % puis 40 % des droits (LPF Art. 121). Le retard d'un acompte n'a pas de pénalité publiée : elle n'est pas chiffrée.
-TPU_ADJO = 96 * M
-ECH = [
-    {"dossier": "Boutique Adjo", "dossierId": "adjo", "etat": "États financiers SMT", "periode": "exercice 2025", "periodicite": "annuelle",
-     "date": "2026-03-31", "base": "LPF Art. 56", "statut": "EN_RETARD",
-     "penalite": {"montant": TPU_ADJO * 30 // 100, "apres": TPU_ADJO * 40 // 100, "base": "LPF Art. 121",
-                  "texte": "30 % des droits si la déclaration est régularisée dans les 15 jours d'une mise en demeure, 40 % ensuite",
-                  "droits": "TPU 2025 du dossier : %s F" % f(TPU_ADJO)}},
-    {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 4", "periode": "2026", "periodicite": "4 par an",
-     "date": "2026-10-31", "base": "Art. 114 CGI", "statut": "EN_RETARD", "montant": 65 * M, "penalite115": True},
-    {"dossier": "Pharmacie du Golfe", "dossierId": "golfe", "etat": "États financiers SMT", "periode": "exercice 2025", "periodicite": "annuelle",
-     "date": "2026-03-31", "base": "LPF Art. 56", "statut": "REJETEE", "acte": "déposés le 27/03/2026 par Fatou Adjovi ; rejetés le 11/12/2026 (avis de rejet de l'OTR)"},
-    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Retenues à la source sur prestations", "periode": "novembre 2026", "periodicite": "mensuelle",
-     "date": "2026-12-15", "base": "LPF Art. 99", "statut": "A_DEPOSER"},
-    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "TVA", "periode": "novembre 2026", "periodicite": "mensuelle",
-     "date": "2026-12-15", "base": "LPF Art. 60", "statut": "A_DEPOSER"},
-    {"dossier": "Boulangerie Tokoin", "dossierId": "tokoin", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
-     "date": None, "statut": "INDETERMINABLE", "motif": "les bornes de l'exercice 2026 ne sont pas saisies : c'est le premier exercice, et sa date d'ouverture manque (Bilan › Exercices)"},
-    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
-     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 40 * M},
-    {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
-     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 65 * M},
-    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
-     "date": "2027-04-30", "base": "procédures fiscales du Togo, société : 30-04", "statut": "A_VENIR"},
-    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2025", "periodicite": "annuelle",
-     "date": "2026-04-30", "base": "procédures fiscales du Togo, société : 30-04", "statut": "DEPOSEE", "acte": "déposée le 28/04/2026 par Kofi Santos ; accusé de réception de l'OTR"},
+# ───────────────────────── FE-094 : le calendrier de dépôt du cabinet (STORY-1414) ─────────────────────────
+# Même forme que `GET /obligations/calendrier?aDeposer=true` de fiscal-service. Dates du texte (togo) : DSF des sociétés
+# 30-04, états SMT 31-03 (régime synthétique, LPF Art. 56), acomptes 31-01 / 31-05 / 31-07 / 31-10 (Art. 114-116 CGI),
+# retenues sur prestations (LPF Art. 99) et TVA (LPF Art. 60) le 15 du mois suivant. Le report au jour ouvrable est du serveur.
+def ligne094(ident, dossier_id, dossier, libelle, periode, legale, regles="2026.3", **sur):
+    o = {"obligationId": ident, "dossierId": dossier_id, "raisonSociale": dossier, "pays": "TG", "libelle": libelle, "periode": periode,
+         "echeance": None, "joursRestants": None, "etatEcheance": "NON_DATEE", "depotNonConsigne": False, "rejet": None, "depot": None,
+         "motifNonDerivable": None, "detailNonDerivable": None, "paquet": {"code": "fiscal-tg-entreprise", "version": regles}}
+    if legale:
+        o["echeance"] = ouvrable(legale)
+        o["jour"] = JABR[J(o["echeance"]).weekday()]
+        if o["echeance"] != legale:
+            o["ouvrable"] = {"dateLegale": legale, "jourLegal": JABR[J(legale).weekday()], "articles": "LPF Art. 5 et 19"}
+        o["joursRestants"] = jours(AUJ.isoformat(), o["echeance"])
+        o["etatEcheance"] = "ECHEANCE_DEPASSEE" if o["joursRestants"] < 0 else "PAS_ENCORE_PREPAREE"
+    o.update(sur)
+    return o
+
+KOSSI, TOGBLE, GOLFE, ADJO = "Ets Kossi Distribution", "Menuiserie Togblé", "Pharmacie du Golfe", "Boutique Adjo"
+DSF, SMT, TVA_, RAS = "Déclaration statistique et fiscale", "États financiers SMT", "TVA", "Retenues à la source sur prestations"
+A_DEPOSER094 = [
+    ligne094("o1", "adjo", ADJO, SMT, "2024", "2025-03-31", "2024.2", depotNonConsigne=True),
+    ligne094("o2", "adjo", ADJO, SMT, "2025", "2026-03-31", "2025.2", depotNonConsigne=True),
+    ligne094("o3", "golfe", GOLFE, SMT, "2025", "2026-03-31", "2025.2", rejet={"rejeteLe": "2026-12-11"}),
+    ligne094("o4", "togble", TOGBLE, DSF, "2025", "2026-04-30", "2025.2", depotNonConsigne=True),
+    ligne094("o5", "togble", TOGBLE, "Acompte d'IS n° 4", "2026", "2026-10-31"),
+    ligne094("o6", "kossi", KOSSI, RAS, "2026-10", "2026-11-15"),
+    ligne094("o7", "kossi", KOSSI, RAS, "2026-11", "2026-12-15", etatEcheance="EN_RETARD_DE_PREPARATION"),
+    ligne094("o8", "kossi", KOSSI, TVA_, "2026-11", "2026-12-15", etatEcheance="PREPAREE"),
+    ligne094("o9", "kossi", KOSSI, TVA_, "2026-12", "2027-01-15"),
+    ligne094("o10", "plateau", "Hôtel du Plateau", TVA_, "2026-12", "2027-01-15"),
+    ligne094("o11", "adjo", ADJO, SMT, "2026", "2027-03-31"),
+    ligne094("o12", "kossi", KOSSI, DSF, "2026", "2027-04-30"),
+    ligne094("o13", "transit", "Transit Lomé Port", DSF, "2026", None, motifNonDerivable="CLOTURE_NON_CALENDAIRE", detailNonDerivable="2026-06-30"),
+    ligne094("o14", "agbeko", "Quincaillerie Agbéko", DSF, "2026", None, motifNonDerivable="ECHEANCE_NON_CONSTATABLE", detailNonDerivable="FORME_JURIDIQUE_HORS_LISTE"),
 ]
-RANG = {"EN_RETARD": 0, "REJETEE": 1, "A_DEPOSER": 2, "INDETERMINABLE": 3, "A_VENIR": 4, "DEPOSEE": 5}
-for e in ECH:
-    if e["statut"] == "INDETERMINABLE" and (e["date"] or not e.get("motif")):
-        stop("INDETERMINABLE sans motif, ou avec une date : " + e["etat"])
-    if e["date"]:
-        e["dateLegale"] = e["date"]
-        e["date"] = ouvrable(e["dateLegale"])          # date effective : retard, pénalité et tri en partent
-        e["jour"] = JABR[J(e["date"]).weekday()]
-        if e["date"] != e["dateLegale"]:
-            e["report"] = {"du": e["dateLegale"], "jourDu": JABR[J(e["dateLegale"]).weekday()], "motif": "jour non ouvrable", "base": "LPF Art. 5 et 19"}
-    if e["statut"] == "EN_RETARD":
-        e["retard"] = jours(e["date"], AUJ.isoformat())
-        if e.pop("penalite115", False):
-            # LPF Art. 115 : 10 % le premier mois, + 1 % par mois de retard commencé ; 1 000 F au moins.
-            debut = J(e["date"]) + dt.timedelta(days=1)
-            def mois(n):
-                y, m = debut.year + (debut.month - 1 + n) // 12, (debut.month - 1 + n) % 12 + 1
-                return dt.date(y, m, debut.day)
-            n = 1
-            while mois(n) <= AUJ:
-                n += 1
-            taux, suivant = 10 + (n - 1), mois(n)
-            e["penalite"] = {"montant": max(e["montant"] * taux // 100, 1000), "apres": max(e["montant"] * (taux + 1) // 100, 1000), "base": "LPF Art. 115",
-                             "texte": "%d %% de l'acompte dû (10 %% le premier mois, puis 1 %% par mois de retard commencé), %d %% à partir du %s" % (taux, taux + 1, suivant.strftime("%d/%m/%Y")),
-                             "droits": "acompte de %s F" % f(e["montant"])}
-        if not (e.get("penalite") or e.get("sansPenalite")):
-            stop("retard sans pénalité ni motif : " + e["etat"])
-    if e["statut"] == "A_VENIR" and e["date"] <= AUJ.isoformat():
-        stop("« à venir » déjà passé : " + e["etat"])
-    if e["statut"] == "A_DEPOSER" and e["date"] != AUJ.isoformat():
-        stop("« à déposer » hors du jour")
-if [RANG[e["statut"]] for e in ECH] != sorted(RANG[e["statut"]] for e in ECH):
-    stop("le calendrier n'est pas trié par urgence")
-if ECH[0]["retard"] != 259 or ECH[1]["retard"] != 43 or ECH[1]["date"] != "2026-11-02" or ECH[6]["date"] != "2027-02-01" or ECH[6]["report"]["jourDu"] != "dim.":
-    stop("retards ou reports du 31/10/2026 et du 31/01/2027")
-if ECH[1]["penalite"]["montant"] != 7150 or ECH[1]["penalite"]["apres"] != 7800 or "03/01/2027" not in ECH[1]["penalite"]["texte"]:
-    stop("pénalité de l'acompte de Togblé (LPF Art. 115 : 11 % au 15/12/2026, 12 % dès le 03/01/2027)")
-if ECH[0]["penalite"]["montant"] != 28800 or ECH[0]["penalite"]["apres"] != 38400:
-    stop("pénalité de taxation d'office")
-ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4", "feries": "jours fériés du Togo publiés par la console pour 2026 et 2027",
-             "calendrier": "section « Calendrier des échéances » du paquet, validée le 10/12/2026 par Me Afi Mensah, fiscaliste (exemple)", "lignes": ECH}
+DEPOTS094 = [
+    ligne094("d1", "kossi", KOSSI, TVA_, "2026-10", "2026-11-15", etatEcheance="DEPOSEE", depot={"le": "2026-11-13", "par": "Kofi Santos"}),
+    ligne094("d2", "golfe", GOLFE, RAS, "2026-09", "2026-10-15", etatEcheance="DEPOSEE", depot={"le": "2026-10-13", "par": None}),
+    ligne094("d3", "togble", TOGBLE, "Acompte d'IS n° 3", "2026", "2026-07-31", etatEcheance="DEPOSEE", depot={"le": "2026-07-30", "par": "Afi Mensah"}),
+    ligne094("d4", "kossi", KOSSI, DSF, "2025", "2026-04-30", "2025.2", etatEcheance="DEPOSEE", depot={"le": "2026-04-28", "par": "Kofi Santos"}),
+]
+def incomplet094(dossier_id, dossier, motif, annee=None, pays="Togo"):
+    return {"dossierId": dossier_id, "raisonSociale": dossier, "annee": annee, "motif": motif, "pays": pays}
+INCOMPLETS094 = [
+    incomplet094("tokoin", "Boulangerie Tokoin", "AUCUN_EXERCICE"),
+    incomplet094("kegue", "Épicerie Kégué", "JAMAIS_CALCULE", 2026),
+    incomplet094("plateau", "Hôtel du Plateau", "CALCUL_ECHOUE", 2026),
+    incomplet094("togble", TOGBLE, "CALCUL_INCOMPLET", 2026),
+    incomplet094("be", "Atelier de couture Bè", "REGIME_INCONNU", 2026),
+    incomplet094("ouidah", "Transports Ouidah", "PAYS_SANS_REGLES", 2026, "Bénin"),
+    incomplet094("kossi", KOSSI, "ANNEE_SANS_REGLES", 2027),
+    incomplet094("golfe", GOLFE, "ANNEE_SANS_REGLES", 2027),
+    incomplet094("transit", "Transit Lomé Port", "ANNEE_SANS_REGLES", 2027),
+]
+# LPF Art. 115 : 10 % de l'acompte le premier mois, puis 1 % par mois commencé ; dû le 02/11, 2e mois le 15/12 : 11 %.
+RISQUES094 = {"o5": {"regleConfirmee": True, "minimum": 65 * M * 11 // 100, "maximum": 65 * M * 11 // 100, "base": "LPF Art. 115",
+                     "texte": "Retard d'un acompte de 65 000 F : 10 % le premier mois, puis 1 % par mois commencé.", "estimeLe": AUJ.isoformat()},
+              "o6": {"regleConfirmee": False}, "o3": {"regleConfirmee": False}}
+_retards = [o for o in A_DEPOSER094 if o["etatEcheance"] == "ECHEANCE_DEPASSEE" and not o["depotNonConsigne"]]
+if [(o["obligationId"], -o["joursRestants"]) for o in _retards] != [("o3", 259), ("o5", 43), ("o6", 29)]:
+    stop("retards du calendrier : %s" % [(o["obligationId"], o["joursRestants"]) for o in _retards])
+if [o["echeance"] for o in A_DEPOSER094 if o["obligationId"] in ("o5", "o6")] != ["2026-11-02", "2026-11-16"]:
+    stop("reports du 31/10/2026 (samedi) et du 15/11/2026 (dimanche)")
+if RISQUES094["o5"]["minimum"] != 7150 or set(RISQUES094) != {o["obligationId"] for o in _retards}:
+    stop("risque estimé : 11 % de 65 000 F, et une entrée par ligne en retard")
+_dates = [o["echeance"] for o in A_DEPOSER094 if o["echeance"]]
+if _dates != sorted(_dates) or any(o["echeance"] for o in A_DEPOSER094[len(_dates):]):
+    stop("le serveur rend les lignes par échéance, celles sans date à la fin")
+if any((o["echeance"] is None) == (o["motifNonDerivable"] is None) for o in A_DEPOSER094):
+    stop("une ligne sans date dit pourquoi, et elle seule")
+if any(o["periode"].startswith("2027") for o in A_DEPOSER094):
+    stop("aucune ligne de 2027 : ses règles ne sont pas publiées")
+ECHEANCES = {"lignes": A_DEPOSER094, "depots": DEPOTS094, "incomplets": INCOMPLETS094, "risques": RISQUES094, "pays": {"TG": "Togo"}}
 
 # ───────────────────────── FE-078 : CR ↔ résultat comptable, CA ↔ liquidation ─────────────────────────
 ARTIC = {"dossier": "Ets Kossi Distribution", "exercice": 2025, "cr": {"xi": 200 * M, "xb": 16000 * M},
