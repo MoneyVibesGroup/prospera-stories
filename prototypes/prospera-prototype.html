@@ -7642,7 +7642,7 @@
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>Lecture</b> : <code>GET /api/v1/organizations/me/installation/administrateurs</code> rend <code>surSite</code>, <code>nom</code>, <code>explication</code>, <code>peutNommer</code>, <code>administrateurs[{userId, nom, etat, vous}]</code>, <code>rappel</code> (tant qu'une seule personne est active ; la phrase dépend de <code>peutNommer</code> et de la seconde personne, invitée ou suspendue) et, si <code>peutNommer</code>, <code>candidats[{userId, nom, etat, email?}]</code> : <code>email</code> seulement quand le nom manque ou se répète. Titre, explication, rappel et refus sont les textes du serveur, montrés tels quels.</li>
   <li><b>Gestes</b> : donner (<code>PUT …/{userId}</code>), retirer (<code>DELETE …/{userId}</code>), si <code>peutNommer</code> seulement, et jamais sur la ligne « Vous ». Ils ne passent pas par le rôle métier : un collaborateur qui porte ce rôle nomme et retire comme les autres.</li>
-  <li><b>Refus</b>, dans la fenêtre, avec « Fermer » seul quand refaire le geste ne peut que refuser encore ; pour un compte suspendu ou une personne introuvable, le bouton reste éteint tant qu'une autre personne n'est pas choisie : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
+  <li><b>Refus</b>, dans la fenêtre, avec « Fermer » seul quand refaire le geste ne peut que refuser encore ; pour un compte suspendu ou une personne introuvable, le bouton reste éteint tant qu'une autre personne n'est pas choisie : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits : le bouton reste alors éteint tant que le rôle ou le droit choisi n'a pas changé), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
   <li><b>Réponse perdue</b> : la fenêtre se ferme, la liste est relue, et la section dit qu'on ne sait pas si c'est enregistré. Liste en attente ou illisible : jamais « personne ».</li>
   <li><b>Un collaborateur qui porte ce rôle</b> ouvre « Bilan d'installation » et « Rôles et droits » (<code>instance:bilan:consulter</code>). Les membres et les rôles restent aux administrateurs de l'organisation : l'écran le dit, au lieu d'une erreur.</li>
   </ul></div>
@@ -49828,15 +49828,18 @@
         + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>'
         + '<p class="ins-aide">Seuls les droits des modules ouverts sont proposés. Les membres qui portent ce rôle le recevront dans quelques minutes.</p><div id="insRefus"></div>';
     }
+    /* Le même choix serait encore refusé : le bouton s'éteint, et se rallume dès que le rôle ou le droit change. */
+    function refuserLeChoix(h) { document.getElementById("insRefus").innerHTML = h; document.getElementById("insDlgOk").disabled = true; }
+    function autreChoix() { document.getElementById("insRefus").innerHTML = ""; document.getElementById("insDlgOk").disabled = false; }
     function donner() {
       ouvrirDlg("Donner un droit", "Le droit s'ajoute à un rôle : tous ceux qui le portent le reçoivent.", corpsDonner("TENANT_USER"), "Donner ce droit", function () {
         var nomRole = document.getElementById("insRole").value, droit = document.getElementById("insDroit").value;
         if (!droit) return;
         if (RESERVES[droit] && V.qui !== "dg") {
-          document.getElementById("insRefus").innerHTML = '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + REFUS[RESERVES[droit]] + "</span></div>";
+          refuserLeChoix('<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + REFUS[RESERVES[droit]] + "</span></div>");
           return;
         }
-        if (V.site === "site" && SIX.indexOf(droit) !== -1 && !lireInstallation().peutNommer) { document.getElementById("insRefus").innerHTML = refusHtml(INSTALLATION.refus.ROLE); return; }
+        if (V.site === "site" && SIX.indexOf(droit) !== -1 && !lireInstallation().peutNommer) { refuserLeChoix(refusHtml(INSTALLATION.refus.ROLE)); return; }
         var role = ROLES.filter(function (r) { return r.name === nomRole; })[0];
         role.droits.push(droit);
         fermerDlg(); rendre();
@@ -49845,9 +49848,9 @@
       dlg.querySelector("#insRole").addEventListener("change", function (e) {
         var r = ROLES.filter(function (x) { return x.name === e.target.value; })[0];
         document.getElementById("insDroit").innerHTML = optionsDroits(r);
-        document.getElementById("insRefus").innerHTML = "";
+        autreChoix();
       });
-      dlg.querySelector("#insDroit").addEventListener("change", function () { document.getElementById("insRefus").innerHTML = ""; });
+      dlg.querySelector("#insDroit").addEventListener("change", autreChoix);
     }
     function changer(id) {
       var u = MEMBRES.filter(function (x) { return x.id === id; })[0];
@@ -49857,10 +49860,11 @@
         + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div id="insRefus"></div>',
         "Enregistrer", function () {
           var choisi = ROLES.filter(function (r) { return r.name === document.getElementById("insRoleM").value; })[0];
-          if (V.site === "site" && choisi.origine === "personnalise" && choisi.droits.some(function (d) { return SIX.indexOf(d) !== -1; }) && !lireInstallation().peutNommer) { document.getElementById("insRefus").innerHTML = refusHtml(INSTALLATION.refus.ROLE); return; }
+          if (V.site === "site" && choisi.origine === "personnalise" && choisi.droits.some(function (d) { return SIX.indexOf(d) !== -1; }) && !lireInstallation().peutNommer) { refuserLeChoix(refusHtml(INSTALLATION.refus.ROLE)); return; }
           u.role = document.getElementById("insRoleM").value; fermerDlg(); rendre();
           toast("Rôle changé", u.nom + " : " + ROLES.filter(function (r) { return r.name === u.role; })[0].lib + ".");
         });
+      dlg.querySelector("#insRoleM").addEventListener("change", autreChoix);
     }
 
     /* Le serveur répond : un refus reste dans la fenêtre ; une réponse perdue la ferme et relit la liste. */
@@ -49985,6 +49989,15 @@
           ok.click();
           if (!ok.disabled || (ok.style.display === "none") !== !rester || f.textContent !== (rester ? "Annuler" : "Fermer")) err.push(k + " : boutons après le refus");
           if (rester) { s.value = s.options[1].value === "mariam" ? s.options[2].value : s.options[1].value; s.dispatchEvent(new Event("change")); if (ok.disabled || document.getElementById("insRefus").textContent) err.push(k + " : autre personne choisie"); }
+          fermerDlg();
+        });
+        [["[data-ins-donner]", "insDroit", "instance:mise-a-jour:planifier"], ['[data-ins-changer="mariam"]', "insRoleM", "PERSO_TECH"]].forEach(function (g) {
+          T.rejouer({ cas: "seul", qui: "admin" }); page.querySelector(g[0]).click();
+          var s = document.getElementById(g[1]), ok = document.getElementById("insDlgOk"), refus = function () { return document.getElementById("insRefus").textContent; };
+          s.value = g[2]; s.dispatchEvent(new Event("change")); ok.click();
+          if (refus() !== INSTALLATION.refus.ROLE || !ok.disabled) err.push(g[1] + " : bouton après le refus");
+          s.value = [].filter.call(s.options, function (o) { return o.value !== g[2]; })[0].value; s.dispatchEvent(new Event("change"));
+          if (refus() || ok.disabled) err.push(g[1] + " : autre choix");
           fermerDlg();
         });
         T.rejouer({ cas: "seul" }); if (T.refusDuMembre("Kofi Santos") !== INSTALLATION.refus.DERNIER || T.refusDuMembre("Emmanuel Koffi")) err.push("refus du dernier, dans Utilisateurs");
