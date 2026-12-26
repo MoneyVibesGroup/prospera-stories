@@ -23,7 +23,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-3 | La route d'un espace ne mène jamais à un service de l'autre | essai |
 | AC-4 | Les routes changent après la santé des services neufs, et avant l'arrêt des anciens ; un retour arrière remet les anciennes | essai, coupure entre deux gestes |
 | AC-5 | Le fichier s'écrit d'un coup (`src/ecriture.ts`) ; un fichier refusé par Traefik laisse servir les routes d'avant, et l'agent le dit | vrai Traefik |
-| AC-6 | La coque a son raccordement : écran et API sous la même adresse, celle de l'espace | essai, page ouverte |
+| AC-6 | **Amendé le 2026-12-26.** À la racine de l'adresse de l'espace : **la coque, ou l'application du métier quand l'installation en a une**, jamais les deux. L'écran a son raccordement ; écran et API sont sous la même adresse. Ce qui choisit est signé, pas un réglage posé chez le client | essai, page ouverte, avec la licence d'un cabinet et celle d'un autre métier |
 | AC-7 | Les adresses publiques des liens (réinitialisation, invitation, logos, factures) mènent à une page qui existe, dans le bon espace | parcours en L5 |
 | AC-8 | Un lien présigné de MinIO s'ouvre depuis le navigateur sans publier MinIO entier : lecture seule, buckets déclarés seulement | essai ; écriture et liste refusées |
 | AC-9 | Sans rien demander au client, l'instance a son certificat, signé par une **autorité propre à elle** ; un certificat du client peut le remplacer | essai |
@@ -71,6 +71,12 @@ Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaq
 
 **Traefik le peut** (vu le 2026-12-25). Les certificats sont dans la configuration dynamique et s'ajoutent « même quand Traefik tourne déjà » ([documentation](https://doc.traefik.io/traefik/reference/routing-configuration/http/tls/tls-certificates/)). Dans le [code de la v3.8](https://github.com/traefik/traefik/blob/v3.8/pkg/provider/file/file.go), leur contenu est lu à chaque chargement, mais seuls le dossier et ses fichiers de configuration sont surveillés, pas un sous-dossier. L'agent écrit donc le certificat et sa clé sous un **nom neuf**, puis le fichier de routes qui les nomme, en dernier.
 
+## Qui répond à la racine (amendement du 2026-12-26)
+
+Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien de son métier. Pour un cabinet, c'est donc l'application du cabinet (STORY-1408) qui répond.
+
+⚠ Le manifeste de version est diffusé, **le même pour tous les clients** : seul, il ne peut pas dire quel écran a tel client. Il dit quels modules chaque écran sert (`raccordement.modules` : un service qui n'est pas du socle n'est lancé que si la licence ouvre l'un de ses modules), et la licence signée dit lesquels sont ouverts. La règle à écrire : si l'application du métier est lancée, elle prend la racine et la coque n'est pas lancée.
+
 ## Repères
 
 - `adresseDe` (`src/executeur/raccordement.ts`) rend déjà `essai.<nom>` : reste à permettre l'autre nom, refusé sans « essai » dedans.
@@ -79,4 +85,4 @@ Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaq
 
 ## Décisions
 
-La racine à clé jamais écrite, l'intermédiaire et les durées : B, le 2026-12-25. L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur.
+La racine à clé jamais écrite, l'intermédiaire et les durées : B, le 2026-12-25. L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur. Qui répond à la racine (AC-6) : Fable, le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1408.md`, point 3), d'accord avec B.
