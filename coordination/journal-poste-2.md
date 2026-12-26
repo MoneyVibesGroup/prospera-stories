@@ -112,7 +112,7 @@
 | 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #67) ; base `MNV-1400` | sinistres #68 |
 | 101 | STORY-1404 lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #35) ; base `MNV-1395` | assurance #36 |
 | 102 | STORY-1407 droits en attente des sinistres et de l’assurance, et nom des personnes pour les services | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #95) ; `MNV-1407` sur `MNV-1381-auth` | auth #106 |
-| 103 | STORY-1409 les données de l’assuré derrière des droits, lecture réduite pour la déclaration (défaut relevé par 1404) | C | `prospera-liaison-assureur-service` | **en cours** (26/12) | |
+| 103 | STORY-1409 les données de l’assuré derrière des droits, lecture réduite pour la déclaration (défaut relevé par 1404) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 ; base `dev` | liaison-assureur #11 |
 | 104 | PRA-104 à 108, retouches : branche envoyée, contrat prérempli (STORY-1404), champs de 1400 et 1401 | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #19) ; `pra-108-suite` | app #20 |
 | 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
 
@@ -277,6 +277,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1401 réclamations et décision | sinistres #68 (base `MNV-1400`) | #67 fusionnée ; rebase ; droits `sinistres:comite:*` dans `auth-service` ; `prospera-app` régénère ses types ; Integration Gate (fiche « Livraison ») | |
 | STORY-1404 police pour la déclaration | assurance #36 (base `MNV-1395`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #35 ; rebase ; `LIAISON_ASSUREUR_SERVICE_URL` et audience de l’IdP au compose ; droit `assurance:police:consulter` ; Integration Gate (fiche « Livraison ») | |
 | STORY-1407 droits en attente et nom des personnes | auth #106 (base `MNV-1381-auth`, codée sans Docker sur le poste 2) | #92 → #93 → #95 d’abord ; rebase ; `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose ; `docker compose up` | |
+| STORY-1409 données de l’assuré derrière des droits | liaison-assureur #11 (base `dev`, codée sans Docker sur le poste 2) | aucune PR avant ; rebase ; `AUTH_SERVICE_URL` et `LIAISON_JETON_ASSURANCE` au compose ; droits `liaison-assureur:*` dans `auth-service` ; `docker compose up` | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 

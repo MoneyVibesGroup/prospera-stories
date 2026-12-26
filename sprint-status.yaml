@@ -153,12 +153,13 @@ reserved_ranges:
       L’agent lit le nouveau dirigeant (dgEnregistre), mais rien ne le porte à auth après la naissance, et la route du support
       est refusée en SITE par STORY-1379 : aucun chemin ne reste. Avant le premier client sur site ; après STORY-1379.
   - range: "STORY-1409"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — sécurité : les données de l’assuré lues chez liaison-assureur passent derrière des droits, lecture réduite pour la déclaration ; prospera-liaison-assureur-service"
     source_doc: "prospera-stories/stories/STORY-1409.md"
     reserved_on: "2026-12-26"
     note: >-
-      poste 2 : in-progress (26/12). Défaut relevé par STORY-1404 (loi togolaise 2019-014). Sans Docker.
+      poste 2 : code (26/12). PR liaison-assureur #11, branche MNV-1409 (tête 1642c12), base dev, non fusionnée. Sans Docker.
+      Reste : compose (AUTH_SERVICE_URL, LIAISON_JETON_ASSURANCE), droits liaison-assureur:* dans auth-service, rebase.
   - range: "STORY-1407"
     status: "code"
     owner: "Groupe C, assurance (transverse ; FR-9, FR-10, AD-26) — les droits en attente des sinistres et de l’assurance, et le nom des personnes pour les services ; prospera-auth-service"
