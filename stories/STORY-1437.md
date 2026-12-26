@@ -21,7 +21,7 @@ Status: proposed — fiche écrite le 2026-12-26 par C, relue par A, choix et te
 | # | Critère d'acceptation |
 |:--:|---|
 | AC-1 | Les dates d'un exercice OUVERT se corrigent, avec un motif écrit ; qui, quand, avant et après restent au journal du dossier. Un exercice clos se rouvre d'abord ; un exercice repris, qui ne se rouvre jamais, se corrige clos, par l'administrateur |
-| AC-2 | Refusé, avec la vraie raison et le geste suivant, si un document s'appuie sur ces dates : liasse figée, mois comptable clôturé hors des nouvelles dates. Une liasse ou une déclaration DÉPOSÉE ne se rouvre pas : les dates ne se corrigent plus, et la phrase renvoie à l'exercice suivant. Balance validée : voir « À trancher » |
+| AC-2 | Refusé, avec la vraie raison et le geste suivant, si un document s'appuie sur ces dates : liasse figée, mois comptable clôturé hors des nouvelles dates. Une liasse ou une déclaration DÉPOSÉE ne se rouvre pas : les dates ne se corrigent plus, et la phrase renvoie à l'exercice suivant. Une balance validée ne bloque pas : voir AC-12 |
 | AC-3 | Le nom de l'exercice suit ses nouvelles dates (STORY-1436), partout où il sert de clé |
 | AC-4 | `dossier-service` demande l'accord de chaque service concerné AVANT d'écrire ; l'accord tient jusqu'à la correction (le service ne fige rien sur cet exercice entre-temps). Un service muet vaut un refus passager : rien n'est changé nulle part, aucun passage en force |
 | AC-5 | Chaque copie de l'exercice prend les nouvelles dates, même si les messages arrivent dans le désordre (STORY-1432). Dates limites des déclarations, paquet fiscal choisi par l'exercice, amortissements au prorata : recalculés, ou marqués « à revoir » s'ils ont déjà servi |
@@ -31,16 +31,21 @@ Status: proposed — fiche écrite le 2026-12-26 par C, relue par A, choix et te
 | AC-9 | Droits : tout membre affecté au dossier pour la correction simple d'un exercice ouvert ; l'administrateur seul pour AC-6 (« exercice suivant »), pour l'exercice repris et pour la réouverture |
 | AC-10 | L'écran travaille en deux temps : dates et motif, puis « Ce qui va changer », calculé par le serveur sans rien écrire, avec TOUS les refus d'un coup. La confirmation revérifie tout |
 | AC-11 | Un exercice ouvert par erreur et resté vide se supprime : même contrôle « rien ne s'appuie dessus », sans motif, tracé au journal. Livré en dernier ; c'est le morceau qui glisse si la story déborde |
+| AC-12 | La balance validée reste dans l'historique, sur ses anciennes dates, et une nouvelle est à valider. Dès la correction, plus aucun lecteur ne la choisit : nouvelle liasse, à-nouveaux de l'exercice suivant, fiscal, colonne N-1. Partout, les dates de la balance se comparent à celles de l'exercice ; un essai par lecteur |
+| AC-13 | Une liasse en brouillon montée sur cette balance passe « à revoir ». `bilan-service` refuse de la figer tant qu'une balance aux nouvelles dates n'est pas validée et reprise dans la liasse |
 
 ## Lu dans le code après l'arbitrage (26/12/2026)
 
-- **La validation d'une balance ne s'annule pas** : `balance-service` a `POST :id/valider` et aucune route inverse. Un refus « annulez sa validation » enverrait vers un geste absent.
+- **La validation d'une balance ne s'annule pas, et c'est voulu** (NFR-A04, `already-validated-balance.exception.ts`) : une correction passe par une nouvelle version. Dans `balance.repository.ts`, `trouverDerniereValidee` compare déjà les dates exactes : l'ancienne n'y sort plus. `trouverReference` (balance de référence à une date) retient toute balance dont les dates contiennent le jour : sans AC-12, l'ancienne serait encore reprise. Les autres lecteurs, dans chaque service, restent à lister.
 - **La comptabilité rattache ses écritures par `exerciceId`**, pas par la date : « garder pour l'exercice suivant » demande donc un vrai déplacement dans ce service. C'est le gros du travail de AC-6.
 - La route de réouverture d'un mois comptable existe (`POST :periode/reouverture`), celle d'une liasse figée aussi, avec son écran. Restent à vérifier à l'écran : rouvrir un mois, corriger la date d'une saisie ou d'une pièce, désarchiver un dossier.
 
-## À trancher avant le code
+## Balance validée : tranché le 26/12/2026 par A et C
 
-- **Balance validée, liasse pas encore figée.** Deux voies : créer l'annulation d'une validation, ou garder la balance validée dans l'historique, sur ses anciennes dates, et en demander une nouvelle. (proposition de C : la seconde ; une balance validée ne se défait pas) Le texte du refus « Balance validée » ci-dessous attend ce choix.
+La balance validée reste dans l'historique, on en demande une nouvelle (AC-12 et AC-13). Pas d'annulation de validation.
+
+## En attente de l'utilisateur
+
 - **Un seul exercice ouvert par dossier (Q8, déjà tranchée).** Après la correction au 30/06, le cabinet doit clore le premier semestre avant de saisir la suite, et un exercice clos n'accepte plus ni écriture ni figement de liasse. Même gêne à chaque début d'année. Hors de cette story, remontée à l'utilisateur.
 
 ## Ordre
@@ -84,6 +89,8 @@ Entre accolades : ce que l'écran remplace. Les dates s'écrivent en toutes lett
   - « Les règles fiscales appliquées seront celles de {année}. »
   - « Les amortissements au prorata seront recalculés. »
   - « {n} éléments déjà utilisés seront marqués “à revoir” : {liste courte}. »
+  - « La balance validée reste dans l'historique, sur ses anciennes dates. Une nouvelle balance sera à valider. » *(texte à arbitrer)*
+  - « La liasse en brouillon passe “à revoir”. Elle ne pourra être figée qu'avec la nouvelle balance. » *(texte à arbitrer)*
   - Si rien d'autre ne change : « Rien d'autre ne change. »
 - Bloc des saisies après la nouvelle fin (administrateur) :
   - « {n} saisies et {p} pièces sont datées après le {nouvelle fin}, du {première date} au {dernière date}. »
@@ -117,7 +124,6 @@ Chacun s'affiche dans la fenêtre, rien n'est changé, et la dernière phrase di
 
 | Refus | Texte |
 |---|---|
-| Balance validée | « La balance de cet exercice est validée sur les dates actuelles. Annulez sa validation, puis corrigez les dates. » |
 | Liasse figée | « La liasse de cet exercice est figée sur les dates actuelles. Rouvrez la liasse, puis corrigez les dates. » |
 | Liasse déposée | « La liasse de cet exercice est déposée. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. » |
 | Déclaration déposée | « {n} déclarations de cet exercice sont déposées. La première : {nom de la déclaration}, {période}. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. » |
