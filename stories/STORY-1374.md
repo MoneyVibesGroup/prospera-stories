@@ -4,7 +4,7 @@ Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. 
 
 **Complexité :** moyenne
 
-**Épic :** EPIC-148. **Dépôts :** `agent-instance`, `prospera-plateforme`.
+**Épic :** EPIC-148. **Dépôts :** `agent-instance`, `prospera-plateforme`, `centrale-service` (AC-6 : le refus de signer).
 **Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
 **Ancrage :** AD-10, AD-36, NFR-2 ; amendement du 2026-12-25.
 
@@ -23,7 +23,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-3 | La route d'un espace ne mène jamais à un service de l'autre | essai |
 | AC-4 | Les routes changent après la santé des services neufs, et avant l'arrêt des anciens ; un retour arrière remet les anciennes | essai, coupure entre deux gestes |
 | AC-5 | Le fichier s'écrit d'un coup (`src/ecriture.ts`) ; un fichier refusé par Traefik laisse servir les routes d'avant, et l'agent le dit | vrai Traefik |
-| AC-6 | **Amendé le 2026-12-26.** À la racine de l'adresse de l'espace : **la coque, ou l'application du métier quand l'installation en a une**, jamais les deux. L'écran a son raccordement ; écran et API sont sous la même adresse. Ce qui choisit est signé, pas un réglage posé chez le client | essai, page ouverte, avec la licence d'un cabinet et celle d'un autre métier |
+| AC-6 | **Amendé le 2026-12-26.** À la racine de l'adresse de l'espace : **la coque, ou l'application du métier quand l'installation en a une**, jamais les deux. L'écran a son raccordement ; écran et API sont sous la même adresse. Ce qui choisit est signé, pas un réglage posé chez le client | essai, page ouverte, avec la licence d'un cabinet et celle d'un autre métier ; **un essai par état de la licence** (expirée, lecture seule, gel) : l'application du cabinet reste à sa place ; licence à deux métiers : non signée |
 | AC-7 | Les adresses publiques des liens (réinitialisation, invitation, logos, factures) mènent à une page qui existe, dans le bon espace | parcours en L5 |
 | AC-8 | Un lien présigné de MinIO s'ouvre depuis le navigateur sans publier MinIO entier : lecture seule, buckets déclarés seulement | essai ; écriture et liste refusées |
 | AC-9 | Sans rien demander au client, l'instance a son certificat, signé par une **autorité propre à elle** ; un certificat du client peut le remplacer | essai |
@@ -75,7 +75,11 @@ Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaq
 
 Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien de son métier. Pour un cabinet, c'est donc l'application du cabinet (STORY-1408) qui répond.
 
-⚠ Le manifeste de version est diffusé, **le même pour tous les clients** : seul, il ne peut pas dire quel écran a tel client. Il dit quels modules chaque écran sert (`raccordement.modules` : un service qui n'est pas du socle n'est lancé que si la licence ouvre l'un de ses modules), et la licence signée dit lesquels sont ouverts. La règle à écrire : si l'application du métier est lancée, elle prend la racine et la coque n'est pas lancée.
+⚠ Le manifeste de version est diffusé, **le même pour tous les clients** : seul, il ne peut pas dire quel écran a tel client. Il dit quels modules chaque écran sert (`raccordement.modules` : un service qui n'est pas du socle n'est lancé que si la licence ouvre l'un de ses modules), et la licence signée nomme ceux du client. Ce qui choisit est donc **le manifeste et la licence signée**, confirmé par B. La règle : si l'application du métier est lancée, elle prend la racine et la coque n'est pas lancée.
+
+- **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
+- **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase claire. Proposée, à relire par Fable : « Cette licence ouvre deux applications de métier. Une installation n'en a qu'une : retirez les modules de l'une des deux. » La centrale entre donc dans les dépôts de cette story.
+- ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
 
 ## Repères
 
