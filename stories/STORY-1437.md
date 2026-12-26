@@ -32,7 +32,8 @@ Status: proposed — fiche écrite le 2026-12-26 par C, relue par A, choix et te
 | AC-10 | L'écran travaille en deux temps : dates et motif, puis « Ce qui va changer », calculé par le serveur sans rien écrire, avec TOUS les refus d'un coup. La confirmation revérifie tout |
 | AC-11 | Un exercice ouvert par erreur et resté vide se supprime : même contrôle « rien ne s'appuie dessus », sans motif, tracé au journal. Livré en dernier ; c'est le morceau qui glisse si la story déborde |
 | AC-12 | La balance validée reste dans l'historique, sur ses anciennes dates, et une nouvelle est à valider. Dès la correction, plus aucun lecteur ne la choisit : nouvelle liasse, à-nouveaux de l'exercice suivant, fiscal, colonne N-1. Partout, les dates de la balance se comparent à celles de l'exercice ; un essai par lecteur |
-| AC-13 | Une liasse en brouillon montée sur cette balance passe « à revoir ». `bilan-service` refuse de la figer tant qu'une balance aux nouvelles dates n'est pas validée et reprise dans la liasse |
+| AC-13 | Une liasse en brouillon montée sur cette balance passe « à revoir ». `bilan-service` refuse de la figer tant qu'elle n'est pas sur une balance validée aux nouvelles dates. Jamais figée : elle se supprime puis se refait. Déjà figée une fois, puis rouverte : elle reprend la nouvelle balance, geste livré par la story « une liasse rouverte reprend la balance corrigée » (fiche de C du 26/12), qui passe AVANT celle-ci |
+| AC-14 | Tant qu'aucune balance n'est validée sur les nouvelles dates, un rappel reste sur l'écran des exercices et sur celui des balances |
 
 ## Lu dans le code après l'arbitrage (26/12/2026)
 
@@ -50,7 +51,7 @@ La balance validée reste dans l'historique, on en demande une nouvelle (AC-12 e
 
 ## Ordre
 
-Après la fusion des chaînes de balance, de bilan et de fiscal, après STORY-1432 et STORY-1436. AC-1 à AC-7 avant AC-8 : jamais le refus des chevauchements sans la correction. AC-11 en dernier.
+Après la fusion des chaînes de balance, de bilan et de fiscal, après STORY-1432, STORY-1436 et la reprise d'une balance corrigée dans une liasse rouverte. AC-1 à AC-7 avant AC-8 : jamais le refus des chevauchements sans la correction. AC-11 en dernier.
 
 ---
 
@@ -89,8 +90,9 @@ Entre accolades : ce que l'écran remplace. Les dates s'écrivent en toutes lett
   - « Les règles fiscales appliquées seront celles de {année}. »
   - « Les amortissements au prorata seront recalculés. »
   - « {n} éléments déjà utilisés seront marqués “à revoir” : {liste courte}. »
-  - « La balance validée reste dans l'historique, sur ses anciennes dates. Une nouvelle balance sera à valider. » *(texte à arbitrer)*
-  - « La liasse en brouillon passe “à revoir”. Elle ne pourra être figée qu'avec la nouvelle balance. » *(texte à arbitrer)*
+  - « La balance validée de cet exercice reste dans l'historique, sur ses anciennes dates. Elle ne servira plus à aucun calcul. Il faudra valider une nouvelle balance, sur les nouvelles dates. »
+  - Plusieurs balances validées : « Les {n} balances validées de cet exercice restent dans l'historique, sur leurs anciennes dates. Elles ne serviront plus à aucun calcul. Il faudra valider une nouvelle balance, sur les nouvelles dates. »
+  - « La liasse en brouillon passe “à revoir” : elle est préparée sur l'ancienne balance. Elle ne pourra pas être figée telle quelle. »
   - Si rien d'autre ne change : « Rien d'autre ne change. »
 - Bloc des saisies après la nouvelle fin (administrateur) :
   - « {n} saisies et {p} pièces sont datées après le {nouvelle fin}, du {première date} au {dernière date}. »
@@ -106,6 +108,27 @@ Entre accolades : ce que l'écran remplace. Les dates s'écrivent en toutes lett
 - Avec saisies gardées : « Les dates sont corrigées. {n} saisies et {p} pièces attendent l'exercice suivant. Clôturez l'exercice {nouveau nom}, puis ouvrez celui qui commence le {date}. »
 - Bandeau qui reste sur l'écran des exercices tant qu'il y a des saisies en attente : « {n} saisies et {p} pièces, du {première date} au {dernière date}, attendent un exercice. Ouvrez l'exercice qui couvre ces dates. »
 - À l'ouverture de l'exercice qui les couvre : « {n} saisies et {p} pièces en attente sont entrées dans cet exercice. »
+
+### Quand une balance est à refaire
+
+- Réussite, cas simple : « Les dates sont corrigées. L'exercice s'appelle maintenant {nouveau nom}. Une nouvelle balance est à valider sur ces dates : l'ancienne ne sert plus aux calculs. Les autres écrans se mettent à jour dans quelques instants. »
+  - Avec une liasse en brouillon, ajouter après « …aux calculs. » : « La liasse en brouillon est “à revoir”. »
+- Réussite, avec saisies gardées : « Les dates sont corrigées. {n} saisies et {p} pièces attendent l'exercice suivant. Validez d'abord la nouvelle balance et figez la liasse de l'exercice {nouveau nom}. Clôturez-le ensuite, puis ouvrez celui qui commence le {date}. »
+- Sous la case « Les garder pour l'exercice suivant », le même ordre : valider la balance, figer la liasse, puis clôturer.
+- Rappel qui reste : « L'exercice {nom} n'a pas de balance validée sur ses dates actuelles. Validez-en une : l'ancienne reste dans l'historique et ne sert plus aux calculs. »
+- Dans l'historique, sur l'ancienne balance : « Validée sur les anciennes dates de l'exercice ({début} → {fin}). Ne sert plus aux calculs. »
+
+### Refus au moment de figer la liasse
+
+- Titre : **Cette liasse est préparée sur une balance aux anciennes dates**
+- Raison : « Les dates de l'exercice ont été corrigées le {date}. La balance de cette liasse est restée sur les anciennes dates. La liasse n'a pas été figée. »
+
+| État | Geste suivant |
+|---|---|
+| Aucune balance validée sur les nouvelles dates | « Validez d'abord une balance sur les nouvelles dates ({début} → {fin}). » |
+| Balance validée, liasse jamais figée, administrateur du cabinet | « Une balance est validée sur les nouvelles dates. Supprimez ce brouillon, puis préparez la liasse sur cette balance, dans l'onglet « Validation ». » |
+| Balance validée, liasse jamais figée, autre personne | « Une balance est validée sur les nouvelles dates. Demandez à l'administrateur du cabinet de supprimer ce brouillon, puis préparez la liasse sur cette balance. » |
+| Balance validée, liasse déjà figée une fois | « Une balance est validée sur les nouvelles dates. Reprenez-la dans cette liasse, puis figez. » |
 
 ### Suppression d'un exercice vide
 
