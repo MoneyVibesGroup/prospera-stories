@@ -51,12 +51,13 @@ Une instance neuve n'a aucun compte. La naissance et l'invitation existent, mais
 
 - **« Créer un compte » n'est plus proposé sur site**, et `/register` y ramène à la connexion. Le lien est dans le front du cabinet (`src/features/auth/components/login-form.tsx`, page `src/app/(auth)/register`). La coque et la console n'en ont pas.
 - Aujourd'hui, un écran n'a rien à lire avant la connexion pour se savoir sur site. **Proposé** : le serveur du front lit `INSTANCE_HEBERGEMENT`, le même réglage qu'auth et le catalogue, au moment de rendre la page (pas une variable `NEXT_PUBLIC_*`, figée à la construction : l'image est la même pour tous). Aucune route publique de plus.
+- **Aucun écran n'a encore de raccordement** : ni le front du cabinet, ni la coque (STORY-1374, AC-6) ne sont posés par l'agent. Le raccordement qui en posera un déclare `INSTANCE_HEBERGEMENT`, et ajoute son nom aux `lecteurs` de `HEBERGEMENT` (`scripts/raccordements.ts`). Le juge le contrôle alors comme pour auth et le catalogue ; dès qu'un raccordement déclare ce réglage, toute autre valeur que `SITE` est déjà refusée.
 - En attendant, le formulaire montre son message général. Il doit reconnaître `INSCRIPTION_FERMEE` et dire : « On ne crée pas de compte ici. Demandez une invitation à l'administrateur de votre organisation. »
 - L'écran des rôles : le rôle et sa phrase, le rappel tant qu'il n'y a qu'un porteur, les refus. Maquette d'abord, PR à part.
 
 ## Limites connues
 
-- Un compte ouvert par un tiers, ou un administrateur déjà entré puis parti, ne se remplace pas par un nouvel ordre (`MEMBRE_DEJA_ENTRE`). L'arbitrage prévoit un ordre signé pour ce cas : reste à écrire, à trancher avec B.
+- **Remplacer tous les administrateurs n'est pas couvert ici.** Si le premier administrateur est déjà entré (puis parti, ou si un tiers a ouvert le compte), un nouvel ordre répond 409 `MEMBRE_DEJA_ENTRE` et ne change rien. L'arbitrage prévoit un ordre signé pour ce cas, mais il donne tout pouvoir sur une installation en service : il attend l'identité prouvée de STORY-1403. Story à part, numéro demandé à B.
 - L'essai n'a pas de fin sur site : l'adresse reste dans sa liste blanche.
 - Un second porteur nommé dans l'essai n'est pas reporté au réel.
 - Les sauvegardes chiffrées de la centrale gardent la personne jusqu'à leur propre fin.
