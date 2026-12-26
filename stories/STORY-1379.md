@@ -57,7 +57,8 @@ Une instance neuve n'a aucun compte. La naissance et l'invitation existent, mais
 
 ## Limites connues
 
-- **Remplacer tous les administrateurs n'est pas couvert ici.** Si le premier administrateur est déjà entré (puis parti, ou si un tiers a ouvert le compte), un nouvel ordre répond 409 `MEMBRE_DEJA_ENTRE` et ne change rien. L'arbitrage prévoit un ordre signé pour ce cas, mais il donne tout pouvoir sur une installation en service : il attend l'identité prouvée de STORY-1403. Story à part, numéro demandé à B.
+- **Remplacer tous les administrateurs n'est pas couvert ici.** Si le premier administrateur est déjà entré (puis parti, ou si un tiers a ouvert le compte), un nouvel ordre répond 409 `MEMBRE_DEJA_ENTRE` et ne change rien. L'arbitrage prévoit un ordre signé pour ce cas, mais il donne tout pouvoir sur une installation en service : il attend l'identité prouvée de STORY-1403. C'est **STORY-1406**.
+- **Changer le dirigeant après la naissance n'a plus de chemin jusqu'à auth** : l'état voulu signé le donne à l'agent, mais rien ne le porte à auth, et la route du support est fermée ici (AC-14). C'est **STORY-1405**, avant le premier client sur site.
 - L'essai n'a pas de fin sur site : l'adresse reste dans sa liste blanche.
 - Un second porteur nommé dans l'essai n'est pas reporté au réel.
 - Les sauvegardes chiffrées de la centrale gardent la personne jusqu'à leur propre fin.
