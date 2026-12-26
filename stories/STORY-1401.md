@@ -1,6 +1,6 @@
 # STORY-1401 : le registre des réclamations et la file de décision
 
-Status: in-progress (poste 2, 2026-12-25).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** moyenne. **Épic :** EPIC-213 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2 (demandes de PRA-105 et PRA-106). **Dépend de :** 1326, 1345, 1365, 1385, 1397, 1400.
@@ -62,3 +62,13 @@ L'accusé et la réponse sont aujourd'hui **constatés** par l'agent. Leur envoi
   consultation (comme les files ; le registre ne trace que les refus). *Défaut appliqué : inchangé.*
 - **Q-PO-1401-2** : un membre du comité sans droit santé délibère sans le nom de la victime d'un corporel. *Défaut
   appliqué : masqué.*
+
+## Livraison (poste 2)
+
+- `prospera-sinistres-service` PR #68, branche `MNV-1401`, tête `d8cec22`, base `MNV-1400`, non fusionnée.
+- **Prouvé :** `tsc` 0, lint 0 sur les fichiers suivis, build ; 154 suites + 1 sautée, 3409 verts + 1 sauté ; e2e
+  21 suites, 118/118 ; 14 mutations rouges. Sans Docker. Les schémas sont vérifiés contre les réponses réelles (e2e
+  pour les réclamations, la décision et les offres ; tests de service pour le comité et les offres).
+- **Reste au poste 1 :** `docker compose up`, câblage de `LectureDeLaProvision` dans `FilesService` avec
+  `assurance` réel, e2e sur la pile, rebase ; `prospera-app` régénère ses types et lit `aValider`, les noms et les
+  `gestes`.
