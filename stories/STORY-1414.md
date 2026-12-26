@@ -118,7 +118,10 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   `null` si le nom n’est pas connu.
 - **D-1414-19** — chaque année incomplète porte ses exercices (`exerciceIds`) : l’écran recalcule sur place, sans les chercher.
 - **D-1414-20** — chaque ligne porte `paquet { code, version }`, la version des règles qui l’a datée : l’écran cite sa source,
-  comme l’arbitrage le demande (« version 1.5 »). L’empreinte ne sort pas ; `null` si la version est inconnue.
+  comme l’arbitrage le demande (« version 1.5 »). L’empreinte ne sort pas. C’est la version sur laquelle l’obligation a été dérivée,
+  jamais celle servie ce jour : une édition publiée ensuite ne change ni la date ni la version citée. Une nouvelle dérivation change
+  les deux ensemble, sauf si la déclaration est déposée. `null` : l’obligation enregistrée ne porte pas de version ; la réponse ne
+  met pas l’édition du jour à la place.
 
 ## Limite connue, et le geste
 
