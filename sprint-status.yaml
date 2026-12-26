@@ -4065,6 +4065,14 @@ reserved_ranges:
       poste 1. Fiche écrite avant le code.
       Code le 2026-12-25 : prospera-app PR #13 (base `pra-102`), non fusionnée ; vitest 658.
 
+  - range: "AP-64"
+    status: "proposed"
+    owner: "Groupe B, écrite par A en relais — la console conduit les installations chez les clients : enrôlement, version cible, parc, ordres de naissance (préparer, approuver), accès au tunnel et coupure ; admin-panel (BFF), frontend-admin-panel"
+    source_doc: "prospera-stories/frontend-stories/AP-64.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      Prise dans la plage AP-38 → AP-99. Après STORY-1403 (la centrale reconnaît les personnes de Money Vibes) ;
+      avant la première installation chez un client : sans elle, ces gestes se feraient par des appels à la main.
   - range: "AP-38 → AP-99"
     status: "RÉSERVÉ"
     owner: "Dev B — console frontend-admin-panel devenue CRM interne Money Vibes (module n°8)"
