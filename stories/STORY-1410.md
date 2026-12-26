@@ -1,11 +1,11 @@
 # STORY-1410 : sur site, le contrôle d'identité du cabinet est porté par l'ordre de naissance signé
 
-Status: proposed. Fiche écrite le 2026-12-26 par A en relais, d'après l'avis de B et l'arbitrage de Fable (`arbitrage-1408.md`, point 1), à relire par B. **Aucun code** : l'utilisateur n'a pas encore décidé si les stories d'installation passent avant ou après la v1.0.
+Status: proposed. Fiche écrite le 2026-12-26 par A en relais, d'après l'avis de B et l'arbitrage de Fable (`arbitrage-1408.md`, point 1). Approuvée par B le même jour, ses ajouts compris. **Aucun code** : l'utilisateur n'a pas encore décidé si les stories d'installation passent avant ou après la v1.0.
 
-**Complexité :** forte (cinq dépôts, plus un point à trancher dans `prospera-notification-service`)
+**Complexité :** forte (cinq dépôts, plus une correction à part dans `prospera-notification-service`)
 
 **Épic :** EPIC-148. **Dépôts :** `prospera-plateforme` (contrat, règle), `centrale-service`, `frontend-admin-panel`, `agent-instance` (la règle), `platform-catalog-service`.
-**Dépend de :** 1379 (l'ordre de naissance), 1403 (les personnes de Money Vibes prouvées ; sans elle, « qui a contrôlé » est déclaré). L'écran prend place dans AP-64. **Avant :** le premier cabinet installé. **Bloque :** l'AC-15 de 1408.
+**Dépend de :** 1379 (l'ordre de naissance), 1403 (les personnes de Money Vibes prouvées ; sans elle, « qui a contrôlé » est déclaré), et la **correction de notification** décrite plus bas, que cette story suppose faite. L'écran prend place dans AP-64. **Avant :** le premier cabinet installé. **Bloque :** l'AC-15 de 1408.
 **Ancrage :** spine du moteur, AD-7, AD-17, AD-28.
 
 ---
@@ -39,13 +39,13 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 |:--:|---|---|
 | AC-1 | L'ordre est **refusé sans attestation complète**, ou si le contrôle est **daté après l'ordre**, à trois endroits, par une règle nommée : à la préparation (centrale), chez l'agent, au catalogue. Un ordre signé sans ces champs reste lisible au schéma ; c'est la règle qui le refuse | un essai et une mutation par endroit ; chaque champ retiré tour à tour |
 | AC-2 | Contrôle daté **après la signature du contrat** : les deux approbateurs voient l'avertissement, et l'ordre **peut** partir | essai des deux dates ; l'avertissement ne bloque pas |
-| AC-3 | L'ordre ne porte que les quatre valeurs du tableau. Ni le nom de qui a contrôlé, ni une pièce, ni sa référence ne sortent de la centrale : ni ordre, ni journal, ni bilan, ni réponse à l'agent | essai à valeur témoin, de la centrale au catalogue |
+| AC-3 | L'ordre ne porte que les quatre valeurs du tableau. Ni le nom de qui a contrôlé, ni une pièce, ni sa référence ne sortent de la centrale : ni ordre, ni journal, ni bilan, ni réponse à l'agent. **Le nombre tiré au hasard de l'attestation y reste aussi** : parti avec l'ordre, il ne protégerait plus rien | essai à valeur témoin, de la centrale au catalogue |
 | AC-4 | Les deux approbateurs voient l'attestation entière. L'empreinte qu'ils approuvent la couvre : une attestation changée entre-temps fait refuser l'approbation (`ORDRE_DIFFERENT`). Qui a contrôlé peut être l'un des deux ; la règle des deux personnes ne bouge pas | essai, mutation |
 | AC-5 | Le catalogue publie `kyc.status.changed` v1, `APPROVED`, **par son outbox, dans la même transaction que l'issue de l'ordre**, dans l'essai comme dans le réel. Pas d'attestation signée : **pas d'événement, tout reste fermé** | essai ; coupure entre les deux gestes |
 | AC-6 | `eventId` tiré de l'instance et du numéro d'ordre, `occurredAt` = la date de l'ordre (`emisLe`) : les mêmes à chaque répétition. Aucun nom dans l'événement (`reviewedBy` absent) | essai : deux répétitions, octets identiques |
 | AC-7 | Le fait est **redit** au démarrage du catalogue et avec l'annonce régulière de l'agent (toutes les 24 h) | essai ; un module posé six mois plus tard s'ouvre |
 | AC-8 | Une répétition est sans effet pour les six services : marqueur d'`eventId` présent, ou oublié après 30 jours | essai sur chaque projection, avant et après l'oubli |
-| AC-9 | ⛔ **Une répétition n'envoie aucun message.** Ce n'est pas vrai aujourd'hui : voir le point 1 à trancher | essai : une règle sur `kyc.status.changed`, puis une personne ajoutée, puis une répétition : rien ne part |
+| AC-9 | ⛔ **Passé 72 heures, une répétition n'envoie aucun message.** Vrai seulement une fois notification corrigée (section plus bas). Avant, une personne ajoutée pendant ces 72 heures peut recevoir le message : accepté par B | essai : une règle sur `kyc.status.changed`, une personne ajoutée après 72 heures, puis une répétition : rien ne part |
 | AC-10 | **Hébergé : le catalogue ne publie jamais ce sujet**, et kyc-service reste le seul à le faire. Le réglage est `INSTANCE_HEBERGEMENT`, imposé par la plateforme (1379) | essai en `PLATEFORME`, attestation présente : rien ne sort |
 | AC-11 | **Réel sur site, avec attestation : le cabinet travaille**, d'un dossier à un bilan. Sans elle, l'ordre est refusé | parcours entier, vrai Docker |
 | AC-12 | **Dans l'essai aussi**, fiscal, paiement et notification s'ouvrent : leur garde exige le KYC sans lire l'espace. De même pour le bilan prévenu d'une déclaration déposée et pour les balances reçues par le bus | un essai par service, espace d'essai |
@@ -63,7 +63,7 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 - **Contrat.** `ordre-de-naissance@1` est un modèle fermé, qui n'admet que des ajouts facultatifs : un objet facultatif `controle`, de quatre champs. ⚠ Un agent ou un catalogue **plus ancien refuse** un ordre qui le porte (`ORDRE_INVALIDE`, `SCHEMA_INVALIDE`) au lieu de l'ignorer. L'agent et le catalogue passent donc **avant** la centrale, et la centrale ne donne l'ordre qu'à un agent qui sait le lire : `AGENT_LECTEUR_DES_ORDRES` (`src/ordres.ts`) monte de 0.21.0 à la version qui porte la règle. Aucun ordre réel n'existe : rien à migrer.
 - **La règle nommée** est une fonction de plus à côté de `recevoirOrdre` (`paquets/point-de-decision`), la même aux trois endroits. `recevoirOrdre` sert à tous les types d'ordre : elle n'y a pas sa place.
 - **La date du contrat existe déjà** à la centrale (`contratClient.signeLe`) : la reprendre, ne pas la faire ressaisir.
-- **L'empreinte** couvre des noms et des références faciles à deviner : l'attestation porte donc un nombre tiré au hasard, sans quoi un client pourrait retrouver un nom en essayant.
+- **L'empreinte** couvre des noms et des références faciles à deviner : l'attestation porte donc un nombre tiré au hasard, sans quoi un client pourrait retrouver un nom en essayant. ⛔ Ce nombre reste à la centrale, avec l'attestation : l'ordre porte l'empreinte seule.
 - **Le catalogue ne garde aujourd'hui de l'ordre que numéro, empreinte et état** (`ordres_traites`). Pour redire le fait, il garde aussi `emisLe` et les quatre valeurs : aucune n'est le nom d'une personne. Son outbox exige une transaction ; `finir` écrit aujourd'hui sans : à changer. ⚠ L'`eventId` y est **unique** et les lignes envoyées y restent : une répétition ne s'insère pas une seconde fois, elle remet la même ligne à envoyer.
 - **`previousStatus`** est obligatoire au contrat v1 : `PENDING_DOCUMENTS`, le même à chaque répétition. **`eventId`** y est dit « UUID v4 » : lui donner la forme d'un UUID ; aucune des six lectures n'en vérifie la version.
 - **Pourquoi redire (AC-7).** Les six services lisent déjà ce sujet depuis le début (`fromBeginning: true`, écrit à chaque abonnement ; le `false` par défaut de la supervision commune n'est donc pas la cause). Mais le bus de l'espace n'a **aucune durée réglée** : celle de Kafka par défaut, sept jours. Un module posé plus tard ne trouverait plus rien.
@@ -71,12 +71,23 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 - **Bus sans mot de passe** : confirmé (`PLAINTEXT`), et l'état publié y passe déjà sans signature. Qui pourrait forger ce fait pourrait déjà ouvrir un module : **pas un trou de plus**. Le catalogue, lui, ne croit que l'ordre signé.
 - **AD-17** : `kyc.status.changed` **n'est pas** dans le tableau des contrats nommés. C'est une ligne à ajouter, pas à changer : producteur kyc-service sur l'hébergé, le catalogue de chaque espace sur site, **jamais les deux au même endroit**. À écrire dans la spine avec le code.
 
-## Reste à trancher par B
+## La correction de notification, à part
 
-| # | Question | Proposé |
+⚠ **Le défaut existe déjà, sur l'hébergé aussi.** Ce n'est pas le travail de 1410 : 1410 la **suppose faite**, et D peut la prendre avant.
+
+**Le défaut.** Le lecteur qui déclenche les règles n'a aucun marqueur d'`eventId` (`declenchement-consumer.bootstrap.ts` le dit). Seule l'unicité de l'envoi protège, par règle et par destinataire. Un fait relu envoie donc le message à qui ne l'avait pas eu : une personne ajoutée depuis, une règle créée depuis, et tout le monde une fois le journal des envois purgé. Sur l'hébergé, il suffit d'un groupe recréé, qui relit le bus depuis le début ; sur site, la répétition de 1410 le ferait chaque jour.
+
+**La règle.** Un fait de **plus de 72 heures** (`occurredAt`, horloge du système) ne déclenche **aucune règle**, sur **tous** les sujets déclencheurs, pas seulement le KYC. Ils sont **cinq** dans `EVENEMENTS_DECLENCHEURS` : `identity.org.created`, `identity.org.updated`, `identity.membership.changed`, `kyc.status.changed`, `entitlement.changed`. C'est la règle de D-1165-8 et D-1166-9.
+
+| # | Critère | Preuve attendue |
 |:--:|---|---|
-| 1 | **La répétition renvoie des messages.** Dans notification, le lecteur qui déclenche les règles n'a **aucun marqueur** d'`eventId` (`declenchement-consumer.bootstrap.ts` le dit). Seule l'unicité de l'envoi protège, par règle et par destinataire. Donc une règle « à tous les membres », puis une personne ajoutée : **elle reçoit le message à la répétition suivante, chaque nouvelle personne à son tour**. De même pour une règle créée plus tard, et pour tous quand la purge efface le journal des envois. Sans règle, rien ne part : c'est le cas à la naissance | une petite correction dans notification, celle qui existe déjà pour les échéances fiscales (D-1165-8) : **un fait de plus de 72 heures ne déclenche rien**. `occurredAt` ne bougeant pas, les répétitions se taisent après trois jours. ⚠ Elle vaut aussi sur l'hébergé, et c'est un sixième dépôt |
-| 2 | Pendant ces 72 heures, la répétition de 24 h peut encore toucher une personne juste ajoutée | l'accepter : une organisation naît sans aucune règle |
+| N-1 | 72 heures pile : le message part. **Une milliseconde de plus : non** | essai aux deux bornes, mutation |
+| N-2 | La règle vaut pour chaque sujet de la liste, et pour tout sujet qu'on y ajoutera | essai tiré de la liste, pas recopié |
+| N-3 | Le fait ignoré s'écrit au journal, avec le **sujet et l'`eventId`** ; jamais une adresse, ni la charge | essai à valeur témoin |
+| N-4 | Une panne d'un week-end ne perd rien : arrêté le vendredi soir, repris le lundi matin, tout part | essai |
+| N-5 | Les projections, elles, lisent toujours tout : un vieux fait ouvre encore un droit | essai |
+
+**Repère.** Réemployer la fonction qui existe, pas en écrire une de plus : la règle des 72 heures est déjà écrite deux fois, sur une seule constante, `DELAI_DE_PEREMPTION_MS` (`estPerimee` dans `alerte-echeance.ts`, `estAlertePerimee` dans `alertes-archives.ts`). La seconde ne demande que la date du fait : c'est elle qui sert ici. Ne pas prendre `estPerimee` de `demandes-de-pieces.ts` : même nom, autre règle (les relances seulement). La date arrive du bus en texte, déjà jugée valide par la lecture de l'enveloppe.
 
 ## Reste à l'utilisateur, ou à un juriste
 
@@ -86,6 +97,7 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 ## Pas ici
 
 - **Un contrôle reconnu faux après coup.** Rien ne le retire par cet ordre : le levier est la **licence**. Aucun `REJECTED` n'est publié sur site.
+- La correction de notification elle-même : décrite plus haut, livrée à part.
 - Livrer kyc-service sur site ; changer une garde, une projection ou l'hébergé.
 - Le dépôt des pièces dans la console : elles restent où Money Vibes les garde.
 - Les écrans du cabinet : 1408.
