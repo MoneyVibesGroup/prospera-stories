@@ -153,12 +153,13 @@ reserved_ranges:
       L’agent lit le nouveau dirigeant (dgEnregistre), mais rien ne le porte à auth après la naissance, et la route du support
       est refusée en SITE par STORY-1379 : aucun chemin ne reste. Avant le premier client sur site ; après STORY-1379.
   - range: "STORY-1411"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — sécurité : envoyer, relever et reporter un numéro derrière des droits, chaque envoi tracé (Q-PO-1409-3) ; prospera-liaison-assureur-service"
     source_doc: "prospera-stories/stories/STORY-1411.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1411` sur `MNV-1409` (PR liaison-assureur #11). Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : liaison-assureur PR #12, branche `MNV-1411` (tête
+      `063d6fa`), base `MNV-1409`, non fusionnée. Reste au poste 1 : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client.
   - range: "STORY-1409"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — sécurité : les données de l’assuré lues chez liaison-assureur passent derrière des droits, lecture réduite pour la déclaration ; prospera-liaison-assureur-service"

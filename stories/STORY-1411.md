@@ -1,6 +1,6 @@
 # STORY-1411 : les gestes de l’échange avec le logiciel de la compagnie passent derrière des droits et se tracent
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : liaison-assureur PR **#12** (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée.
 
 **Nature :** sécurité.
 **Complexité :** moyenne.
@@ -57,3 +57,16 @@ Collection neuve `actes_sur_l_echange` (ajout seul) : `organisationId`, `le`, `p
 ## Hors story
 
 Ouverture des droits dans `auth-service` (STORY suivante), recopie du manifeste au catalogue, compose.
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker ; client Kafka doublé hors dépôt ; aucun `mongod` démarré, le dépôt teste sur dépôts en mémoire) :**
+
+- au départ, sur `MNV-1409` : 46 suites, 536 tests verts (4 ignorés) ; e2e 3 suites, 64 ;
+- à la fin : 46 suites, **542 tests verts** (4 ignorés) ; e2e 4 suites, **98** ;
+- **20 mutations sur 20 rouges** ;
+- `tsc` 0, lint 0, `nest build`.
+
+**Écart :** sous la charge du poste, les e2e ont dépassé une fois le délai d’un crochet ; rejoués seuls, 98 sur 98.
+
+**Reste au poste 1 :** après #11 : rebase sur `dev` ; `docker compose up` (modèle `ActeSurLEchange`) ; droits ouverts dans `auth-service` ; trace sur un vrai MongoDB ; suites Kafka et de câblage avec le vrai client.
