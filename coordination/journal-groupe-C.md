@@ -4,7 +4,7 @@
 
 ## État
 
-- 🖥 STORY-1417 — **in-progress** (poste 2, 26/12) : listes par métier sans ouvrir les dossiers (PRA-112) (`prospera-sinistres-service`). Fiche : `stories/STORY-1417.md`.
+- 🖥 STORY-1417 — **code** : sinistres PR #69 (`MNV-1417`, tête `f753a89`, base `MNV-1401`), non fusionnée, à intégrer par le poste 1 (après #68). Listes par métier paginées sans ouverture au journal (victimes, réparations, sinistres majeurs, offres à envoyer). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1417.md`.
 - 🖥 STORY-1415 — **code** : assurance PR #37 (`MNV-1415`, tête `40610d9`, base `MNV-1404`), non fusionnée, à intégrer par le poste 1 (après #36). La police pour la déclaration se lit en un seul appel réduit chez liaison-assureur ; les auteurs sont rendus « Prénom Nom ». **Reste à prouver sur le poste 1** : `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). Fiche : `stories/STORY-1415.md`.
 - 🖥 STORY-1412 — **code** : auth PR #107 (`MNV-1412`, tête `fcf85d7`, base `MNV-1407`), non fusionnée, à intégrer par le poste 1 (après #106). Dix droits `liaison-assureur:*` au catalogue et aux profils. **Reste à prouver sur le poste 1** : après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. Fiche : `stories/STORY-1412.md`.
 - 🖥 STORY-1411 — **code** : liaison-assureur PR #12 (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée, à intégrer par le poste 1 (après #11). Envoyer (règlement à part), relever, reporter et marquer « saisie » derrière des droits ; chaque envoi tracé. **Reste à prouver sur le poste 1** : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. Fiche : `stories/STORY-1411.md`.
@@ -2656,3 +2656,5 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   fichier rejoué seul en `-w 1` passe (238/238) ; ne pas corriger le code d'une autre story sur ce seul signal.
 - **L'outil coupe à 180 s et passe la commande en arrière-plan** (1016) : lancer les scripts de vérification avec
   `run_in_background`, redirigés dans un fichier, et attendre leur notification ; ne jamais enchaîner des `sleep`.
+
+**2026-12-26, STORY-1417 (poste 2), `sinistres` :** `GET /sinistres/listes/{victimes,reparations,sinistres-majeurs}?roleExerce&perimetre&page&limite` ; `GET /sinistres/offres/a-envoyer?page&limite` (champs en plus). Détail : `stories/STORY-1417.md`.

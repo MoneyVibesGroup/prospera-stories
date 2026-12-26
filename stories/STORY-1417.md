@@ -1,6 +1,6 @@
 # STORY-1417 : des listes par métier, sans ouvrir les dossiers un par un
 
-Status: in-progress (poste 2, 2026-12-26).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** moyenne. **Épic :** EPIC-214 / 216 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2 (demande prioritaire de PRA-112). **Dépend de :** 1293, 1365, 1397, 1401 (tête de pile `MNV-1401`).
@@ -69,3 +69,13 @@ journal des consultations comme si le dossier avait été ouvert.
   classés par poids.*
 - **Q-PO-1417-2** : une liste qui nomme des victimes à qui lit la santé doit-elle écrire une ligne au journal ?
   *Défaut appliqué : non, comme les files et le registre des réclamations (Q-PO-1401-1).*
+
+## Livraison (poste 2)
+
+- `prospera-sinistres-service` PR #69, branche `MNV-1417`, tête `f753a89`, base `MNV-1401`, non fusionnée.
+- Manifeste : `manifestes/sinistres.manifest.ts` (PR stories #2089, `b4d06232`) : les trois lectures de liste.
+- **Prouvé :** `tsc` 0, lint 0, build ; référence sur la base : 3 409 verts, 1 sauté ; après : 155 suites + 1 sautée,
+  3 422 verts + 1 sauté (MongoDB en jeu de répliques hors dépôt) ; e2e 22 suites, 124/124 ; 17 mutations rouges.
+  Sans Docker, Kafka doublé.
+- **Reste au poste 1 :** `docker compose up`, e2e sur la pile, rebase ; `SINISTRES_SEUIL_SINISTRE_MAJEUR` au compose si
+  la compagnie fixe un seuil ; `prospera-app` régénère ses types et remplace ses lectures dossier par dossier.
