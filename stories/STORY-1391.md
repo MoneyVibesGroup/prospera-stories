@@ -72,11 +72,13 @@ Arbitré par Fable le 2026-12-25, par délégation de l'utilisateur. Les textes 
 - **Avant le retour, à l'administrateur** : « Cette version de Prospera ne sait pas lire le plan comptable 2027.1. Les exercices commencés avec lui, s'il y en a, seront fermés jusqu'à la prochaine mise à jour : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » Boutons : « Revenir à la version d'avant » / « Rester sur cette version ».
 - **Après** : « Retour fait. Fermés jusqu'à la mise à jour : les exercices commencés avec le plan comptable 2027.1, s'il y en a. » Les autres cas (on ne sait pas, rien ne se ferme) : STORY-1399.
 - ⛔ L'agent nomme la version. Il ne voit pas les exercices : il n'en donne jamais le nombre.
-- **Retour automatique** (mise à jour ratée) : pas de confirmation. L'avis va au journal de l'installation et à l'administrateur.
+- **Retour automatique** (mise à jour ratée) : pas de confirmation. L'avis va au journal de l'installation (`RETOUR_FAIT`, `automatique`, `alerte` : écrit ici) et à l'administrateur (envoyé par STORY-1399, AC-10).
 
 **(c) Un retour ne ramène ni un code sorti de la licence, ni une version dépréciée.** Si l'ancien programme ne connaît que la version dépréciée, c'est le cas (b), et le même avertissement. Texte : « Cette version de Prospera ne connaît que des règles fiscales retirées depuis. Les déclarations de cette année, s'il y en a, seront fermées jusqu'à la prochaine mise à jour. »
 
 **Où cela se passe.** L'agent compare ce que les deux manifestes signés disent servir. Avant : l'attente `RETOUR_PROPOSE` de `GET /promotion` nomme les versions. Après : le journal de l'installation, et `fermetures` de `GET /promotion`, par espace, jusqu'à la version qui les sert. Un code dont l'ancien manifeste ne dit rien est donné à part : on ne sait pas s'il se ferme.
+
+**Limite connue, sans code (relecture de B, 2026-12-26).** Seules les versions fermées se reportent d'une version de Prospera à la suivante, pas les codes inconnus. Si l'espace passe par une version dont le manifeste ne dit rien d'un code, ce qui était fermé devient « inconnu », puis disparaît à la mise à jour d'après, même si elle ne le sert toujours pas. Il faut pour cela un manifeste d'avant `contrats-agent-v1.20` : aucun client n'en a.
 
 **Pas encore couvert : STORY-1399.** (1) Accepter un retour : ni commande ni écran n'existent ; aujourd'hui un retour proposé reste sans suite. (2) Envoyer l'avis à l'administrateur : l'agent ne peut écrire à personne ; le catalogue de l'espace le peut. (3) Dire qu'une version est dépréciée : l'agent ne le sait pas, le catalogue si ; l'agent donne donc le texte (b), et le texte (c) demande le catalogue. Dû avant le premier client sur site ; le texte et le 409 d'AC-13, avant la 1.0.
 
