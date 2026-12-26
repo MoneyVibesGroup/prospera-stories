@@ -30,6 +30,7 @@ pour recevoir les liens du RCCM et de la carte CFE, avec ce que la lecture autom
 | AC-9 | La console n'ouvre une pièce qu'au clic ; « Consultation tracée » n'apparaît qu'une fois la pièce ouverte ; un lien expiré se redemande au clic | tests d'écran, parcours simulé, mutation |
 | AC-10 | La console marche avant et après le retrait du lien dans le détail de kyc | tests |
 | AC-11 | Une pièce que la lecture automatique n'a pas su lire s'ouvre et se trace comme les autres, avec un avertissement avant le bouton | tests d'écran, parcours simulé, mutation |
+| AC-12 | Qui a déposé une pièce ne l'approuve pas. Dossier : 403 `KYC_DEPOSANT_NE_PEUT_PAS_APPROUVER` si le décideur a déposé une des pièces courantes ; pièce : même refus pour la sienne. Rien n'est écrit ni émis. Rejeter, renvoyer pour correction, ou approuver sans avoir rien déposé restent permis. Les 404 et 409 existants ne changent pas | tests, e2e, vrai MongoDB, mutation |
 
 ## Décisions
 
@@ -47,6 +48,7 @@ Retenues par défaut (contestables) :
 - **D-1342-7** : revenir sur une pièce dont le lien vit encore la remontre sans nouvelle ouverture. Passé l'expiration, elle se referme quand on la quitte ; le document déjà affiché reste lisible. Il reste aussi quand le nouveau lien ne vient pas (panne), avec l'échec à côté du bouton ; il se ferme sur 403, 404 ou 409.
 - **D-1342-8** : si une pièce est remplacée pendant la revue, le dossier se recharge d'un clic et la marque posée sur l'ancienne n'est pas envoyée.
 - **D-1342-9** (arbitrée par Fable le 2026-12-25, par délégation de l'utilisateur) : une pièce que la lecture automatique n'a pas su lire s'ouvre au clic, avec la même trace que les autres. Avant le bouton, l'écran dit : « Prospera n'a pas su lire cette pièce. Ouvrez-la et vérifiez-la vous-même. » `unreadable` veut dire « confiance sous le seuil ou aucun champ lu », pas « fichier abîmé » : la console seule la fermait, avec une phrase fausse (« en-tête invalide »). L'état « fichier abîmé » de l'écran est retiré, rien ne le produit. Une pièce absente ou remplacée reste fermée.
+- **D-1342-10** (tranchée par B le 2026-12-26) : une pièce courante est une pièce `SUBMITTED`, quelle que soit sa marque de revue (approuvée ou rejetée seule, elle fait toujours partie du dossier). Une pièce remplacée par un autre déposant ne compte plus.
 
 **Défaut corrigé à la source (console)** : un écart de lecture est un objet `{field, declared, read, kind}` ; l'écran le
 lisait comme un nom de champ. La comparaison « déclaré / lu » disparaissait donc justement quand il y avait un écart.
@@ -97,6 +99,7 @@ et tout ce qui demande la pile.
 8. Journaux de kyc et du BFF pendant la passe : chercher `X-Amz` et la dénomination lue ; aucune occurrence.
 9. Déposer une photo floue ou un PDF sans texte : l'avertissement s'affiche, la pièce s'ouvre et une ligne `DONNEE` s'ajoute.
 10. Après #39 seulement : avec le compte SUPPORT, le détail de kyc et la fiche du BFF ne contiennent ni `X-Amz` ni valeur lue.
+11. AC-12 : `MONGODB_URI_TEST=<réplica set> npm run test:mongo` dans kyc (`test/kyc-deposant.integration-spec.ts`).
 
 ## Points du PO
 
