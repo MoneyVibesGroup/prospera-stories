@@ -130,6 +130,7 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   deux topics, et rien ne garantit leur ordre. Un message plus ancien que l’état en place n’écrit rien et ne relance aucun calcul.
   À version égale (une republication) ou inconnue, la date du message départage. Une création reçue en retard pose seulement le jour
   d’arrivée du dossier. C’est la règle de cabinet, paie, ventes et ia.
+  L’exercice suit la même règle (`ouvert`, `clos`, `rouvert` : trois topics) : un « clos » reçu après un « rouvert » ne le referme pas.
 - **D-1414-23** — le calendrier rend `jour`, le jour auquel il compte les retards et les jours restants. L’écran affiche ce jour, et
   propose les années à partir de lui : l’horloge du poste ne sert plus.
 
