@@ -42,7 +42,7 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 | AC-22 | ⛔ **Aucune version `AVEC_PERTE` ne se publie** tant que STORY-1421 n'est pas livrée : `construireVersion` la refuse | essai de la publication |
 | AC-23 | **La réponse se garde pendant deux empêchements** : `MISE_A_JOUR_FERMEE` et `EXECUTANT_ABSENT`. Elle s'applique à leur levée, rejugée en entier. Les autres empêchements refusent toujours (409), `MANIFESTE_ABSENT` compris : sans le manifeste, ce qui se ferme ne se sait pas, et la réponse tomberait à son arrivée | essais : gardée puis levée avant la date, elle part ; agent redémarré entre la réponse et la levée |
 | AC-24 | ⛔ **Aucun geste dans le réel ne commence après la date limite.** Elle ne se suspend pas. Rejugée à chaque tour, et juste avant le premier geste dans le réel : dépassée, l'essai revient à la version du réel et la réponse tombe. Un geste déjà commencé dans le réel va au bout | essais : levée à l'instant exact de la date, rien ne part ; plan ouvert à temps et date passée avant la bascule, ou pendant la sauvegarde, le réel n'est pas touché ; bascule commencée puis coupée, elle finit |
-| AC-25 | **On peut changer d'avis** tant qu'aucun plan n'est ouvert : « Rester » remplace un « revenir » gardé, à l'écran ou sur la machine (`agent-montage rester --par "<nom>" --confirmer <code>`). Une restauration fait aussi tomber la réponse | essais, par les deux voies |
+| AC-25 | **On peut changer d'avis** tant qu'aucun plan n'est ouvert : « Rester » remplace un « revenir » gardé, à l'écran ou sur la machine (`agent-montage rester`, qui montre d'abord la réponse gardée et un code tiré d'elle, puis `rester --par "<nom>" --confirmer <code>` : si la réponse a changé entre les deux, elle tient, et la demande est refusée). Une restauration fait aussi tomber la réponse | essais, par les deux voies |
 | AC-26 | **Une réponse tombée dit pourquoi**, dans une liste fermée : `DELAI_PASSE`, `PROPOSITION_CHANGEE`, `RESTAURATION`, `REMPLACEE`. La cause est dans `GET /retour` et au contact : Money Vibes sait qu'un client voulait revenir et n'a pas pu. Pour les deux premières, chaque administrateur reçoit le courrier `retour-non-fait`, une fois par réponse ; pour les deux autres, personne : quelqu'un d'ici vient d'agir | un essai par cause ; courrier : une fois, même après un redémarrage ; un texte trop long se coupe et ne retient rien |
 
 ## Les textes
@@ -218,7 +218,7 @@ Pendant `MISE_A_JOUR_FERMEE`, la commande montre aussi le texte de l'empêchemen
 
 **Le courrier `retour-non-fait`** : mêmes règles d'envoi et mêmes destinataires, pour `DELAI_PASSE` et `PROPOSITION_CHANGEE` seulement. Clé d'idempotence : `retour-non-fait:<id de la réponse>:<identifiant de la personne>`. D écrit le modèle (cc0788a).
 
-Variables, toutes obligatoires, avec leur longueur au plus : `versionVisee` 32, `versionEnService` 32, `dateDemande` 40, `raison` 300, `suite` 300. Le catalogue les tient : un texte trop long se coupe (« … »), le courrier part, et la réponse est de toute façon tombée et affichée.
+Variables, toutes obligatoires, avec leur longueur au plus : `versionVisee` 32, `versionEnService` 32, `dateDemande` 40, `raison` 300, `suite` 300. Le catalogue les tient : un texte trop long se coupe en fin de mot (« … »), le courrier part, et la réponse est de toute façon tombée et affichée.
 
 **Objet** : « Le retour à la version {{versionVisee}} n'a pas eu lieu » / « The return to version {{versionVisee}} did not take place »
 
@@ -286,7 +286,9 @@ Le bus a été écarté : le jeton d'un administrateur y serait lisible par tout
 
 Après un retour lancé sur la machine, la centrale vise encore la version quittée. L'agent ne la réinstalle pas seul : elle reste écartée jusqu'à une autre version visée, ou `agent-montage reprendre`.
 
-**L'ordre de déploiement.** `centrale-service` recopie `contrats-agent-v1.23` avant que l'agent n'envoie `miseAJour.retour`. À la fusion, elle recopie aussi `commande-support.schema.json` et `commande-export.schema.json`, dont une description a changé. Le catalogue sait lire `dernierRetour` et `retourNonFait` avant que l'agent ne l'envoie, et l'agent sait lire `avisDeRetour` avant que le catalogue ne l'envoie.
+**L'ordre de mise à jour : la centrale, puis l'agent, puis la partie A.** `centrale-service` recopie `contrats-agent-v1.23` avant que l'agent n'envoie `miseAJour.retour` : une centrale plus ancienne refuserait tout le contact, et l'agent n'a aucun moyen de savoir ce qu'elle connaît. À la fusion, elle recopie aussi `commande-support.schema.json` et `commande-export.schema.json`, dont une description a changé. L'agent passe avant le catalogue : un agent plus ancien refuserait tout l'accusé qui porte `avisDeRetour`, alors qu'un catalogue plus ancien oublie `dernierRetour` et `retourNonFait` sans rien refuser.
+
+⚠ **1399 est dans la toute première version livrée à un client.** Après un retour, c'est le catalogue de la version d'AVANT qui tourne, donc lui qui envoie le courrier et sert l'écran. Une version livrée sans 1399 ne préviendrait personne le jour où l'on y revient.
 
 ## Reste ouvert
 
