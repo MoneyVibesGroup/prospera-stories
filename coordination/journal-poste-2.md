@@ -119,7 +119,7 @@
 | 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
 | 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #106) ; `MNV-1412` sur `MNV-1407` | auth #107 |
 | 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
-| 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | en cours (26/12) ; base `MNV-1404` | |
+| 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #36) ; `MNV-1415` sur `MNV-1404` | assurance #37 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -287,6 +287,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1409 données de l’assuré derrière des droits | liaison-assureur #11 (base `dev`, codée sans Docker sur le poste 2) | aucune PR avant ; rebase ; `AUTH_SERVICE_URL` et `LIAISON_JETON_ASSURANCE` au compose ; droits `liaison-assureur:*` dans `auth-service` ; `docker compose up` | |
 | STORY-1411 gestes de l’échange derrière des droits | liaison-assureur #12 (base `MNV-1409`, codée sans Docker sur le poste 2) | après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. | |
 | STORY-1412 droits de liaison-assureur | auth #107 (base `MNV-1407`, codée sans Docker sur le poste 2) | après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. | |
+| STORY-1415 lecture réduite et noms des auteurs | assurance #37 (base `MNV-1404`, codée sans Docker sur le poste 2) | `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -523,6 +524,8 @@ schéma publié ; `prospera-app` l'appelle directement. Pas de recopie dans `sin
 - STORY-1400 et 1401 ne nomment rien sur `controle/*` et `journal*` : rendre le nom à côté de chaque identifiant.
 
 ## Demande à `sinistres` et `assurance` — nommer les auteurs hors registre (STORY-1407, 26/12)
+
+**Servie côté `assurance` le 26/12** (STORY-1415, assurance #37) ; reste `sinistres`.
 
 Non bloquante ; une story par service à réserver. Appeler `POST {AUTH_SERVICE_URL}/interne/personnes/noms` (secret `AUTH_JETON_NOMS`)
 pour les seuls identifiants que le registre ne nomme pas : `{organisationId (du jeton), userIds[1..200]}` rend
