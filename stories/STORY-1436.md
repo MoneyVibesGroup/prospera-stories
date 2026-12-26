@@ -25,7 +25,7 @@ Status: in-progress — fiche écrite le 2026-12-26 par C. Dossier et première 
 | AC-3 | La comparaison et la consultation du bilan suivent les dates, pas les noms | écrit, bilan |
 | AC-4 | Dans la balance, les six lignes rangées par année se rangent par exercice du dossier ; la limite d'imputation du premier exercice ne s'applique pas au second | à écrire |
 | AC-5 | Le financement trouve un exercice à cheval ou court par ses dates, et ne compare pas 6 mois à 12 comme deux années pleines | à écrire |
-| AC-6 | L'écran des états EBNL trie sur les dates (`src/features/bilan/lib/ebnl.ts`) | à écrire |
+| AC-6 | L'écran des états EBNL trie sur les dates (`src/features/bilan/lib/ebnl.ts`) | pris par A, branche `fe-seconde-liasse` |
 
 ## Choix faits par C
 
@@ -35,7 +35,7 @@ Status: in-progress — fiche écrite le 2026-12-26 par C. Dossier et première 
 
 ## À trancher
 
-- Deux exercices qui se CHEVAUCHENT sont acceptés aujourd'hui, et peuvent encore porter le même nom. Les refuser à l'ouverture ? (proposition de C : oui)
+- Deux exercices qui se CHEVAUCHENT sont acceptés aujourd'hui, et peuvent encore porter le même nom. Les refuser seul enfermerait le cabinet, car les dates d'un exercice ne se corrigent pas : traité par STORY-1437.
 - Balance (AC-4) : les déficits s'imputent par année d'origine dans le formulaire ; vérifier ce que la règle fiscale demande pour deux exercices d'une même année avant d'écrire.
 
 ## Ordre
