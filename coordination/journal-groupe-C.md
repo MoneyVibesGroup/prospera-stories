@@ -4,7 +4,8 @@
 
 ## État
 
-- 🖥 STORY-1428 et 1429 — **in-progress** (poste 2, 26/12) : module `expertises` de `prospera-sinistres-service` (PRA-114). Fiches : `stories/STORY-1428.md`, `STORY-1429.md`.
+- 🖥 STORY-1428 — **code** : sinistres PR #72 (`MNV-1428`, tête `53f607a`, base `MNV-1424`) et auth PR #110 (base `MNV-1412`), non fusionnées, à intégrer par le poste 1 (après #71, et #107 pour auth). Module `expertises` : mission avec dossier et visite, mission médicale, avis du médecin-conseil. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_TROUSSEAU`), e2e sur la pile, suites Kafka, `/moi/droits` réel. Fiche : `stories/STORY-1428.md`.
+- 🖥 STORY-1429 — **in-progress** (poste 2, 26/12) : module `expertises` de `prospera-sinistres-service` (PRA-114). Fiche : `stories/STORY-1429.md`.
 - 🖥 STORY-1427 — **code** : document-service PR #69 (`MNV-1427`, tête `63210ca`, base `MNV-1426`), non fusionnée, à intégrer par le poste 1 (après #68). Dépôt du rapport par l'expert désigné, recherche d'un dossier par numéro, listes de la numérisation et des archives. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_SERVICE_URL`), appel réel à `expertises`, e2e sur la pile. Fiche : `stories/STORY-1427.md`.
 - 🖥 STORY-1426 — **code** : document-service PR #68 (`MNV-1426`, tête `8d32156`, base `dev`), non fusionnée, à intégrer par le poste 1 (⛔ après que `auth-service` attribue les droits `ged:*`). `ged` autorise par droits, plus par rôles. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1426.md`.
 - 🖥 STORY-1424 — **code** : sinistres PR #71 (`MNV-1424`, tête `015a075`, base `MNV-1419`), non fusionnée, à intégrer par le poste 1 (après #70). Le recours : liste, mise en demeure, négociation, contentieux, machine propre. **Reste à prouver sur le poste 1** : `docker compose up` et e2e sur la pile.
@@ -1808,6 +1809,8 @@ seulement.
   sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
 
 **2026-12-26, STORY-1424 (poste 2), `sinistres` :** `GET /sinistres/recours?roleExerce&etape&aRelancer&alerte&page&limite` ; `GET|POST /sinistres/dossiers/{id}/recours` ; gestes sous `…/recours/{recoursId}/`. Droits neufs `sinistres:recours:consulter|qualifier|valider` (profils 2026.7). La transition 22 juge désormais `RECOURS_QUALIFIE`. Détail : `stories/STORY-1424.md`.
+
+**2026-12-26, STORY-1428 (poste 2), `sinistres` module `expertises` :** `GET /expertises/missions[/{id}]` rend `dossier {numero, assure?, survenuLe}`, `visite`, `visites` et, au médical, `avisMedical {rendu, conclusion?, detail?}`, `santeMasquee?` ; `POST …/missions/{id}/visite`, `…/visite/constat`, `…/avis-medical`. Droits neufs `expertises:avis:rendre` (MED) et `expertises:santeaffectee:consulter` (GEST) ; manifeste `expertises` 1.1.0. Aucun fait neuf. Détail : `stories/STORY-1428.md`.
 
 ## Questions à l'utilisateur ou au PO
 

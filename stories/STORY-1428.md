@@ -1,6 +1,6 @@
 # STORY-1428 : la mission dit son dossier et sa visite ; la mission médicale et l'avis du médecin-conseil
 
-Status: in-progress (poste 2, 2026-12-26).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** grande. **Épic :** EPIC-215 (expertises) — **Dépôts :** `prospera-sinistres-service`, `prospera-auth-service`.
 **Lot :** poste 2. **Dépend de :** 1071, 1363, 1365, 1419 ; tête de pile `MNV-1424` (auth : `MNV-1412`). **Écran :** PRA-114.
@@ -42,7 +42,7 @@ mission médicale était refusée (`MISSION_MEDICALE_NON_SERVIE`), aucune visite
 - `POST …/missions` : `+victimeRang?`.
 - Collections : `expertises_missions` (`+visites`, `avis`, `victimeRang`), `expertises_journal_sante` (ajout seul).
 - Détail médical chiffré par `SINISTRES_TROUSSEAU` (`champs-sensibles`) ; absent : `CHIFFREMENT_INDISPONIBLE`.
-- Droits neufs : `expertises:avis:rendre` (MED), `expertises:sante-affectee:consulter` (GEST). Profils 2026.2 : MED
+- Droits neufs : `expertises:avis:rendre` (MED), `expertises:santeaffectee:consulter` (GEST). Profils 2026.2 : MED
   reçoit aussi `mission:accepter` et `rapport:deposer` ; RESP reçoit `sante:consulter`.
 - Aucun fait Kafka neuf, `expertises.mission.changed@1` inchangé.
 
@@ -65,3 +65,19 @@ mission médicale était refusée (`MISSION_MEDICALE_NON_SERVIE`), aucune visite
 - **Q-PO-1428-1** : quelle conclusion le reste du dossier voit-il ? *Défaut appliqué : les trois valeurs sur le rapport.*
 - **Q-PO-1428-2** : le gestionnaire affecté lit-il le détail de l'avis (taux, ITT) ? *Défaut appliqué : oui (AD-8, FR-63).*
 - **Q-PO-1428-3** : un avis est-il exigé pour valider une mission médicale ? *Défaut appliqué : oui.*
+
+## Livraison (poste 2)
+
+PR **sinistres #72** (`MNV-1428`, tête `53f607a`, base `MNV-1424`) et **auth #110** (`MNV-1428`, tête `6a07719`, base `MNV-1412`). Non fusionnées.
+
+**Prouvé sans Docker** (MongoDB local en réplica set, Kafka doublé hors dépôt) : `tsc` 0, lint 0, build ; suite
+unitaire 3 497 verts et 1 sauté (référence 3 481 et 1) ; e2e 133 verts (référence 132) ; un test par règle avec sa
+contre-preuve ; mutations rouges (dont « avis d'un ancien rapport » et « qualification ») ; auth : suites des droits
+vertes, attributions antérieures gelées par leur empreinte.
+
+**Écarts :** les libellés d'objet et de points d'une mission médicale sont masqués mais non chiffrés (seul le détail de
+l'avis l'est) ; l'accès `DG`/`DT` dossier par dossier (AD-8) n'est pas fait ; les pièces médicales se lisent par `ged`
+(STORY-1426, 1427), pas par ce module.
+
+**Reste à prouver sur le poste 1 :** `docker compose up` avec `SINISTRES_TROUSSEAU`, e2e sur la pile réelle, suites
+Kafka, rebase, `/moi/droits` réel avec les profils d'auth, régénération des types de `prospera-app`.
