@@ -117,6 +117,7 @@
 | 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
 | 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 (après #11) ; `MNV-1411` sur `MNV-1409` | liaison-assureur #12 |
 | 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
+| 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | en cours (26/12) ; base `MNV-1407` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
