@@ -25,6 +25,7 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1433 réservée par A (26/12)** : une installation arrêtée chez un client prévient tout de suite.
 - **STORY-1432 réservée par A (26/12)** : un ancien message de dossier ou d'exercice n'écrase plus un plus récent.
 - **STORY-1430 réservée par A (26/12)** : analyser les fichiers reçus avec un antivirus.
 - **STORY-1425 réservée par A (26/12)** : retirer un reclassement de compte déjà validé.
