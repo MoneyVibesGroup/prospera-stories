@@ -4108,7 +4108,7 @@ reserved_ranges:
       Code le 2026-12-25 : prospera-app PR #13 (base `pra-102`), non fusionnée ; vitest 658.
 
   - range: "PRA-110"
-    status: "in_progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : L'accueil ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-110.md"
     reserved_on: "2026-12-26"
