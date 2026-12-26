@@ -124,6 +124,8 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   met pas l’édition du jour à la place.
 - **D-1414-21** — le classeur d’un dépôt se télécharge sous son extension (`.xlsx`). Elle vient du format qui a produit le fichier,
   jamais du nom donné par le client. Un dépôt déjà noté garde sa clé sans extension et se relit comme avant.
+  Un livrable archivé (`.xlsx`, ou `.json` pour un formulaire) et la pièce d’un accusé (`.pdf`, `.png`, `.jpg`, `.xml`, d’après
+  le type lu dans ses octets) suivent la même règle.
 
 ## Limite connue, et le geste
 
