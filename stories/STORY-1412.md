@@ -1,6 +1,6 @@
 # STORY-1412 : ouvrir les droits de `liaison-assureur`
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : auth PR **#107** (`MNV-1412`, tête `fcf85d7`, base `MNV-1407`), non fusionnée.
 
 **Complexité :** faible à moyenne (dix droits au catalogue et aux profils).
 **Épic :** EPIC-212 — **Dépôt :** `prospera-auth-service`, branche `MNV-1412` depuis `origin/MNV-1407` (PR #106).
@@ -50,3 +50,14 @@ répondent 403 à tous.
 ## Hors story
 
 Audience de l’IdP et variables au compose ; recopie du manifeste au catalogue.
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker ; Kafka doublé hors dépôt ; aucun `mongod` démarré) :**
+
+- au départ, sur `MNV-1407` : 119 suites, 1 846 tests verts ; e2e 22 suites, 300 ;
+- à la fin : 119 suites, **1 857 tests verts** ; e2e 22 suites, **300** ;
+- **12 mutations sur 12 rouges** ;
+- `tsc` 0, lint 0, `nest build`, `openapi.json` régénéré.
+
+**Reste au poste 1 :** auth #92 → #93 → #95 → #106 puis celle-ci ; rebase sur `dev` ; `docker compose up` ; `GET /moi/droits` sur un vrai MongoDB, rôles de base déjà semés.
