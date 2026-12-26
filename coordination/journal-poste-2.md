@@ -121,7 +121,7 @@
 | 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
 | 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #36) ; `MNV-1415` sur `MNV-1404` | assurance #37 |
 | 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
-| 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1401` | |
+| 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; `MNV-1417` sur `MNV-1401` | sinistres #69 |
 | 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -293,6 +293,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1411 gestes de l’échange derrière des droits | liaison-assureur #12 (base `MNV-1409`, codée sans Docker sur le poste 2) | après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. | |
 | STORY-1412 droits de liaison-assureur | auth #107 (base `MNV-1407`, codée sans Docker sur le poste 2) | après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. | |
 | STORY-1415 lecture réduite et noms des auteurs | assurance #37 (base `MNV-1404`, codée sans Docker sur le poste 2) | `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). | |
+| STORY-1417 listes par métier | sinistres #69 (base `MNV-1401`, codée sans Docker sur le poste 2) | #68 fusionnée ; rebase ; `docker compose up` ; `prospera-app` régénère ses types et lit les listes | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -564,3 +565,9 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - `ged` et `auth-service` : laisser l'expert désigné (`EXPI`, `EXPE`) déposer le rapport de sa mission (`ged:piece:recevoir` est réservé à l'accueil et à la numérisation) ; sans cela, le dépôt reste fermé à l'écran.
 - Médecin-conseil : missions `MEDICAL` non servies, avis, convocations et examens, barèmes ; et `expertises:mission:accepter` pour `MED` (le manifeste le dit, `profils-2026.1.json` non).
 - Honoraires du cabinet : aucune route.
+
+## Demandes de STORY-1417 (poste 2, 26/12)
+
+- **`prospera-app` :** remplacer les lectures dossier par dossier de PRA-112 par `sinistres/listes/*` et `offres/a-envoyer`.
+- **`expertises` :** la mission médicale (avis du médecin-conseil demandé, rendu) n'est pas servie ; les honoraires à viser restent à lister.
+- **PO :** seuil des sinistres majeurs (Q-PO-1417-1, défaut : aucun).
