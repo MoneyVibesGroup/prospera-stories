@@ -50993,10 +50993,10 @@
     return '<b>' + o.jour + ' ' + d(o.echeance) + '</b>' + (o.ouvrable ? '<br><span class="f188-mute">reportée du ' + o.ouvrable.jourLegal + ' ' + d(o.ouvrable.dateLegale) + ', jour non ouvrable (' + o.ouvrable.articles + ')</span>' : "") +
       (perimee ? '<br><span class="a9-doute">Date calculée avant un changement du dossier ou des règles. Elle peut être fausse : vérifiez-la avant de vous y fier.</span>' : "");
   }
-  function situation094(o, g) {
+  function situation094(o, g, droit) {
     var p = function (cls, mot, sous) { return '<span class="a9-st ' + cls + '">' + mot + '</span>' + (sous ? '<br><span class="f188-mute">' + sous + '</span>' : ""); };
     if (o.depot) return 'Dépôt noté le ' + d(o.depot.le) + (o.depot.par ? ' par ' + esc(o.depot.par) : "");
-    if (g === "nonconsigne") return p("A_VALIDER", "Dépôt non noté", "Échéance passée avant l'arrivée de ce dossier dans Prospera. Si la déclaration a été déposée, notez le dépôt. Sinon, elle est en retard.");
+    if (g === "nonconsigne") return p("A_VALIDER", "Dépôt non noté", "Échéance passée avant l'arrivée de ce dossier dans Prospera. Si la déclaration a été déposée, " + (droit ? "notez le dépôt." : "demandez à une personne qui dépose les déclarations de ce dossier de noter le dépôt.") + " Sinon, elle est en retard.");
     if (g === "sansdate") return '<span class="f188-mute">' + (o.motifNonDerivable === "CLOTURE_NON_CALENDAIRE" ? "Prospera n'a pas de règle confirmée pour un exercice clos à une autre date que le 31 décembre." : "Prospera n'a pas de règle confirmée pour une entreprise individuelle au régime réel.") +
       " Cette déclaration reste à déposer : vérifiez sa date auprès de l'administration fiscale et suivez-la hors de Prospera.</span>";
     if (g === "retard") return p("INCONNU", "En retard", "depuis " + pl094(-o.joursRestants, "jour", "jours") + (o.rejet ? " · dépôt rejeté le " + d(o.rejet.rejeteLe) + ", à redéposer" : " · aucun dépôt noté dans Prospera"));
@@ -51014,7 +51014,7 @@
       var ouvert = s.risque === o.obligationId;
       var geste = o.depot ? btn("Voir le dépôt", 'data-a9-goto="bilan"') : g === "nonconsigne" ? (droit ? btn("Noter le dépôt", 'data-a9-goto="atelier"') : "") :
         g === "retard" ? btn("Voir le risque estimé", 'data-a9-a="risque" data-a9-id="' + o.obligationId + '" aria-expanded="' + ouvert + '"') + btn("Ouvrir", 'data-a9-goto="atelier"') : btn("Ouvrir", 'data-a9-goto="atelier"');
-      var c = ["<b>" + esc(o.raisonSociale) + "</b>", esc(o.libelle) + '<br><span class="f188-mute">' + periode094(o.periode) + "</span>", date094(o), situation094(o, g), geste && '<span class="a9-gestes">' + geste + "</span>"];
+      var c = ["<b>" + esc(o.raisonSociale) + "</b>", esc(o.libelle) + '<br><span class="f188-mute">' + periode094(o.periode) + "</span>", date094(o), situation094(o, g, droit), geste && '<span class="a9-gestes">' + geste + "</span>"];
       return '<tr' + (g === "retard" ? ' class="a9-urg"' : "") + ">" + c.map(function (v, i) { return '<td class="' + (i === 0 ? "tete" : i === 4 ? "nolab" : "") + '" data-th="' + T[i] + '">' + (v ? '<span class="a9-cv">' + v + "</span>" : "") + "</td>"; }).join("") + "</tr>" +
         (ouvert ? '<tr class="a9-det"><td colspan="5" class="nolab"><span class="a9-cv">' + risque094(o) + "</span></td></tr>" : "");
     }).join("") + "</tbody></table></div>";
