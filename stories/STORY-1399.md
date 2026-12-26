@@ -5,7 +5,7 @@ Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue par B le m�
 **Complexité :** forte (quatre dépôts, un écran)
 
 **Épic :** EPIC-151. **Dépôts :** `agent-instance`, `prospera-plateforme` (contrats), `platform-catalog-service`, le front de l'Administration.
-**Dépend de :** 1391, 1398, 1379. **Avant :** le premier client installé sur site (`arbitrage-1391.md`). La limite technique est la première **mise à jour** livrée ; si la story glissait après la première installation, repasser par Fable.
+**Dépend de :** 1391, 1398, 1379. **Avant :** STORY-1402, et le premier client installé sur site (`arbitrage-1391.md`). La limite technique est la première **mise à jour** livrée ; si la story glissait après la première installation, repasser par Fable.
 **Ancrage :** AD-11, AD-22, AD-37, FR-17, FR-18, FR-35.
 
 ---
@@ -29,6 +29,8 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 | AC-9 | **Essai d'abord, réel ensuite**, par le même plan qu'une mise à jour. À `PROMUE`, 1391 ramène les droits toute seule. Un échec dans l'essai laisse le réel intact | essai du plan |
 | AC-10 | **L'avis à l'administrateur part après tout retour**, demandé ou automatique, une fois par retour, même si le catalogue redémarre | essais : retour automatique, catalogue relancé, quatrième avis du jour |
 | AC-11 | L'écran marche au clavier et à 360 pixels ; le bouton du retour n'a jamais le focus à l'ouverture | captures à 1280 et 360 |
+| AC-12 | **La route des commandes sert plusieurs types.** `POST /api/instance/v1/commandes` prend une liste FERMÉE de types, chacun avec **son** droit : la réponse à un retour (`instance:mise-a-jour:revenir`), l'assistance de Money Vibes (`commande-support@1`, `instance:support:ouvrir`, écran en STORY-1402). ⛔ Le droit de l'un n'ouvre pas l'autre ; un type inconnu est refusé avant tout dépôt | essais : chaque type avec son droit, avec le droit de l'autre, sans droit ; un type inconnu |
+| AC-13 | **L'agent peut vérifier un jeton.** Le gabarit d'installation renseigne `AGENT_AUTH_JWKS`, l'adresse des clés de l'`auth-service` du réel. Il est vide par défaut aujourd'hui (`gabarits/instance/agent.compose.json`) : l'agent refuserait toutes les commandes, `DROIT_INVERIFIABLE`. ⛔ Une installation sans cette adresse ne démarre pas en silence | essai du gabarit ; essai de l'agent, sur l'adresse composée, avec un jeton du réel admis et un jeton de l'essai refusé |
 
 ## Les textes
 
