@@ -129,6 +129,8 @@
 | 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #70) ; `MNV-1424` sur `MNV-1419` | sinistres #71 |
 | 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | en cours (26/12) ; base `dev` | |
 | 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | en cours (26/12) ; base `MNV-1426` | |
+| 119 | STORY-1428 expertises : dossier et visite sur la mission, missions médicales, avis du médecin-conseil | C | `prospera-sinistres-service`, `prospera-auth-service` | en cours (26/12) ; base `MNV-1424` (auth : `MNV-1412`) | |
+| 120 | STORY-1429 expertises : barèmes datés, notes d’honoraires | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1428` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
