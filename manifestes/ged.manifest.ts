@@ -96,7 +96,9 @@ export const MANIFESTE_GED = {
   //   des copies de la GED ; seuls ces commentaires changent, aucune valeur.
   // 1.12.0 (2026-12-01, demande de A, FE-143, servie par D) : un lot rattaché au fonds d'un client à sa création, et la
   // liste des lots d'un fonds ; une route de lecture neuve.
-  version: '1.12.0',
+  // 1.13.0 (2026-12-26, STORY-1426) : les routes de l'assurance jugent les droits `ged:*`, plus les rôles du jeton ;
+  // droits neufs `ged:controle:tous` et `ged:fonds:consulter`.
+  version: '1.13.0',
 
   // C1 : aucune dépendance dure. La GED reçoit, lit, classe, conserve et retrouve des pièces sans autre module ; une pièce
   // enregistrée sans dossier va dans la file « à rattacher » (FR-159, FR-166).
@@ -121,11 +123,13 @@ export const MANIFESTE_GED = {
     'ged:piece:recevoir', // ACC, NUM
     'ged:piece:consulter',
     'ged:piece:controler', // NUM, agent récepteur : contrôle humain AVANT tout archivage (FR-165)
+    'ged:controle:tous', // STORY-1426 : contrôler une pièce qu'on n'a pas reçue (NUM, GEST, GREC, RESP)
     'ged:piece:rattacher',
     'ged:lot:numeriser', // NUM
     'ged:fonds:verser', // ARCH
     'ged:fonds:sceller', // ARCH
     'ged:fonds:verifier', // ARCH, AUD
+    'ged:fonds:consulter', // STORY-1426 : lire une archive (ARCH, AUD, GEST, GREC, RESP, DT, DG)
     'ged:papier:sortir', // ARCH
     'ged:dossier:reconstituer',
     'ged:destruction:proposer', // ARCH ; au cabinet (STORY-1121) : CAB_ARCHIVISTE, CAB_ASSOCIE
