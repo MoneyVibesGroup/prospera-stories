@@ -1,6 +1,6 @@
 # STORY-1424 : le recours — liste, mise en demeure, négociation, contentieux
 
-Status: in-progress (poste 2, 2026-12-26).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** grande. **Épic :** EPIC-212 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2. **Dépend de :** 1392 (partie adverse), 1419 (tête de pile `MNV-1419`). **Écran :** PRA-113.
@@ -63,3 +63,18 @@ la partie adverse et la carte brune (1392). Ni agrégat, ni machine, ni route de
   `contentieux`, `contentieux/actes`, `arbitrage`, `abandon/proposer`, `abandon/decider`.
 - Collections `sinistres_recours` (unique `organisationId, recoursId` ; unique `organisationId, dossierId, debiteurCle`)
   et `sinistres_recours_sans_tiers` (unique `organisationId, dossierId`).
+
+## Livraison (poste 2)
+
+- `prospera-sinistres-service` PR #71, branche `MNV-1424` (tête `015a075`), base `MNV-1419` (#70). Non fusionnée.
+- Preuves, sans Docker et Kafka doublé : `tsc` 0, lint 0, build ; suite complète 3 481 verts et 1 sauté sur MongoDB
+  réel (référence 3 442 et 1) ; e2e 132/132 ; 20 mutations rouges sur 20.
+- Corrigé à la source : `RECOURS_QUALIFIE` sans juge ; `ouNul` sans `null` dans les énumérations publiées.
+
+**Écarts :** pas de fait `sinistres.recours.changed@1` ; échéancier et cloche non alimentés ; `GREC` n'ouvre toujours pas
+la fiche d'un dossier matériel (la vue du recours en donne le résumé) ; paiement de l'assuré constaté à la main ; R14 et
+encaissements « non installé · Paiement » ; IA et envoi par `notification` non branchés ; rôle `CPT` et FR-117 hors
+story ; réclamation complémentaire non traitée quand le payé dépasse le validé.
+
+**Reste au poste 1 :** rebase après #70, `docker compose up`, e2e sur la pile, types et écran PRA-113 de
+`prospera-app`.

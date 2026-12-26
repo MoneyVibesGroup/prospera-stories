@@ -241,12 +241,12 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1427` sur `MNV-1426`. Non fusionnée.
   - range: "STORY-1424"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — le recours (liste, mise en demeure, négociation, contentieux) ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1424.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1424` sur `MNV-1419`. Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : sinistres PR #71, branche `MNV-1424` (tête `015a075`), base `MNV-1419`, non fusionnée. Reste au poste 1 : rebase après #70, `docker compose up`, e2e sur la pile, droits `sinistres:recours:*` chez `auth-service`, types et écran de `prospera-app`.
   - range: "STORY-1419"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — les auteurs rendus « Prénom Nom » (contrat de STORY-1407) et « rappelé par » ; prospera-sinistres-service"

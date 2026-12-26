@@ -126,7 +126,7 @@
 | 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #69) ; `MNV-1419` sur `MNV-1417` | sinistres #70 |
 | 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
 | 116 | PRA-116 écran : le directeur technique (provisions, gros sinistres, réassurance, états CIMA, experts) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #26) ; base `pra-115` | app #27 |
-| 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1419` | |
+| 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #70) ; `MNV-1424` sur `MNV-1419` | sinistres #71 |
 | 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | en cours (26/12) ; base `dev` | |
 | 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | en cours (26/12) ; base `MNV-1426` | |
 
@@ -303,6 +303,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1415 lecture réduite et noms des auteurs | assurance #37 (base `MNV-1404`, codée sans Docker sur le poste 2) | `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). | |
 | STORY-1417 listes par métier | sinistres #69 (base `MNV-1401`, codée sans Docker sur le poste 2) | #68 fusionnée ; rebase ; `docker compose up` ; `prospera-app` régénère ses types et lit les listes | |
 | STORY-1419 noms des personnes | sinistres #70 (base `MNV-1417`, codée sans Docker sur le poste 2) | #69 fusionnée ; rebase ; `AUTH_JETON_NOMS` (= `NOMS_JETON_SINISTRES`) au compose ; `docker compose up` ; appel réel des noms ; `prospera-app` régénère ses types | |
+| STORY-1424 le recours | sinistres #71 (base `MNV-1419`, codée sans Docker sur le poste 2) | #70 fusionnée ; rebase ; `docker compose up` ; e2e sur la pile ; droits chez `auth-service` ; `prospera-app` régénère ses types | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -602,3 +603,11 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **Poste 1 :** `AUTH_JETON_NOMS` et `AUTH_SERVICE_URL` au compose de `sinistres`.
 - **`prospera-app` :** afficher les champs `…Nom` après régénération des types.
 - **PO :** noms dans les exports journal, piste d'audit et archive CRCA (Q-PO-1419-1, défaut : non, identifiants).
+
+## Demandes de STORY-1424 (poste 2, 26/12)
+
+- **`auth-service` (C, ou le poste 1) :** déclarer `sinistres:recours:consulter` (GEST, GREC, RESP, DG, DT, AUD), `sinistres:recours:qualifier` (GEST, GREC, RESP), `sinistres:recours:valider` (RESP) ; donner `sinistres:recours:gerer` à RESP comme à GREC.
+- **`prospera-app` (PRA-113) :** brancher la liste et les gestes du recours après régénération des types ; les encaissements restent « non installé · module Paiement ».
+- **Plateforme :** le fait `sinistres.recours.changed@1` n'est pas publié.
+- **PO :** Q-PO-1424-1 (constat à la main du paiement de l'assuré suffisant, défaut oui), -2 (`GEST` lit et note « aucun tiers », défaut oui), -3 (arbitrage entre assureurs actif, défaut oui), -4 (négociation au corporel chiffrée à la main, défaut oui).
+

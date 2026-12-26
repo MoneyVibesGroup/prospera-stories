@@ -5,7 +5,7 @@
 ## État
 
 - 🖥 STORY-1426 et 1427 — **in-progress** (poste 2, 26/12) : `ged` (`prospera-document-service`). Fiches : `stories/STORY-1426.md`, `STORY-1427.md`.
-- 🖥 STORY-1424 — **in-progress** (poste 2, 26/12) : le recours (`prospera-sinistres-service`). Fiche : `stories/STORY-1424.md`.
+- 🖥 STORY-1424 — **code** : sinistres PR #71 (`MNV-1424`, tête `015a075`, base `MNV-1419`), non fusionnée, à intégrer par le poste 1 (après #70). Le recours : liste, mise en demeure, négociation, contentieux, machine propre. **Reste à prouver sur le poste 1** : `docker compose up` et e2e sur la pile.
 - 🖥 STORY-1417 — **code** : sinistres PR #69 (`MNV-1417`, tête `f753a89`, base `MNV-1401`), non fusionnée, à intégrer par le poste 1 (après #68). Listes par métier paginées sans ouverture au journal (victimes, réparations, sinistres majeurs, offres à envoyer). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1417.md`.
 - 🖥 STORY-1419 — **code** : sinistres PR #70 (`MNV-1419`, tête `2b42e74`, base `MNV-1417`), non fusionnée, à intégrer par le poste 1 (après #69). Les auteurs rendus « Prénom Nom », « rappelé par ». **Reste à prouver sur le poste 1** : `docker compose up`, appel réel à auth-service. Fiche : `stories/STORY-1419.md`.
 - 🖥 STORY-1415 — **code** : assurance PR #37 (`MNV-1415`, tête `40610d9`, base `MNV-1404`), non fusionnée, à intégrer par le poste 1 (après #36). La police pour la déclaration se lit en un seul appel réduit chez liaison-assureur ; les auteurs sont rendus « Prénom Nom ». **Reste à prouver sur le poste 1** : `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). Fiche : `stories/STORY-1415.md`.
@@ -1804,6 +1804,8 @@ seulement.
   `caduc`). Refus nommés : `DOSSIER_BANQUE_NON_FIGE`, `DOSSIER_BANQUE_PERIME`, `DOSSIER_BANQUE_DEJA_VISE` (409),
   `ACCUSE_INTROUVABLE` (422), `DOSSIER_FINANCEMENT_NON_MODIFIABLE`. Aucun topic, aucune migration. FE-155 (P3) lira `visa`
   sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
+
+**2026-12-26, STORY-1424 (poste 2), `sinistres` :** `GET /sinistres/recours?roleExerce&etape&aRelancer&alerte&page&limite` ; `GET|POST /sinistres/dossiers/{id}/recours` ; gestes sous `…/recours/{recoursId}/`. Droits neufs `sinistres:recours:consulter|qualifier|valider` (profils 2026.7). La transition 22 juge désormais `RECOURS_QUALIFIE`. Détail : `stories/STORY-1424.md`.
 
 ## Questions à l'utilisateur ou au PO
 
