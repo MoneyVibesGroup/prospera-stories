@@ -126,6 +126,12 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   jamais du nom donné par le client. Un dépôt déjà noté garde sa clé sans extension et se relit comme avant.
   Un livrable archivé (`.xlsx`, ou `.json` pour un formulaire) et la pièce d’un accusé (`.pdf`, `.png`, `.jpg`, `.xml`, d’après
   le type lu dans ses octets) suivent la même règle.
+- **D-1414-22** — entre `dossier.created` et `dossier.updated`, la `version` du dossier décide, jamais l’ordre d’arrivée : ce sont
+  deux topics, et rien ne garantit leur ordre. Un message plus ancien que l’état en place n’écrit rien et ne relance aucun calcul.
+  À version égale (une republication) ou inconnue, la date du message départage. Une création reçue en retard pose seulement le jour
+  d’arrivée du dossier. C’est la règle de cabinet, paie, ventes et ia.
+- **D-1414-23** — le calendrier rend `jour`, le jour auquel il compte les retards et les jours restants. L’écran affiche ce jour, et
+  propose les années à partir de lui : l’horloge du poste ne sert plus.
 
 ## Limite connue, et le geste
 
