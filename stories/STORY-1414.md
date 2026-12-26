@@ -92,6 +92,21 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   sixième motif, le dossier passerait pour complet.
 - **D-1414-9** — le format `tg-dsf-1.6` est le 1.5 sans la majoration de 80 %, qui vise une dissimulation (LPF Art. 121, 3e phrase).
   Elle s’écarte aussi à la lecture des accusés et des rejets déjà consignés ; rien n’est récrit en base.
+- **D-1414-10** — la réponse du risque porte `regleConfirmee` : vrai seulement si **toutes** les règles utilisées par le calcul ont,
+  dans le paquet, le statut `CONFIRME`. Absent ou autre statut : faux. Aucune édition publiée ne porte ce statut : aujourd’hui
+  l’écran n’affiche donc aucun montant.
+- **D-1414-11** — une file en base (`calculs_echeances`, une ligne par exercice) retient ce qui est à calculer. Elle s’écrit dans la
+  transaction de l’événement reçu : exercice, dossier, régime décidé, droit fiscal. Une demande arrivée pendant un calcul n’est
+  pas perdue.
+- **D-1414-12** — le calcul automatique lit seulement la base du service : `dossier.axes.decides` et la forme juridique y sont
+  recopiés. Ni jeton, ni appel à un autre service. Un fait qui n’est pas encore arrivé (dossier, forme juridique) est un échec à
+  rejouer, jamais « inconnu » : rien n’est écrit.
+- **D-1414-13** — nouvel essai après 1 minute, puis en doublant jusqu’à 6 heures. Sans nouvel essai : un pays ou une année sans
+  règles publiées (`PAYS_SANS_REGLES`), un droit fiscal absent ; un nouvel événement relance.
+- **D-1414-14** — AC-16 : l’écart se fait dans la même écriture que la dérivation. Une obligation que le cabinet a remise lui-même
+  n’est plus écartée par le service. Celle que le service a écartée redevient active si elle est de nouveau due.
+- **D-1414-15** — `GET /echeances` part avec son service et son calcul. Le manifeste `declarations` passe en 1.3.0 : la route n’y est
+  plus, `dossier.axes.decides` y est. Le `calendrier` d’un paquet de **dépôt** reste déclaré et vérifié, mais aucune date n’en vient.
 
 ## Suites
 
@@ -101,7 +116,11 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   montrée dans la liste des dossiers. À remplacer par ce calendrier.
 - **Une taxe d’année civile (patente, taxe foncière) ajoutée plus tard devra le dire au catalogue** : sinon la règle de clôture de
   AC-3 lui retirerait sa date à tort, pour un exercice clos hors du 31 décembre.
-- **Le risque estimé lit encore les paliers 30, 40 et 80 %** du paquet fiscal, publié et figé. À revoir avec sa prochaine édition.
+- **Le risque estimé lit encore les paliers 30, 40 et 80 %** du paquet fiscal, publié et figé. À la prochaine édition : un statut par
+  règle dans `penalites` (lu par `regleConfirmee`), et le palier `DISSIMULATION` sorti de `retardDeDeclaration`. Les taux de 30 et
+  40 % supposent une taxation d’office notifiée : ce n’est pas le cas d’un simple retard.
+- **Une implantation déclarée ou fermée ne relance pas encore le calcul seule** : le bouton « Recalculer » le fait.
+- **Les exercices reçus avant la mise en service** ne se calculent qu’au prochain événement de leur dossier, ou par le bouton.
 - **FE-094** : l’écran, réécrit sur ce contrat.
 
 ## Pour l’expert-comptable (rien n’est tranché ici)
