@@ -44,8 +44,9 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 | AC-7 | Elle reste dans les alertes, aux mêmes seuils qu’une obligation à déposer |
 | AC-8 | Le geste humain reste : consigner un rejet ne change pas l’obligation d’étape à lui seul |
 | **d — le calendrier dit ce qui lui manque** | |
-| AC-9 | `GET /obligations/calendrier` rend `dossiersIncomplets[]` : dossier, motif (`AUCUN_EXERCICE`, `JAMAIS_CALCULE`, `CALCUL_ECHOUE`, `PAYS_SANS_REGLES`, `REGIME_INCONNU`, `CALCUL_INCOMPLET`), depuis le constat de STORY-1319, dans la portée de l’appelant, hors pagination et hors filtres d’affichage |
+| AC-9 | `GET /obligations/calendrier` rend `dossiersIncomplets[]` : dossier, motif (`AUCUN_EXERCICE`, `JAMAIS_CALCULE`, `CALCUL_ECHOUE`, `PAYS_SANS_REGLES`, `ANNEE_SANS_REGLES`, `REGIME_INCONNU`, `CALCUL_INCOMPLET`), depuis le constat de STORY-1319, dans la portée de l’appelant, hors pagination et hors filtres d’affichage |
 | AC-10 | Chaque ligne sans date porte `motifNonDerivable` et son détail |
+| AC-10 bis | Une échéance passée AVANT l’arrivée du dossier dans Prospera, sans dépôt consigné, le dit (`depotNonConsigne`) : l’écran écrit « Dépôt non consigné », jamais « en retard » |
 | AC-11 | Un filtre (`aDeposer=true`) rend tout ce qui n’est pas déposé, toutes années confondues ; une déclaration rejetée, à redéposer, y est |
 | **e — le taux de 80 %** | |
 | AC-12 | L’édition `tg-dsf-1.6` ne porte plus le 80 %. `tg-dsf-1.5` garde ses octets |
@@ -101,12 +102,28 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 - **D-1414-12** — le calcul automatique lit seulement la base du service : `dossier.axes.decides` et la forme juridique y sont
   recopiés. Ni jeton, ni appel à un autre service. Un fait qui n’est pas encore arrivé (dossier, forme juridique) est un échec à
   rejouer, jamais « inconnu » : rien n’est écrit.
-- **D-1414-13** — nouvel essai après 1 minute, puis en doublant jusqu’à 6 heures. Sans nouvel essai : un pays ou une année sans
-  règles publiées (`PAYS_SANS_REGLES`), un droit fiscal absent ; un nouvel événement relance.
+- **D-1414-13** — nouvel essai après 1 minute, puis en doublant jusqu’à 6 heures. Règles pas encore publiées : un essai par jour,
+  parce que l’écran promet que le calcul se fera. Droit fiscal absent : aucun essai, un nouvel événement relance.
 - **D-1414-14** — AC-16 : l’écart se fait dans la même écriture que la dérivation. Une obligation que le cabinet a remise lui-même
   n’est plus écartée par le service. Celle que le service a écartée redevient active si elle est de nouveau due.
 - **D-1414-15** — `GET /echeances` part avec son service et son calcul. Le manifeste `declarations` passe en 1.3.0 : la route n’y est
   plus, `dossier.axes.decides` y est. Le `calendrier` d’un paquet de **dépôt** reste déclaré et vérifié, mais aucune date n’en vient.
+
+- **D-1414-16** — « des règles manquent » est deux motifs. `PAYS_SANS_REGLES` : le pays n’en a aucune pour ce type d’entité.
+  `ANNEE_SANS_REGLES` : il en a pour une autre année, pas encore pour celle-ci. Les deux portent l’année et les pays.
+- **D-1414-17** — le jour d’arrivée d’un dossier est celui de `dossier.created` (`occurredAt`), et de lui seul : ni une mise à jour,
+  ni un message rejoué ne le posent ou ne le changent. Il se lit dans le fuseau du pays du dossier. « Avant l’arrivée » veut dire
+  strictement avant ce jour. Jour inconnu : on ne dit pas « en retard ». Un dépôt rejeté a été consigné ici : il reste en retard.
+- **D-1414-18** — chaque ligne déposée porte `depot` : le jour, et le **nom** de la personne qui l’a noté, jamais son identifiant ;
+  `null` si le nom n’est pas connu.
+- **D-1414-19** — chaque année incomplète porte ses exercices (`exerciceIds`) : l’écran recalcule sur place, sans les chercher.
+
+## Limite connue, et le geste
+
+Un dossier copié dans fiscal avant cette version n’a pas de jour d’arrivée : ses échéances passées se disent « Dépôt non
+consigné ». Aucun client réel n’est dans ce cas. Pour poser ce jour, relire les topics `dossier.created` et `dossier.updated`
+depuis le début : arrêter le service, effacer de `processed_events` les marques de ces deux topics, remettre à zéro leur groupe de
+consommateurs, redémarrer. Seul `dossier.created` pose la date.
 
 ## Suites
 
