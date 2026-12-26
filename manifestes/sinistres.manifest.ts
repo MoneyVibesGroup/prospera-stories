@@ -138,7 +138,10 @@ export const MANIFESTE_SINISTRES = {
     'sinistres:cheque:remettre', // ACC, CPT : remise au guichet (AD-5)
     'sinistres:dossier:clore',
     'sinistres:dossier:rouvrir',
+    'sinistres:recours:consulter', // STORY-1424 : liste et fiche du recours (§5.10)
+    'sinistres:recours:qualifier', // STORY-1424 : ouvrir un recours, « aucun tiers en cause » (FR-108)
     'sinistres:recours:gerer', // GREC (FR-108 → FR-120)
+    'sinistres:recours:valider', // STORY-1424 : RESP valide la créance, la mise en demeure, l'abandon (R5, R10, R12, R15)
     'sinistres:fraude:revoir', // AUD : revue motivée (FR-129)
     'sinistres:sante:consulter', // capacité `sante:lire` (AD-8) : MED, GEST corporel, RESP, DG et DT par dossier
     'sinistres:reclamation:traiter',
@@ -397,6 +400,9 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/listes/victimes', // STORY-1417 : les dossiers corporels, victimes et état des certificats, sans contenu médical, figée
     'GET /api/v1/sinistres/listes/reparations', // STORY-1417 : les véhicules à réparer, devis et écart avec l'expert, figée
     'GET /api/v1/sinistres/listes/sinistres-majeurs', // STORY-1417 : les risques divers classés par poids, figée
+    'GET /api/v1/sinistres/recours', // STORY-1424 : la liste des recours, figée
+    'GET /api/v1/sinistres/dossiers/{id}/recours', // STORY-1424 : les recours du dossier, figée
+    'GET /api/v1/sinistres/dossiers/{id}/recours/{recoursId}', // STORY-1424 : un recours et son histoire, figée
     'GET /api/v1/sinistres/echeancier', // STORY-1385 : les prochaines échéances d’un agent ou d’une équipe, figée
     'GET /api/v1/sinistres/activite/agents-inactifs', // STORY-999 : les agents sans écriture depuis 10 jours ouvrés (FR-144), figée
     'GET /api/v1/sinistres/gestionnaires', // STORY-1002 : le registre des gestionnaires et leur charge pondérée (FR-51), figée
