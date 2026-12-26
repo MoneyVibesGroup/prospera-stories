@@ -606,19 +606,21 @@ reserved_ranges:
       Aujourd’hui, une lettre envoyée puis signée après une mise à jour du service peut s’imprimer autrement. À livrer avant la
       première donnée réelle.
   - range: "STORY-1401"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, sinistres, codée par le poste 2 — le registre des réclamations et la file de décision (demandes de PRA-105 et PRA-106) ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1401.md"
     reserved_on: "2026-12-25"
     note: >-
-      poste 2 : prise le 25/12, sans Docker ni paiement ; fiche avant le code ; empilée sur MNV-1400.
+      poste 2 : code (26/12). PR sinistres #68, branche MNV-1401 (tête d8cec22), base MNV-1400, non fusionnée ; à intégrer par le
+      poste 1 (après #67). Sans Docker.
   - range: "STORY-1400"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, sinistres, codée par le poste 2 — la portée de l’art. 231 (défaut vu à PRA-106) : corporel automobile seul ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1400.md"
     reserved_on: "2026-12-25"
     note: >-
-      poste 2 : prise le 25/12, sans Docker ni paiement ; fiche avant le code ; base MNV-1397.
+      poste 2 : code (26/12). PR sinistres #67, branche MNV-1400 (tête 9a2daf7), base MNV-1397, non fusionnée ; à intégrer par le
+      poste 1 (après #66). Sans Docker.
   - range: "STORY-1397"
     status: "code"
     owner: "Groupe C, sinistres, codée par le poste 2 (demandes de PRA-103 et PRA-109) — files paginées, gestes ouverts et fermés du dossier, schémas de réponse et libellés des choix ; prospera-sinistres-service"

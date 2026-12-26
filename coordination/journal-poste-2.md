@@ -108,8 +108,8 @@
 | 96 | STORY-1395 la charge et la réassurance pour la direction (demande de PRA-109) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 (après #34) ; `MNV-1395` sur `MNV-1394` | assurance #35 |
 | 97 | STORY-1396 la déclaration complète et les pièces demandées (demandes de PRA-104) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #64) ; `MNV-1396` sur `MNV-1392` | sinistres #65 |
 | 98 | STORY-1397 files paginées, gestes du dossier, schémas de réponse, libellés (demandes de PRA-103) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #65) ; `MNV-1397` sur `MNV-1396` | sinistres #66 |
-| 99 | STORY-1400 la portée de l’art. 231 : délais et pénalité au corporel automobile seul (défaut vu à PRA-106) | C | `prospera-sinistres-service` | en cours (25/12) | — |
-| 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | réservée (25/12) | — |
+| 99 | STORY-1400 la portée de l’art. 231 : délais et pénalité au corporel automobile seul (défaut vu à PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #66) ; base `MNV-1397` | sinistres #67 |
+| 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #67) ; base `MNV-1400` | sinistres #68 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -266,6 +266,8 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1395 charge et réassurance pour la direction | assurance #35 (base `MNV-1394`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #34 ; rebase ; `assurance:etats:consulter` dans `auth-service` ; `docker compose up`, e2e sur la pile | |
 | STORY-1396 déclaration complète, pièces demandées | sinistres #65 (base `MNV-1392`, codée sans Docker sur le poste 2) | pile sinistres jusqu’à #64 ; rebase ; `docker compose up` ; Integration Gate (fiche « Livraison ») | |
 | STORY-1397 files, gestes, schémas | sinistres #66 (base `MNV-1396`) | #65 fusionnée ; rebase ; `prospera-app` régénère ses types ; Integration Gate (fiche « Livraison ») | |
+| STORY-1400 portée de l’art. 231 | sinistres #67 (base `MNV-1397`, codée sans Docker sur le poste 2) | #66 fusionnée ; rebase ; rattrapage des dossiers ouverts sur MongoDB réel ; Integration Gate (fiche « Livraison ») | |
+| STORY-1401 réclamations et décision | sinistres #68 (base `MNV-1400`) | #67 fusionnée ; rebase ; droits `sinistres:comite:*` dans `auth-service` ; `prospera-app` régénère ses types ; Integration Gate (fiche « Livraison ») | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -437,6 +439,8 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `sinistres` — les réclamations (PRA-105, 25/12)
 
+> Servi par STORY-1401 (sinistres #68), sauf l’envoi par `notification` (intention dans la fiche).
+
 - Au registre : le nom du réclamant, le numéro officiel du dossier, les trois termes et les jours de retard (les alertes ne
   vont qu'au responsable et à la direction).
 - La part accusée sous 5 jours et répondue sous 30 sur 12 mois, et les fondées sur la même période.
@@ -445,11 +449,19 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `sinistres` — la décision et l'offre (PRA-106, 25/12)
 
+> Servi par STORY-1401 (sinistres #68) ; aucun droit d’écriture neuf (`composer`, présidence, siège).
+
 - Rendre le NOM à côté de chaque identifiant d'auteur (fiche, visas, renvois, offre, envoi) : qui signe n'a pas toujours
   le droit de lire le registre des gestionnaires.
 - File `validation` : provision, écart, expert et terme de l'offre sur chaque ligne (maquette du poste du DT).
 - Séances du comité : le nom de la victime sur chaque dossier inscrit, et le droit d'écrire distinct de `comite:consulter`.
 - Publier les schémas de RÉPONSE (décision, offre, dénonciation, séances).
+
+## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir le comité sinistres (STORY-1401, 26/12)
+
+Droits au catalogue et attribuables : `sinistres:comite:composer` (`DG`), `sinistres:comite:consulter` (`RESP`, `DT`,
+`DG`, `AUD`) et `sinistres:comite:decider` (« siéger »). La présidence se juge sur les droits de signature du `RESP`,
+à défaut du `DG`. Rien de neuf au manifeste.
 
 ## Recommandation — lire une police par son numéro (suite de PRA-104, 25/12)
 

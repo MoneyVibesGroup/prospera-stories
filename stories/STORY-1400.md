@@ -1,6 +1,6 @@
 # STORY-1400 : le délai de l'art. 231 et sa pénalité, au corporel automobile seul
 
-Status: in-progress (poste 2, 2026-12-25).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** moyenne. **Épic :** EPIC-213 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2 (défaut vu à l'écran de PRA-106). **Dépend de :** 1294, 1364, 1397 (tête de pile `MNV-1397`).
@@ -45,3 +45,11 @@ Status: in-progress (poste 2, 2026-12-25).
 
 - Aucune route ni champ de réponse neuf. `dossier.branche` est posée pour les types `AUTO_*`.
 - `dossiers.recalculs[]` : `+branche {avant?, apres}`.
+
+## Livraison (poste 2)
+
+- `prospera-sinistres-service` PR #67, branche `MNV-1400`, tête `9a2daf7`, base `MNV-1397`, non fusionnée.
+- **Prouvé :** `tsc` 0, lint 0 sur les fichiers suivis, build ; 152 suites + 1 sautée, 3395 verts + 1 sauté (référence
+  sur la base : 3331 + 1) ; e2e 21 suites, 118/118 ; 11 mutations rouges. Sans Docker.
+- **Reste au poste 1 :** `docker compose up`, rattrapage des dossiers ouverts sur MongoDB réel (vérifier les traces
+  `recalculs`), e2e sur la pile, suites Kafka et de câblage, rebase de la pile.
