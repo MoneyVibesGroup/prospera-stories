@@ -113,6 +113,8 @@
 | 101 | STORY-1404 lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #35) ; base `MNV-1395` | assurance #36 |
 | 102 | STORY-1407 droits en attente des sinistres et de l’assurance, et nom des personnes pour les services | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #95) ; `MNV-1407` sur `MNV-1381-auth` | auth #106 |
 | 103 | STORY-1409 les données de l’assuré derrière des droits, lecture réduite pour la déclaration (défaut relevé par 1404) | C | `prospera-liaison-assureur-service` | **en cours** (26/12) | |
+| 104 | PRA-104 à 108, retouches : branche envoyée, contrat prérempli (STORY-1404), champs de 1400 et 1401 | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #19) ; `pra-108-suite` | app #20 |
+| 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -260,6 +262,8 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-106 la décision et l’offre | app #17 (base `pra-105`) | #16 fusionnée ; sinistres jusqu’à `MNV-1392` ; droits `sinistres:decision:valider`, `comite:consulter`, `offre:*`, `accord:enregistrer`, `denonciation:recevoir` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-107 le cockpit | app #18 (base `pra-106`) | #17 fusionnée ; assurance `MNV-1395` (`GET /assurance/charge`) ; sinistres `pilotage/*` ; droit `assurance:etats:consulter` ; module Assurance installé |
 | PRA-108 le contrôle et le dossier CRCA | app #19 (base `pra-107`) | #18 fusionnée ; sinistres `controle/*`, `journal*`, `crca/*`, `livre*` ; droits `sinistres:controle:*`, `journal:consulter`, `crca:preparer`, `livre:consulter/exporter`, `registre:consulter` |
+| PRA-104 à 108 retouches | app #20 (base `pra-108`) | #19 fusionnée ; sinistres jusqu’à `MNV-1401` ; assurance `MNV-1404` ; droit `assurance:police:consulter` | — |
+| PRA-110 l’accueil | app #21 (base `pra-108-suite`) | #20 fusionnée ; sinistres jusqu’à `MNV-1401` ; droits `sinistres:contact:*`, `file:guichet`, `proces-verbal:suivre` | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -497,6 +501,16 @@ de réponse, et brute.
 Proposé pour une prochaine story, **dans `assurance`** : `GET /api/v1/assurance/polices/{numero}/declaration` — nom et
 téléphone masqué de l'assuré (C-1), période, statut, libellé du produit, `immatriculation` (C-2), état de lecture ;
 schéma publié ; `prospera-app` l'appelle directement. Pas de recopie dans `sinistres`.
+
+## Demande à `sinistres` — l’accueil (PRA-110, 26/12)
+
+- Les suites non faites (rappels promis) de tous les jours, pour qui les a promises : la liste servie est celle d’un jour.
+- Sur les lignes des files du guichet, les pièces manquantes (ou leur nombre) et le téléphone masqué.
+- Les déclarations du jour et des 7 derniers jours (tuile de la maquette non montrée).
+
+## Demande à `sinistres` — auteurs du contrôle et du journal (retouches de PRA-108, 26/12)
+
+- STORY-1400 et 1401 ne nomment rien sur `controle/*` et `journal*` : rendre le nom à côté de chaque identifiant.
 
 ## Demande à `sinistres` et `assurance` — nommer les auteurs hors registre (STORY-1407, 26/12)
 
