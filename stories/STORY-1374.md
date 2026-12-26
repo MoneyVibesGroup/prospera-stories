@@ -91,9 +91,15 @@ secret) et une règle d'erreur dans les routes, donc le gabarit et son juge à m
   votre entreprise. »
 - Adresse ouverte aux clients du cabinet, ou application demandée inconnue : ne pas nommer Prospera. « Le service est fermé pour le moment. » / « Réessayez plus tard. Si cela dure,
   adressez-vous à votre cabinet. »
-- La page ne dit ni la cause, ni qu'un courrier est parti : elle ne le sait pas. Un appel d'API reçoit un code d'erreur et du JSON, pas cette page.
+- La page ne dit ni la cause, ni qu'un courrier est parti : elle ne le sait pas. Elle garde le code d'erreur (jamais 200), porte `Cache-Control: no-store` et se
+  recharge seule de temps en temps.
+- **Seulement sur les routes des écrans, et seulement pour 502 et 504.** Posée sur les API, la règle remplacerait les réponses 502 et 503 de nos propres services.
+  Une API arrêtée laisse donc passer l'erreur brute de Traefik, qui n'est pas du JSON : l'écran doit le traiter comme une panne, avec sa phrase habituelle.
+- Le petit serveur est un conteneur à part : même image, ni secret ni volume, racine en lecture seule, sur un réseau à lui avec Traefik seul. Jamais l'exécuteur (il tient
+  le socket Docker) ni le contact (il tient l'identité de l'instance).
+- Essais : un service qui répond lui-même 503 en JSON garde sa réponse ; conteneur arrêté et conteneur supprimé, sur un vrai Traefik 3.8 (même code ? pas mesuré).
 
-Textes arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1433.md`, complément 2).
+Textes arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1433.md`, complément 2). Limites de la règle et serveur à part : B, le 2026-12-26.
 
 ## Repères
 
