@@ -122,6 +122,7 @@
 | 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #36) ; `MNV-1415` sur `MNV-1404` | assurance #37 |
 | 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
 | 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1401` | |
+| 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -274,6 +275,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-111 le responsable | app #22 (base `pra-110`) | #21 fusionnée ; droits `sinistres:dossier:attribuer`, `file:responsable`, `fraude:consulter/revoir/ecarter/confirmer` | — |
 | PRA-112 les gestionnaires | app #23 (base `pra-111`) | #22 fusionnée ; droits `sinistres:sante-affectee:consulter`, `file:corbeille`, `relance:envoyer`, `offre:suivre`, `expertises:mission:consulter` | — |
 | PRA-113 les recours | app #24 (base `pra-112`) | #23 fusionnée ; droits `sinistres:recours:gerer`, `file:corbeille`, `relance:envoyer` | — |
+| PRA-114 les expertises | app #25 (base `pra-113`) | #24 fusionnée ; module `expertises` publié, droits `expertises:mission:accepter`, `rapport:deposer`, `ged:piece:recevoir` | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -554,3 +556,11 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 
 - Une liste des recours par gestionnaire : compagnie adverse, étape, montant réclamé, montant accepté, prochaine échéance, nom de l'assuré.
 - Les objets et les routes des mises en demeure, des négociations et encaissements, et du contentieux : aucun n'est servi.
+
+## Demande à `sinistres` (module `expertises`), `ged` et `auth-service` — les postes de l'expert (PRA-114, 26/12)
+
+- La mission servie doit porter le numéro du dossier, le nom de l'assuré, la date et le lieu de la visite : l'expert n'a aucun droit de lire le dossier.
+- Publier le schéma de réponse des missions, et typer `chiffrage` en entier (`RapportDeposeDto` le publie comme un objet).
+- `ged` et `auth-service` : laisser l'expert désigné (`EXPI`, `EXPE`) déposer le rapport de sa mission (`ged:piece:recevoir` est réservé à l'accueil et à la numérisation) ; sans cela, le dépôt reste fermé à l'écran.
+- Médecin-conseil : missions `MEDICAL` non servies, avis, convocations et examens, barèmes ; et `expertises:mission:accepter` pour `MED` (le manifeste le dit, `profils-2026.1.json` non).
+- Honoraires du cabinet : aucune route.
