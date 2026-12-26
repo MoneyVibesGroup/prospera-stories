@@ -53,6 +53,10 @@ la liasse**.
 | AC-13 | Écart : bloquant, personne ne passe outre. Panne : bloquant (`503`), rien ne se confirme à la main |
 | AC-14 | Jeu sans `balanceId` : non comparable. Figer exige `confirmationChiffreAffaires: true` ; le nom et la date viennent du jeton et du serveur, jamais du corps, et restent avec la liasse et au journal |
 | AC-15 | Une confirmation envoyée quand la comparaison est possible ou sans objet est **refusée** |
+| **d — bilan : déposer** (ajout du 26/12, accepté par C) | |
+| AC-16 | `POST …/deposer` accepte `empreinteAccuse`, facultatif : l’empreinte de la liasse que l’accusé atteste, envoyée par l’écran (bilan ne garde pas l’accusé quand il écarte l’événement). Différente de celle de la version nommée : `409 EMPREINTE_DIVERGENTE`, rien en base ni dans l’outbox. Absente : comme avant |
+| AC-17 | Une seule règle, `verifierVersion`, pour la route et pour l’événement `fiscal.declaration.deposee` : même fonction, même code. Ce que l’un refuse, l’autre le refuse |
+| AC-18 | Si une autre version figée du même jeu porte cette empreinte, le refus donne son numéro (`details.versionDeLAccuse`) ; sinon `null` |
 
 ## Les contrats
 
@@ -66,7 +70,18 @@ la liasse**.
 | `BALANCE_SOURCE_INTROUVABLE` | 409 | provisionnée, mais sa base n’est plus lisible |
 | `BALANCE_SOURCE_DIVERGENTE` | 409 | résultat avant impôt différent de celui de sa base |
 
-**bilan** — `GET …/bilan/etats/:id/controles-fiscaux` ; `POST …/bilan/etats/:id/valider` accepte `{ confirmationChiffreAffaires: true }`.
+**bilan** — `GET …/bilan/etats/:id/controles-fiscaux` ; `POST …/bilan/etats/:id/valider` accepte `{ confirmationChiffreAffaires: true }` ;
+`POST …/bilan/etats/:id/deposer` accepte `empreinteAccuse` (sha256 hexadécimal, 64 caractères en minuscules ; toute autre forme, `null`
+compris : `400`).
+
+| Refus nouveau de bilan | Code HTTP | Quand |
+|---|:--:|---|
+| `ETATS_FISCAUX_REFUSES` | 422 | figer : balance refuse la balance de la liasse (AC-10) |
+| `CONFIRMATION_CHIFFRE_AFFAIRES_REQUISE` | 422 | figer : comparaison impossible, et rien n’est confirmé (AC-14) |
+| `CONFIRMATION_CHIFFRE_AFFAIRES_REFUSEE` | 422 | figer : une confirmation qui n’a pas lieu d’être (AC-15) |
+| `EMPREINTE_DIVERGENTE` | 409 | déposer : cette liasse n’est pas celle de l’accusé ; `details: { versionDeLAccuse: number \| null }` (AC-16) |
+
+`EMPREINTE_DIVERGENTE` existait déjà pour l’événement ; il est nouveau sur la route.
 
 ## ⛔ L’ordre de livraison : balance déployée AVANT bilan
 
@@ -86,6 +101,8 @@ Retour en arrière : bilan d’abord, balance ensuite.
 - Sans `balanceId` : réponses comparées champ par champ avec celles d’avant.
 - Bilan devant une balance pas à jour (`400` sans code) : rien n’est figé.
 - Confirmation : exigée, refusée quand elle n’a pas lieu d’être, nom et date jamais pris du corps.
+- Déposer : empreinte égale, le dépôt est noté ; différente, `409` et rien d’écrit ; celle d’une version antérieure, `409` avec son
+  numéro ; absente, inchangé. Et un essai qui joue la même liasse par la route et par l’événement : même refus.
 
 ## Qui lit ces routes
 
