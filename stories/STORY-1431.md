@@ -38,18 +38,19 @@ avant de reprendre. Aucune perte de données attendue : un fait non parti reste 
 | AC-1 | Prévenu (`SIGTERM` ou `SIGINT`), le service ne prend plus de requête neuve, ferme ses consommateurs et ses bases, puis sort avec le code 0 |
 | AC-2 | Kafka absent, il sort quand même avant les 10 s de Docker, et le journal le dit (`ARRET_COUPE`) |
 | AC-3 | Une fermeture en échec est écrite au journal, et le service sort avec le code 1 |
-| AC-4 | Un essai garde le branchement dans `main.ts`, avant l'écoute |
-| AC-5 | Prouvé sur la vraie image : `docker stop` ne finit jamais par le code 137, Kafka en marche et Kafka coupé |
+| AC-4 | Le signal est écouté dès la première ligne du démarrage : un service qui attend encore MongoDB s'arrête aussitôt (relevé par B) ; un essai garde cet ordre dans `main.ts` |
+| AC-5 | Prouvé sur la vraie image : `docker stop` ne finit jamais par le code 137, Kafka en marche, Kafka coupé, ou MongoDB absent au démarrage |
 | AC-6 | Un seul code pour tous : le paquet commun, pas une copie par dépôt |
 
 ## Le correctif
 
-`src/arret-propre.ts` (`brancherLArret(app, journal)`, limite de 8 s) et ses essais, écrits dans `prospera-notification-service`,
-commit `558c062`. Il remplace `enableShutdownHooks()` là où il est posé : les deux ensemble fermeraient deux fois.
+`src/arret-propre.ts` et ses essais, écrits dans `prospera-notification-service`, commit `563c7b1` : `ecouterLArret()` en première
+ligne de `bootstrap()`, puis `arret.confier(app, journal)` dès que l'application existe ; limite de 8 s. Il remplace `enableShutdownHooks()` là où il est posé : les deux ensemble fermeraient deux fois.
 
 ## Répartition proposée
 
 - **B :** le mettre dans le paquet commun ; comptabilité, ia, dossier, admin-panel, expert-comptable.
 - **A :** auth, platform-catalog, balance, bilan, kyc, cabinet. **C :** fiscal, paie.
-- **D :** notification (fait), document, ventes, pilotage, microfinance.
+- **Accord du 26/12 :** B publie le paquet après la preuve sur la vraie image ; A, C et D raccordent alors leurs services, sans copie.
+- **D :** notification (écrite, à prouver sur l'image), document, ventes, pilotage, microfinance.
 - **Pas maintenant :** assurance, sinistres, liaison-assureur, terrain, recouvrement, croissance, reseau, assureur-fictif, paiement.

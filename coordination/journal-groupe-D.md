@@ -5,7 +5,7 @@
 
 ## État
 
-- **STORY-1431 — in-progress** (D, 26/12) : un service prévenu par Docker s’arrête de lui-même. Notification écrite (`558c062`), à prouver dans Docker. → A, B, C : vos services et le correctif sont dans la fiche.
+- **STORY-1431 — in-progress** (D, 26/12) : un service prévenu par Docker s’arrête de lui-même. Notification écrite (`563c7b1`), à prouver dans Docker. → A, B, C : vos services et le correctif sont dans la fiche.
 - 🖥 **poste 2 : STORY-1327 → 1336 réservées (24/12), backend seul, sans toucher à `paiement-service`** (lot 7 du
   poste 2, distributeur suite, consigne de l'utilisateur du 24/12). Recouvrement (sur MNV-1304) : 1327 zone du tiers et
   portée du dossier, 1328 prévision d'encaissement et provision (FR-117). Terrain (sur MNV-1309) : 1329 consommateurs
