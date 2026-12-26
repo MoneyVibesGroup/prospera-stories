@@ -9,7 +9,7 @@ Status: in-progress (groupe A) — fiche écrite le 2026-12-26 **avant le code**
 **Ancrage :** STORY-091, 092, 094 (D-094-1, D-094-2), 455, 457, 656, 1163 (D-1163-3 à D-1163-5), 1391.
 **Accords :** conception de C, responsable de balance et de bilan (26/12) ; choix du contrôle nº 5 arbitrés par Fable le 26/12 par
 délégation de l’utilisateur. C relit avant tout dépôt de lot, et joue le parcours réel. En désaccord sur un fait du serveur, C fait foi.
-**Hors story :** l’écran (FE-078), le chaînage des balances dérivées, l’arrêté d’une balance (voir « Pas ici »).
+**Hors story :** l’écran (FE-078), le chaînage des balances dérivées (voir « Pas ici »).
 
 ---
 
@@ -43,6 +43,10 @@ la liasse**.
 | AC-5 | `balance` = celle demandée ; `balanceDeCalcul` = la base. Sans `balanceId`, les deux sont la même |
 | AC-6 | La liquidation prend **la même** base pour le chiffre d’affaires et pour le résultat fiscal. L’exercice précédent (acompte théorique) ne reçoit pas `balanceId` |
 | AC-7 | Un `balanceId` refusé ne retombe jamais sur la dernière balance. Balance d’un autre dossier ou d’une autre organisation : **le même refus** qu’une balance inconnue |
+| **a bis — balance : arrêter** (ajout de C, 26/12) | |
+| AC-19 | Valider une balance constate les déficits imputés **sur elle** ; provisionnée, sur la base dont elle vient. Jamais sur la dernière de l’exercice, brouillons compris |
+| AC-20 | Base introuvable ou divergente, alors que le dossier a des déficits à imputer : la validation est refusée (`409 BALANCE_SOURCE_INTROUVABLE`, `409 BALANCE_SOURCE_DIVERGENTE`), rien n’est écrit. Sans déficit antérieur, rien n’est calculé et rien ne change |
+| AC-21 | Une balance qui n’est pas la balance complète de l’exercice (à-nouveaux, `PORTEFEUILLE_SFD`) ne constate rien : la vraie balance, validée ensuite, constate |
 | **b — bilan : figer** | |
 | AC-8 | Le figement envoie le `balanceId` du jeu quand il en porte un. « Même balance » et « résultat articulé » restent bloquants, tels quels |
 | AC-9 | Base, provision, liasse, figement : la liasse se fige, cases 10 et 15 égales au compte de résultat provisionné. Même parcours avec un brouillon plus récent : pareil |
@@ -98,6 +102,8 @@ Retour en arrière : bilan d’abord, balance ensuite.
 - Provision rejouée après un nouvel import : deux liasses, chacune suit sa propre base.
 - `balanceId` d’un autre dossier, d’une autre organisation, inconnu : réponses identiques.
 - Chaque refus : la dernière balance n’est **jamais** lue.
+- Valider, avec un déficit antérieur : la provision pendant qu’un brouillon plus récent existe (montant = celui de sa base) ; source
+  disparue (`409`, rien d’écrit) ; `PORTEFEUILLE_SFD`, puis la vraie balance (seule la seconde constate). **Rouges sans la correction.**
 - Sans `balanceId` : réponses comparées champ par champ avec celles d’avant.
 - Bilan devant une balance pas à jour (`400` sans code) : rien n’est figé.
 - Confirmation : exigée, refusée quand elle n’a pas lieu d’être, nom et date jamais pris du corps.
@@ -110,8 +116,9 @@ Bilan (figement), l’écran du cabinet, `fiscal-service`. Un champ de plus ne c
 
 ## Pas ici
 
-- **L’arrêté d’une balance provisionnée** (STORY-455) constate toujours les déficits sur la dernière base, brouillons compris. Même cause,
-  autre geste : à juger par C.
+- **« Balance validée » annoncée par un portefeuille** : valider un `PORTEFEUILLE_SFD` publie `VALIDÉE` pour l’exercice, et le portefeuille
+  du cabinet affiche « bilan en cours » sans balance de travail. Défaut confirmé dans le code le 26/12 : fiche à part.
+- Les contrôles de la balance gardent la dernière base : ce sont des avertissements.
 - L’écran FE-078 : « Réessayez » seulement sur une panne (`503`) ; les codes `ETATS_FISCAUX_*` manquent encore à ses textes.
 
 ## Reste à d’autres
