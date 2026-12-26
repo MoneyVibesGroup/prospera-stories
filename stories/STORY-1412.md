@@ -1,0 +1,97 @@
+# STORY-1412 : un seul calendrier fiscal pour tous les dossiers du cabinet
+
+Status: in-progress (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
+
+**Nature :** correction de dates fausses, puis contrat pour l’écran FE-094.
+**Complexité :** forte.
+**Épic :** FE-EPIC-005 côté écran ; fiscal côté serveur — **Dépôt :** `prospera-fiscal-service`, branche
+`STORY-1412-calendrier-unique` (base : chaîne fiscale `5040f56` + `c-report-social` `7cda4e0`).
+**Ancrage :** STORY-305, 315, 318, 324, 539, 1165, 1236, 1319, 1320, 1391 ; NFR-F04, FR-F10, AD-17, AD-18.
+**Accords :** C (26/12) a accepté a à f, corrigé, et relit avant tout dépôt ; choix de produit arbitrés par Fable le 26/12 par
+délégation de l’utilisateur. En désaccord sur un fait du serveur, C fait foi.
+**Hors story :** `dossier-service`, l’écran (FE-094), les éditions de paquet fiscal déjà publiées.
+
+---
+
+## Pourquoi
+
+Le fiscal rend aujourd’hui **deux calendriers** pour les mêmes déclarations, avec des dates différentes :
+
+- `GET /echeances` (STORY-539) : clôture + 4 mois pour tout le monde, un seul état (la DSF), sans savoir ce qui est déposé ;
+- `GET /obligations/calendrier` (STORY-315) : les obligations dérivées du catalogue du paquet, avec le régime, le report au
+  jour ouvrable, le dépôt et les alertes.
+
+Le second est le bon. Il lui manque de quoi être cru : il suppose une clôture au 31 décembre, il n’a rien pour un dossier que
+personne n’a calculé et ne le dit pas, et une date peut encore changer sous une déclaration déjà déposée.
+
+## La règle
+
+**Une échéance absente a toujours sa raison. Une date que Prospera ne sait pas prouver n’est pas rendue.**
+
+## Ce qui doit être vrai à la fin
+
+| # | Critère d’acceptation |
+|:--:|---|
+| **a — ce qui est déposé ne bouge plus** | |
+| AC-1 | À partir de `DEPOSEE` (déposée, payée, clôturée), une nouvelle dérivation ne change aucun champ calculé : date, date légale, report, paquet, adresse, paramètres, assiette, base légale. Elle compte « inchangée » et n’écrit rien au journal |
+| AC-2 | Même garde pour la publication des jours fériés et pour tout autre recalcul de date |
+| **b — clôture hors du 31 décembre** | |
+| AC-3 | DSF, solde et acomptes d’un exercice qui ne se clôt pas le 31/12 : aucune date, `motifNonDerivable: CLOTURE_NON_CALENDAIRE` |
+| AC-4 | Les déclarations mensuelles du même exercice gardent leur date |
+| AC-5 | Une obligation non déposée qui portait une date supposée la perd à la dérivation suivante, avec sa trace |
+| **c — dépôt rejeté** | |
+| AC-6 | Une obligation dont la version courante est rejetée est rendue « rejetée, à redéposer », jamais « déposée » ; en retard si sa date est passée |
+| AC-7 | Elle reste dans les alertes, aux mêmes seuils qu’une obligation à déposer |
+| AC-8 | Le geste humain reste : consigner un rejet ne change pas l’obligation d’étape à lui seul |
+| **d — le calendrier dit ce qui lui manque** | |
+| AC-9 | `GET /obligations/calendrier` rend `dossiersIncomplets[]` : dossier, motif (`AUCUN_EXERCICE`, `JAMAIS_CALCULE`, `CALCUL_ECHOUE`, `PAYS_SANS_REGLES`, `REGIME_INCONNU`), depuis le constat de STORY-1319, dans la portée de l’appelant, hors pagination et hors filtres d’affichage |
+| AC-10 | Chaque ligne sans date porte `motifNonDerivable` et son détail |
+| AC-11 | Un filtre rend tout ce qui n’est pas déposé, toutes années confondues |
+| **e — le taux de 80 %** | |
+| AC-12 | L’édition `tg-dsf-1.6` ne porte plus le 80 %. `tg-dsf-1.5` garde ses octets |
+| AC-13 | Une déclaration restée en 1.5 ne le voit plus non plus : il est retiré à la lecture |
+| **f — le calcul part seul** | |
+| AC-14 | Ouverture d’un exercice, changement de régime, nouvelle version des règles : la dérivation part sans geste, sans jeton d’utilisateur, sans droit demandé à personne. Le bouton garde le droit de préparer |
+| AC-15 | Un autre service en panne : `CALCUL_ECHOUE` au constat, aucune obligation écrite, aucune date effacée, nouvel essai plus tard |
+| AC-16 | Après un changement de régime, les obligations de l’ancien régime non déposées sont écartées avec leur raison ; les déposées restent |
+| **g — un seul calendrier** | |
+| AC-17 | `GET /echeances` n’existe plus, ni au manifeste des droits |
+
+## Un essai par danger
+
+| Danger relevé par C | Essai |
+|---|---|
+| Un recalcul change la date d’une déclaration déposée | dériver, déposer, changer le paquet, le régime et les jours fériés, dériver : la ligne est identique |
+| La clôture hors 31/12 efface aussi les mensuelles | exercice clos le 30/06 : TVA datée, DSF, solde et acomptes sans date |
+| Un rejet se lit « déposée » et sort des alertes | déposer, rejeter : la ligne le dit, l’alerte part |
+| Le calcul automatique n’a pas de jeton | la dérivation automatique ne lit aucun service avec un jeton d’utilisateur |
+| `dossier-service` en panne donne une forme « inconnue », la date connue s’efface | panne pendant un calcul automatique : la date est toujours là, le constat dit `CALCUL_ECHOUE` |
+| Rien n’enlève les obligations de l’ancien régime | réel → synthétique : les non déposées écartées avec raison, la déposée intacte |
+
+## Décisions
+
+- **D-1412-1** — aucune date de remplacement pour une clôture hors du 31/12 : le corpus ne donne pas la règle, et
+  balance-service refuse déjà ce cas sous le même code.
+- **D-1412-2** — la garde de AC-1 est dans l’écriture (`MongoRegistreObligations.enregistrer`) et dans son filtre, pas chez les
+  appelants : tout futur déclencheur en profite.
+- **D-1412-3** — les alertes portent sur les échéances datées, non déposées, non écartées, dépassées de 31 jours au plus. Phrase
+  de l’écran : « Les alertes du cabinet portent sur les échéances qui ont une date. Elles s’arrêtent 31 jours après cette date. »
+- **D-1412-4** — les éditions 2024.2, 2025.2 et 2026.3 du paquet fiscal sont publiées et figées par leur empreinte dans balance,
+  dossier et le catalogue : elles ne sont **pas** reconstruites. Sans la règle `reportJourNonOuvrable`, une échéance de la paie
+  n’est pas reportée, et l’obligation le dit (`NON_DECLARE`).
+
+## Suites
+
+- **La règle `reportJourNonOuvrable`** (encore `A_CONFIRMER`) entrera dans les prochaines éditions de toutes les années, 2027
+  comprise, avec les réponses de l’expert-comptable et la loi de finances 2027. D’ici là, la retenue d’IRPP garde la date du texte.
+- **Une troisième date** : `dossier-service` calcule `prochaineEcheance` (`src/modules/portefeuille/echeance`, acomptes d’IS),
+  montrée dans la liste des dossiers. À remplacer par ce calendrier.
+- **FE-094** : l’écran, réécrit sur ce contrat.
+
+## Pour l’expert-comptable (rien n’est tranché ici)
+
+1. La date de dépôt d’un exercice clos hors du 31 décembre.
+2. La date de dépôt d’une entreprise individuelle au régime réel, et la liste des formes juridiques du paquet.
+3. Le 31 mars lié au régime synthétique (LPF Art. 56), et non à la forme juridique.
+4. Le samedi compté comme non ouvrable.
+5. Le taux d’un simple retard et sa base, pour estimer le risque.
