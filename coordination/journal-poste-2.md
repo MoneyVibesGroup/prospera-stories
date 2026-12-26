@@ -121,6 +121,7 @@
 | 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
 | 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #36) ; `MNV-1415` sur `MNV-1404` | assurance #37 |
 | 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
+| 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1401` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
