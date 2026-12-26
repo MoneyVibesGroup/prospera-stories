@@ -4081,6 +4081,96 @@ reserved_ranges:
       poste 1. Fiche écrite avant le code.
       Code le 2026-12-25 : prospera-app PR #13 (base `pra-102`), non fusionnée ; vitest 658.
 
+  - range: "PRA-110"
+    status: "in_progress"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : L'accueil ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-110.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-111"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le responsable ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-111.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-112"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Les gestionnaires spécialisés ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-112.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-113"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le recours ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-113.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-114"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Les expertises ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-114.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-115"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Les documents ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-115.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-116"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le directeur technique ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-116.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-117"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le comptable ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-117.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-118"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : L'administrateur ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-118.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
+  - range: "PRA-119"
+    status: "proposed"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le petit assureur ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-119.md"
+    reserved_on: "2026-12-26"
+    note: >-
+      🖥 poste 2 : série 2 des écrans assurance, maquette v2 validée par le PO. Plage PRA-100 → 199 = Dev B ; la consigne
+      du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
+
   - range: "AP-64"
     status: "proposed"
     owner: "Groupe B, écrite par A en relais — la console conduit les installations chez les clients : enrôlement, version cible, parc, ordres de naissance (préparer, approuver), accès au tunnel et coupure ; admin-panel (BFF), frontend-admin-panel"
