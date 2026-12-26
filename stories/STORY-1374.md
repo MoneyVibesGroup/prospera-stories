@@ -33,6 +33,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-13 | Le bandeau de l'essai est sur toutes ses pages, connexion comprise ; jamais dans le réel | essai d'écran |
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 | AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
+| AC-16 | **Ajouté le 2026-12-26 (STORY-1433).** Une application arrêtée, ou toutes pendant une restauration, donne une page simple en français, jamais l'erreur brute de Traefik (502, 504) ; elle disparaît seule quand l'application répond | essai, vrai Traefik, conteneurs arrêtés |
 
 ## Traefik : quelle version
 
@@ -80,6 +81,19 @@ Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien d
 - **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
 - **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase claire. Proposée, à relire par Fable : « Cette licence ouvre deux applications de métier. Une installation n'en a qu'une : retirez les modules de l'une des deux. » La centrale entre donc dans les dépôts de cette story.
 - ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
+
+## La page quand une application est arrêtée (AC-16)
+
+Traefik est dans le projet de l'agent : une restauration ne l'arrête pas. Il ne sert pas de page lui-même : il faut un petit serveur de plus dans ce projet (même image, sans
+secret) et une règle d'erreur dans les routes, donc le gabarit et son juge à mettre à jour.
+
+- Adresse de l'entreprise : « Prospera est fermé pour le moment. » / « Vous ne pouvez pas y travailler pour l'instant. Adressez-vous à la personne qui s'occupe de Prospera dans
+  votre entreprise. »
+- Adresse ouverte aux clients du cabinet, ou application demandée inconnue : ne pas nommer Prospera. « Le service est fermé pour le moment. » / « Réessayez plus tard. Si cela dure,
+  adressez-vous à votre cabinet. »
+- La page ne dit ni la cause, ni qu'un courrier est parti : elle ne le sait pas. Un appel d'API reçoit un code d'erreur et du JSON, pas cette page.
+
+Textes arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1433.md`, complément 2).
 
 ## Repères
 
