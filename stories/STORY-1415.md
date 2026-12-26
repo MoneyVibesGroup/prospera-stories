@@ -1,6 +1,6 @@
 # STORY-1415 : `assurance` lit la police par la lecture réduite et nomme les auteurs « Prénom Nom »
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : assurance PR **#37** (`MNV-1415`, tête `40610d9`, base `MNV-1404`), non fusionnée.
 
 **Complexité :** moyenne.
 **Épic :** EPIC-207 / EPIC-216 — **Dépôt :** `prospera-assurance-service`, branche `MNV-1415` depuis `origin/MNV-1404` (PR #36).
@@ -41,3 +41,16 @@ auteurs d’`assurance` s’affichent par un identifiant.
 
 Champs neufs, toujours `string | null` : `auteurNom` (à côté de `auteurId`), `parNom` (à côté de `parId` ou d’un `par` en texte), `saisiParNom`, `par.nom`.
 Configuration : `AUTH_SERVICE_URL` (déjà là), `AUTH_JETON_NOMS` (32 caractères au moins ; absent : noms `null`).
+
+## Livraison (poste 2, 2026-12-26)
+
+assurance PR **#37**, `MNV-1415` (tête `40610d9`) sur `MNV-1404`, non fusionnée.
+
+- AC-1 à AC-3 : un seul appel à la route réduite ; `masquage.ts` supprimé (le numéro arrive masqué).
+- AC-4 à AC-6 : intercepteur sur les neuf contrôleurs qui rendent des auteurs ; le CSV des états écrit le nom.
+- **D-1415-6** : « partout » comprend les routes par dossier (sinistres, provisions, provisions techniques) : `enregistreParNom`, `enregistreeParNom`, `evalueParNom`, déclarés à l’OpenAPI.
+- **D-1415-7** : le lecteur des noms est fourni par `CommonModule`, global.
+
+Preuves : `tsc` 0, lint 0, build ; 146 suites / 2874 tests (base 146 / 2850) ; e2e 22 suites / 465 (base 21 / 462) ; 19 mutations rouges sur 19 ; aucun mongod, ni Docker.
+
+Reste au poste 1 : intégrer après #36 ; `AUTH_JETON_NOMS` et `AUTH_SERVICE_URL` au compose ; appels réels.

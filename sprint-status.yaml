@@ -169,12 +169,13 @@ reserved_ranges:
       Conception de C (26/12). Branches `STORY-1413-balance-de-la-liasse` (balance, sur #232) et `STORY-1413-figer-balance-provisionnee`
       (bilan, sur #260). ⛔ Balance déployée AVANT bilan. C relit avant tout dépôt et joue le parcours réel. Non fusionnées.
   - range: "STORY-1415"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — la police lue par la lecture réduite de liaison-assureur et les auteurs nommés « Prénom Nom » ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1415.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1415` sur `MNV-1404` (PR assurance #36). Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : assurance PR #37, branche `MNV-1415` (tête
+      `40610d9`), base `MNV-1404`, non fusionnée. Reste au poste 1 : `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11).
   - range: "STORY-1412"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — ouvrir les droits de liaison-assureur (STORY-1409 et 1411) au catalogue et aux profils ; prospera-auth-service"
