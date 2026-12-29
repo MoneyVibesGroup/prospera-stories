@@ -58,14 +58,15 @@ Arbitrée par Fable le 26/12/2026 : **une liasse en brouillon, jamais figée ou 
 ## Écran (29/12/2026)
 
 - Le geste est dans Bilan › Validation. Les deux balances se reconnaissent à leur date de validation ; validées le même jour, l'heure est ajoutée.
-- Liasse figée : l'écran dit de la rouvrir d'abord. Exercice clos : il le dit avant le geste.
+- Liasse figée : l'écran dit de la rouvrir, puis de reprendre la balance. C'est possible : `rouvrir` remet la liasse en brouillon (`jeu-etats.repository.ts:112`), et la reprise n'exige qu'un brouillon (`jeu-etats.service.ts:1076`). Essai « figer, rouvrir, reprendre, refiger » : `test/mongo/reprendre-balance.mongo-spec.ts:282`. Exercice clos : il le dit avant le geste.
 - Sans chiffres d'après, la confirmation est fermée. Sans chiffres d'avant, elle reste ouverte, avec l'explication.
 - Réponse perdue : la liasse se relit. Si elle porte la nouvelle balance, c'est une réussite ; sinon « on ne sait pas ».
 - Rien sur le visa dans la fenêtre tant que STORY-1435 n'est pas codée.
 - Maquette : `prototypes/prospera-prototype.html`, Bilan › Validation, moment « Autre balance choisie ».
 - À C : la phrase du contrôle fiscal de bilan-service (`controles-fiscaux.ts`) dit encore de supprimer la liasse ou de prévenir Money Vibes.
-- Joué : Prettier, essais purs (93 cas), 10 fautes volontaires de la partie pure, toutes attrapées.
-- Pas joué : essais d'écran, 26 autres fautes, images à 1280 et 360, types, ESLint, suite entière, build, parcours simulé.
+- Textes arbitrés par Fable le 29/12/2026 : cinq changés, les autres gardés. Plus de « pas encore » ; « un administrateur du cabinet » ; la prochaine version figée ne se dépose pas toute seule.
+- Joué : Prettier, essais purs (94 cas), 12 fautes volontaires de la partie pure, toutes attrapées.
+- Pas joué : essais d'écran, 29 autres fautes, images à 1280 et 360, types, ESLint, suite entière, build, parcours simulé.
 
 ## Serveur : joué, et pas joué (26/12/2026)
 
