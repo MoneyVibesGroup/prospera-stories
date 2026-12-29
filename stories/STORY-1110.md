@@ -194,6 +194,15 @@ emprunts du dossier (1084, `…/indicateurs`) et son plan de financement existen
   projet (`PROJET_DES_L_ACQUISITION`) → **STORY-1111** (le jeu « Avec le camion ») ; à **A** (FE-157) : D-1110-15, l'aperçu
   `TABLEAU` (D-1110-18), les cellules corrigées de la maquette ; à **D** (1213) : le mode `TABLEAU` (informé).
 
+## Correction du 2026-12-29 — les arrondis au franc (groupe C)
+
+- **D-1110-22 — Un franc d'arrondi ne refuse plus le plan.** La projection calcule en centimes, puis chaque montant est
+  arrondi au franc à part : la somme des lignes pouvait manquer la clôture d'un franc, et le plan répondait 422
+  `ECART_AVEC_LE_PLAN_ANNUEL`. L'écart, de 5 F au plus par exercice (onze montants, un demi-franc chacun), va maintenant sur
+  « Impôt et BFR », une ligne calculée. Un écart plus grand n'est pas un arrondi : il est toujours refusé.
+- Le plan de financement annuel s'enchaîne : chaque exercice s'ouvre sur la clôture d'avant, au franc. Il pouvait se
+  contredire d'un franc d'un exercice à l'autre. Dans bilan #269, avec les corrections de STORY-1111.
+
 ## Hors périmètre
 
 - Un plan de trésorerie sur plus de 12 mois ou à la semaine.
