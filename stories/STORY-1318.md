@@ -1,7 +1,8 @@
 # STORY-1318 : Le reporting mensuel, corrigé pour le dirigeant
 
 Status: in-progress — contrat publié le 2026-12-24, points au PO tranchés le même jour (§ 14). **Code écrit le 24/12**
-(relais de A pour B), en brouillon : auth-service #89, comptabilité (branche `MNV-1318-reporting`, sur #81). Décisions du
+(relais de A pour B). Côté auth : **fusionné le 26/12** (prospera-auth-service#109, dev `30d0308`). Côté comptabilité : dans la
+chaîne `MNV-chaine-comptabilite-25-12`, lot de tests en file. Décisions du
 code : § 17. Rien n'est joué sur une vraie base ni un vrai Kafka.
 
 **Épic :** EPIC-276 · **Points :** 8 · **Dépôts :** `prospera-comptabilite-service` ; `prospera-auth-service` (une petite

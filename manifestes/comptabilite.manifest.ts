@@ -300,7 +300,9 @@ export const MANIFESTE_COMPTABILITE = {
   // de lecture (l'aperçu du PDF avant l'envoi) ; un fait consommé, `notification.reporting.remise@1` (la remise de l'e-mail,
   // gardée à côté de l'envoi). Champs ajoutés à la lecture du mois ; l'envoi est refusé sans dirigeant actif. Aucun droit
   // neuf, aucun fait publié neuf, aucune collection neuve.
-  version: '0.34.0',
+  // 0.35.0 (2026-12-25, STORY-1355, D) : le fait publié `comptabilite.arrete-de-caisse.signe` (v1), un par signature d'un
+  // arrêté de caisse. Aucun droit neuf, aucune route neuve.
+  version: '0.35.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -345,6 +347,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite.periode.rouverte', // STORY-1147 : un mois rouvert, avec les mois suivants, v1 (outbox)
     'comptabilite.reporting.envoye', // STORY-1164 : le reporting d'un mois figé (PDF, SHA-256), son envoi demandé, v1 (outbox)
     'ia.proposition.decidee', // STORY-1279 : la décision humaine d'une proposition de l'IA, v1 (contrat de prospera-ia-service, outbox)
+    'comptabilite.arrete-de-caisse.signe', // STORY-1355 : une signature posée sur un arrêté de caisse, v1 (outbox), lue par la notification
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
