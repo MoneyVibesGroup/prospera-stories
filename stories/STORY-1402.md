@@ -66,7 +66,7 @@ STORY-1198 a livré les deux ouvertures que tient l'agent : le **tunnel** et les
 
 ⚠ **Livraison : l'agent avant auth.** Un agent d'avant ne rend pas `ouverture` : auth le lit « illisible » et refuse tous les comptes Money Vibes.
 
-⚠ **Livraison : l'écran attend la story qui installe la coque.** Au 29/12, la coque n'a ni image ni raccordement : rien ne la pose chez un client et rien ne lui donne ses réglages. Une story à part, qui n'a pas encore de numéro, le fera (image, raccordement, réglages dont `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES`). L'écran de 1402 n'arrive chez un client qu'avec elle.
+⚠ **Livraison : l'écran attend PRA-11 (l'image) et 1374 (la pose).** Au 29/12, la coque n'a ni image ni raccordement : rien ne la pose chez un client et rien ne lui donne ses réglages, dont `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` (liste dans 1374). L'écran de 1402 n'arrive chez un client qu'avec les deux, et avec une image refaite après sa fusion.
 
 **Le juge du gabarit** (`ECOUTE_OUVERTE`) n'admet au port 3404 que l'exécuteur et le catalogue : y ajouter auth nommément, sans l'assouplir. Les deux routes entrent dans la liste fermée de ce port.
 
@@ -118,7 +118,8 @@ Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais «
 - C'est un réglage de l'installation : `SUPPORT_TELEPHONE` (celui que `notification` lit déjà) et `SUPPORT_HORAIRES` (« 08:00-18:00 »). Aucun écran ne porte le numéro en dur ; un essai le garde.
 - Réglé : « Prévenez Money Vibes au +228 70 51 77 94, de 8 h à 18 h. », et le numéro s'appelle d'un toucher. Vide ou mal formé : « Prévenez Money Vibes, aux coordonnées de votre contrat. »
 - Les phrases de « Mises à jour » (STORY-1399) qui disent de prévenir Money Vibes suivent le même réglage.
-- Reste à faire, après l'accord de B : la valeur livrée dans le gabarit d'installation, et le guide d'installation. Le raccordement de la coque va dans la story qui la pose (« Comment », Livraison).
+- La valeur livrée est au gabarit d'installation (accord de B, `prospera-plateforme`, PR à part de #103), et le guide renvoie au réglage. Une valeur vidée exprès reste vide. `notification` écrit aussi ce numéro dans son courrier « double authentification réinitialisée ».
+- Un cabinet n'a pas la coque : son application montre le même numéro (1408, AC-18). Le raccordement de la coque est dans 1374.
 
 Les lignes après « ne se renouvelle plus », et la formule du journal sans nom, sont de Fable (2026-12-29).
 
