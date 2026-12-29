@@ -1,7 +1,8 @@
 # STORY-1450 : Corriger une implantation, et relire les motifs de clôture et de révocation
 
 Status: ready-for-dev (groupe A) — fiche écrite le 2026-12-29 **avant le code**, reprise le même jour après la relecture de C et
-l'arbitrage « déclarée par erreur ». **C relit cette version avant tout code.**
+l'arbitrage « déclarée par erreur ». **Relue et acceptée par C le 2026-12-29**, ses précisions comprises. Le code peut commencer sans autre
+relecture de la fiche, dans un tour de A, avec STORY-1442.
 
 **Nature :** défaut (une faute de frappe est définitive), trouvé en validant l'écran de FE-113. **Complexité :** forte (moyenne avant la relecture : clôture, reprise et migration s'ajoutent).
 **Dépôts :** `fiscal-service` d'abord, puis `prospera-frontend-expert-comptable` (onglets de FE-113). **Relecture :** C.
@@ -44,7 +45,7 @@ l'arbitrage « déclarée par erreur ». **C relit cette version avant tout code
 | AC-6 | **Déclarations déjà déposées : rien n'y change**, ni montant, ni preuve, ni règlement. Le service en rend le nombre pour cette implantation, et l'écran le dit avant d'enregistrer |
 | AC-7 | Corriger l'identifiant seul ne change aucune obligation et ne demande aucun calcul. **Il change le numéro des ordres demandés ensuite et celui auquel une quittance se compare** (voir « Corriger l'identifiant ») |
 | AC-8 | Déclarer et clôturer une implantation demandent aussi un nouveau calcul, dans leur transaction. **Clôturer trie les obligations** (voir « Clôturer ») |
-| AC-9 | Implantation clôturée : l'identifiant se corrige, le régime non |
+| AC-9 | Implantation clôturée pour « Activité terminée » : l'identifiant **et le régime** se corrigent. Corriger le régime demande un calcul, qui s'arrête toujours à la date de clôture. Implantation « Déclarée par erreur » : rien ne se corrige |
 | AC-10 | Seules les implantations **actives** se partagent l'unicité de l'identifiant. Une entreprise qui revient dans un pays se redéclare avec son numéro, **et une date de reprise** (AC-17). L'index est remplacé par une migration (voir « Migration ») |
 | AC-11 | **Journal** : qui, quand, pourquoi, avec l'ancienne et la nouvelle valeur. C'est l'identifiant d'une entreprise ; la règle de STORY-1442 (aucun numéro au journal) reste celle des personnes |
 | AC-12 | La liste rend, pour une implantation clôturée, **lequel des deux choix a été fait** (AC-19), la date, l'auteur et le **motif** de clôture ; pour une implantation corrigée, la dernière correction (date, auteur, motif) |
@@ -52,10 +53,17 @@ l'arbitrage « déclarée par erreur ». **C relit cette version avant tout code
 | AC-14 | Un motif écrit avant cette story : le service rend « non gardé », jamais un texte vide |
 | AC-15 | Clôturer sur un dossier archivé est refusé. Révoquer un rattachement y reste possible : c'est fermer un accès |
 | AC-16 | Deux corrections en même temps, ou une correction et une clôture : une seule passe, l'autre est refusée et relit |
-| AC-17 | **Date de reprise** : obligatoire si le même dossier a déjà, dans ce pays, une implantation clôturée pour « Activité terminée ». Elle est postérieure à la dernière de ces clôtures. Absente ou trop tôt : refus nommé (`DATE_DE_REPRISE_REQUISE`, `DATE_DE_REPRISE_INVALIDE`). Seules les périodes qui finissent après elle se calculent |
+| AC-17 | **Date de reprise** : obligatoire si le même dossier a déjà, dans ce pays, une implantation clôturée pour « Activité terminée ». Elle est postérieure à la **dernière** de ces clôtures. Absente ou trop tôt : refus nommé (`DATE_DE_REPRISE_REQUISE`, `DATE_DE_REPRISE_INVALIDE`). Seules les périodes qui finissent après elle se calculent, sauf celles d'une ancienne implantation (AC-21) |
 | AC-18 | **Mandat** : proposer un rattachement à une personne sans mandat attesté est refusé, code `MANDAT_ABSENT` (déjà employé pour ses obligations). Rien de rétroactif : les rattachements et les codes en place restent valables |
 | AC-19 | **Clôturer demande un choix** : « Activité terminée dans ce pays » ou « Déclarée par erreur ». Le second suit les règles de la section du même nom |
 | AC-20 | **Avant d'enregistrer** une clôture ou une correction de régime, le service rend le nombre d'obligations qui seront écartées, dont celles déjà visées, et le nombre de déclarations déposées. Rien n'est écrit par cette lecture. L'enregistrement recompte dans sa transaction |
+| AC-21 | **Période partagée, jugée sur les dates.** Une période appartient à l'ancienne implantation si celle-ci devait la même taxe et si la période a commencé avant la clôture ou le jour même. La nouvelle ne la calcule pas. Une taxe que l'ancienne ne devait pas (autre régime) se calcule pour la nouvelle |
+| AC-22 | **Le moment du calcul ne change rien** : calcul passé avant ou après la clôture, même liste d'obligations, pour l'ancienne comme pour la nouvelle |
+| AC-23 | **Toutes les clôtures du pays comptent**, pas seulement la dernière. Clôture en mars, reprise en avril, clôture en juin, reprise en septembre : la déclaration annuelle appartient à la première implantation, et aucune des deux suivantes ne la calcule |
+| AC-24 | **Un acompte à date fixe gardé pour l'ancienne ne se recalcule pas pour la nouvelle**, même si son échéance tombe après la reprise |
+| AC-25 | **Mention d'une période où l'activité a repris** : elle remplace celle de la cessation (voir « La date de reprise ») |
+| AC-26 | **Régime indiqué après la clôture** : les taxes restées indéterminées se calculent pour les périodes commencées jusqu'à la clôture, et pour aucune autre |
+| AC-27 | **Un dépôt automatisé en cours bloque « Déclarée par erreur »** : refus nommé, rien n'est écarté |
 
 ## Corriger l'identifiant : ordres et quittances (AC-7)
 
@@ -72,14 +80,17 @@ l'arbitrage « déclarée par erreur ». **C relit cette version avant tout code
 | La période commence après la clôture | Écartée, avec sa raison |
 | La période est finie à la clôture | Gardée : encore due |
 | La période couvre la date de clôture | Gardée, avec une mention |
-| Acompte à date fixe, sans bornes | Gardé : dans le doute, rien n'est retiré. Mention : « À confirmer selon les règles de cessation de ce pays. » |
+| Acompte à date fixe de l'année de la clôture | Gardé : il n'a pas de bornes, rien n'est retiré dans le doute. Mention : « À confirmer selon les règles de cessation de ce pays. » |
+| Acompte à date fixe d'une année suivante | Écarté, avec sa raison |
 
 - Ce qui est déposé ne bouge jamais, quelle que soit sa période.
 - La mention : « Période en cours à la date de clôture. À confirmer selon les règles de cessation de ce pays. » Elle n'empêche ni de viser
   ni de déposer. **Délais de cessation : à confirmer par un fiscaliste.**
 - **À écrire :** l'écart ne peut pas passer par `reglesRelues`, qui ne connaît que les implantations actives. Il lui faut sa propre règle.
 - **À écrire :** le calcul doit continuer de lire une implantation clôturée jusqu'à sa clôture. Sinon, clôturer avant que le calcul de l'année
-  soit passé ferait disparaître des périodes encore dues.
+  soit passé ferait disparaître des périodes encore dues (AC-22).
+- **Le régime se corrige après la clôture** (AC-9) : sans cela, une implantation clôturée avec un régime inconnu garderait pour toujours des
+  taxes indéterminées.
 
 ## Clôturer : « Déclarée par erreur » (AC-19)
 
@@ -88,8 +99,9 @@ Arbitré par Fable le 29/12/2026, par délégation de l'utilisateur. L'implantat
 - **Droit** `valider`. **Explication obligatoire**, 3 à 500 caractères. Aucune date de fin n'est demandée ; le jour du geste est gardé.
 - **Tout ce qui n'est pas déposé est écarté**, avec sa raison, obligations visées comprises, et aussi celles qu'une personne avait reprises.
 - **Refusé si une déclaration est déposée.** Comptent aussi : un dépôt rejeté, un dépôt fait avant Prospera, une rectificative en cours.
-- **Refusé si un règlement est noté.** C'est un ajout de l'arbitrage, **à confirmer par C**. Aujourd'hui un règlement suppose un dépôt : ce
+- **Refusé si un règlement est noté.** C'est un ajout de l'arbitrage, accepté par C. Aujourd'hui un règlement suppose un dépôt : ce
   contrôle ne sert donc que de garde, au cas où cette règle changerait.
+- **Refusé si un dépôt automatisé est en cours** (AC-27) : parti vers le portail, pas encore confirmé, il peut aboutir à tout moment.
 - **Refusé sur un dossier archivé** (AC-15).
 - La ligne reste parmi les clôturées, sous l'étiquette « Déclarée par erreur ». Son identifiant redevient libre (AC-10).
 - Redéclarer ensuite ce pays ne demande pas de date de reprise, sauf si une clôture « Activité terminée » plus ancienne l'exige (AC-17).
@@ -99,10 +111,15 @@ Arbitré par Fable le 29/12/2026, par délégation de l'utilisateur. L'implantat
 
 - **Pourquoi** : la clé d'une obligation porte `implantationId`. Sans date, la nouvelle implantation redemanderait des périodes déjà déposées.
 - **À écrire** : le champ, son contrôle, et un calcul qui part de lui.
-- **Période partagée, à confirmer par C.** Clôture le 10 juin, reprise le 20 juin : juin est gardé pour l'ancienne et calculé pour la
-  nouvelle, soit deux déclarations pour un mois. Proposition : une période que l'ancienne implantation porte encore, déposée ou à déposer,
-  n'est pas recalculée pour la nouvelle.
-- Un acompte à date fixe n'a pas de bornes : il se calcule si son échéance tombe après la reprise.
+- **Une période n'est déclarée qu'une fois.** Clôture le 10 juin, reprise le 20 juin : juin appartient à l'ancienne implantation, la nouvelle
+  commence en juillet. La règle lit les dates et les taxes dues, **jamais les obligations déjà créées** : sinon son résultat dépendrait du
+  moment où le calcul est passé (AC-21, AC-22).
+- **Deux contrôles, deux lectures** : la date de reprise se compare à la dernière clôture ; les périodes, à toutes (AC-23).
+- **Les implantations « Déclarée par erreur » ne comptent pas** : elles n'ont jamais existé, donc ne gardent aucune période.
+- **Acomptes à dates fixes** : même règle. Ce que l'ancienne garde ne se recalcule pas. Pour une taxe que l'ancienne ne devait pas, l'acompte se
+  calcule si son échéance tombe après la reprise.
+- **La mention, quand l'activité reprend dans la même période** : « L'activité a repris le 20 juin 2026, dans la même période : une seule
+  déclaration couvre les deux. À confirmer selon les règles de ce pays. » Celle de la cessation serait fausse dans ce cas.
 
 ## Migration de l'index (AC-10)
 
@@ -134,6 +151,7 @@ et s'affichent « Clôturée le … ».
 | Avant d'enregistrer l'erreur | « 4 obligations à venir seront écartées, dont 1 déjà visée. Aucune déclaration n'a été déposée pour ce pays. » puis « Ce choix ne se défait pas. Si l'entreprise s'installe un jour dans ce pays, vous la déclarerez à nouveau. » |
 | Second choix refusé | « Ce pays ne peut pas être marqué « Déclarée par erreur » : 2 déclarations y ont déjà été déposées. Rien n'a été changé. » puis « Si seul le numéro ou le régime est faux, utilisez « Corriger… ». » puis « Sinon, clôturez avec « Activité terminée dans ce pays » et écrivez dans le motif ce qui s'est passé. Les déclarations déposées restent dans le dossier. » |
 | Reprise | « Ce pays a déjà été clôturé le 30 juin 2026. À quelle date l'activité reprend-elle ? » puis « Les obligations sont calculées à partir de cette date. L'ancienne ligne reste dans la liste, clôturée. » |
+| Période où l'activité a repris | « L'activité a repris le 20 juin 2026, dans la même période : une seule déclaration couvre les deux. À confirmer selon les règles de ce pays. » |
 | Reprise refusée | « La date de reprise doit être après le 30 juin 2026, date de la clôture. » |
 
 Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration est déposée, avec la première phrase du refus.
@@ -150,11 +168,22 @@ Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration 
 - Une obligation visée mais pas déposée est elle aussi écartée si le régime ne la demande plus : l'écran doit le dire avant d'enregistrer.
 - L'index, la migration et les gestes simultanés se prouvent sur une vraie base (passage MongoDB).
 - Une déclaration déposée entre la lecture du nombre et l'enregistrement : « Déclarée par erreur » est alors refusée, rien n'est écarté.
-- Un dépôt automatisé parti vers le portail, pas encore confirmé, doit-il bloquer « Déclarée par erreur » ? Recommandation : oui.
+- Corriger le régime d'une implantation clôturée change les taxes qu'elle devait, donc les périodes partagées : le calcul doit aussi refaire
+  l'implantation qui a repris.
+- Une taxe encore indéterminée chez l'ancienne, dans une période partagée. Recommandation : la laisser signalée chez elle, sans la créer
+  chez la nouvelle, jusqu'à ce que le régime soit indiqué.
+
+## Essais attendus
+
+- Trois implantations successives dans le même pays, avec une déclaration annuelle (AC-23).
+- Un acompte dont l'échéance tombe après la reprise (AC-24).
+- Le même cas, calcul passé avant puis après la clôture : listes identiques (AC-22).
+- Un régime indiqué après la clôture (AC-26).
+- Une clôture et une reprise dans le même mois, même régime puis régime différent (AC-21, AC-25).
+- « Déclarée par erreur » pendant un dépôt automatisé (AC-27).
 
 ## À confirmer
 
-- **Par C** : le refus sur un règlement noté ; la période partagée entre l'ancienne et la nouvelle implantation ; les acomptes sans bornes.
 - **Par un fiscaliste** : pour chaque pays et chaque taxe, la dernière période est-elle due en entier, en partie, ou sous un autre délai ?
   Que faire auprès de l'administration d'un pays où une déclaration a été déposée à tort ? L'écran n'en dit rien.
 
