@@ -5,7 +5,7 @@ Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. 
 **Complexité :** moyenne
 
 **Épic :** EPIC-148. **Dépôts :** `agent-instance`, `prospera-plateforme`, `centrale-service` (AC-6 : le refus de signer).
-**Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
+**Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité ; **PRA-11 (l'image de la coque)** pour l'AC-6. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
 **Ancrage :** AD-10, AD-36, NFR-2 ; amendement du 2026-12-25.
 
 ---
@@ -81,6 +81,24 @@ Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien d
 - **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
 - **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase claire. Proposée, à relire par Fable : « Cette licence ouvre deux applications de métier. Une installation n'en a qu'une : retirez les modules de l'une des deux. » La centrale entre donc dans les dépôts de cette story.
 - ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
+
+## Poser la coque : ce que son raccordement porte (AC-6 ; ajouté le 2026-12-29)
+
+PRA-11 fait l'image, cette story la pose. Au 29/12, la coque n'a ni image ni raccordement. Ses réglages, lus dans `prospera-app` #30 (`27df931`), **à la demande**, jamais à la compilation :
+
+| Réglage | Exigé | Ce que c'est |
+|---|:--:|---|
+| `PROSPERA_ESPACE` | oui | `ESSAI` ou `REEL`, en majuscules ; autre chose : `/coque/config` répond 500 |
+| `PROSPERA_DEPLOIEMENT_ID` | oui | l'identifiant du déploiement ; absent : `/coque/config` répond 500 |
+| `PROSPERA_PROXY_URL_INTERNE` | oui | l'adresse interne du proxy : la coque y appelle `/api/auth/v1/…` pour la session. Absente, personne ne se connecte |
+| `PROSPERA_AUTRE_ESPACE_URL` | non | l'adresse de l'autre espace ; seule sa racine sert |
+| `SUPPORT_TELEPHONE` | non | où joindre Money Vibes, le même réglage que `notification` ; vide ou mal formé : « aux coordonnées de votre contrat » |
+| `SUPPORT_HORAIRES` | non | `HH:MM-HH:MM` ; vide ou mal formé : aucune heure n'est dite |
+
+- Les deux derniers sont des réglages d'`installation` : leur valeur livrée est au gabarit de l'agent (plateforme, STORY-1402). Le jour où ce raccordement déclare `SUPPORT_HORAIRES`, l'ôter des `ATTENDUS` de `test/gabarits-instance.test.ts`, et lui donner une réponse factice bien formée (`08:00-18:00`) dans `scripts/garde-de-publication.ts` : sinon la sonde reçoit `factice.invalid`. Pas écrit avant : la coque se tait devant des heures mal formées, aucun essai ne rougirait.
+- `NEXT_DEV_ORIGINS` ne sert qu'au développement : jamais au raccordement.
+- **La santé** : `GET /coque/sante`. Elle se lit sur le réseau de l'espace (état du conteneur) et elle est **exclue de la route publique `/`** : la coque répond à la racine, donc une route posée sans exception la publierait (AC-2). Essai : l'adresse publique ne la rend pas, le conteneur est `healthy`.
+- **Le port vient du raccordement**, jamais en dur dans l'agent. PRA-11 le fixe dans l'image.
 
 ## La page quand une application est arrêtée (AC-16)
 
