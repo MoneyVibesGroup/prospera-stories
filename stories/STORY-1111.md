@@ -299,7 +299,7 @@ fixes, par exercice) : rien n'y sépare l'activité actuelle du projet. La trés
   Montant soutenable **22 284 000** (apport 8 966 000, 28,7 % ; mensualité 586 823 ; couverture minimale 1,6852 ; capacité
   2026 **150**), à 22 285 000 la capacité tombe à −1 764 : la seconde condition mord, comme dans la fiche (demande : capacité
   −5 213 638). Différé de 6 mois : **250 000 / 731 891 / 7 239 405** (= fiche), couverture 2026 3,0282 (sans : 1,8094),
-  trésorerie prudente la plus basse −2 885 655 en 2028 (sans : −3 679 017). Crédibilité : les six repères de la maquette
+  trésorerie prudente la plus basse −2 885 655 en 2028 (−2 885 656 depuis D-1110-22, plus bas) (sans : −3 679 017). Crédibilité : les six repères de la maquette
   (trois verts, marge du camion et CA du camion ambre, apport vert). Trésorerie mensuelle : `PROJET_DES_L_ACQUISITION`,
   avril 2026 = 1 337 333 + 2 666 666 de ventes, décembre égal au plan (2 897 678).
 - **Preuves** :
