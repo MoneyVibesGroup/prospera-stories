@@ -30,7 +30,7 @@ Lu dans `centrale-service` (`src/http.ts`, `src/operateur.ts`, `src/support.ts`)
 | AC-7 | La simulation est refusée hors de l'environnement `test` : la centrale ne démarre pas. **D'abord**, lister qui lance la centrale en simulation (recette, compose racine, essais des autres dépôts) et les passer dans l'environnement `test`, dans la même livraison | essai de démarrage, pour chaque réglage de simulation ; la liste dans la PR |
 | AC-8 | Chaque geste, accepté ou refusé, est au journal de la centrale : qui (identifiant), quoi, quelle instance, quand. Ni jeton, ni adresse, ni nom du client. Les refus **sans jeton valable** se comptent, ils ne s'écrivent pas un par un : un inconnu ne remplit pas le journal | essai à valeur témoin ; cent demandes sans jeton, une seule ligne de décompte |
 | AC-9 | Le tunnel transmet l'identifiant **et le nom** de la personne à l'installation. Le nom va dans un champ **à part**, facultatif : un agent plus ancien l'ignore et montre l'identifiant seul. `operateurMotif` (`support.json`) accepte déjà un identifiant de compte : il ne s'élargit pas au nom | cas de contrat dans les deux sens |
-| AC-10 | Chez le client, le journal dit « avec le nom de la personne, l'heure et la durée », le nom suivi de l'identifiant (textes : `arbitrage-1402.md`, C1, précisé par D-1403-g). Sans nom reçu, le texte d'avant reste | essai des deux cas |
+| AC-10 | Chez le client, le journal dit « avec le nom de la personne, l'heure et la durée », le nom suivi de l'identifiant (textes : `arbitrage-1403.md`, voir D-1403-g). Sans nom reçu, le texte d'avant reste | essai des deux cas |
 | AC-11 | **Couper et refuser** une instance : le tunnel et ses accès tombent, et toute nouvelle liaison est refusée jusqu'à ce qu'une personne lève le refus. Gardé en base : il tient après un redémarrage | essai, redémarrage compris |
 | AC-12 | Couper est un droit large ; lever le refus est réservé à un administrateur | essai |
 | AC-13 | Un accès au tunnel tombe avec la suspension du compte ou à la fin de la session, pas seulement à l'échéance de l'ouverture. La question est reposée à auth toutes les 30 secondes : « non » coupe tout de suite, auth muette coupe après deux minutes | essai, chaque délai compris |
@@ -95,32 +95,51 @@ Les « tours » (supervision, correctifs, maintenance) prennent un instant dans 
 | Rôle de la console | Droits `centrale:*` |
 |---|---|
 | Administrateur de la plateforme (`PLATFORM_ADMIN`) | les onze |
-| Direction (`PLATFORM_EXECUTIVE`) | `parc:consulter`, `naissance:approuver`, `export:approuver` |
+| Direction (`PLATFORM_EXECUTIVE`) | `parc:consulter`, `naissance:approuver`, `export:approuver`, `support:couper` |
 | Support (`PLATFORM_SUPPORT`) | `parc:consulter`, `support:acceder`, `support:couper` |
 | Les autres, commercial compris | aucun |
 
-Lever le refus (`support:retablir`) reste à l'administrateur seul (AC-12). Les deux administrateurs suffisent pour signer un ordre de naissance. **À montrer à l'utilisateur** : dans la liste de B.
+Lever le refus (`support:retablir`) reste à l'administrateur seul (AC-12). Les deux administrateurs suffisent pour signer un ordre de naissance.
+
+**Décision de l'utilisateur, le 2026-12-29** : il accepte ce partage. Administrateur : tout. Direction : voir, approuver, et couper, car couper ne fait que fermer. Assistance : voir, entrer quand le client a ouvert l'accès, et couper. Les autres : rien.
+
+**Qui répond quand un client demande de couper** (utilisateur, 2026-12-29) : Money Vibes aujourd'hui, le service client quand il existera. L'écran du client dit « Money Vibes », avec le numéro et les heures du réglage ; il ne promet aucune réponse en dehors de ces heures.
 
 ## Décisions prises en écrivant le code (29/12/2026)
 
 - **D-1403-a, d'où vient le nom.** Le jeton ne le porte pas et la relecture ne rendait que `autorise` : AC-9 n'avait pas de source. La relecture ajoute `nom` à son seul « oui » pour `centrale:support:acceder`. Un nom absent ne refuse jamais l'accès. Accord de B.
 - **D-1403-b, un agent plus ancien.** Il ne sait pas ignorer une trame : un type inconnu ferme le tunnel. L'agent dit donc qu'il lit le nom, par l'en-tête `x-support-nom: 1`. Sans cet en-tête, la centrale n'envoie aucune trame `NOM`. Accord de B.
-- **D-1403-c, `PUT …/ordres-de-naissance/fin`** n'était pas dans le tableau : c'est « l'effacer », sous `centrale:naissance:preparer`. À relire par B.
+- **D-1403-c, `PUT …/ordres-de-naissance/fin`** n'était pas dans le tableau : c'est « l'effacer », sous `centrale:naissance:preparer`. Accepté par B.
 - **D-1403-d, le second facteur.** La session ne disait pas s'il était passé. Un champ neuf l'écrit à la connexion, jamais au renouvellement. Une session ouverte avant la livraison d'auth doit se reconnecter.
 - **D-1403-e, la simulation** (`test` seulement) garde une seule écoute, pour ne pas casser les essais des autres dépôts. AC-14 vaut partout ailleurs.
-- **D-1403-f, AC-10 se lit dans la coque**, qui n'était pas un dépôt de la fiche : prospera-app #31, posée sur #30 (STORY-1402). « Pour savoir qui porte un identifiant… » ne s'y affiche que s'il reste un passage sans nom.
-- **D-1403-g, précision de C1.** Un passage sans nom reste possible : la phrase d'avant l'ouverture ne promet pas plus. « Chaque passage est noté ici, avec l'heure, la durée et le nom de la personne, ou à défaut l'identifiant que Money Vibes lui a donné. »
+- **D-1403-f, AC-10 se lit dans la coque**, qui n'était pas un dépôt de la fiche : prospera-app #32, posée sur #30 (STORY-1402). « Pour savoir qui porte un identifiant… » ne s'y affiche que s'il reste un passage sans nom.
+- **D-1403-g, les textes du client** (Fable, `arbitrage-1403.md`, par délégation de l'utilisateur). Le journal : « Accès à la machine : Awa Mensah, de Money Vibes (n° 4821), de 14 h 42 à 15 h 10, soit 28 minutes. » ; sans nom reçu, « une personne de Money Vibes (n° 4821) » ; sur deux jours, les deux dates. Avant l'ouverture : « Le journal dira qui est venu, à quelle heure et combien de temps. » Une session encore ouverte ne se montre pas : l'agent ne note un passage qu'une fois fini.
+- **D-1403-h, « rétablir » est à l'administrateur seul**, jamais dans un rôle composé. Auth le refuse à la création et à la modification d'un rôle ; déjà écrit dans un autre rôle, il ne donne rien. La relecture de la centrale applique la même règle sur le rôle, sans se fier à la liste des droits.
+- **D-1403-i, ce que « couper » ferme.** L'accès à la machine, et lui seul. Une « Connexion à Prospera » se juge dans l'installation, que seul le client ferme : la phrase « demandez que l'accès soit coupé de leur côté » ne s'affiche que pour l'accès à la machine. Pour l'autre, quand fermer échoue : « Cet accès ne se ferme que d'ici. Demandez de nouveau la fermeture ; si elle échoue encore, prévenez Money Vibes… » (phrase à valider par le PO).
+- **D-1403-j, une coupure se dit à part.** Un secret rendu avant elle ne sert plus jamais, même une fois l'accès rétabli ; présenté pendant le refus, il répond `403 SUPPORT_REFUSE`. Une liaison déjà ouverte tombe, et le programme du poste dit « La liaison est fermée. », sans la cause : la dire demanderait une trame de plus au contrat.
+- **D-1403-k, un compte sans second facteur** a sa réponse, `SECOND_FACTEUR_ABSENT` : se reconnecter ne lui servirait à rien.
+- **D-1403-l, un secret inventé** est écarté par une lecture simple, avant toute transaction : un inconnu ne fait pas attendre les signatures.
+
+### Ce que la console dit de chaque refus de la centrale (pour AP-64)
+
+La centrale ne rend que des codes. Auth rend les siens avec leur phrase.
+
+| Code | Phrase |
+|---|---|
+| `DROIT_ABSENT` | « Votre rôle ne permet pas ce geste. Rien n'a été fait. Demandez à un administrateur de la plateforme. » |
+| `AUTORISATION_INDISPONIBLE`, `CLES_INDISPONIBLES` | « Votre accès n'a pas pu être vérifié. Rien n'a été fait. Réessayez. » |
+| `NON_AUTORISE` | pas encore arbitré. Proposé : « Votre compte ne permet plus ce geste. Rien n'a été fait. Reconnectez-vous, ou demandez à un administrateur de la plateforme. » |
 
 ## Les PR, dans l'ordre
 
 | Ordre de fusion | Dépôt | PR | Posée sur |
 |:--:|---|---|---|
-| 1 | `prospera-plateforme` (contrats v1.26) | #104 | #105 |
+| 1 | `prospera-plateforme` (contrats v1.26) | #106 (remplace #104) | #105 |
 | 2 | `kyc-service`, `admin-panel-service`, `platform-catalog-service` (le catalogue des droits) | #42, #74, #180 | `dev`, `dev`, #179 |
 | 3 | `prospera-auth-service` | #113 | #111 |
 | 4 | `centrale-service` | #25 | #24 |
 | 5 | `agent-instance` | #33 | #32 |
-| 6 | `prospera-app` (la coque) | #31 | #30 |
+| 6 | `prospera-app` (la coque) | #32 (remplace #31) | #30 |
 
 **Mise en service :** les trois copies du catalogue, puis auth, puis la centrale ; l'agent avant ou après la centrale ; la coque en dernier.
 
