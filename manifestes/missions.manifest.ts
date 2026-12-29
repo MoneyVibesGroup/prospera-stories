@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée ; 0.12.0 : C, 2026-12-24, l'état du SMS et du courriel du cabinet ; 0.13.0 : STORY-1386, 2026-12-25, l'exemplaire signé part de la lettre envoyée ; 0.14.0 : STORY-1445, 2026-12-29, les brouillons relus d'un dossier). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée ; 0.12.0 : C, 2026-12-24, l'état du SMS et du courriel du cabinet ; 0.13.0 : STORY-1386, 2026-12-25, l'exemplaire signé part de la lettre envoyée ; 0.14.0 : STORY-1445, 2026-12-29, les brouillons relus d'un dossier ; 0.15.0 : STORY-1449, 2026-12-29, ce qui reste ouvert avant d'archiver un dossier). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -109,6 +109,9 @@
 //   déclarées, rangé, remplacé à la version lue (409 `BROUILLON_MODIFIE_ENTRE_TEMPS`) ou retiré (le texte s'efface, il reste qui
 //   et quand) ; une phrase sans source que personne n'a relue est refusée (422 `BROUILLON_PHRASE_SANS_SOURCE`) ; 100 au plus par
 //   dossier. Trois écritures sous `missions:mission:preparer`, deux lectures. Aucun envoi, aucun droit neuf, aucun fait publié.
+// - Ce qui reste ouvert sur un dossier, avant de l'archiver (STORY-1449 ; 0.15.0) : chronos en marche, lettres envoyées et pas encore
+//   signées, factures à payer. Sans `missions:temps:valider`, les chronos des autres ne sont pas lus et la réponse le dit
+//   (`nonVisibles`). Une lecture ; un avertissement, jamais un blocage.
 // - Montants entiers en FCFA (NFR-3), TVA par ligne arrondie au franc, demi supérieur (`(ht × taux + 50) div 100`).
 // - Le catalogue ne connaît pas encore ce module (recopie par B) : tant qu'il ne publie aucun état pour `missions`, la
 //   garde refuse tout (fermé, voulu).
@@ -122,7 +125,9 @@ export const MANIFESTE_MISSIONS = {
   // 0.13.0 (2026-12-25, STORY-1386) : l'exemplaire signé part de la lettre envoyée, et un refus de plus, 409
   // `LETTRE_ENVOYEE_ILLISIBLE`. Aucune route, aucun droit, aucun fait neuf.
   // 0.14.0 (2026-12-29, STORY-1445) : les brouillons relus d'un dossier, deux lectures de plus. Aucun droit neuf, aucun fait neuf.
-  version: '0.14.0',
+  // 0.15.0 (2026-12-29, STORY-1449) : une lecture de plus, `GET /cabinet/dossiers/{dossierId}/reste-ouvert`, sous
+  // `missions:mission:consulter`. Aucun droit neuf, aucun fait neuf.
+  version: '0.15.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -198,6 +203,7 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/scan',
     'GET /api/v1/cabinet/dossiers/{dossierId}/brouillons',
     'GET /api/v1/cabinet/dossiers/{dossierId}/brouillons/{brouillonId}',
+    'GET /api/v1/cabinet/dossiers/{dossierId}/reste-ouvert',
     'GET /api/v1/cabinet/dossiers/{dossierId}/factures',
     'GET /api/v1/cabinet/dossiers/{dossierId}/factures/{factureId}',
     'GET /api/v1/cabinet/dossiers/{dossierId}/factures/{factureId}/pdf',
