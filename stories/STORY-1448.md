@@ -54,3 +54,5 @@ Prévenir au moment de l'archivage (chrono en marche, lettre pas encore signée,
 - AC-5 : une faute volontaire (la retenue retirée) fait échouer l'essai.
 - AC-6 : dossier archivé, sans concurrence : le lien public refuse le code (aucun SMS ne part) et la signature ; modifier ou retirer une
   ligne de temps rend `409` avec sa phrase.
+- AC-7 : la mission d'un prospect gagné, reprise plus tard alors que son dossier a été archivé : rien n'est rattaché, la réponse dit pourquoi,
+  et la reprise ne se relance pas toute seule.
