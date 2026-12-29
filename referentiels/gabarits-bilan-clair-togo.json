@@ -2,11 +2,11 @@
   "_meta": {
     "artefact": "gabarits-bilan-clair-togo",
     "gabarit": "bilan-clair@1",
-    "version": "2026-12-17",
+    "version": "2026-12-29",
     "pays": "TG",
     "statut": "AMORCE — à relire par un expert-comptable (STORY-1254, Q-PO-1254-1)",
     "avertissement": "Gabarits de phrases du bilan en langage clair, rédigé sans modèle de langage (règles N0). Aucun nombre n'est écrit ici : chaque nombre d'une phrase vient d'un poste de la liasse validée ou d'un indicateur servi par bilan-service, recopié, ou de l'évolution entre N et N-1 arrondie à l'entier. Aucun verdict n'est écrit ici : le seul verdict d'une phrase est celui que bilan-service a rendu pour l'indicateur, dit avec le mot de la table « verdicts ». Un gabarit qui contient un chiffre, une variable inconnue ou un code de poste absent de la table est refusé au chargement (échec fermé).",
-    "source": "SYSCOHADA révisé : postes du guide GUIDEF/DSF (referentiels/postes-syscohada-guidef-togo.json), états de bilan-service (BILAN_ACTIF, BILAN_PASSIF, COMPTE_RESULTAT) ; indicateurs de STORY-552/553 (analyse financière). FE-182 (maquette validée le 15/12/2026).",
+    "source": "SYSCOHADA révisé : postes du guide GUIDEF/DSF (referentiels/postes-syscohada-guidef-togo.json), états de bilan-service (BILAN_PASSIF, COMPTE_RESULTAT ; BILAN pour les totaux, dont la trésorerie-actif BT) ; indicateurs de STORY-552/553 (analyse financière). FE-182 (maquette validée le 15/12/2026).",
     "modeEmploi": "Une phrase est écrite quand ses postes (ou son indicateur) sont dans la demande et que l'une de ses variantes correspond (premier accord, dans l'ordre du fichier) ; sinon elle est omise avec sa raison. Variables d'un gabarit : {exercice} {exerciceN1} {monnaie} {montantN} {montantN1} {evolution} (phrases de poste) ; {exercice} {exerciceN1} {n} {n1} {verdict} (phrases d'indicateur). Ajouter une phrase ou un référentiel = ajouter une entrée datée ici, pas une ligne de code."
   },
   "devises": {
@@ -41,10 +41,10 @@
         },
         "tresorerieActif": {
           "libelle": "trésorerie-actif",
-          "etat": "BILAN_ACTIF",
+          "etat": "BILAN",
           "poste": "BT",
-          "champN": ["netN"],
-          "champN1": ["netN1"]
+          "champN": ["valeurN"],
+          "champN1": ["valeurN1"]
         }
       }
     }

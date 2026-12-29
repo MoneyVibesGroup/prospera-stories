@@ -66,7 +66,7 @@ Droit : `ia:capacite:consulter` pour les deux. Les deux règles sont **pures** (
 
 ### `balance/rattachement@1` — une proposition par compte inconnu
 
-- **Entrée** (`donnees`, champs `referentiel`, `compte`) : `referentiel` : `SYSCOHADA` | `SYCEBNL` ; `compte` :
+- **Entrée** (`donnees`, champs `referentiel`, `exposant`, `compte`) : `referentiel` : `SYSCOHADA` | `SYCEBNL` ; `compte` :
   `{ numero (1 à 20 caractères alphanumériques, deux chiffres en tête au moins), libelle? (≤ 200), soldeDebit, soldeCredit
   (entiers ≥ 0, unités de la devise du dossier) }`. Toute clé de plus ⇒ `ENTREE_HORS_LISTE`. Une proposition par compte :
   la décision (accepter, corriger, refuser) est celle d'un compte.
@@ -101,7 +101,7 @@ Droit : `ia:capacite:consulter` pour les deux. Les deux règles sont **pures** (
 
 ### `balance/rattachement-recalcule@1` — l'écart de la balance, après les décisions
 
-- **Entrée** (champs `referentiel`, `comptes`, `decisions`) : `comptes[]` (1 à 100) : les comptes inconnus de la balance
+- **Entrée** (champs `referentiel`, `exposant`, `comptes`, `decisions`) : `comptes[]` (1 à 100) : les comptes inconnus de la balance
   (`{ numero, libelle?, soldeDebit, soldeCredit }`, numéros distincts) ; `decisions[]` (1 à 100) : ce que le module a décidé
   (`{ propositionId (24 caractères hexadécimaux), numero, statut: ACCEPTEE | MODIFIEE | REJETEE, cible? }`) ; `cible` est
   **exigée** pour `MODIFIEE` (un compte du plan) ; pour `ACCEPTEE`, la règle **recalcule** la cible de `balance/rattachement@1`
@@ -220,3 +220,10 @@ l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleRattachement]` : conflit 
 - **Inscription** : `balance/rattachement@1` et `balance/rattachement-recalcule@1` au montage et au pack cabinet, module `balance`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
 - La lecture d'un vrai `COMPTE_HORS_PLAN` se prouve avec l'appelant, à la clause C11.
 - **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.
+
+## Correction du 2026-12-29 (trouvée par A en écrivant FE-182)
+
+- **Montants cent fois trop grands.** `bilan-service` et `balance-service` servent des unités mineures avec un `exposant`
+  (2 pour le franc CFA de Prospera, STORY-489) ; la capacité les écrivait comme des francs. Rien n'était livré à un client.
+- `exposant` (entier de 0 à 6) est désormais **obligatoire** : au premier niveau de `donnees`, dans les deux capacités. Absent ou illisible, rien n'est proposé (`COMPTE_ILLISIBLE`, `COMPTES_ILLISIBLES`). Les phrases disent la valeur
+  réelle ; les montants du contenu restent en unités mineures, à côté de l'`exposant` rendu.
