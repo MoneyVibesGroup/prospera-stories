@@ -1,0 +1,152 @@
+# STORY-1446 : garder le contrôle fiscal d'un dossier
+
+Status: in-progress (groupe A) — fiche et contrat écrits le 2026-12-29 **avant le code**.
+
+**Nature :** donnée et routes manquantes, trouvées par FE-193. **Complexité :** moyenne.
+**Dépôts :** `prospera-fiscal-service` (ce qui est gardé) et `prospera-ia-service` (ce que la règle sait dire en plus) : deux PR, un seul
+numéro. L'écran suit avec FE-193.
+**Ancrage :** FE-193, STORY-1276 (aide au contrôle fiscal), D-190-3 (la réponse à l'OTR se range dans le module fiscal).
+**Relecture :** B pour ia-service, C pour l'usage par ses écrans.
+
+---
+
+## Pourquoi
+
+`ia` sait dire les délais, les repères et le dossier de justification d'un contrôle, à partir de faits qu'on lui passe. Aucun service ne
+garde ces faits (cherché le 29/12 dans fiscal, cabinet, dossier, balance, bilan, paie, ia) : l'avis reçu, la notification et ses chefs, les
+pièces déjà réunies, la réponse préparée. Sans eux, l'écran ne peut dire ni « un contrôle est en cours » ni « aucun contrôle ».
+
+## La règle
+
+**Le serveur garde ce que le cabinet a relevé sur les papiers de l'administration, dit qui et quand, et ne perd aucune version.**
+Il ne calcule ni délai, ni montant dû, ni conclusion : c'est `ia`. Il n'envoie rien et ne dépose rien.
+
+## Contrat 1 — `prospera-fiscal-service`
+
+Base : `/api/v1/dossiers/{dossierId}/controles-fiscaux`. Accès au module déclarations, cabinet du jeton, dossier dans la portée de la
+personne, comme les implantations. `preparer` et `valider` sont `fiscalite:declaration:preparer` et `fiscalite:declaration:valider`.
+
+| Route | Droit | Réponse |
+|---|---|---|
+| `GET /` | lecture du module | `200 { jour, controles: Résumé[] }`, les ouverts d'abord, puis le dernier modifié |
+| `POST /` | `preparer` | `201 Contrôle` (version 1) |
+| `GET /{controleId}` (`?version=n` facultatif) | lecture | `200 Contrôle` |
+| `PUT /{controleId}` | `preparer` | `200 Contrôle` : remplace tout le contenu, version suivante |
+| `GET /{controleId}/historique` | lecture | `200 { versions: [{ version, geste, faitLe, faitPar, motif? }] }`, la dernière d'abord |
+| `POST /{controleId}/cloture` | `valider` | `200 Contrôle` : `{ versionAttendue, closLe, motif }` |
+| `POST /{controleId}/reouverture` | `valider` | `200 Contrôle` : `{ versionAttendue, motif }` |
+| `GET /{controleId}/brouillons/{objet}` | lecture | `200 Brouillon` ; jamais rangé : `version: 0`, `contenu: null` |
+| `PUT /{controleId}/brouillons/{objet}` | `preparer` | `200 Brouillon` |
+| `DELETE /{controleId}/brouillons/{objet}?versionAttendue=n` | `preparer` | `200 Brouillon`, `contenu: null` |
+
+`jour` est le jour du serveur (`AAAA-MM-JJ`) : l'écran n'en prend jamais un autre. Une liste vide veut dire « aucun contrôle gardé », et
+rien d'autre : dossier inconnu, droit absent et panne ont chacun leur refus.
+
+**Contenu** (`POST`, avec `cleIdempotence` de 8 à 120 caractères ; `PUT`, avec `versionAttendue`). Tout champ non relevé vaut `null`, jamais
+une valeur de repli.
+
+| Champ | Forme |
+|---|---|
+| `type` | `{ forme, partiel }` ; `forme` : un des neuf codes du référentiel (`VERIF_COMPTABILITE`, `VERIF_PONCTUELLE`…) ou `null` (« à préciser ») ; `partiel` : booléen ou `null` |
+| `regime` | `SMT`, `NORMAL`, `DGE` ou `null` |
+| `perimetre` | `{ exercices: année[≤ 20], impots: [IS, IR, TVA, ENREGISTREMENT, AUTRE_DROIT], precision: texte ≤ 300 ou null }` |
+| `avis` | `null` ou `{ recuLe, mentions: [{ code, reponse }], prorogationDemandeeLe }` ; `code` : `MENTIONS_OBLIGATOIRES`, `DROIT_A_UN_CONSEIL`, `CHARTE_CONTRIBUABLE` ; `reponse` : `OUI`, `NON`, `A_VERIFIER` |
+| `intervention` | `null` ou `{ debutLe, finLe }` |
+| `notification` | `null` ou `{ recueLe, agissementsFrauduleux: booléen ou null, chefs: Chef[≤ 50] }` |
+
+`Chef` : `id` (choisi par l'écran, unique dans le contrôle, 64 au plus), `libelle` (200), `impot`, `exercice`, `droits`, `base`, `taux` (0 à 1),
+`majoration` (`null` ou `{ fondement: DISSIMULATION | TAXATION_OFFICE | AUTRE, taux, montant, dissimulationQualifiee, regulariseeSous15Jours }`),
+`penaliteRetard` (`null` ou `{ montantDiffere, moisDeRetard, montant }`), `articlesCites` (20 × 120), `pieces` (`[≤ 50] { id, libelle, presente }`).
+**Montants en francs CFA entiers**, de 0 à 1 000 000 000 000 : jamais de centimes, jamais d'unités mineures.
+
+**Ce que le serveur rend.** `Contrôle` = `id`, `dossierId`, `version`, `versionEnVigueur`, `jour`, `statut` (`OUVERT` ou `CLOS`), `cloture`
+(`null` ou `{ closLe, motif, faitLe, faitPar }`), le contenu, `creeLe`, `creePar`, `modifieLe`, `modifiePar`,
+`brouillons: [{ objet, version, range, modifieLe, modifiePar }]`, et **`demandeAssistant`** : l'`objetRef`
+(`{ type: "controle-fiscal", id }`) et les `donnees` exactes que `fiscal/controle-fiscal@1` attend, jour du serveur compris. L'écran les
+passe telles quelles à `ia` : rien n'est recopié ni traduit dans le navigateur. `Résumé` = identité, statut, type, périmètre, dates clés,
+nombre de chefs, `modifieLe`, `modifiePar`. Une date de geste ou un auteur envoyé par le client rend `400`.
+
+**Brouillons.** `objet` : `REPONSE_A_UN_AVIS` ou `DEMANDE_DE_DELAI`, un de chaque par contrôle. **Même forme que celle de FE-190 dans
+`cabinet-service`** (`type: NOTE_OTR`, `objet`, `destinataire`, `provenance`, `modele`, `propositionId`, `phrases[]` avec `texte`, `nature`,
+`sources`, `modifiee`, `confirmee`, `porte`), mêmes bornes, mêmes refus, `gesteLe` et `gestePar` par phrase rendus par le serveur. Sa version
+est la sienne : ranger la réponse ne gêne pas la saisie d'un chef. `versionAttendue: 0` la première fois. Retirer efface le texte et garde
+qui et quand ; la version continue.
+
+**`versionAttendue`, montants, taux et booléens se lisent tels que le client les a écrits**, avant toute conversion : `""`, `false`, `null`
+là où il n'est pas permis, `"1"` dans un corps, un paramètre d'adresse vide ou répété rendent `400`, jamais 0. Un montant vide ne devient
+pas « 0 franc ».
+
+**Remettre un contenu identique à celui en vigueur** n'écrit rien et rend la version en vigueur : un envoi répété après une coupure ne fait
+ni refus ni version de plus.
+
+**Refus**
+
+| Statut et code | Quand | `details` |
+|---|---|---|
+| `409 CONTROLE_FISCAL_MODIFIE_ENTRE_TEMPS` | la version lue n'est plus celle en vigueur ; **rien n'est écrit** | `versionEnVigueur`, `modifieLe`, `modifiePar` |
+| `409 CONTROLE_FISCAL_CLOS` | écriture (contenu ou brouillon) sur un contrôle clos | `closLe` |
+| `409 CONTROLE_FISCAL_OUVERT` | rouvrir un contrôle qui n'est pas clos | — |
+| `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu | — |
+| `409 DOSSIER_ARCHIVE` | toute écriture ; la lecture reste ouverte | — |
+| `422 CONTROLE_FISCAL_INCOHERENT` | rien de relevé (ni avis, ni intervention, ni notification) ; chef, pièce ou mention en double | `raison`, `champ` |
+| `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; intervention avant l'avis ; fin avant le début ; prorogation demandée avant l'avis | `raison`, `champ` |
+| `422 TROP_DE_CONTROLES_FISCAUX` | déjà 50 contrôles dans ce dossier | `maximum` |
+| `409 BROUILLON_MODIFIE_ENTRE_TEMPS`, `422 BROUILLON_PHRASE_SANS_SOURCE`, `BROUILLON_INCOHERENT`, `BROUILLON_TROP_LONG` | comme FE-190 | comme FE-190 |
+| `404 CONTROLE_FISCAL_INTROUVABLE` | inconnu, d'un autre dossier ou d'un autre cabinet, version inconnue | — |
+| `400`, `401`, `403`, `404 DOSSIER_INTROUVABLE` | comme le reste du module | — |
+
+**Traces.** Chaque écriture ajoute une entrée au journal d'audit chaîné (`controle-fiscal:{id}`), dans la même transaction : le geste,
+l'auteur, la date, la version et l'empreinte du contenu, **jamais un montant, un libellé ni un texte** (ce journal ne s'efface pas). Aucun
+fait publié, aucun message.
+
+## Contrat 2 — `prospera-ia-service`, `fiscal/controle-fiscal@1`
+
+Ajouts seuls : rien d'existant ne change de nom ni de sens. Tout vient du référentiel épinglé, sans modèle de langage.
+
+| Entrée (dans `controle`) | Sortie (dans `contenu`) |
+|---|---|
+| `mentions: [{ code, reponse }]` | `mentionsDeLAvis: [{ code, libelle, reponse, phrase, article }]`, trois lignes dès que l'avis est daté ; une mention non transmise vaut `A_VERIFIER` ; la nullité n'est dite que pour le droit à un conseil, au conditionnel |
+| `dateDemandeDeProrogation` | échéance `DEMANDE_DE_PROROGATION` : `dateLimite` (dernier jour du délai de 7 jours, sans report : le plus tôt est le plus sûr), `joursAuPlus: 8`, `respectee` si la demande est datée |
+| — | `REPONSE_NOTIFICATION` porte `dateAvantReport` et `articleDuReport` quand la date tombait un samedi ou un dimanche |
+| `majoration.fondement: AUTRE` | comptée dans le total, et `indisponibles: MAJORATION_NON_CONTROLEE` ; aujourd'hui elle sort du total sans le dire |
+| `agissementsFrauduleuxNotifies` absent | `indisponibles: FRAUDE_A_PRECISER` quand la réponse change le constat ; aujourd'hui l'absence vaut « non » sans le dire |
+| chef sans droits | `indisponibles: CHEF_SANS_DROITS` ; aujourd'hui il disparaît sans le dire |
+
+**Préparer à nouveau le même objet.** Demandé pour que rien ne s'empile dans « à valider ». **Déjà réglé sur la chaîne de B par `b7ae334`** :
+une analyse `NON_ENGAGEANT` sans effet n'entre plus dans la file. C'est le cas de `fiscal/controle-fiscal@1` et de
+`cabinet/redaction-sourcee@1` (FE-190). Le port commun ne change donc pas ; un essai fixe ce comportement pour le contrôle fiscal : deux
+préparations du même contrôle, file vide, les deux restent lisibles. À savoir : les propositions rangées avant `b7ae334` n'ont pas cette
+marque et restent dans la file jusqu'à leur expiration.
+
+## Ce qui doit être vrai à la fin
+
+| # | Critère d'acceptation |
+|:--:|---|
+| AC-1 | Un contrôle se crée, se relit à l'identique, se remplace, se clôt et se rouvre ; chaque version passée reste lisible |
+| AC-2 | Dates de geste, auteurs et jour viennent du serveur ; ceux du client sont refusés |
+| AC-3 | Deux remplacements simultanés : un seul passe, l'autre reçoit la version en vigueur, rien n'est écrit |
+| AC-4 | `versionAttendue`, montant, taux ou booléen vide, faux, nul ou en texte : `400`, jamais 0 |
+| AC-5 | Un autre cabinet, ou une personne sans accès au dossier, ne lit et n'écrit rien : `404` |
+| AC-6 | Dossier archivé ou contrôle clos : lisible, aucune écriture |
+| AC-7 | Un second envoi de la même création ne fait pas deux contrôles |
+| AC-8 | Le brouillon garde la forme de FE-190 ; une phrase sans source que personne n'a relue est refusée |
+| AC-9 | Aucun montant, libellé ni texte dans le journal ; aucun envoi |
+| AC-10 | `demandeAssistant` passé tel quel à `ia` rend les délais, les mentions et le dossier de justification |
+| AC-11 | `ia` ne tait plus un chef, une majoration ou une fraude qu'elle n'a pas contrôlés |
+
+## Limites dites
+
+- Le fichier de l'avis n'est pas gardé ici : aucun lien vers une pièce déposée dans cette story.
+- La nature d'une phrase et ses sources sont déclarées par l'écran : le service vérifie leur cohérence, pas leur vérité.
+- Les jours fériés ne sont pas connus du référentiel : une date reportée l'est pour un samedi ou un dimanche seulement.
+- La borne de 50 contrôles se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
+- `ia` doit être à jour avant l'écran : une version antérieure ignore les champs neufs.
+
+## Points du PO (recommandation appliquée)
+
+1. Clore et rouvrir demandent le droit de valider ; saisir et ranger la réponse, celui de préparer.
+2. Un contrôle clos par erreur se rouvre, avec un motif ; l'historique garde les deux gestes.
+3. Un contrôle ne se supprime pas : une saisie faite par erreur se clôt avec son motif.
+4. Une seule réponse et une seule demande de délai par contrôle.
+5. Les lectures n'entrent pas dans `routesLectureSeule` du manifeste `declarations`, comme les autres dossiers de ce module : module
+   suspendu, le contrôle ne se lit plus. À trancher, la réponse à l'OTR pouvant être urgente.
