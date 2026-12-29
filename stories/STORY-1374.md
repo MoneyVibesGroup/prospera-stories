@@ -34,6 +34,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 | AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
 | AC-16 | **Ajouté le 2026-12-26 (STORY-1433).** Une application arrêtée, ou toutes pendant une restauration, donne une page simple en français, jamais l'erreur brute de Traefik (502, 504) ; elle disparaît seule quand l'application répond | essai, vrai Traefik, conteneurs arrêtés |
+| AC-17 | **Ajouté le 2026-12-29 (STORY-1403).** Une personne de Money Vibes, passée par le tunnel, ouvre l'espace dans son navigateur. Le programme du poste affiche `127.0.0.1:<port>`, alors que l'installation choisit l'espace par le nom d'hôte et que son certificat est à son nom. Dire comment la personne ouvre `https://<nom de l'espace>:<port>` : le nom résolu vers `127.0.0.1` sur son poste, l'autorité de l'instance installée. Les deux espaces s'ouvrent, sans avertissement contourné | un vrai navigateur, à travers le tunnel |
 
 ## Traefik : quelle version
 
