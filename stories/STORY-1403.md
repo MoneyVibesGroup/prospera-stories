@@ -2,7 +2,7 @@
 
 Status: ready-for-dev. Fiche écrite le 2026-12-26 par A en relais, approuvée par B le même jour ; ses quatre décisions et ses ajouts sont ci-dessous. Le code attend STORY-1399 et STORY-1402.
 
-**Complexité :** forte (quatre dépôts)
+**Complexité :** forte (huit dépôts, voir « Les PR »)
 
 **Épic :** EPIC-148. **Dépôts :** `centrale-service`, `prospera-auth-service` (les droits, et leurs trois autres copies), `prospera-plateforme` (contrats), `agent-instance`.
 **Dépend de :** 1379. **Avant :** la première installation chez un client. **Après elle :** AP-64, les écrans de la console.
@@ -30,7 +30,7 @@ Lu dans `centrale-service` (`src/http.ts`, `src/operateur.ts`, `src/support.ts`)
 | AC-7 | La simulation est refusée hors de l'environnement `test` : la centrale ne démarre pas. **D'abord**, lister qui lance la centrale en simulation (recette, compose racine, essais des autres dépôts) et les passer dans l'environnement `test`, dans la même livraison | essai de démarrage, pour chaque réglage de simulation ; la liste dans la PR |
 | AC-8 | Chaque geste, accepté ou refusé, est au journal de la centrale : qui (identifiant), quoi, quelle instance, quand. Ni jeton, ni adresse, ni nom du client. Les refus **sans jeton valable** se comptent, ils ne s'écrivent pas un par un : un inconnu ne remplit pas le journal | essai à valeur témoin ; cent demandes sans jeton, une seule ligne de décompte |
 | AC-9 | Le tunnel transmet l'identifiant **et le nom** de la personne à l'installation. Le nom va dans un champ **à part**, facultatif : un agent plus ancien l'ignore et montre l'identifiant seul. `operateurMotif` (`support.json`) accepte déjà un identifiant de compte : il ne s'élargit pas au nom | cas de contrat dans les deux sens |
-| AC-10 | Chez le client, le journal dit « avec le nom de la personne, l'heure et la durée », le nom suivi de l'identifiant (textes : `arbitrage-1402.md`, C1). Sans nom reçu, le texte d'avant reste | essai des deux cas |
+| AC-10 | Chez le client, le journal dit « avec le nom de la personne, l'heure et la durée », le nom suivi de l'identifiant (textes : `arbitrage-1402.md`, C1, précisé par D-1403-g). Sans nom reçu, le texte d'avant reste | essai des deux cas |
 | AC-11 | **Couper et refuser** une instance : le tunnel et ses accès tombent, et toute nouvelle liaison est refusée jusqu'à ce qu'une personne lève le refus. Gardé en base : il tient après un redémarrage | essai, redémarrage compris |
 | AC-12 | Couper est un droit large ; lever le refus est réservé à un administrateur | essai |
 | AC-13 | Un accès au tunnel tombe avec la suspension du compte ou à la fin de la session, pas seulement à l'échéance de l'ouverture. La question est reposée à auth toutes les 30 secondes : « non » coupe tout de suite, auth muette coupe après deux minutes | essai, chaque délai compris |
@@ -100,6 +100,31 @@ Les « tours » (supervision, correctifs, maintenance) prennent un instant dans 
 | Les autres, commercial compris | aucun |
 
 Lever le refus (`support:retablir`) reste à l'administrateur seul (AC-12). Les deux administrateurs suffisent pour signer un ordre de naissance. **À montrer à l'utilisateur** : dans la liste de B.
+
+## Décisions prises en écrivant le code (29/12/2026)
+
+- **D-1403-a, d'où vient le nom.** Le jeton ne le porte pas et la relecture ne rendait que `autorise` : AC-9 n'avait pas de source. La relecture ajoute `nom` à son seul « oui » pour `centrale:support:acceder`. Un nom absent ne refuse jamais l'accès. Accord de B.
+- **D-1403-b, un agent plus ancien.** Il ne sait pas ignorer une trame : un type inconnu ferme le tunnel. L'agent dit donc qu'il lit le nom, par l'en-tête `x-support-nom: 1`. Sans cet en-tête, la centrale n'envoie aucune trame `NOM`. Accord de B.
+- **D-1403-c, `PUT …/ordres-de-naissance/fin`** n'était pas dans le tableau : c'est « l'effacer », sous `centrale:naissance:preparer`. À relire par B.
+- **D-1403-d, le second facteur.** La session ne disait pas s'il était passé. Un champ neuf l'écrit à la connexion, jamais au renouvellement. Une session ouverte avant la livraison d'auth doit se reconnecter.
+- **D-1403-e, la simulation** (`test` seulement) garde une seule écoute, pour ne pas casser les essais des autres dépôts. AC-14 vaut partout ailleurs.
+- **D-1403-f, AC-10 se lit dans la coque**, qui n'était pas un dépôt de la fiche : prospera-app #31, posée sur #30 (STORY-1402). « Pour savoir qui porte un identifiant… » ne s'y affiche que s'il reste un passage sans nom.
+- **D-1403-g, précision de C1.** Un passage sans nom reste possible : la phrase d'avant l'ouverture ne promet pas plus. « Chaque passage est noté ici, avec l'heure, la durée et le nom de la personne, ou à défaut l'identifiant que Money Vibes lui a donné. »
+
+## Les PR, dans l'ordre
+
+| Ordre de fusion | Dépôt | PR | Posée sur |
+|:--:|---|---|---|
+| 1 | `prospera-plateforme` (contrats v1.26) | #104 | #105 |
+| 2 | `kyc-service`, `admin-panel-service`, `platform-catalog-service` (le catalogue des droits) | #42, #74, #180 | `dev`, `dev`, #179 |
+| 3 | `prospera-auth-service` | #113 | #111 |
+| 4 | `centrale-service` | #25 | #24 |
+| 5 | `agent-instance` | #33 | #32 |
+| 6 | `prospera-app` (la coque) | #31 | #30 |
+
+**Mise en service :** les trois copies du catalogue, puis auth, puis la centrale ; l'agent avant ou après la centrale ; la coque en dernier.
+
+**AC-7, liste complète :** seuls les `docker-compose.yml` de `centrale-service` et d'`agent-instance` lancent la centrale en simulation, tous deux déjà en `CENTRALE_ENVIRONNEMENT: test`.
 
 ## Ce que cette story rend possible ailleurs
 
