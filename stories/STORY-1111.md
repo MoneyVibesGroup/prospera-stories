@@ -327,7 +327,7 @@ fixes, par exercice) : rien n'y sépare l'activité actuelle du projet. La trés
 
 ## Correction du 2026-12-29 — la demande modifiée après l'ajustement, le prêt demandé (groupe C)
 
-Quatre défauts trouvés à l'écriture de FE-157, corrigés dans bilan (branche `c-financement-aides`, sur bilan #268).
+Six défauts trouvés à l'écriture et à la relecture de FE-157, corrigés dans bilan (branche `c-financement-aides`, sur bilan #268).
 
 - **D-1111-24 — Revenir n'efface jamais une saisie.** L'ajustement compte tant que la demande est celle qu'il a écrite :
   montant, apport et capital du prêt demandé. Dès que le cabinet change l'un des trois, `ajustement` vaut `null` dans
@@ -342,6 +342,18 @@ Quatre défauts trouvés à l'écriture de FE-157, corrigés dans bilan (branche
 - **D-1111-27 — Une seule règle pour le prêt demandé** : le prêt lié au projet, sinon le premier de nature `DEMANDE`. Elle
   sert aux aides, aux documents générés et au dossier pour la banque. Un prêt modifié à la main n'est plus lié (D-1104-19) :
   son montant soutenable se calcule quand même, ajuster ne change que son capital, revenir le rétablit.
+- **D-1111-28 — Toute projection porte le projet actuel du dossier.** Un jeu d'hypothèses garde le coût et l'apport du jour
+  de sa création ; seuls les emprunts venaient du dossier. Ajuster 25 000 000 à 22 284 000 baissait donc le prêt sans
+  ajouter les 2 716 000 d'apport : le montant soutenable tombait ensuite à 20 869 000, et les indicateurs, la comparaison,
+  le différé, le plan mensuel et le dossier pour la banque étaient faux. Maintenant :
+  - jeu construit depuis l'historique, et son prudent : coût, apport et exercice d'acquisition sont ceux du dossier, que le
+    changement vienne d'un ajustement ou d'une saisie ; le résultat égale, au franc, une projection recréée de zéro ;
+  - jeu fait à la main : il suit l'apport à partir d'un ajustement (`ajustement.jeux`), rien d'autre ;
+  - jeu repris à la main dans le prévisionnel (il ne porte plus les montants d'origine) : lu tel quel, sinon l'apport
+    compterait deux fois. Dans tous les cas le jeu lui-même n'est jamais modifié.
+- **Ancienne forme** : un ajustement rangé avant cette correction ne dit ni l'apport écrit ni le capital d'avant. Il est lu
+  comme absent (`ajustement: null`, 409 `AUCUN_AJUSTEMENT`), sans migration.
+- Référence changée d'un franc (D-1110-22) : trésorerie prudente la plus basse avec 6 mois de différé, −2 885 656 en 2028.
 - L'écriture de l'ajustement et du retour porte la demande lue (montant, prêt et capital) : une saisie faite entre-temps
   donne `CONFLIT_CONCURRENT`, elle n'est pas écrasée.
 
