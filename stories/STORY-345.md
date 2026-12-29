@@ -174,3 +174,18 @@ L'agrégat **`LigneDeRemuneration`**, keyé **`(dossier, période, bénéficiair
 - **Ce que 345 débloque, sans le faire** : le pré-remplissage du dirigeant (AC-7 de STORY-568), la liste d'invités
   tirée d'une période (STORY-569, aujourd'hui saisie à la main), et le calcul aiguillé sur le type (STORY-348).
   Une déclaration sociale citera `version` de l'en-tête (STORY-349).
+
+### Suivi — 2026-12-29 : la version d'un collègue était remplacée en silence
+
+**Constat** (relevé en écrivant FE-114) : la saisie ne disait pas de quelle version elle partait. Arrivée après celle d'un
+autre, elle créait la suivante sans rien dire ; `BASE_CONCURRENTE` ne sortait qu'après trois écritures simultanées perdues.
+
+**Correction** :
+
+- `PUT /dossiers/{id}/remuneration/{periode}` accepte `versionAttendue` (entier, 0 = aucune base lue). Une autre version
+  est en vigueur au moment d'écrire : `409 BASE_CONCURRENTE`, avec `details.versionEnVigueur`, et rien n'est écrit.
+- Le même contenu que la version en vigueur reste `INCHANGEE`.
+- Champ absent : rien ne change. Un écran doit donc l'envoyer (FE-114).
+- La paie a sa propre route (STORY-1092), qui n'accepte pas ce champ : sa base remplace toujours la précédente.
+
+**Ouvert** : l'import d'un fichier (STORY-346) n'a pas ce champ, et remplace donc encore sans le dire.
