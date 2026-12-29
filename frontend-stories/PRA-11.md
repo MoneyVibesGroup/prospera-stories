@@ -58,6 +58,12 @@ installer un module depuis la console et le voir apparaître,
 - **Pas de `done` sur la seule image** : la fiche reste ouverte tant qu'AC-2 et AC-3 ne sont pas prouvés.
 - ⚠ L'image livrée chez un client **se refait** après la fusion de 1379, 1399 et 1402 : celle d'avant n'a pas leurs écrans.
 
+## Où en est la fiche (2026-12-29)
+
+- Écrit : l'image, son contrôle de contenu, `axe` et le budget jouables sur elle (`prospera-app`, branche `pra-11-image-coque`) ; l'amendement d'AD-23 (AC-6). **Port de l'image : 3200.**
+- **Pas prouvé** : rien n'est construit ni levé à cette date. AC-1, AC-4 et AC-5 se prouvent dans une passe Docker, sur l'image de `origin/dev`.
+- AC-2 et AC-3 attendent `reseau` : la fiche reste ouverte.
+
 ## Notes pour le développeur
 
 - Verrou Docker du poste principal, pile `grp-a`, `down -v` à la fin ; les images se reconstruisent depuis

@@ -25,6 +25,8 @@ companions: [.memlog.md, reviews/]
 
 *Amendée le 2026-11-12 par la spine de Connecteurs (`architecture-connecteurs-2026-11-12`, AD-31) : AD-7 (seuils lus de `seuils-fraicheur@1`, `ageSecondes` et échéance de nuit, bandeau de la file pour `connecteurs:file:consulter`), AD-8 (troisième préfixe de route `echange`), AD-14 (l'Administration renvoie vers le module d'écran `connecteurs`), AD-15 (copie épinglée de `seuils-fraicheur@1`), AD-25 (marqueurs `autoriteExterieure` et `mouvementsEnAttente`), Structural Seed (arbre : `connecteurs` n'est plus requis en février).*
 
+*Amendée le 2026-12-29 par PRA-05 et PRA-11 : AD-23 (la doublure devient des jeux de lecture, qui n'entrent pas dans l'image), Structural Seed (arbre), Environnements (port de l'image, `/coque/sante` jamais publiée).*
+
 Remise de Dev B à Dev A, **ven. 20/11/2026**, avant le squelette de la coque (semaine 3). Préfixe des stories : **`PRA-`**.
 
 ## Design Paradigm
@@ -266,6 +268,7 @@ Une flèche = « peut importer ou appeler ». Aucun module ne pointe vers un aut
 - **Binds:** squelette de la coque (S3), modules de Dev A (S3 → S5), tests de la coque
 - **Prevents:** une coque construite avant le moteur sur une forme d'état inventée, puis qui casse à son arrivée.
 - **Rule:** Tant que le moteur ne sert pas `GET /etat-publie`, le développement et les tests utilisent une **doublure**, construite par Dev A dans PRA-01, qui sert la route au même chemin, derrière le Traefik de dev. Elle est générée depuis `contrat/etat-publie.openapi.json` et `contrat/matrice-etats.json`, avec un scénario par état publié. Elle n'entre jamais dans l'image. C'est une dette nommée, éteinte au premier Integration Gate de la coque, qui se joue sur le vrai moteur, sans aucun mock. La **vraie route** est servie par `platform-catalog-service` **avant le 15/01/2027** (spine du moteur, AD-24 et AD-41) ; la doublure est éteinte à ce premier gate, pas après.
+  **Amendement (2026-12-29, PRA-05 et PRA-11).** Il n'y a **pas de serveur de doublure**. `platform-catalog-service` sert la vraie route depuis STORY-936, avant que la coque la lise : le développement se fait sur elle, derrière le Traefik de dev. La doublure se réduit à des **jeux de lecture**, un par état de la matrice, dans `outils/jeux-etat-publie/`, tirés de `contrat/matrice-etats.json` et typés par `contrat/etat-publie.openapi.json` ; ils ne servent qu'à Vitest et à Playwright. **Aucun n'entre dans l'image**, et deux barrières le tiennent : la construction ne reçoit pas `outils/` (un `import` depuis `src/` la fait échouer), et un contrôle relit l'image et refuse tout texte propre à un jeu, même compilé (`outils/image/controler-contenu.mjs`). La dette n'est **pas** éteinte par ces barrières : elle l'est quand le parcours de recette de PRA-11 (AC-2, AC-3) est vert sur le vrai moteur, sans aucun mock.
 
 ### AD-24 — Une erreur se retrouve
 
@@ -342,7 +345,7 @@ prospera-app/
   contrat/
     etat-publie.openapi.json  # copie gardée (AD-15)
     matrice-etats.json
-  outils/doublure-etat-publie/  # dev et tests seulement (AD-23)
+  outils/jeux-etat-publie/  # tests seulement, jamais dans l'image (AD-23)
 ```
 
 ```mermaid
@@ -362,7 +365,7 @@ flowchart TB
   MOB["app mobile"] --> PR
 ```
 
-**Environnements.** En développement, un profil `coque` du `docker-compose` lève un Traefik sur **:8080**. Il route `/` vers `prospera-app` (`next dev` sur **:3200** ; `:3100` reste à l'app expert-comptable), `/api/<code>/` vers les services du compose et, jusqu'au moteur, `/api/instance/` vers la doublure (AD-23). Aucun CORS à configurer pour la coque. En recette et en production, l'image `standalone` (Node 24) tourne derrière le Traefik de l'instance, un déploiement par espace. Ses journaux sortent en JSON sur la sortie standard, et `/coque/sante` sert la supervision.
+**Environnements.** En développement, un profil `coque` du `docker-compose` lève un Traefik sur **:8080**. Il route `/` vers `prospera-app` (l'image depuis PRA-11, ou `next dev` au choix, sur **:3200** ; `:3100` reste à l'app expert-comptable), `/api/<code>/` vers les services du compose et `/api/instance/` vers `platform-catalog-service` (AD-23 amendée). Aucun CORS à configurer pour la coque. En recette et en production, l'image `standalone` (Node 24) tourne derrière le Traefik de l'instance, un déploiement par espace. Ses journaux sortent en JSON sur la sortie standard, et `/coque/sante` sert la supervision : elle se lit sur le réseau de l'espace, comme l'état du conteneur, **jamais par l'adresse publique**. Le port de l'image est **3200**, fixé par son `Dockerfile` (PRA-11) ; le raccordement (STORY-1374) le reprend.
 
 ```mermaid
 sequenceDiagram

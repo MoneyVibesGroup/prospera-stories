@@ -98,7 +98,9 @@ PRA-11 fait l'image, cette story la pose. Au 29/12, la coque n'a ni image ni rac
 - Les deux derniers sont des réglages d'`installation` : leur valeur livrée est au gabarit de l'agent (plateforme, STORY-1402). Le jour où ce raccordement déclare `SUPPORT_HORAIRES`, l'ôter des `ATTENDUS` de `test/gabarits-instance.test.ts`, et lui donner une réponse factice bien formée (`08:00-18:00`) dans `scripts/garde-de-publication.ts` : sinon la sonde reçoit `factice.invalid`. Pas écrit avant : la coque se tait devant des heures mal formées, aucun essai ne rougirait.
 - `NEXT_DEV_ORIGINS` ne sert qu'au développement : jamais au raccordement.
 - **La santé** : `GET /coque/sante`. Elle se lit sur le réseau de l'espace (état du conteneur) et elle est **exclue de la route publique `/`** : la coque répond à la racine, donc une route posée sans exception la publierait (AC-2). Essai : l'adresse publique ne la rend pas, le conteneur est `healthy`.
-- **Le port vient du raccordement**, jamais en dur dans l'agent. PRA-11 le fixe dans l'image.
+- **Le port vient du raccordement**, jamais en dur dans l'agent. PRA-11 le fixe dans l'image : **3200**, lu dans `PORT`.
+- **L'image, vue par PRA-11 (2026-12-29)** : utilisateur `node` (1000), commande `node --import ./brancher-journal.mjs server.js`, aucun fichier écrit, étiquettes `org.opencontainers.image.version` et `.revision`.
+- ⚠ **Le raccordement d'aujourd'hui ne sait pas décrire un écran** (lu dans `prospera-plateforme`, `origin/dev`, le 2026-12-29) : `sante` n'accepte que `/api/v1/…`, donc pas `/coque/sante` ; `audience`, `mongo`, `kafka` et `espaceDans` (`PROSPERA_ESPACE` convient) sont obligatoires, et la coque n'a ni base ni Kafka ; la garde de publication joue `dist/config/env.validation.js` et `dist/config/configuration.js`, que la coque n'a pas. À ouvrir ici, dans le schéma et dans la garde, sans affaiblir la règle des services.
 
 ## La page quand une application est arrêtée (AC-16)
 
