@@ -176,3 +176,21 @@ La spec tourne sur un MongoDB `rs-fiscal` authentifié, levé par les scripts du
   - le mandat ne s'atteste qu'une fois ;
   - la chaîne d'audit est intacte, sans NIF, sans nom, sans référence de mandat.
 - **Conformité complète du service : 6 suites, 44 tests passent**, sur `origin/dev` à jour.
+
+### Suivi — 2026-12-29 : le NIF d'une personne sortait des réponses
+
+**Constat** (relevé en écrivant FE-113) : `GET` et `POST /dossiers/{id}/redevables`, et `POST /redevables/{id}/mandat`,
+rendaient le NIF entier de la personne. Le refus d'une quittance au mauvais NIF (`IMPUTATION_INCOHERENTE`) le rendait aussi.
+La fiche ne parlait que du journal et de la rémunération : AD-21 ne disait rien des réponses.
+
+**Règle** (arbitrage du 29/12/2026, écrite dans AD-21) :
+
+- Pour une personne, `identifiantFiscal` vaut `null`, et `identifiantFiscalFin` rend les 3 derniers caractères du NIF.
+  Moins de 7 caractères : `null` aussi.
+- Pour l'entreprise, le NIF entier reste, et `identifiantFiscalFin` vaut `null`.
+- Le refus de quittance nomme l'écart sans aucun chiffre.
+- L'ordre de règlement ne change pas (D-341-4). L'usage interne non plus.
+- La garde `garde-identifiant-fiscal.spec.ts` relit désormais les réponses, pas seulement les types.
+
+**Ouvert** : aucune route ne remplace un NIF mal saisi (fiche neuve à numéroter). Le nombre de caractères montrés est à
+confirmer par l'utilisateur ; le régime du NIF d'une personne dans la loi sur les données personnelles, par le juriste.

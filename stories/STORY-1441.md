@@ -14,7 +14,7 @@ Un cabinet reprend un dossier avec ses exercices passés. Prospera voit des éch
 ## L'état réel (lu dans le code le 29/12/2026, branche « jour » de STORY-1414)
 
 - `depotNonConsigne` est calculé à la lecture : échéance passée, aucun dépôt consigné ici, et antérieure au jour d'arrivée (ou jour d'arrivée inconnu).
-- Les états enregistrés sont les neuf du cycle, dans l'ordre (`CYCLE`) ; « déposée » se lit par le rang dans ce cycle, ou par la version scellée.
+- Les états enregistrés sont les onze du cycle, dans l'ordre (`CYCLE`) ; « déposée » se lit par le rang dans ce cycle, ou par la version scellée.
 - Presque toute écriture passe par `verifierNonCloturee`, et MongoDB par le filtre `NON_CLOTUREE`.
 - **Défaut voisin trouvé** : une rectificative ouverte sur une déclaration ancienne déjà déposée DANS Prospera est dite « Dépôt non noté ». C'est faux, son premier dépôt est consigné ici. Corrigé dans cette story (AC-2).
 
@@ -22,18 +22,18 @@ Un cabinet reprend un dossier avec ses exercices passés. Prospera voit des éch
 
 | # | Critère d'acceptation |
 |:--:|---|
-| AC-1 | Un état enregistré neuf, `DEPOSEE_AVANT_PROSPERA`, **hors du cycle** : aucun rang, donc aucune étape ne s'ouvre ni ne se franchit depuis lui. Il porte la date réelle, la référence ou son absence, le nom de qui a noté et l'instant |
+| AC-1 | Un état enregistré neuf, `DEPOSEE_AVANT_PROSPERA`, **hors du cycle** : aucun rang, donc aucune étape ne s'ouvre ni ne se franchit depuis lui. Il porte la date réelle, la référence ou son absence, le nom de qui a noté et le jour ; l'instant exact est au journal |
 | AC-2 | Noter n'est possible que si le service dit lui-même `depotNonConsigne` à cet instant. Sinon : `DEPOT_ANTERIEUR_NON_NOTABLE`, rien n'est écrit. Une rectificative (version 2 et suivantes) n'est jamais « non notée » |
 | AC-3 | Droit de **déposer** exigé pour noter, corriger et retirer. Dossier archivé, dossier d'une autre organisation, dossier hors de la portée de la personne : la même réponse, « Obligation introuvable » |
-| AC-4 | Date obligatoire, réelle (un 31 février est refusé), jamais après aujourd'hui. Aujourd'hui est le jour du service, dans le pays du dossier : `DATE_DE_DEPOT_FUTURE` |
-| AC-5 | Date **avant la fin de la période déclarée** : une confirmation est demandée (`DATE_AVANT_FIN_DE_PERIODE`, avec la fin de la période), et la même demande avec `dateConfirmee` passe. Une période sans bornes connues (un acompte `AAAA-En`) ne demande rien. La fin d'un exercice décalé est celle de l'exercice, pas le 31 décembre |
+| AC-4 | Date obligatoire, réelle (un 31 février est refusé, comme une année d'avant 2000), jamais après aujourd'hui. Aujourd'hui est le jour du service, dans le pays du dossier : `DATE_DE_DEPOT_FUTURE` |
+| AC-5 | Date **avant la fin de la période déclarée** : une confirmation est demandée (`DATE_AVANT_FIN_DE_PERIODE`, avec la fin de la période), et la même demande avec `dateConfirmee` passe. Une période sans bornes connues (un acompte `AAAA-En`) ne demande rien. |
 | AC-6 | Référence facultative ; vide ou blanche vaut « sans référence », et la lecture le dit |
 | AC-7 | Corriger (date, référence) et retirer demandent un motif. Chaque acte ajoute une ligne au journal chaîné de l'obligation, avant et après, dans la même transaction que l'écriture. Rien n'est effacé : une note retirée se lit encore à l'historique, avec son motif |
 | AC-8 | Retirer rend l'obligation à l'état exact d'avant la note. Elle redevient « Dépôt non noté », et le service recalcule son échéance si les règles ont changé entre-temps |
 | AC-9 | Deux personnes en même temps : une seule note. La seconde reçoit `DEPOT_ANTERIEUR_DEJA_NOTE` avec le nom de la première. Une correction faite sur une note qui a bougé entre-temps est refusée, sans rien écrire |
 | AC-10 | Un dépôt engagé vers le portail et pas encore soldé empêche de noter : sinon la même déclaration partirait et serait notée |
 | AC-11 | Aucun événement ne part vers un autre service : ni `fiscal.declaration.deposee`, ni `fiscal.depot.piece-archivee`, ni alerte |
-| AC-12 | Tant qu'elle est notée, l'obligation ne se calcule, ne se vise, ne se dépose, ne se règle, ne se reporte et ne s'écarte pas. Refus `DEPOT_ANTERIEUR_NOTE` : « Retirez d'abord la note », jamais une phrase qui parle d'une autre étape |
+| AC-12 | Tant qu'elle est notée, l'obligation ne se calcule, ne se vise, ne se dépose, ne se règle, ne se reporte et ne s'écarte pas. Seule la personne responsable peut encore être changée. Refus `DEPOT_ANTERIEUR_NOTE` : « Retirez d'abord la note », jamais une phrase qui parle d'une autre étape |
 | AC-13 | **Preuve de rien** : ni contrôle, ni cohérence, ni rapprochement avec la liasse, ni accusé, ni dossier de contrôle ne la prend pour une déclaration déposée. Là où un document la cite, il écrit « déposée avant Prospera, non contrôlée » |
 | AC-14 | Chaque lecteur du tableau ci-dessous dit ce qui y est écrit, un essai par ligne |
 | AC-15 | Écrans : bouton « Noter le dépôt », fenêtre, « Noter et passer au suivant », quatre refus, confirmation, correction et retrait, textes de l'arbitrage. 1280 et 360 |
@@ -73,6 +73,10 @@ Un cabinet reprend un dossier avec ses exercices passés. Prospera voit des éch
 - Le motif reste lisible sur l'obligation ; le journal chaîné n'en garde que l'empreinte, comme pour les autres actes.
 - Un par un en 1.0 ; l'écran enchaîne.
 - Le retard (« avec 27 jours de retard ») vient du service, jamais de l'écran. Aucun retard si l'échéance est inconnue.
+
+## Limite connue
+
+Un dépôt engagé vers le portail dans la même milliseconde que la note passe entre les deux contrôles d'AC-10. Les deux gestes partent du même cabinet, sur une échéance passée d'avant Prospera : le cas est théorique, et la note se retire.
 
 ## À vérifier
 

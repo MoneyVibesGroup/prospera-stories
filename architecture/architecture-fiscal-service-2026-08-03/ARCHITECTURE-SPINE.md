@@ -333,6 +333,13 @@ avantages en nature. C'est la seule catégorie du service dont le sujet n'a **au
 - **Rule:** **minimisation** — le service ne stocke que ce qui sert à déclarer (`FR-F27`). Aucun
   identifiant national, aucune coordonnée, aucune donnée de contrat n'entre ici : ce sont des données
   de **paie**, et `[HYPOTHÈSE H2]` borne le service hors du logiciel de paie.
+- **Rule:** *(amendement de STORY-563, reporté ici le 2026-12-29)* cette règle vaut **au titre de la
+  rémunération**. Un identifiant fiscal n'entre que pour une personne **constituée en redevable**, avec son
+  mandat, et il ne descend jamais dans une ligne de rémunération.
+- **Rule:** *(ajoutée le 2026-12-29)* Le NIF d'une personne physique n'est rendu en entier que dans un document
+  destiné à l'administration fiscale ou au receveur, quand ce document ne peut pas servir sans lui (ordre de
+  règlement, D-341-4). Partout ailleurs (liste des redevables, réponse à une création, mandat, refus, journal,
+  rémunération), le service ne rend que ses derniers caractères, ou rien.
 - **Rule:** **restriction de lecture** — le détail par bénéficiaire n'est servi qu'aux rôles qui en ont
   l'usage déclaratif. Les écrans de contrôle et de rapprochement (`FR-F32`) travaillent sur des
   **totaux par compte de personnel**, jamais sur des lignes nominatives : le rapprochement à la balance
