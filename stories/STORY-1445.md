@@ -49,7 +49,7 @@ Base : `/api/v1/cabinet/dossiers/{dossierId}/brouillons`, module `missions`.
 | `phrases` | 1 à 100 |
 | `phrases[].texte` | 1 à 2 000 caractères |
 | `phrases[].nature` | `FORMULE`, `SOURCEE`, `SANS_SOURCE`, `SAISIE` |
-| `phrases[].sources` | 0 à 5 `{ type, ref (200), extrait? (500) }`, `type` dans la liste d'`ia` ou `article-legal` |
+| `phrases[].sources` | 0 à 20 `{ type, ref (200), extrait? (500) }`, `type` dans la liste d'`ia` ou `article-legal` |
 | `phrases[].modifiee`, `confirmee` | booléens |
 | `phrases[].porte` | facultatif, pour `SANS_SOURCE` seulement : la marque d'`ia` telle que reçue (`MONTANT`, `ARTICLE`, ou liste vide) |
 | `cleIdempotence` | `POST` seulement, 8 à 120 caractères : un second envoi de la même demande rend le même brouillon |
@@ -60,6 +60,9 @@ Taille totale (textes, références, extraits) : 30 000 caractères au plus.
 **`versionAttendue` se lit telle que le client l'a écrite**, avant toute conversion : `""`, `false`, `null`, `"1"` dans un corps, ou un
 paramètre d'adresse vide, répété ou non chiffré rendent `400`, jamais 0 ni 1. Même règle pour `modifiee` et `confirmee` : `"false"` ou `1`
 ne deviennent pas « vrai », `400`. Les essais e2e montent l'application par `monterApplication`, comme `main.ts`.
+
+**Remettre un contenu identique à celui en vigueur** n'écrit rien et rend la version en vigueur, quelle que soit `versionAttendue` : un
+envoi répété après une coupure ne fait ni refus ni version de plus (même règle que STORY-1446).
 
 **Ce que le serveur rend.** `Brouillon` = `id`, `version`, le contenu, `rangeLe`, `rangePar`, `modifieLe`, `modifiePar`, et par phrase
 modifiée ou confirmée `gesteLe` et `gestePar`. `Résumé` = la même chose sans `phrases`, avec `nombreDePhrases`. Les `…Par` sont des
@@ -73,7 +76,7 @@ inchangée garde l'auteur et la date de son geste.
 | `422 BROUILLON_PHRASE_SANS_SOURCE` | une phrase `SANS_SOURCE` ni modifiée ni confirmée, sauf si `porte` est présent et vide | `rangs` (à partir de 0) |
 | `422 BROUILLON_INCOHERENT` | `SOURCEE` sans source ; source, ou `porte`, sur une phrase qui n'en a pas ; `SAISIE` mêlée à une phrase de l'assistant ; `modele` ou `propositionId` contraire à la provenance | `raison`, `rangs` |
 | `422 BROUILLON_TROP_LONG` | plus de 30 000 caractères | `maximum`, `recu` |
-| `422 TROP_DE_BROUILLONS` | déjà 100 brouillons dans ce dossier | `maximum` |
+| `422 TROP_DE_BROUILLONS` | déjà 100 brouillons dans ce dossier : « Ce dossier garde déjà 100 brouillons, le maximum. Retirez-en un pour ranger celui-ci. » | `maximum` |
 | `409 BROUILLON_MODIFIE_ENTRE_TEMPS` | la version lue n'est plus celle en vigueur ; **rien n'est écrit** | `versionEnVigueur`, `modifieLe`, `modifiePar` |
 | `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu, ou brouillon retiré depuis | — |
 | `409 DOSSIER_ARCHIVE` | écriture dans un dossier archivé (garde existante) | — |
@@ -91,8 +94,13 @@ texte. Le journal du service ne porte pas le texte non plus. Aucun fait publié,
 elle ne porte ni l'un ni l'autre. Les autres phrases n'ont pas ce champ. Ajout seul : rien d'existant ne change.
 
 - Calculée par la règle, sur le texte du fait reçu, sans modèle de langage.
-- `MONTANT` : un nombre qui n'est ni une date ni une année seule, ou les mots d'une somme ou d'un taux (« francs », « FCFA », « % », « pour cent »), même quand le nombre est en lettres.
-- `ARTICLE` : un article, une loi, un décret, un arrêté, une ordonnance ou un code cité.
+- `MONTANT` : tout nombre, en chiffres ou en lettres (« deux millions », « la moitié », « le double »), une devise ou un taux nommé.
+  Une date n'en est pas un, ni une année juste après « en », « année », « exercice », « fin » ou « depuis », sauf si une devise ou « % »
+  suit. Ailleurs, une année en est un : « Il nous doit encore 2000 ».
+- `ARTICLE` : un article, une loi, un décret, un arrêté, une ordonnance, un code, le CGI, le LPF, un acte uniforme, l'OHADA, une directive,
+  un règlement UEMOA, une circulaire.
+- Les deux marques sortent toujours dans cet ordre. Le calcul porte sur le texte du fait, pas sur la phrase rendue. La fiche de la règle
+  passe de 1.0.0 à 1.1.0.
 - **Dans le doute, la phrase est marquée** : une marque de trop coûte un geste, une marque qui manque laisse passer un chiffre sans source.
 - Absente (service pas encore à jour) : l'écran et `cabinet-service` arrêtent toutes les phrases sans source.
 
@@ -112,8 +120,9 @@ elle ne porte ni l'un ni l'autre. Les autres phrases n'ont pas ce champ. Ajout s
 
 ## Limites dites
 
-- La nature d'une phrase, ses sources et `porte` sont déclarées par l'écran : `cabinet-service` n'interroge pas `ia` et vérifie leur
-  cohérence, pas leur vérité.
+- `porte` arrive par l'écran, comme la nature et les sources : `cabinet-service` garde ce qu'on lui déclare et n'interroge pas `ia`. Il
+  vérifie la cohérence, il ne relit pas la phrase. Tout est gardé tel que déclaré, avec la provenance, le modèle et la proposition
+  d'origine : on peut toujours relire pourquoi une phrase est passée.
 - La borne de 100 brouillons se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
 
 ## Points du PO (recommandation appliquée)
@@ -121,3 +130,11 @@ elle ne porte ni l'un ni l'autre. Les autres phrases n'ont pas ce champ. Ajout s
 1. Droit pour ranger : `missions:mission:preparer`, celui qui prépare déjà les missions, y compris pour une note à l'OTR.
 2. Plusieurs brouillons du même document par dossier : une relance revient chaque trimestre.
 3. Retirer efface le texte et garde qui l'a retiré et quand.
+
+## Relectures du 29/12
+
+- Session A : l'exception (`porte` présent et vide), plusieurs brouillons par dossier et le retrait qui efface le texte sont confirmés.
+- B, contrat 2 : accepté, avec la règle de l'année et les mots ajoutés ci-dessus.
+- C, contrat 1 : accepté, avec la règle du contenu identique ; C relit la PR et joue MongoDB.
+
+PR : `prospera-cabinet-service` #32, `prospera-ia-service` #51, manifeste `missions` 0.14.0 #2161 (après 0.12.0 et 0.13.0).
