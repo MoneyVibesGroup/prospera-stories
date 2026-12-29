@@ -42,6 +42,10 @@ STORY-1198 a livré les deux ouvertures que tient l'agent : le **tunnel** et les
 
 **L'avis.** L'agent ne peut écrire à personne. Le catalogue de l'espace réel lit chaque minute, au port réservé aux services de l'espace (3404, celui de l'heure, 1389), `GET /acces-money-vibes?apres=<rang>` : le journal chaîné a un rang, donc rien ne se perd ni ne se répète. Pas de champ de plus sur le bus ; `dernierRetour` (1399) y reste, avec son plafond.
 
+⚠ **Limite connue.** Après une réinstallation de l'agent, son journal repart de zéro. Le catalogue le voit quand le dernier rang est plus petit que celui qu'il avait lu, et reprend au début. Si le nouveau journal a déjà dépassé l'ancien rang avant la première lecture, il ne le voit pas : les ouvertures d'avant ce rang ne préviennent personne.
+
+**Fermer.** Le catalogue remet la commande à l'agent sans rien lire, ni sa base ni auth : l'une ou l'autre en panne, fermer marche. L'agent juge seul le jeton signé : l'organisation, le droit, le dirigeant, un compte `PLATFORM_*`. Ouvrir, prolonger et répondre à un retour gardent le contrôle de l'organisation dans le catalogue.
+
 **Le dirigeant.** Celui qui est ENREGISTRÉ, `dirigeantId`, jamais `dirigeantDe()`, qui se replie sur le fondateur.
 
 **Le nom de la personne.** Le journal de l'agent ne tient que le `sub` du jeton. Le catalogue demande le nom à auth au moment d'écrire l'avis ; s'il ne l'a pas, l'avis dit « un administrateur de l'installation ».
