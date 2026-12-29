@@ -1,6 +1,6 @@
 # STORY-1439 : Deux exercices ouverts en même temps pour un dossier
 
-Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche complète écrite par C le même jour, après l'inventaire de tous les services et du front (lecture de `origin/dev`). À relire par A avant tout code.
+Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche complète écrite par C le même jour, après l'inventaire de tous les services et du front (lecture de `origin/dev`). Relue et approuvée par A le même jour, ses précisions comprises.
 
 **Demande de l'utilisateur (29/12/2026)** : « nous sommes en décembre 2026, si je dois déposer le bilan en avril 2027 je dois avoir accès à l'année 2026 en cours tout en enregistrant chaque mois ce qui est lié à 2027 ».
 
@@ -47,7 +47,7 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 | AC-4 | Le bandeau du dossier montre l'exercice de travail (libellé et dates) et permet d'en changer. Le choix est dans l'adresse de la page : un lien partagé ou une page rechargée garde la même année |
 | AC-5 | Sans choix dans l'adresse : le dernier exercice utilisé par cette personne sur ce dossier ; la première fois, **le plus ancien ouvert**, celui qui a l'échéance la plus proche. Jamais d'après la date du jour |
 | AC-6 | Tous les écrans du dossier suivent ce choix. Chaque confirmation (valider, clore, déposer) redit l'exercice |
-| AC-7 | Une pièce datée de l'autre exercice ouvert ne passe pas en silence : l'écran le dit et propose de changer d'exercice |
+| AC-7 | Une pièce datée de l'autre exercice ouvert ne passe pas en silence : l'écran le dit et propose de changer d'exercice. Même règle pour un import à cheval sur deux années (relevé, fichier d'écritures) : chaque ligne va à son exercice, ou est refusée en le disant ; jamais toutes sur l'exercice affiché |
 | AC-8 | Aucun service ne prend plus « le premier ouvert ». Là où un exercice est nécessaire et n'est pas donné, avec deux ouverts : refus clair qui les nomme. Avec un seul ouvert, rien ne change pour les appelants actuels |
 | AC-9 | Le portefeuille montre l'avancement du plus ancien exercice ouvert, et indique que le suivant l'est aussi. Ouvrir 2027 ne fait jamais repasser un dossier à « à configurer » |
 
@@ -56,16 +56,16 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 | # | Critère d'acceptation |
 |:--:|---|
 | AC-10 | Tant que 2026 n'est pas clôturé en comptabilité, les soldes d'ouverture de 2027 sont **provisoires : calculés à la lecture** depuis les écritures validées de 2026, par la même fonction que la clôture (`deriver`). Aucune écriture n'est passée : si 2026 change, ils changent aussi, sans geste ni reste |
-| AC-11 | Grand livre, balance et trésorerie de 2027 les montrent à part, avec « Soldes d'ouverture provisoires : l'exercice 2026 n'est pas clôturé ». S'ils ne peuvent être calculés, l'écran dit pourquoi ; il n'affiche jamais zéro |
+| AC-11 | Grand livre, balance et trésorerie de 2027 les montrent à part, avec « Soldes d'ouverture provisoires : l'exercice 2026 n'est pas clôturé ». L'écran dit combien d'écritures de 2026 sont encore au brouillard, donc absentes de ces soldes. S'ils ne peuvent être calculés, il dit pourquoi ; il n'affiche jamais zéro |
 | AC-12 | La clôture comptable de 2026 passe les vrais à-nouveaux, comme aujourd'hui, et les provisoires disparaissent dans la même transaction : jamais les deux additionnés, jamais aucun des deux |
-| AC-13 | Un règlement de 2027 pour une facture de 2026 s'enregistre tout de suite. Le lettrage se fait après les à-nouveaux définitifs ; d'ici là, la facture n'est ni affichée impayée ni relancée |
+| AC-13 | Un règlement de 2027 pour une facture de 2026 s'enregistre tout de suite. Le lettrage se fait après les à-nouveaux définitifs ; d'ici là, la facture n'est ni affichée impayée ni relancée. Un règlement partiel laisse le reste dû, affiché et relançable. Seul le règlement **rattaché à la facture** la retire des impayés, jamais un simple crédit au compte du client : un acompte ne doit pas faire taire une vraie relance |
 | AC-14 | Dossier tenu aux cahiers : le socle de 2027 garde la version de la balance 2026 dont il vient. Si 2026 est corrigé, l'écran le signale et propose de le refaire ; l'ancien reste dans l'historique |
 
 ### Clôtures
 
 | # | Critère d'acceptation |
 |:--:|---|
-| AC-15 | Les mois de 2027 se clôturent pendant que 2026 est ouvert. L'état du mois porte la mention « soldes d'ouverture provisoires ». Une clôture ultérieure de 2026 ne rouvre ni ne modifie aucun mois déjà clos ; les vrais à-nouveaux apparaissent à l'ouverture de l'exercice |
+| AC-15 | Les mois de 2027 se clôturent pendant que 2026 est ouvert. L'état du mois porte la mention « soldes d'ouverture provisoires » et la date de leur calcul ; si 2026 est corrigé ensuite, il garde ce qu'il montrait. Une clôture ultérieure de 2026 ne rouvre ni ne modifie aucun mois déjà clos ; les vrais à-nouveaux apparaissent à l'ouverture de l'exercice |
 | AC-16 | Ordre montré à l'écran pour 2026 : clôture comptable, liasse validée, dépôt, puis clôture au dossier. Clore au dossier trop tôt : l'écran dit ce qui manque avant de confirmer |
 | AC-17 | `POST …/exercices/:exercice/ouvrir` de la balance ne clôt plus l'exercice précédent |
 | AC-18 | Clore ou rouvrir 2026 ne modifie aucune écriture saisie en 2027, à la seule exception de l'écriture d'à-nouveaux. Essai : empreinte des écritures de 2027 avant et après |
@@ -85,7 +85,7 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 
 **Avant le pas 3 : STORY-1437** (dates corrigées, chevauchements refusés), car AC-1 s'appuie sur des dates sûres. Le pas 1 peut commencer avant elle.
 
-**Répartition proposée** : C pour dossier-service et balance, A pour les écrans. Comptabilité : à convenir avec A et B.
+**Répartition** : C pour dossier-service, balance et comptabilité (relecture de D pour cette dernière), A pour les écrans, après la seconde chaîne du front (#210 à #215).
 
 ## Choix faits par C
 
