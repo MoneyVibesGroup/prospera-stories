@@ -7106,6 +7106,17 @@
   .ins-maj button:disabled { opacity: 0.5; cursor: not-allowed; }
   .ins-maj-demo { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
   .ins-maj-demo select { font: inherit; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); max-width: 16rem; }
+  /* STORY-1402 · « Assistance de Money Vibes » : deux accès, puis le journal. Ouvert, ou pas confirmé fermé : la couleur le dit. */
+  .ins-acces { display: grid; gap: 0.7rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); min-width: 0; }
+  .ins-acces.ouvert { border-color: color-mix(in srgb, var(--warning) 55%, var(--border)); background: color-mix(in srgb, var(--warning) 7%, var(--card)); }
+  .ins-acces-t { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; align-items: center; }
+  .ins-acces-t h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+  .ins-maj p.ins-aide { font-size: 0.8rem; }
+  .ins-journal { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ins-journal li { display: grid; grid-template-columns: 13.5rem 1fr; gap: 0.2rem 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; line-height: 1.5; }
+  .ins-journal li:last-child { border-bottom: 0; }
+  .ins-journal time { color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+  .ins-journal span { min-width: 0; overflow-wrap: break-word; }
   /* Texte pas encore arbitré : visible sur la maquette, jamais dans l'app. */
   [data-prov] { text-decoration: underline dotted; text-underline-offset: 0.2em; }
   #insDlg .field select { padding-left: 0.85rem; }
@@ -7117,6 +7128,8 @@
     .ins-mob-role { margin-left: 2.8rem; }
     .page[data-page="instance"] .panel-head { flex-wrap: wrap; }
     .ins-acts .btn { white-space: nowrap; }
+    .ins-journal li { grid-template-columns: minmax(0, 1fr); }
+    .ins-acces > .ins-maj-act .btn { flex: 1 1 100%; }
     .ins-maj-prop > .ins-maj-act .btn { flex: 1 1 100%; }
     table.tbl.ins-pile thead { display: none; }
     table.tbl.ins-pile tr { display: block; border-bottom: 1px solid var(--border); padding: 0.4rem 0; }
@@ -7641,6 +7654,8 @@
                 </div>
                 <label class="ins-maj-demo">Mises à jour (démo) <select id="insMajCas" aria-label="Lecture des mises à jour (démo)"></select></label>
                 <label class="ins-maj-demo">Réponse (démo) <select id="insMajRep" aria-label="Réponse du serveur à la commande (démo)"><option value="ok">Notée</option><option value="PROPOSITION_CHANGEE">Proposition changée</option><option value="PROMOTION_EN_COURS">Mise à jour en cours</option><option value="COMMANDE_EN_COURS">Autre réponse en cours</option><option value="DROIT_INVERIFIABLE">Droit invérifiable</option><option value="JETON_EXPIRE">Session trop ancienne</option><option value="COMPTE_MONEY_VIBES">Compte Money Vibes</option><option value="AGENT_INJOIGNABLE">Réponse perdue</option><option value="AUTRE">Autre refus</option></select></label>
+                <label class="ins-maj-demo">Assistance (démo) <select id="insAssCas" aria-label="Lecture de l'assistance (démo)"></select></label>
+                <label class="ins-maj-demo">Demande (démo) <select id="insAssRep" aria-label="Réponse du serveur à la demande d'assistance (démo)"><option value="ok">Notée</option><option value="DROIT_ABSENT">Droit absent</option><option value="JETON_EXPIRE">Session trop ancienne</option><option value="COMMANDE_EN_COURS">Autre demande en cours</option><option value="DROIT_INVERIFIABLE">Droit invérifiable</option><option value="AGENT_INJOIGNABLE">Réponse perdue</option><option value="SANS_EFFET">Notée, sans effet</option><option value="AUTRE">Autre refus</option></select></label>
               </div>
               <div class="fin-tabs ins-tabs" role="tablist" aria-label="Sections de l'Administration" id="insTabs"></div>
               <div id="insBody"></div>
@@ -7677,6 +7692,18 @@
   <li><b>« Rester »</b> ne se redemande jamais pour ce retour : une fenêtre confirme. « Revenir » n'en a pas : la case en tient lieu, et le geste s'annule tant que le retour n'a pas commencé. Après « Rester », le retour reste possible jusqu'à la date, sur la machine seulement : la fenêtre le dit.</li>
   <li><b>Pendant l'arrêt</b> (<code>DANS_LE_REEL</code>), plus rien ne répond : l'écran garde sa dernière lecture au lieu d'annoncer une panne.</li>
   <li><b>Écarts, avec leur porteur</b> : « J'ai vu » attend sa route dans le catalogue (<code>POST …/retour/vue</code>, forme acceptée par B) : vue par un administrateur, l'alerte l'est pour tous ; le téléphone de Money Vibes n'est pas dans la lecture (<b>B</b>), d'où « aux coordonnées de votre contrat » partout.</li>
+  </ul></div>
+
+              <div class="dc-note" data-note><b>STORY-1402 · l'onglet « Assistance de Money Vibes » (dans le réel d'une installation sur site seulement).</b> Chaque cas du ruban est une lecture de <code>GET /api/instance/v1/assistance-money-vibes</code> ; les phrases viennent de la fiche (Fable, 26 et 29/12/2026). Un texte <span data-prov>souligné en pointillé</span> n'est pas encore arbitré.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Qui le voit</b> : le droit <code>instance:support:ouvrir</code> ; sans lui, le dirigeant enregistré et un compte de Money Vibes, qui ne peuvent que fermer.</li>
+  <li><b>Ouvrir, prolonger, fermer</b> : <code>POST /api/instance/v1/commandes</code>, <code>commande-support@1</code>. 202 : « noté », jamais « fait » ; l'écran relit toutes les 3 secondes tant qu'il attend. « Fermer maintenant » n'a pas de fenêtre ; « Ouvrir » en a une, où le focus est sur « Annuler ».</li>
+  <li><b>La machine</b> : « Fermé » ne s'écrit que lorsque le programme qui tient l'accès a dit l'avoir coupé. D'ici là, la couleur d'un accès ouvert reste, et ni « Ouvrir » ni « Prolonger » ne sont là.</li>
+  <li><b>La connexion</b> : une personne déjà connectée garde la main jusqu'à la fin de son jeton ; le nombre de minutes vient du réglage d'auth.</li>
+  <li><b>L'accès ne se lit pas</b> : jamais « fermé » ; les deux « Fermer » restent, le serveur juge le droit.</li>
+  <li><b>L'agent refuse tout</b> : aucun bouton, et l'heure où l'accès ouvert se fermera de lui-même.</li>
+  <li><b>Le journal</b> est borné par le serveur : l'écran le dit, et montre vingt lignes à la fois.</li>
+  <li><b>L'heure</b> est celle de l'installation, jamais celle du poste.</li>
   </ul></div>
 
               <!-- Fenêtre « Donner un droit » / « Changer de rôle » -->
@@ -49630,6 +49657,7 @@
       if (V.qui === "kofi") e = e.filter(function (x) { return x.id === "bilan" || x.id === "roles"; });
       if (V.qui === "tech") e = [];
       if (voitLesMaj()) e.push({ id: "maj", t: "Mises à jour" });
+      if (voitLAssistance()) e.push({ id: "assist", t: "Assistance de Money Vibes" });
       return e;
     }
 
@@ -50107,6 +50135,245 @@
     });
     document.getElementById("insMajCas").innerHTML = Object.keys(CAS_MAJ).map(function (c) { return '<option value="' + c + '">' + esc(CAS_MAJ[c][0]) + "</option>"; }).join("");
 
+    /* ── STORY-1402 : « Assistance de Money Vibes », dans le réel d'une installation sur site seulement ──
+       Les lectures ont la forme de GET /api/instance/v1/assistance-money-vibes ; les phrases sont celles de la fiche
+       (Fable, 26/12/2026). `prov()` marque un texte pas encore arbitré. */
+    var ASS = { cas: "ferme", rep: "ok" }, AL = null, DIT = {}, ENVOI = {};
+    var QUAND = { avant: "2027-01-12T14:20:00Z", ouvert: "2027-01-12T14:30:00Z", maintenant: "2027-01-12T15:20:00Z", fin: "2027-01-12T16:30:00Z" };
+    var FERMEE = { etat: "FERME", depuis: null, jusqua: null, nom: null, avis: null, fermeture: null };
+    function avisDe(etat, aQui, raison) { return { etat: etat, aQui: aQui || "DIRIGEANT", raison: raison || null }; }
+    function ouvreA(o) { return Object.assign({ etat: "OUVERT", depuis: QUAND.ouvert, jusqua: QUAND.fin, nom: "Emmanuel Koffi", avis: avisDe("PARTI"), fermeture: null }, o); }
+    function fermeA(le, o, f) { return Object.assign({}, FERMEE, { nom: "Emmanuel Koffi", fermeture: Object.assign({ le: le, motif: "CLIC", jusqua: QUAND.fin }, f) }, o); }
+    function ligne(cle, le, evenement, nom, detail) { return { cle: cle, le: le, evenement: evenement, nom: nom, detail: detail || {} }; }
+    function jOuvre(nom, de, a) { return ligne("agent:41", de || QUAND.ouvert, "SUPPORT_OUVERT", nom, { jusqua: a || QUAND.fin }); }
+    function jOuvreC(nom, de, a) { return ligne("agent:42", de || QUAND.ouvert, "COMPTES_MONEY_VIBES_OUVERTS", nom, { jusqua: a || QUAND.fin }); }
+    function jFerme(le) { return ligne("agent:60", le, "SUPPORT_FERME", "Emmanuel Koffi", { motif: "CLIC", jusqua: QUAND.fin }); }
+    function jProlonge(n, le, a) { return ligne("agent:" + n, le, "SUPPORT_PROLONGE", "Emmanuel Koffi", { jusqua: a }); }
+    var J_OUVERT = [jOuvre("Emmanuel Koffi")], J_KOFI = [jOuvre("Kofi Santos")];
+    var J_PLEIN = [
+      ligne("agent:52", "2027-01-12T15:10:00Z", "SUPPORT_SESSION", null, { operateur: "4821", debut: "2027-01-12T14:42:00Z", fin: "2027-01-12T15:10:00Z", dureeSecondes: 1680 }),
+      ligne("auth:9", "2027-01-12T14:50:00Z", "CONNEXION", "Sena Adjo", { geste: "CONNEXION" }),
+      ligne("agent:47", "2027-01-12T14:46:00Z", "COMPTES_MONEY_VIBES_OUVERTS", "Kofi Santos", { jusqua: "2027-01-12T16:46:00Z" }),
+      ligne("auth:8", "2027-01-12T14:45:00Z", "REFUS_FERME", "Sena Adjo", { geste: "CONNEXION" }),
+      ligne("agent:44", QUAND.avant, "SUPPORT_PROLONGE", "Kofi Santos", { avant: QUAND.ouvert, jusqua: QUAND.fin }),
+      jOuvre("Emmanuel Koffi", "2027-01-12T12:30:00Z", QUAND.ouvert),
+      ligne("agent:39", "2027-01-11T18:00:04Z", "SUPPORT_SESSION", null, { operateur: "4821", debut: "2027-01-11T17:32:00Z", fin: "2027-01-11T18:00:04Z", dureeSecondes: 1684 }),
+      ligne("agent:38", "2027-01-11T18:00:04Z", "SUPPORT_COUPE", null, { demandeeLe: "2027-01-11T18:00:00Z", sessionsCoupees: 1 }),
+      ligne("agent:37", "2027-01-11T18:00:00Z", "SUPPORT_FERME", "Awa Diallo", { motif: "CLIC", jusqua: "2027-01-11T19:10:00Z" }),
+      ligne("agent:33", "2027-01-11T17:10:00Z", "SUPPORT_OUVERT", null, { jusqua: "2027-01-11T19:10:00Z" }),
+      ligne("agent:29", "2027-01-08T12:00:00Z", "COMPTES_MONEY_VIBES_FERMES", null, { motif: "ECHEANCE", jusqua: "2027-01-08T12:00:00Z" }),
+      ligne("auth:5", "2027-01-08T11:20:00Z", "REFUS_ILLISIBLE", "Sena Adjo", { geste: "RENOUVELLEMENT" }),
+      ligne("agent:25", "2027-01-08T10:30:00Z", "SUPPORT_COMMANDE_REFUSEE", "Emmanuel Koffi", { type: "COMPTES_MONEY_VIBES_PROLONGER", code: "RIEN_A_PROLONGER" }),
+    ];
+    var J_COUPE = [
+      ligne("agent:63", "2027-01-12T15:18:04Z", "SUPPORT_SESSION", null, { operateur: "4821", debut: "2027-01-12T15:12:00Z", fin: "2027-01-12T15:18:04Z", dureeSecondes: 364 }),
+      ligne("agent:62", "2027-01-12T15:18:04Z", "SUPPORT_COUPE", null, { demandeeLe: "2027-01-12T15:18:00Z", sessionsCoupees: 1 }),
+      ligne("agent:61", "2027-01-12T15:18:00Z", "COMPTES_MONEY_VIBES_FERMES", "Emmanuel Koffi", { motif: "CLIC", jusqua: "2027-01-12T16:46:00Z" }),
+      jFerme("2027-01-12T15:18:00Z")
+    ].concat(J_PLEIN);
+    var SEULS = { aQui: "ADMINISTRATEURS", raison: "DIRIGEANT_INCONNU", vousSeul: false, personne: false };
+    function assistance(o) {
+      return copie(Object.assign({
+        instant: QUAND.maintenant, verification: "ACTIVE", machine: FERMEE, connexion: FERMEE, peutOuvrir: true, peutFermer: true,
+        aPrevenir: { aQui: "DIRIGEANT", raison: null, vousSeul: false, personne: false }, journal: [], connexionsIllisibles: false, jetonDAccesSecondes: 900, journalComplet: true,
+        durees: { defautMinutes: 120, devantSoiMaxMinutes: 480 }
+      }, o));
+    }
+    var CAS_ASS = {
+      ferme: ["Tout fermé, jamais ouvert", {}],
+      machine: ["Machine ouverte", { machine: ouvreA(), journal: J_OUVERT }],
+      deux: ["Les deux ouverts, journal rempli", { machine: ouvreA({ depuis: "2027-01-12T12:30:00Z" }), connexion: ouvreA({ depuis: "2027-01-12T14:46:00Z", jusqua: "2027-01-12T16:46:00Z", nom: "Kofi Santos" }), journal: J_PLEIN }],
+      sansnom: ["Ouverts, noms illisibles", { machine: ouvreA({ nom: null }), connexion: ouvreA({ nom: null }), journal: [jOuvreC(null), jOuvre(null)], aPrevenir: null, connexionsIllisibles: true, jetonDAccesSecondes: null }],
+      demain: ["Ouverts jusqu'au lendemain", { instant: "2027-01-12T23:40:00Z", machine: ouvreA({ depuis: "2027-01-12T23:30:00Z", jusqua: "2027-01-13T01:30:00Z" }), connexion: ouvreA({ depuis: "2027-01-12T23:30:00Z", jusqua: "2027-01-13T01:30:00Z" }), journal: [jOuvreC("Emmanuel Koffi", "2027-01-12T23:30:00Z", "2027-01-13T01:30:00Z"), jOuvre("Emmanuel Koffi", "2027-01-12T23:30:00Z", "2027-01-13T01:30:00Z")] }],
+      maximum: ["Durée la plus longue atteinte", { machine: ouvreA({ jusqua: "2027-01-12T22:30:00Z" }), connexion: ouvreA(), journal: [jProlonge(45, "2027-01-12T14:37:00Z", "2027-01-12T22:30:00Z"), jProlonge(44, "2027-01-12T14:36:00Z", "2027-01-12T20:30:00Z"), jProlonge(43, "2027-01-12T14:35:00Z", "2027-01-12T18:30:00Z"), jOuvreC("Emmanuel Koffi")].concat(J_OUVERT) }],
+      fermeture: ["Machine : fermeture demandée", { machine: fermeA("2027-01-12T15:19:55Z", { etat: "EN_FERMETURE" }, { confirmeeLe: null, sessionsCoupees: null }), journal: [jFerme("2027-01-12T15:19:55Z")].concat(J_OUVERT) }],
+      nonconfirmee: ["Machine : fermeture pas confirmée", { machine: fermeA("2027-01-12T15:18:00Z", { etat: "EN_FERMETURE" }, { confirmeeLe: null, sessionsCoupees: null }), journal: [jFerme("2027-01-12T15:18:00Z")].concat(J_OUVERT) }],
+      finpassee: ["Machine : heure de fin passée, pas confirmée", { instant: "2027-01-12T16:33:00Z", machine: fermeA("2027-01-12T15:18:00Z", { etat: "EN_FERMETURE" }, { confirmeeLe: null, sessionsCoupees: null }), journal: [jFerme("2027-01-12T15:18:00Z")].concat(J_OUVERT) }],
+      coupee: ["Fermés à l'instant, une session coupée", { machine: fermeA("2027-01-12T15:18:00Z", {}, { confirmeeLe: "2027-01-12T15:18:04Z", sessionsCoupees: 1 }), connexion: fermeA("2027-01-12T15:18:00Z"), journal: J_COUPE }],
+      fermes: ["Fermés depuis la veille", { machine: fermeA("2027-01-11T18:00:00Z", { nom: "Awa Diallo" }, { confirmeeLe: "2027-01-11T18:00:04Z", sessionsCoupees: 1 }), connexion: fermeA("2027-01-08T12:00:00Z", { nom: null }, { motif: "ECHEANCE", jusqua: "2027-01-08T12:00:00Z" }), journal: J_PLEIN.slice(6) }],
+      inconnu: ["Dirigeant inconnu, avis aux administrateurs", { machine: ouvreA({ avis: avisDe("PARTI", "ADMINISTRATEURS", "DIRIGEANT_INCONNU") }), aPrevenir: SEULS, journal: J_OUVERT }],
+      inactif: ["Dirigeant sans compte actif", { machine: ouvreA({ avis: avisDe("PARTI", "ADMINISTRATEURS", "DIRIGEANT_INACTIF") }), aPrevenir: Object.assign({}, SEULS, { raison: "DIRIGEANT_INACTIF" }), journal: J_OUVERT }],
+      seulavant: ["Seul à pouvoir être prévenu, tout fermé", { aPrevenir: Object.assign({}, SEULS, { vousSeul: true }) }],
+      seulroute: ["Seul à pouvoir être prévenu, avis en route", { machine: ouvreA({ nom: "Kofi Santos", avis: avisDe("EN_ROUTE", null) }), aPrevenir: Object.assign({}, SEULS, { vousSeul: true }), journal: J_KOFI }],
+      seul: ["Seul prévenu, dirigeant inconnu", { machine: ouvreA({ nom: "Kofi Santos", avis: avisDe("PARTI", "ADMINISTRATEURS", "DIRIGEANT_INCONNU") }), aPrevenir: Object.assign({}, SEULS, { vousSeul: true }), journal: J_KOFI }],
+      seulinactif: ["Seul prévenu, dirigeant sans compte actif", { machine: ouvreA({ nom: "Kofi Santos", avis: avisDe("PARTI", "ADMINISTRATEURS", "DIRIGEANT_INACTIF") }), aPrevenir: Object.assign({}, SEULS, { raison: "DIRIGEANT_INACTIF", vousSeul: true }), journal: J_KOFI }],
+      personneavant: ["Personne à prévenir, tout fermé", { aPrevenir: Object.assign({}, SEULS, { personne: true }) }],
+      personne: ["Personne n'a pu être prévenu", { machine: ouvreA({ avis: avisDe("PERSONNE", "ADMINISTRATEURS", "DIRIGEANT_INCONNU") }), aPrevenir: Object.assign({}, SEULS, { personne: true }), journal: J_OUVERT }],
+      pasparti: ["Avis au dirigeant pas parti", { machine: ouvreA({ avis: avisDe("PAS_PARTI") }), connexion: ouvreA({ avis: avisDe("PAS_PARTI", "ADMINISTRATEURS", "DIRIGEANT_INCONNU") }), journal: [jOuvreC("Emmanuel Koffi")].concat(J_OUVERT) }],
+      nesaitpas: ["On ne sait pas qui serait prévenu", { aPrevenir: null, connexionsIllisibles: true, jetonDAccesSecondes: null }],
+      inerte: ["L'agent refuse toute demande", { verification: "INERTE" }],
+      inerteouvert: ["L'agent refuse toute demande, un accès ouvert", { verification: "INERTE", machine: ouvreA(), journal: J_OUVERT }],
+      borne: ["Journal borné : pas tout montré", { machine: ouvreA(), journal: J_PLEIN, journalComplet: false }]
+    };
+    var REFUS_ASS = {
+      DROIT_ABSENT: "Seul un administrateur de l'installation peut ouvrir l'assistance de Money Vibes.",
+      JETON_EXPIRE: "Votre connexion est trop ancienne pour ce geste. Reconnectez-vous, puis recommencez.",
+      COMMANDE_EN_COURS: "Une autre demande est en cours. Réessayez dans un instant.",
+      DROIT_INVERIFIABLE: "Prospera n'arrive pas à vérifier que vous avez le droit de faire ce geste. Rien n'a changé. Réessayez dans quelques minutes.",
+      AGENT_INJOIGNABLE: "Prospera ne sait pas si votre demande est notée. Regardez l'état de l'accès avant de recommencer.",
+      SANS_EFFET: "Votre demande est notée, mais rien n'a changé. Regardez le journal ci-dessous, puis recommencez.",
+      AUTRE: "Cette demande n'a pas été acceptée. Rien n'a changé."
+    };
+    var LES_DEUX = {
+      machine: {
+        titre: "Accès à la machine", e: "", ferme: "Fermé. Money Vibes ne peut pas intervenir à distance sur la machine où Prospera est installé.",
+        ouvert: "Money Vibes peut intervenir à distance sur la machine où Prospera est installé.",
+        avant: "Money Vibes pourra intervenir à distance sur la machine où Prospera est installé, pendant 2 heures. Chaque passage est noté ici, avec l'heure, la durée et le nom de la personne, ou à défaut l'identifiant que Money Vibes lui a donné. Vous pouvez fermer à tout moment."
+      },
+      connexion: {
+        titre: "Connexion à Prospera", e: "e", ferme: "Fermée. Aucune personne de Money Vibes ne peut se connecter à Prospera ici.",
+        ouvert: "Les personnes de Money Vibes qui vous aident peuvent se connecter à Prospera ici.",
+        avant: "Les personnes de Money Vibes pourront se connecter à Prospera ici pendant 2 heures. Chaque connexion est notée ici, avec le nom de la personne et l'heure. Vous pouvez fermer à tout moment ; une personne déjà connectée garde alors la main {minutes} au plus."
+      }
+    };
+    function voitLAssistance() { return V.site === "site" && V.espace === "reel" && (V.qui === "dg" || enPlace(moi()) || !!V.moneyVibes); }
+    function peutOuvrirAss() { return enPlace(moi()) && !V.moneyVibes; }
+    function minutesDites() { return AL.jetonDAccesSecondes ? Math.ceil(AL.jetonDAccesSecondes / 60) + " minutes" : "quelques minutes"; }
+    function heureDe(iso) { var d = new Date(iso); return d.getUTCHours() + " h " + ("0" + d.getUTCMinutes()).slice(-2); }
+    function memeJour(a, b) { return a.slice(0, 10) === b.slice(0, 10); }
+    function leQuantieme(iso) { return jour(iso).replace(/ \d{4}$/, ""); }
+    /* Une heure de fin porte sa date dès qu'elle ne tombe pas le jour même. */
+    function jusque(iso, ref) { return memeJour(iso, ref || AL.instant) ? "jusqu'à " + heureDe(iso) : "jusqu'au " + leQuantieme(iso) + " à " + heureDe(iso); }
+    function auPlusTard(iso) { return memeJour(iso, AL.instant) ? "au plus tard à " + heureDe(iso) : "au plus tard le " + leQuantieme(iso) + " à " + heureDe(iso); }
+    function depuisMs(iso) { return Date.parse(AL.instant) - Date.parse(iso); }
+    function qui(nom) { return " par " + (nom || "un administrateur de l'installation"); }
+
+    /* L'état d'un accès, en phrases. ⛔ « Fermé » ne s'écrit que sur confirmation. */
+    function etatDit(k) {
+      var a = AL[k], T = LES_DEUX[k], f = a.fermeture;
+      if (a.etat === "OUVERT") return ["Ouvert" + T.e + " " + jusque(a.jusqua) + qui(a.nom) + ". " + T.ouvert];
+      if (a.etat === "EN_FERMETURE") {
+        if (Date.parse(f.jusqua) <= Date.parse(AL.instant) && depuisMs(f.jusqua) >= 60000) return ["L'heure de fin est passée, mais la fermeture n'est toujours pas confirmée. Prévenez Money Vibes tout de suite, aux coordonnées de votre contrat."];
+        if (depuisMs(f.le) < 60000) return ["Fermeture demandée. Prospera coupe l'accès de Money Vibes à la machine ; cela prend quelques secondes."];
+        return ["La fermeture n'est pas confirmée. L'accès de Money Vibes à la machine est peut-être encore ouvert. Il se fermera " + auPlusTard(f.jusqua) + "."
+          ].concat(AL.verification === "INERTE" ? [] : ["Redemandez la fermeture."]);
+      }
+      if (k === "machine" && f && depuisMs(f.confirmeeLe) < 900000) return ["Fermé. Money Vibes ne peut plus intervenir à distance sur la machine où Prospera est installé." + (f.sessionsCoupees ? " La session en cours a été coupée." : "")];
+      if (k === "connexion" && f && depuisMs(f.le) < (AL.jetonDAccesSecondes || 3600) * 1000) return ["Fermée. Plus personne de Money Vibes ne peut se connecter. Une personne déjà connectée peut encore lire ou agir pendant " + minutesDites() + " au plus."];
+      return [T.ferme];
+    }
+    /* Qui a été prévenu, tant que l'accès est ouvert. */
+    function avisDit(k) {
+      var a = AL[k], v = a.avis, p = AL.aPrevenir, INCONNU = "Prospera ne sait pas qui est le dirigeant", INACTIF = "Le compte du dirigeant n'est pas actif";
+      if (a.etat !== "OUVERT" || !v) return "";
+      var debut = v.raison === "DIRIGEANT_INACTIF" ? INACTIF : INCONNU, reste = " L'accès reste ouvert " + jusque(a.jusqua) + ".";
+      if (v.etat === "PERSONNE") return "Personne n'a pu être prévenu : aucun administrateur de l'installation n'a d'adresse où écrire." + reste;
+      if (v.etat === "PAS_PARTI") return (v.aQui === "ADMINISTRATEURS" ? "L'avis aux administrateurs de l'installation n'est pas parti. Prévenez-les vous-même." : "L'avis au dirigeant n'est pas parti. Si vous n'êtes pas le dirigeant, prévenez-le vous-même.") + reste;
+      if (p && p.vousSeul && v.etat === "EN_ROUTE") return SEULE;
+      if (v.etat !== "PARTI" || v.aQui !== "ADMINISTRATEURS") return "";
+      return p && p.vousSeul ? debut + ", et il n'y a pas d'autre administrateur de l'installation. L'avis vous a été envoyé, à vous seul. Nommez un second administrateur de l'installation."
+        : debut + ". L'avis est parti aux administrateurs de l'installation.";
+    }
+    var SEULE = "Vous êtes la seule personne que Prospera peut prévenir : personne d'autre ne saura que cet accès est ouvert.";
+    /* Dit avant d'ouvrir : qui saura. */
+    function quiSaura() {
+      var p = AL.aPrevenir;
+      if (!p) return "Prospera n'arrive pas à dire qui sera prévenu.";
+      if (p.personne) return "Personne ne sera prévenu : aucun administrateur de l'installation n'a d'adresse où écrire.";
+      if (p.vousSeul) return SEULE;
+      if (p.aQui === "ADMINISTRATEURS") return (p.raison === "DIRIGEANT_INACTIF" ? "Le compte du dirigeant n'est pas actif." : "Prospera ne sait pas qui est le dirigeant.") + " " + "Les administrateurs de l'installation seront prévenus par courrier.";
+      return "Le dirigeant sera prévenu par courrier.";
+    }
+    function blocDeLAcces(k) {
+      var a = AL[k], T = LES_DEUX[k], fermeDit = a.etat === "FERME", ouvre = peutOuvrirAss() && AL.verification !== "INERTE", attend = ENVOI[k];
+      var badge = fermeDit ? ["badge-user", "Fermé" + T.e] : a.etat === "OUVERT" ? ["badge-invited", "Ouvert" + T.e] : ["badge-invited", depuisMs(a.fermeture.le) >= 60000 ? "Fermeture non confirmée" : "Fermeture en cours"];
+      var h = '<section class="ins-acces' + (fermeDit ? "" : " ouvert") + '" data-acces="' + k + '" aria-labelledby="insAcces-' + k + '"><div class="ins-acces-t"><h3 id="insAcces-' + k + '">' + T.titre + '</h3><span class="badge ' + badge[0] + '"><span class="d"></span>' + dire(badge[1]) + "</span></div>";
+      h += '<div class="ins-maj-txt" role="status">' + etatDit(k).map(function (t) { return "<p>" + dire(t) + "</p>"; }).join("")
+        + (a.etat === "OUVERT" ? '<p class="ins-aide">' + dire(("Ouvert" + T.e + " depuis " + (memeJour(a.depuis, AL.instant) ? heureDe(a.depuis) : "le " + leQuantieme(a.depuis) + " à " + heureDe(a.depuis)) + ".")) + "</p>" : "") + "</div>";
+      var avis = avisDit(k); if (avis) h += bloc("alerte", [avis]);
+      var trop = a.etat === "OUVERT" && Date.parse(a.jusqua) + AL.durees.defautMinutes * 60000 > Date.parse(AL.instant) + AL.durees.devantSoiMaxMinutes * 60000;
+      if (attend) return h + bloc("info", [attend]) + "</section>";
+      if (DIT[k]) h += '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + dire(DIT[k]) + "</span></div>";
+      var b = "";
+      if (AL.verification === "INERTE") b = "";
+      else if (a.etat === "OUVERT") b = bouton('data-ass-fermer="' + k + '"', "Fermer maintenant", "btn-danger") + (ouvre && !trop ? bouton('data-ass-prolonger="' + k + '"', "Prolonger de 2 heures") : "");
+      else if (a.etat === "EN_FERMETURE") b = depuisMs(a.fermeture.le) >= 60000 ? bouton('data-ass-fermer="' + k + '"', "Redemander la fermeture", "btn-danger") : "";
+      else if (ouvre) b = bouton('data-ass-ouvrir="' + k + '"', "Ouvrir pour 2 heures");
+      if (ouvre && trop) h += '<p class="ins-aide">L\'accès ne peut pas rester ouvert plus de 8 heures devant soi. Vous pourrez le prolonger plus tard.</p>';
+      if (!peutOuvrirAss() && a.etat === "OUVERT" && AL.verification !== "INERTE") h += '<p class="ins-aide">Vous pouvez fermer cet accès à tout moment. Pour l\'ouvrir ou le prolonger, demandez à un administrateur de l\'installation.</p>';
+      return h + (b ? '<div class="ins-maj-act">' + b + "</div>" : "") + "</section>";
+    }
+    /* Une ligne du journal, en une phrase. */
+    var NOM_DU_GESTE = { SUPPORT_OUVRIR: "ouvrir l'accès à la machine", SUPPORT_PROLONGER: "prolonger l'accès à la machine", SUPPORT_FERMER: "fermer l'accès à la machine", COMPTES_MONEY_VIBES_OUVRIR: "ouvrir la connexion à Prospera", COMPTES_MONEY_VIBES_PROLONGER: "prolonger la connexion à Prospera", COMPTES_MONEY_VIBES_FERMER: "fermer la connexion à Prospera" };
+    var RAISON_DU_REFUS = { RIEN_A_PROLONGER: "l'accès était déjà fermé", DEJA_FERME: "l'accès était déjà fermé, ou en train de se fermer", DROIT_ABSENT: "cette personne n'en a pas le droit", COMPTE_MONEY_VIBES: "Money Vibes n'ouvre pas son propre accès" };
+    function parQui(nom) { return " par " + (nom || "une personne dont le nom n'a pas pu être lu"); }
+    function deLaPersonne(nom) { return !nom ? "d'une personne de Money Vibes" : (/^[aeiouéèêh]/i.test(nom) && !/^h/i.test(nom) ? "d'" : "de ") + nom + ", de Money Vibes"; }
+    function ligneDite(l) {
+      var d = l.detail, machine = /^SUPPORT_/.test(l.evenement), quoi = machine ? "Accès à la machine" : "Connexion à Prospera", e = machine ? "" : "e";
+      switch (l.evenement) {
+        case "SUPPORT_OUVERT": case "COMPTES_MONEY_VIBES_OUVERTS": return (quoi + " ouvert" + e + parQui(l.nom) + ", " + jusque(d.jusqua, l.le) + ".");
+        case "SUPPORT_PROLONGE": case "COMPTES_MONEY_VIBES_PROLONGES": return (quoi + " prolongé" + e + parQui(l.nom) + ", " + jusque(d.jusqua, l.le) + ".");
+        case "SUPPORT_FERME": return (d.motif === "ECHEANCE" ? "Accès à la machine : l'heure de fin est passée." : "Fermeture de l'accès à la machine demandée" + (l.nom ? " par " + l.nom : "") + ".");
+        case "COMPTES_MONEY_VIBES_FERMES": return (d.motif === "ECHEANCE" ? "Connexion à Prospera fermée : l'heure de fin est passée." : "Connexion à Prospera fermée" + (l.nom ? " par " + l.nom : "") + ".");
+        case "SUPPORT_COUPE": return ("Accès à la machine fermé." + (d.sessionsCoupees ? " La session en cours a été coupée." : ""));
+        case "SUPPORT_SESSION": return "Opérateur de Money Vibes n° " + d.operateur + ", de " + heureDe(d.debut) + " à " + heureDe(d.fin) + ".";
+        case "SUPPORT_COMMANDE_REFUSEE": return ("Demande refusée" + (l.nom ? " à " + l.nom : "") + (NOM_DU_GESTE[d.type] ? " : " + NOM_DU_GESTE[d.type] : "") + "." + (RAISON_DU_REFUS[d.code] ? " Raison : " + RAISON_DU_REFUS[d.code] + "." : ""));
+        case "CONNEXION": return "Connexion à Prospera " + deLaPersonne(l.nom) + ".";
+        case "REFUS_FERME": return d.geste === "RENOUVELLEMENT" ? "Session " + deLaPersonne(l.nom) + (l.nom ? "," : "") + " terminée : l'accès a été fermé." : "Connexion refusée : " + (l.nom ? l.nom + "," : "une personne") + " de Money Vibes. L'accès était fermé.";
+        case "REFUS_ILLISIBLE": return ("Connexion refusée" + (l.nom ? " : " + l.nom : "") + ", de Money Vibes. Prospera n'arrivait pas à vérifier si l'accès était ouvert.");
+      }
+      return "Événement noté par Prospera.";
+    }
+    function journalDit() {
+      var h = '<div class="card-surface" id="insAssJournal"><div class="panel-head"><div><h2>' + dire("Journal") + "</h2></div></div>" + '<div class="ins-maj">';
+      if (AL.connexionsIllisibles) h += bloc("alerte", ["Prospera n'arrive pas à lire les connexions des personnes de Money Vibes ni les noms : ce journal est incomplet."]);
+      if (!AL.journal.length) return h + '<p class="ins-maj-rien">' + dire("Rien n'est encore noté.") + "</p></div></div>";
+      h += '<ol class="ins-journal">' + AL.journal.map(function (l) { return '<li><time datetime="' + l.le + '">' + dire(instant(l.le)) + "</time><span>" + dire(ligneDite(l)) + "</span></li>"; }).join("") + "</ol>";
+      if (AL.journal.some(function (l) { return l.evenement === "SUPPORT_SESSION"; })) h += '<p class="ins-aide">Pour savoir qui porte un identifiant, demandez-le à Money Vibes.</p>';
+      if (!AL.journalComplet && !AL.connexionsIllisibles) h += '<p class="ins-aide">' + dire(prov("Seuls les événements les plus récents sont montrés ici.")) + "</p>";
+      return h + "</div></div>";
+    }
+    /* L'agent refuse tout, fermer compris ; l'échéance, elle, ferme toujours. */
+    function inerteDit() {
+      var fins = ["machine", "connexion"].filter(function (k) { return AL[k].etat === "OUVERT"; }).map(function (k) { return AL[k].jusqua; }).sort();
+      if (!fins.length && AL.machine.etat !== "EN_FERMETURE") return "Prospera ne peut noter aucune ouverture pour le moment. Prévenez Money Vibes, aux coordonnées de votre contrat.";
+      var fin = !fins.length ? "" : fins.length === 1 ? " L'accès ouvert se fermera " + auPlusTard(fins[0]) + "." : " " + prov("Les accès ouverts se fermeront " + auPlusTard(fins[1]) + ".");
+      return "Prospera ne peut ni ouvrir, ni prolonger, ni fermer pour le moment." + fin + " Prévenez Money Vibes, aux coordonnées de votre contrat.";
+    }
+    /* L'accès ne se lit pas : fermer reste possible, et le serveur juge le droit. */
+    function fermerSansLire() {
+      var LES = { machine: "Fermer l'accès à la machine", connexion: "Fermer la connexion à Prospera" }, deux = ["machine", "connexion"], h = "";
+      deux.forEach(function (k) { if (DIT[k]) h += '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + dire(DIT[k]) + "</span></div>"; if (ENVOI[k]) h += "<p>" + dire(ENVOI[k]) + "</p>"; });
+      var reste = ASS.rep === "DROIT_ABSENT" && h ? [] : deux.filter(function (k) { return !ENVOI[k]; });
+      if (reste.length) h += "<p>" + dire(prov("Vous pouvez demander la fermeture sans attendre et sans risque : si l'accès est déjà fermé, rien ne change.")) + '</p><div class="ins-maj-act">' + reste.map(function (k) { return bouton('data-ass-fermer="' + k + '"', dire(prov(LES[k])), "btn-danger"); }).join("") + "</div>";
+      return '<div class="ins-maj">' + h + "</div>";
+    }
+    function ecranAssistance() {
+      if (!AL) AL = assistance(CAS_ASS[ASS.cas][1]);
+      var h = '<div class="card-surface" id="insAss"><div class="panel-head"><div><h2>Assistance de Money Vibes</h2></div></div>';
+      var attente = etatsCommuns(dire("L'accès de Money Vibes n'a pas pu être lu"), dire("Prospera n'arrive pas à lire l'accès de Money Vibes. On ne sait pas s'il est ouvert. Réessayez dans un instant."));
+      if (attente) return h + attente + (V.etat === "error" ? fermerSansLire() : "") + "</div>";
+      var corps = AL.verification === "INERTE" ? bloc("alerte", [inerteDit()]) : "";
+      if (!peutOuvrirAss() && AL.machine.etat === "FERME" && AL.connexion.etat === "FERME") corps += '<div class="ins-maj-sans">' + ico(I.cadenas) + "<span>Seul un administrateur de l'installation peut ouvrir l'accès de Money Vibes.</span></div>";
+      return h + '<div class="ins-maj">' + corps + blocDeLAcces("machine") + blocDeLAcces("connexion") + "</div></div>" + journalDit();
+    }
+    /* Le geste part ; ⛔ un 202 dit « noté », jamais « fait » : la lecture suivante montre l'état. */
+    function geste(k, type) {
+      fermerDlg(); DIT[k] = ""; ENVOI[k] = "";
+      if (ASS.rep !== "ok") { DIT[k] = type === "prolonger" && ASS.rep === "DROIT_ABSENT" ? prov("Seul un administrateur de l'installation peut prolonger l'accès de Money Vibes.") : type === "fermer" && ASS.rep === "DROIT_ABSENT" ? "Seuls un administrateur de l'installation et le dirigeant peuvent fermer l'accès de Money Vibes." : REFUS_ASS[ASS.rep]; rendre(); return; }
+      ENVOI[k] = type === "fermer" ? (k === "machine" ? "Fermeture demandée. Prospera coupe l'accès de Money Vibes à la machine ; cela prend quelques secondes." : "Fermeture demandée. Dans quelques secondes, plus personne de Money Vibes ne pourra se connecter ; une personne déjà connectée garde la main " + minutesDites() + " au plus.")
+        : (type === "ouvrir" ? "C'est noté. L'ouverture prend quelques secondes." : "C'est noté. La prolongation prend quelques secondes.");
+      rendre();
+    }
+    function ouvrirAcces(k) {
+      var T = LES_DEUX[k];
+      ouvrirDlg(T.titre, "", '<div class="ins-maj-txt"><p>' + dire(T.avant.replace("{minutes}", minutesDites())) + "</p><p>" + dire(quiSaura()) + "</p></div>", "Ouvrir pour 2 heures", function () { geste(k, "ouvrir"); });
+      /* AC-11 : « Ouvrir » n'a jamais le focus à l'ouverture. */
+      setTimeout(function () { if (dlg.dataset.open === "true") dlg.querySelector("[data-ins-fermer]").focus(); }, 60);
+    }
+    function choisirCasAss(c) { ASS.cas = c; AL = assistance(CAS_ASS[c][1]); DIT = {}; ENVOI = {}; }
+    page.addEventListener("change", function (ev) {
+      if (ev.target.id === "insAssCas") { choisirCasAss(ev.target.value); rendre(); }
+      if (ev.target.id === "insAssRep") { ASS.rep = ev.target.value; DIT = {}; ENVOI = {}; rendre(); }
+    });
+    page.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      if (t.dataset.assOuvrir) ouvrirAcces(t.dataset.assOuvrir);
+      else if (t.dataset.assProlonger) geste(t.dataset.assProlonger, "prolonger");
+      else if (t.dataset.assFermer) geste(t.dataset.assFermer, "fermer");
+    });
+    document.getElementById("insAssCas").innerHTML = Object.keys(CAS_ASS).map(function (c) { return '<option value="' + c + '">' + esc(CAS_ASS[c][0]) + "</option>"; }).join("");
+
     function accesNonAccorde() {
       return '<div class="card-surface"><div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Accès non accordé</h3><p>Votre rôle ne donne pas accès à cet écran. Voir votre administrateur.</p></div></div>";
     }
@@ -50128,7 +50395,7 @@
       /* Écran étroit : l'onglet actif est amené dans la vue, sans faire bouger la page. */
       var actif = tabs.querySelector('[aria-selected="true"]');
       if (actif) tabs.scrollLeft = Math.max(0, actif.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - actif.offsetWidth) / 2);
-      var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai, maj: ecranMaj }[V.onglet];
+      var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai, maj: ecranMaj, assist: ecranAssistance }[V.onglet];
       body.innerHTML = '<div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1rem">' + f(mods) + "</div>";
     }
 
@@ -50405,6 +50672,54 @@
         T.rejouer({ maj: "depassee" }); if (dit(/2027\.4/) || !dit(/Aucune décision à prendre/)) err.push("réponse d'une version quittée encore montrée");
         T.rejouer({ maj: "restaurerrefus" }); if (dit(/tient jusqu'au/) || !dit(/restaurer une sauvegarde/)) err.push("restaurer d'abord, retour refusé");
         maj = JSON.parse(maj); choisirCas(maj.cas); MAJ.rep = maj.rep; V = JSON.parse(sauve); rendre();
+        return err;
+      }
+    };
+
+    /* STORY-1402 : rejouer une lecture, et le contrôle des règles de la fiche. */
+    window.__s1402 = {
+      cas: Object.keys(CAS_ASS),
+      rejouer: function (o) {
+        window.__s1379.rejouer(Object.assign({ onglet: "assist", qui: "kofi" }, o));
+        choisirCasAss(o.ass || "ferme"); ASS.rep = o.repAss || "ok";
+        document.getElementById("insAssCas").value = ASS.cas; document.getElementById("insAssRep").value = ASS.rep;
+        rendre();
+      },
+      verifier: function () {
+        var err = [], sauve = JSON.stringify(V), ass = JSON.stringify(ASS), T = window.__s1402;
+        var ecran = function () { return document.getElementById("insAss"); }, a = function (s) { return ecran().querySelector(s); }, dit = function (r) { return r.test(body.textContent.replace(/\u00a0/g, " ")); };
+        ["dg", "admin", "kofi", "tech"].forEach(function (q) { T.rejouer({ site: "heberge", qui: q }); if (ecran() || page.querySelector('[data-ins-onglet="assist"]')) err.push("onglet montré sur l'instance hébergée, " + q); });
+        T.rejouer({ espace: "essai" }); if (ecran()) err.push("onglet montré dans l'essai");
+        T.rejouer({ qui: "admin", cas: "seul" }); if (ecran()) err.push("onglet montré à qui n'administre pas et n'est pas dirigeant");
+        Object.keys(CAS_ASS).forEach(function (c) {
+          [["kofi", {}], ["dg", {}], ["kofi", { moneyVibes: true }]].forEach(function (x) {
+            T.rejouer(Object.assign({ ass: c, qui: x[0] }, x[1])); var ou = c + "/" + x[0] + (x[1].moneyVibes ? "+mv" : ""), admin = x[0] === "kofi" && !x[1].moneyVibes;
+            if (!ecran()) { err.push(ou + " : écran absent"); return; }
+            if (dit(/tunnel/i)) err.push(ou + " : « tunnel » écrit");
+            ["machine", "connexion"].forEach(function (k) {
+              var s = AL[k], z = a('[data-acces="' + k + '"]'), ouvert = s.etat !== "FERME", t = z.textContent.replace(/\u00a0/g, " ");
+              if (z.classList.contains("ouvert") !== ouvert) err.push(ou + "/" + k + " : couleur");
+              if (!admin && z.querySelector("[data-ass-ouvrir], [data-ass-prolonger]")) err.push(ou + "/" + k + " : ouvrir ou prolonger sans le droit");
+              if (s.etat === "OUVERT" && !z.querySelector("[data-ass-fermer]") !== (AL.verification === "INERTE")) err.push(ou + "/" + k + " : ouvert sans « Fermer »");
+              if (s.etat === "EN_FERMETURE" && (/Fermé\./.test(t) || z.querySelector("[data-ass-ouvrir], [data-ass-prolonger]"))) err.push(ou + "/" + k + " : « fermé » sans confirmation");
+              if (s.etat === "FERME" && !!z.querySelector("[data-ass-ouvrir]") !== (admin && AL.verification !== "INERTE")) err.push(ou + "/" + k + " : ouvrir");
+              if (s.etat === "FERME" && z.querySelector("[data-ass-fermer]")) err.push(ou + "/" + k + " : fermer ce qui est fermé");
+            });
+          });
+        });
+        ["loading", "error"].forEach(function (e) { T.rejouer({ etat: e }); if (dit(/Fermée?\b/)) err.push(e + " : « fermé » montré sans lecture"); });
+        T.rejouer({ ass: "demain" }); if (!dit(/jusqu'au 13 janvier à 1 h 30/)) err.push("heure de fin sans sa date");
+        T.rejouer({ ass: "maximum" }); if (a('[data-ass-prolonger="machine"]') || !a('[data-ass-prolonger="connexion"]') || !dit(/plus de 8 heures/)) err.push("8 heures au plus");
+        ["ferme", "seulavant", "inconnu", "nesaitpas", "personneavant"].forEach(function (c) {
+          T.rejouer({ ass: c }); a('[data-ass-ouvrir="connexion"]').click();
+          if (document.activeElement === document.getElementById("insDlgOk")) err.push(c + " : « Ouvrir » a le focus");
+          var t = dlg.textContent; if (/dirigeant sera prévenu/.test(t) !== (c === "ferme")) err.push(c + " : le dirigeant promis à tort");
+          fermerDlg();
+        });
+        T.rejouer({}); a('[data-ass-ouvrir="machine"]').click(); document.getElementById("insDlgOk").click();
+        if (a('[data-acces="machine"] button') || !a('[data-ass-ouvrir="connexion"]') || dit(/Ouvert jusqu/)) err.push("ouvrir : noté n'est pas fait, et l'autre ne bouge pas");
+        Object.keys(REFUS_ASS).forEach(function (r) { T.rejouer({ ass: "machine", repAss: r }); a('[data-ass-fermer="machine"]').click(); if (!a('[data-acces="machine"] [role="alert"]') || !a('[data-ass-fermer="machine"]')) err.push(r + " : le refus se tait, ou « Fermer » disparaît"); });
+        ass = JSON.parse(ass); choisirCasAss(ass.cas); ASS.rep = ass.rep; V = JSON.parse(sauve); rendre();
         return err;
       }
     };
