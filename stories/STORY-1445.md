@@ -1,6 +1,6 @@
 # STORY-1445 : ranger un brouillon rédigé avec l'assistant, et marquer la phrase sans source qui engage
 
-Status: in-progress (groupe A) — fiche et contrat écrits le 2026-12-29 **avant le code**.
+Status: in-progress (groupe A) — fiche et contrat écrits le 2026-12-29 **avant le code** ; code écrit le même jour, en relecture.
 
 **Nature :** route manquante et donnée manquante, trouvées par FE-190. **Complexité :** moyenne.
 **Dépôts :** `prospera-cabinet-service` (le rangement) et `prospera-ia-service` (la marque) : deux PR, un seul numéro. L'écran suit avec FE-190.
@@ -55,7 +55,12 @@ Base : `/api/v1/cabinet/dossiers/{dossierId}/brouillons`, module `missions`.
 | `cleIdempotence` | `POST` seulement, 8 à 120 caractères : un second envoi de la même demande rend le même brouillon |
 | `versionAttendue` | `PUT` (corps) et `DELETE` (adresse) : entier de 1 à 1 000 000 |
 
-Taille totale (textes, références, extraits) : 30 000 caractères au plus.
+Taille totale (textes, références, extraits) : 30 000 caractères au plus. Le corps de ces adresses est accepté jusqu'à 320 Ko ; les autres
+corps JSON du service gardent la limite d'Express (100 Ko). Une liste à la place d'une phrase ou d'une source rend `400`.
+
+**Le dossier est retenu pendant l'écriture.** Ranger, remplacer et retirer relisent le dossier dans leur transaction et y posent un verrou :
+un archivage ou une affectation retirée au même instant passe avant ou après le geste, jamais au milieu. Les gestes d'un même dossier
+passent un à un.
 
 **`versionAttendue` se lit telle que le client l'a écrite**, avant toute conversion : `""`, `false`, `null`, `"1"` dans un corps, ou un
 paramètre d'adresse vide, répété ou non chiffré rendent `400`, jamais 0 ni 1. Même règle pour `modifiee` et `confirmee` : `"false"` ou `1`
@@ -81,6 +86,7 @@ inchangée garde l'auteur et la date de son geste.
 | `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu, ou brouillon retiré depuis | — |
 | `409 DOSSIER_ARCHIVE` | écriture dans un dossier archivé (garde existante) | — |
 | `404 BROUILLON_INTROUVABLE` | inconnu, retiré, d'un autre dossier ou d'un autre cabinet | — |
+| `413 CORPS_TROP_VOLUMINEUX` | corps de plus de 320 Ko ; ce refus sortait en `500` dans tout le service | — |
 | `400`, `401`, `403`, `404 DOSSIER_INTROUVABLE`, `503` | comme le reste du module | — |
 
 **Retirer** vide le texte et garde la trace (qui, quand). L'historique interne porte le geste, l'auteur, la date et la version, jamais le
@@ -123,7 +129,6 @@ elle ne porte ni l'un ni l'autre. Les autres phrases n'ont pas ce champ. Ajout s
 - `porte` arrive par l'écran, comme la nature et les sources : `cabinet-service` garde ce qu'on lui déclare et n'interroge pas `ia`. Il
   vérifie la cohérence, il ne relit pas la phrase. Tout est gardé tel que déclaré, avec la provenance, le modèle et la proposition
   d'origine : on peut toujours relire pourquoi une phrase est passée.
-- La borne de 100 brouillons se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
 
 ## Points du PO (recommandation appliquée)
 
@@ -136,5 +141,7 @@ elle ne porte ni l'un ni l'autre. Les autres phrases n'ont pas ce champ. Ajout s
 - Session A : l'exception (`porte` présent et vide), plusieurs brouillons par dossier et le retrait qui efface le texte sont confirmés.
 - B, contrat 2 : accepté, avec la règle de l'année et les mots ajoutés ci-dessus.
 - C, contrat 1 : accepté, avec la règle du contenu identique ; C relit la PR et joue MongoDB.
+
+- C, relecture de #32 : le dossier retenu dans la transaction, le `413` et la liste à la place d'une phrase sont corrigés.
 
 PR : `prospera-cabinet-service` #32, `prospera-ia-service` #51, manifeste `missions` 0.14.0 #2161 (après 0.12.0 et 0.13.0).
