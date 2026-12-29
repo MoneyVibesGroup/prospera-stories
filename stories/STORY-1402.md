@@ -44,9 +44,15 @@ STORY-1198 a livré les deux ouvertures que tient l'agent : le **tunnel** et les
 
 ⚠ **Limite connue.** Après une réinstallation de l'agent, son journal repart de zéro. Le catalogue le voit quand le dernier rang est plus petit que celui qu'il avait lu, et reprend au début. Si le nouveau journal a déjà dépassé l'ancien rang avant la première lecture, il ne le voit pas : les ouvertures d'avant ce rang ne préviennent personne.
 
-**Fermer.** Le catalogue remet la commande à l'agent sans rien lire, ni sa base ni auth : l'une ou l'autre en panne, fermer marche. L'agent juge seul le jeton signé : l'organisation, le droit, le dirigeant, un compte `PLATFORM_*`. Ouvrir, prolonger et répondre à un retour gardent le contrôle de l'organisation dans le catalogue.
+**Fermer.** Le catalogue remet la commande à l'agent sans rien lire, ni sa base ni auth : l'une ou l'autre en panne, fermer marche. L'agent juge seul le jeton signé : l'organisation, le droit, le dirigeant, un compte `PLATFORM_*`. Ouvrir, prolonger et répondre à un retour gardent le contrôle de l'organisation dans le catalogue. L'accès illisible (agent muet, base en panne), l'écran garde les deux boutons pour fermer : fermer ce qui l'est déjà ne change rien.
 
-**Le dirigeant.** Celui qui est ENREGISTRÉ, `dirigeantId`, jamais `dirigeantDe()`, qui se replie sur le fondateur.
+⚠ **Trois limites de la fermeture depuis l'écran.** (1) MongoDB en panne : la page déjà ouverte ferme ; une page qu'on ouvre alors ne se charge pas, parce que l'état publié se lit dans la même base, et la connexion ne se renouvelle plus après 15 minutes. (2) Un compte Money Vibes sans organisation n'obtient pas l'état publié (`ORGANISATION_HORS_JETON`) : l'écran ne lui montre rien, il ne ferme que par la route. (3) L'agent sans clé pour vérifier les jetons (`INERTE`) refuse tout, fermer compris (`DROIT_INVERIFIABLE`) ; l'échéance, elle, ferme toujours : l'écran retire les boutons et dit l'heure de fin. Dans les trois cas, le secours reste l'échéance et la machine.
+
+**Une personne déjà connectée garde la main 15 minutes au plus** après la fermeture de la connexion à Prospera : son jeton d'accès vaut jusqu'à sa fin (`JWT_ACCESS_TTL`), et la session se clôt au renouvellement. L'écran le dit dès la demande, avec le nombre lu du réglage, « quelques minutes » s'il ne se lit pas.
+
+**Le dirigeant.** Celui qui est ENREGISTRÉ, `dirigeantId`, jamais `dirigeantDe()`, qui se replie sur le fondateur : l'agent, qui juge « fermer », ne connaît que lui.
+
+**`estDG` dans l'état publié** (accord de B, 2026-12-29). Le dirigeant sans le rôle ne verrait pas l'onglet sans lui. Dans le réel d'une instance sur site seulement, le catalogue le lit chez auth : une minute gardé, un seul appel en vol par organisation, 300 ms d'attente au plus ; auth muet, la dernière réponse connue, et `false` si l'on n'a jamais su. Ni une identité de service ni la console ne le font lire. Il montre, il n'ouvre rien : chaque geste est jugé par l'agent. Le dirigeant reçoit aussi les bandeaux d'abonnement, comme FE-179 et PRA-06 le prévoient. Ailleurs, `false` comme avant.
 
 **Le nom de la personne.** Le journal de l'agent ne tient que le `sub` du jeton. Le catalogue demande le nom à auth au moment d'écrire l'avis ; s'il ne l'a pas, l'avis dit « un administrateur de l'installation ».
 
@@ -66,7 +72,7 @@ STORY-1198 a livré les deux ouvertures que tient l'agent : le **tunnel** et les
 
 Arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur, avec le complément écrit après la relecture de B.
 
-Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais « nous » ; une heure de fin porte sa date dès qu'elle ne tombe pas le jour même ; sans nom lisible, « par un administrateur de l'installation ». Durées : 2 heures, prolongation de 2 heures, 8 heures au plus devant soi, sans choix.
+Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais « nous » ; une heure de fin porte sa date dès qu'elle ne tombe pas le jour même ; sans nom lisible, « par un administrateur de l'installation » dans l'état et l'avis, « par une personne dont le nom n'a pas pu être lu » dans le journal. Durées : 2 heures, prolongation de 2 heures, 8 heures au plus devant soi, sans choix.
 
 | Endroit | Texte |
 |---|---|
@@ -94,7 +100,18 @@ Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais «
 | Avis pas parti | « L'avis au dirigeant n'est pas parti. Si vous n'êtes pas le dirigeant, prévenez-le vous-même. L'accès reste ouvert jusqu'à 16 h 30. » |
 | Compte Money Vibes refusé, accès fermé | « L'accès de Money Vibes est fermé sur cette installation. Demandez à un administrateur de l'installation de l'ouvrir : Administration, puis Assistance de Money Vibes. » |
 | Compte Money Vibes refusé, état illisible | « Prospera n'arrive pas à vérifier si l'accès de Money Vibes est ouvert sur cette installation. Par sécurité, la connexion est refusée. » |
-| Session Money Vibes qui ne se renouvelle plus | « L'accès de Money Vibes à cette installation est fermé. Votre session est terminée. » |
+| Session Money Vibes qui ne se renouvelle plus | « L'accès de Money Vibes à cette installation a été fermé. Votre session est terminée. » |
+| Fermeture de la connexion demandée | « Fermeture demandée. Dans quelques secondes, plus personne de Money Vibes ne pourra se connecter ; une personne déjà connectée garde la main 15 minutes au plus. » |
+| Fermeture de la machine pas confirmée après une minute | badge « Fermeture non confirmée », et : « La fermeture n'est pas confirmée. L'accès de Money Vibes à la machine est peut-être encore ouvert. Il se fermera au plus tard à 16 h 30. Redemandez la fermeture. » |
+| Heure de fin passée, toujours pas confirmée | « L'heure de fin est passée, mais la fermeture n'est toujours pas confirmée. Prévenez Money Vibes tout de suite, aux coordonnées de votre contrat. » |
+| Agent inerte, aucun accès ouvert | « Prospera ne peut noter aucune ouverture pour le moment. Prévenez Money Vibes, aux coordonnées de votre contrat. » |
+| Agent inerte, un accès ouvert | « Prospera ne peut ni ouvrir, ni prolonger, ni fermer pour le moment. L'accès ouvert se fermera au plus tard à 16 h 30. Prévenez Money Vibes, aux coordonnées de votre contrat. » |
+| Avis aux administrateurs pas parti | « L'avis aux administrateurs de l'installation n'est pas parti. Prévenez-les vous-même. L'accès reste ouvert jusqu'à 16 h 30. » |
+| Droit refusé | la phrase nomme le geste refusé : ouvrir, prolonger, ou « Seuls un administrateur de l'installation et le dirigeant peuvent fermer l'accès de Money Vibes. » |
+| Journal, la machine | « Accès à la machine fermé. », et s'il y avait une session : « La session en cours a été coupée. » |
+| Journal, une personne de Money Vibes | « Connexion à Prospera de Sena Adjo, de Money Vibes. » / « Session de Sena Adjo, de Money Vibes, terminée : l'accès a été fermé. » |
+
+Les lignes après « ne se renouvelle plus », et la formule du journal sans nom, sont de Fable (2026-12-29).
 
 **L'avis** ne porte aucun lien, seulement le chemin dans Prospera : un courrier qui demande de cliquer pour fermer un accès est ce qu'un fraudeur imiterait.
 
@@ -107,7 +124,7 @@ Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais «
 | Connexion prolongée | « La connexion des personnes de Money Vibes à Prospera sur votre installation a été prolongée jusqu'à 18 h 30. Dernière prolongation : Afi Mensah, le 12 janvier 2027 à 16 h 10. Si vous ne l'attendiez pas, fermez-la dans Prospera : Administration, puis Assistance de Money Vibes. » |
 | Prolongé, puis fermé avant l'envoi | « … a été prolongé le 12 janvier 2027 à 16 h 10 par Afi Mensah, puis fermé à 16 h 15. Il est fermé. » (« prolongée », « fermée », « Elle » pour la connexion) |
 
-⚠ À vérifier au code : la machine ne porte pas la phrase des 15 minutes parce que 1198 coupe le tunnel des deux côtés à la fermeture. Si ce n'est pas immédiat, le dire de la même façon.
+**La machine ne porte pas la phrase des 15 minutes** : `agent-support` lit l'ordre à chaque tour et coupe l'accès et la session, puis l'écrit. Tant qu'il ne l'a pas écrit, l'écran dit « Fermeture en cours », puis « non confirmée », jamais « fermé ».
 
 ## Hors de cette story
 
