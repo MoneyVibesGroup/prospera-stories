@@ -67,10 +67,45 @@ Prévenir au moment de l'archivage (chrono en marche, lettre pas encore signée,
 - **Défaut trouvé et corrigé dans la même branche, « Tout reprendre »** (`ma-semaine.tsx`) : la page annonçait que les habitudes étaient
   reprises sans lire la réponse, même quand le service en avait écarté. Elle dit maintenant ce qui a été repris, ce qui ne l'a pas été et
   pourquoi.
-- **Les prospects** (branche `story-1448-prospects-rattachement`, posée sur front #175) : la page lit `rattachement`. Pour `A_REFAIRE` comme
-  pour `DOSSIER_ARCHIVE`, elle dit ce qui a réussi, ce qui n'a pas été fait et quoi faire ensuite, au lieu d'annoncer que la lettre est dans
-  le dossier.
+- **Les prospects** (front #228) : la page annonçait que la lettre signée était dans le dossier sans lire la réponse. Voir ci-dessous.
 
-Reste au service : la liste des prospects ne lit la mission qu'à l'étape « Proposition » (`missionsDesPropositions`). Un prospect gagné y a
-donc `proposition: null`, et la page ne peut pas dire d'elle-même qu'une lettre signée n'est pas dans son dossier : elle propose le geste
-sur toutes les cartes « Gagné » dont elle ne le sait pas.
+## Les prospects gagnés : ce que l'ouverture du dossier a laissé à refaire
+
+Ouvrir le dossier d'un prospect fait trois choses : créer le dossier, y ranger la mission signée, l'attribuer au responsable du prospect. Les
+deux dernières peuvent manquer sans que l'ouverture échoue.
+
+**Le service** (branche `STORY-1448-prospects-gagnes`, posée sur cabinet #33)
+
+- Chaque prospect gagné, dans la liste comme seul, porte `ouverture: { rattachement, affectation }`, avec les mots de la réponse du geste ;
+  `null` aux autres étapes.
+  - `rattachement` : `FAIT`, `A_REFAIRE`, ou `DOSSIER_ARCHIVE` si la lettre manque et que le dossier est archivé.
+  - `affectation` : `FAITE`, `A_REFAIRE`, ou `DOSSIER_ARCHIVE` de même.
+- La liste fait deux lectures en tout pour tous les prospects gagnés (les missions signées sans dossier, les dossiers), jamais une par carte ;
+  aucune s'il n'y a pas de prospect gagné.
+- Un collaborateur ne lit que ses prospects. Un dossier hors de son portefeuille n'est jamais dit archivé.
+- Une attribution manquée est retenue sur le prospect. Elle ne compte plus si le dossier est passé au responsable, ou à un autre membre choisi
+  à la main.
+- **Rappeler l'ouverture refait aussi l'attribution**, avec le jeton de l'associé. Avant, le second appel répondait « faite » sans rien faire.
+
+**L'écran** (front #228)
+
+| Le service dit | La carte | Le geste |
+|---|---|---|
+| La lettre manque | « La lettre signée n'est pas encore dans le dossier. » | « Ranger la lettre dans le dossier » |
+| Le responsable n'a pas le dossier | « Le dossier n'a pas encore été attribué à Kofi Santos. » | « Attribuer le dossier » |
+| Les deux | les deux phrases | « Terminer l'ouverture du dossier » |
+| Il manque quelque chose, dossier archivé | « Ce dossier est archivé : … Ouvrez-le et choisissez « Réactiver ce dossier », puis revenez ici. » | aucun bouton |
+| Rien ne manque | rien | aucun |
+| Rien (service d'avant) | aucune affirmation | un lien discret, « Ranger la lettre dans le dossier » |
+
+Seul l'associé a ces gestes. À la main, le responsable se choisit sur la page du dossier, « Affecter ».
+
+- AC-8 : la liste dit ce qui manque, sans rien d'un autre cabinet, avec deux lectures quel que soit le nombre de prospects gagnés.
+- AC-9 : rappeler l'ouverture attribue le dossier au responsable du prospect, une seule fois, et garde un choix fait à la main.
+- AC-10 : la carte n'affirme que ce que le service dit.
+
+## Ordre de livraison
+
+1. Front #227 (page du client, temps) et front #228 (prospects), dans l'ordre que l'on veut : ils marchent avec le service d'aujourd'hui.
+2. Cabinet #32 (STORY-1445), puis #33, puis la branche des prospects gagnés. #33 et la suite ne se livrent pas avant #227 et #228 :
+   `SIGNATURE_FERMEE` et `DOSSIER_ARCHIVE` n'auraient pas de phrase.
