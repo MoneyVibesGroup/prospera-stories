@@ -51,7 +51,7 @@ la liasse**.
 | AC-11 | Une route de lecture rend les deux contrôles d’un jeu. Une seule fonction les calcule, partagée avec le figement |
 | AC-12 | Nº 5 : chiffre d’affaires des postes que le référentiel marque `chiffreAffaires` (jamais un code de poste en dur) = `chiffreAffaires.montant` de la liquidation, égalité exacte, sans tolérance |
 | AC-13 | Écart : bloquant, personne ne passe outre. Panne : bloquant (`503`), rien ne se confirme à la main |
-| AC-14 | Jeu sans `balanceId` : non comparable. Figer exige `confirmationChiffreAffaires: true` ; le nom et la date viennent du jeton et du serveur, jamais du corps, et restent avec la liasse et au journal |
+| AC-14 | Jeu sans `balanceId`, montants égaux : non comparable (différents : écart, voir la correction du 29/12 dans STORY-1422). Figer exige `confirmationChiffreAffaires: true` ; le nom et la date viennent du jeton et du serveur, jamais du corps, et restent avec la liasse et au journal |
 | AC-15 | Une confirmation envoyée quand la comparaison est possible ou sans objet est **refusée** |
 
 ## Les contrats

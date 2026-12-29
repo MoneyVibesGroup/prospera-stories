@@ -51,6 +51,25 @@ service qu’il n’a pas demandé.
 - **Deux lectures refusées pour des motifs différents** : le refus le plus exigeant décide (il bloque, il se confirme, il se dit).
 - **Dossier pas encore connu de balance** : confirmation demandée, et la phrase dit d’attendre quelques minutes avant de cocher.
 
+## Correction du 29/12 : un écart ne se confirme jamais (contrôle nº 5)
+
+**Le défaut :** sur une liasse qui ne garde pas sa balance (créée avant STORY-381), deux chiffres d’affaires différents donnaient « non
+comparable ». La personne pouvait attester qu’ils étaient égaux, et figer. Trouvé en ouvrant les captures de FE-078.
+
+**La règle, dans `prospera-bilan-service` :**
+
+| Compte de résultat et liquidation | La liasse garde sa balance | Elle ne la garde pas |
+|---|---|---|
+| Deux montants égaux | concordant | non comparable : la personne confirme |
+| Deux montants différents | écart, bloque | **écart, bloque** (avant : se confirmait) |
+| Aucun montant au compte de résultat | **écart, bloque** (avant : se confirmait) | **écart, bloque** (avant : se confirmait) |
+
+- Les deux montants partent dans la même déclaration : s’ils diffèrent, elle est fausse, quelle que soit la balance.
+- « Aucun » ne peut pas venir d’un référentiel d’aujourd’hui : tous ceux qui ont des états fiscaux marquent leur chiffre d’affaires, et
+  sans vente il vaut 0. Deux « aucun » non plus : une liquidation sans chiffre d’affaires est refusée à la lecture, et bloque.
+- Le contrôle nº 3 (résultat) n’avait pas ce défaut : il compare toujours, avec ou sans balance, et un écart bloque.
+- Texte de la case : « J’ai comparé les deux chiffres d’affaires sur le document d’origine : ils sont égaux. »
+
 ## Limite connue
 
 `BALANCE_NOT_ENTITLED` sort aussi tant que l’état du module n’est pas encore arrivé chez balance. Pendant ce court moment, la phrase
