@@ -50,7 +50,7 @@ une valeur de repli.
 | `type` | `{ forme, partiel }` ; `forme` : un des neuf codes du référentiel (`VERIF_COMPTABILITE`, `VERIF_PONCTUELLE`…) ou `null` (« à préciser ») ; `partiel` : booléen ou `null` |
 | `regime` | `SMT`, `NORMAL`, `DGE` ou `null` |
 | `perimetre` | `{ exercices: année[≤ 20], impots: [IS, IR, TVA, ENREGISTREMENT, AUTRE_DROIT], precision: texte ≤ 300 ou null }` |
-| `avis` | `null` ou `{ recuLe, mentions: [{ code, reponse }], prorogationDemandeeLe }` ; `code` : `MENTIONS_OBLIGATOIRES`, `DROIT_A_UN_CONSEIL`, `CHARTE_CONTRIBUABLE` ; `reponse` : `OUI`, `NON`, `A_VERIFIER` |
+| `avis` | `null` ou `{ recuLe, mentions: [{ code, reponse }], prorogationDemandeeLe, documentId }` ; `documentId` : la référence de l'avis chez `document-service`, facultative, jamais le fichier ; `code` : `MENTIONS_OBLIGATOIRES`, `DROIT_A_UN_CONSEIL`, `CHARTE_CONTRIBUABLE` ; `reponse` : `OUI`, `NON`, `A_VERIFIER` |
 | `intervention` | `null` ou `{ debutLe, finLe }` |
 | `notification` | `null` ou `{ recueLe, agissementsFrauduleux: booléen ou null, chefs: Chef[≤ 50] }` |
 
@@ -101,20 +101,38 @@ fait publié, aucun message.
 
 ## Contrat 2 — `prospera-ia-service`, `fiscal/controle-fiscal@1`
 
-Ajouts seuls : rien d'existant ne change de nom ni de sens. Tout vient du référentiel épinglé, sans modèle de langage.
+Relu par B le 29/12, chaque point vérifié dans le code et le référentiel épinglé. Base : `cc75ed5`. `version` de la fiche de capacité :
+1.0.0 → 1.1.0. Tout vient du référentiel épinglé, sans modèle de langage.
 
-| Entrée (dans `controle`) | Sortie (dans `contenu`) |
+**Où s'applique l'article 227 du LPF** (avis préalable de 7 jours, prorogation, trois mentions) :
+
+| Forme du contrôle | Mentions, prorogation, intervention au plus tôt |
+|---|---|
+| `VERIF_COMPTABILITE`, `VERIF_SITUATION_FISCALE_ENSEMBLE` | servies |
+| absente, `VERIF_PONCTUELLE`, `COMPTABILITE_INFORMATISEE` | servies avec « si ce contrôle relève de l'article 227 » et sans `respectee` ; `indisponibles: ARTICLE_227_A_CONFIRMER` |
+| toutes les autres (contrôle inopiné, contrôle au bureau…) | rien |
+
+`INTERVENTION_MINIMALE` suit la même règle : **défaut en service corrigé**, un contrôle inopiné régulier (LPF 211, avis remis au début) y
+recevait `respectee: false`.
+
+| Entrée (dans `controle` ou `chefs`) | Sortie (dans `contenu`) |
 |---|---|
 | `mentions: [{ code, reponse }]` | `mentionsDeLAvis: [{ code, libelle, reponse, phrase, article }]`, trois lignes dès que l'avis est daté ; une mention non transmise vaut `A_VERIFIER` ; la nullité n'est dite que pour le droit à un conseil, au conditionnel |
-| `dateDemandeDeProrogation` | échéance `DEMANDE_DE_PROROGATION` : `dateLimite` (dernier jour du délai de 7 jours, sans report : le plus tôt est le plus sûr), `joursAuPlus: 8`, `respectee` si la demande est datée |
+| `dateDemandeDeProrogation` | échéance `DEMANDE_DE_PROROGATION` : `dateLimite` (dernier jour du délai de 7 jours, sans report), `joursAuPlus: 8`, `respectee` si la demande est datée ; à `false`, `reserve` dit que cette date est prudente et que le droit n'est pas perdu pour autant |
 | — | `REPONSE_NOTIFICATION` porte `dateAvantReport` et `articleDuReport` quand la date tombait un samedi ou un dimanche |
-| `majoration.fondement: AUTRE` | comptée dans le total, et `indisponibles: MAJORATION_NON_CONTROLEE` ; aujourd'hui elle sort du total sans le dire |
-| `agissementsFrauduleuxNotifies` absent | `indisponibles: FRAUDE_A_PRECISER` quand la réponse change le constat ; aujourd'hui l'absence vaut « non » sans le dire |
-| chef sans droits | `indisponibles: CHEF_SANS_DROITS` ; aujourd'hui il disparaît sans le dire |
+| majoration de fondement `AUTRE`, ou sans taux | le montant connu entre dans `droitsReclames` ; `indisponibles: MAJORATION_NON_CONTROLEE` |
+| majoration avec un taux et sans montant | comptée 0, et `MAJORATION_SANS_MONTANT` le dit |
+| pénalité incomplète | le montant connu entre dans `droitsReclames` ; `PENALITE_NON_CONTROLEE` ; sans montant, comptée 0 et `PENALITE_SANS_MONTANT` le dit |
+| `agissementsFrauduleuxNotifies` absent | quand la réponse change le constat, `FRAUDE_A_PRECISER`, et `REPRISE_PRESCRITE` porte la condition dans `reserve` au lieu d'être affirmée |
+| chef sans droits | reste dans `points` avec ses articles, ses pièces et sa reprise ; compté 0 ; `CHEF_SANS_DROITS` |
+| pièces attendues | 200 caractères au lieu d'une coupe à 64 sans le dire |
+
+`totaux.horsTotal` liste `[{ pointId, code }]` : ce qui est réclamé et que le total ne compte pas. **L'écran ne montre jamais un total
+réclamé sans dire ce qui n'y est pas.**
 
 **Préparer à nouveau le même objet.** Demandé pour que rien ne s'empile dans « à valider ». **Déjà réglé sur la chaîne de B par `b7ae334`** :
 une analyse `NON_ENGAGEANT` sans effet n'entre plus dans la file. C'est le cas de `fiscal/controle-fiscal@1` et de
-`cabinet/redaction-sourcee@1` (FE-190). Le port commun ne change donc pas ; un essai fixe ce comportement pour le contrôle fiscal : deux
+`cabinet/redaction-sourcee@1` (FE-190). Confirmé par B. Le port commun ne change donc pas ; un essai fixe ce comportement pour le contrôle fiscal : deux
 préparations du même contrôle, file vide, les deux restent lisibles. À savoir : les propositions rangées avant `b7ae334` n'ont pas cette
 marque et restent dans la file jusqu'à leur expiration.
 
@@ -132,11 +150,12 @@ marque et restent dans la file jusqu'à leur expiration.
 | AC-8 | Le brouillon garde la forme de FE-190 ; une phrase sans source que personne n'a relue est refusée |
 | AC-9 | Aucun montant, libellé ni texte dans le journal ; aucun envoi |
 | AC-10 | `demandeAssistant` passé tel quel à `ia` rend les délais, les mentions et le dossier de justification |
-| AC-11 | `ia` ne tait plus un chef, une majoration ou une fraude qu'elle n'a pas contrôlés |
+| AC-11 | `ia` ne tait plus un chef, une majoration, une pénalité ou une fraude qu'elle n'a pas contrôlés ; le total dit ce qui n'y est pas |
+| AC-12 | L'article 227 n'est opposé qu'aux formes qu'il vise ; un contrôle inopiné régulier n'est plus signalé en faute |
 
 ## Limites dites
 
-- Le fichier de l'avis n'est pas gardé ici : aucun lien vers une pièce déposée dans cette story.
+- Le fichier de l'avis n'est pas gardé ici : seulement sa référence, que ce service ne vérifie pas auprès de `document-service`.
 - La nature d'une phrase et ses sources sont déclarées par l'écran : le service vérifie leur cohérence, pas leur vérité.
 - Les jours fériés ne sont pas connus du référentiel : une date reportée l'est pour un samedi ou un dimanche seulement.
 - La borne de 50 contrôles se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
@@ -148,5 +167,13 @@ marque et restent dans la file jusqu'à leur expiration.
 2. Un contrôle clos par erreur se rouvre, avec un motif ; l'historique garde les deux gestes.
 3. Un contrôle ne se supprime pas : une saisie faite par erreur se clôt avec son motif.
 4. Une seule réponse et une seule demande de délai par contrôle.
-5. Les lectures n'entrent pas dans `routesLectureSeule` du manifeste `declarations`, comme les autres dossiers de ce module : module
-   suspendu, le contrôle ne se lit plus. À trancher, la réponse à l'OTR pouvant être urgente.
+5. **Abonnement expiré** (`LECTURE_SEULE`) : le contrôle se lit toujours, les écritures rendent `403 ABONNEMENT_EXPIRE` ; la garde ouvre
+   toute lecture, sans changement au manifeste. **Module suspendu** (`SUSPENDU`) : seuls les exports passent, donc ni le contrôle, ni le
+   calendrier, ni les déclarations. À arbitrer pour l'ensemble : un délai de réponse court toujours, et le silence vaut acceptation.
+
+## Pour le fiscaliste (non tranché par le texte)
+
+1. L'avis de 7 jours et les trois mentions valent-ils pour une vérification ponctuelle ? Le texte ne le dit pas.
+2. Même question pour le contrôle de comptabilité informatisée, qui est une modalité de la vérification.
+3. En contrôle inopiné, l'avis remis au début doit-il porter la mention du droit à un conseil, sous la même nullité ?
+4. Le dernier jour pour demander la prorogation est-il reporté au premier jour ouvrable (LPF 5) ? Servi sans report, par prudence.
