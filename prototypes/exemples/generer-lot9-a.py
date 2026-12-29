@@ -275,7 +275,7 @@ def ouvrable(iso):
 # retenues sur prestations (LPF Art. 99) et TVA (LPF Art. 60) le 15 du mois suivant. Le report au jour ouvrable est du serveur.
 def ligne094(ident, dossier_id, dossier, libelle, periode, legale, regles="2026.3", **sur):
     o = {"obligationId": ident, "dossierId": dossier_id, "raisonSociale": dossier, "pays": "TG", "libelle": libelle, "periode": periode,
-         "echeance": None, "joursRestants": None, "etatEcheance": "NON_DATEE", "depotNonConsigne": False, "rejet": None, "depot": None,
+         "echeance": None, "joursRestants": None, "etatEcheance": "NON_DATEE", "depotNonConsigne": False, "rejet": None, "depot": None, "depotAnterieur": None,
          "motifNonDerivable": None, "detailNonDerivable": None, "paquet": {"code": "fiscal-tg-entreprise", "version": regles}}
     if legale:
         o["echeance"] = ouvrable(legale)
@@ -310,6 +310,9 @@ DEPOTS094 = [
     ligne094("d2", "golfe", GOLFE, RAS, "2026-09", "2026-10-15", etatEcheance="DEPOSEE", depot={"le": "2026-10-13", "par": None}),
     ligne094("d3", "togble", TOGBLE, "Acompte d'IS n° 3", "2026", "2026-07-31", etatEcheance="DEPOSEE", depot={"le": "2026-07-30", "par": "Afi Mensah"}),
     ligne094("d4", "kossi", KOSSI, DSF, "2025", "2026-04-30", "2025.2", etatEcheance="DEPOSEE", depot={"le": "2026-04-28", "par": "Kofi Santos"}),
+    # STORY-1441 : déposée avant l'arrivée du dossier, notée par une personne. Le retard est du serveur.
+    ligne094("d5", "golfe", GOLFE, TVA_, "2026-03", "2026-04-15", etatEcheance="DEPOSEE_AVANT_PROSPERA",
+             depotAnterieur={"deposeLe": "2026-05-12", "reference": "TG-2026-00412", "note": {"par": "Afi Mensah", "le": "2026-12-14"}, "correction": None}),
 ]
 def incomplet094(dossier_id, dossier, motif, annee=None, pays="Togo"):
     return {"dossierId": dossier_id, "raisonSociale": dossier, "annee": annee, "motif": motif, "pays": pays}
