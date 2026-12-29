@@ -1,8 +1,7 @@
 # STORY-1450 : Corriger une implantation, et relire les motifs de clôture et de révocation
 
-Status: ready-for-dev (groupe A) — fiche écrite le 2026-12-29 **avant le code**, reprise le même jour après la relecture de C et
-l'arbitrage « déclarée par erreur ». **Relue et acceptée par C le 2026-12-29**, ses précisions comprises. Le code peut commencer sans autre
-relecture de la fiche, dans un tour de A, avec STORY-1442.
+Status: in-progress (groupe A) — service écrit le 2026-12-29, avec STORY-1442, dans une PR empilée sur fiscal-service #140 ; écran ensuite.
+Fiche écrite et relue par C le même jour, avant le code.
 
 **Nature :** défaut (une faute de frappe est définitive), trouvé en validant l'écran de FE-113. **Complexité :** forte (moyenne avant la relecture : clôture, reprise et migration s'ajoutent).
 **Dépôts :** `fiscal-service` d'abord, puis `prospera-frontend-expert-comptable` (onglets de FE-113). **Relecture :** C.
@@ -181,6 +180,23 @@ Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration 
 - Un régime indiqué après la clôture (AC-26).
 - Une clôture et une reprise dans le même mois, même régime puis régime différent (AC-21, AC-25).
 - « Déclarée par erreur » pendant un dépôt automatisé (AC-27).
+
+## Tranché en écrivant le service (29/12/2026)
+
+- **Une période qui finit le jour même de la reprise n'est pas calculée** (AC-17 à la lettre : « qui finissent après elle »).
+- **AC-27, ce qui compte comme un dépôt en cours** : tout envoi au portail dont l'issue n'est pas connue, même ancien, car il a pu aboutir.
+  Un parcours arrêté avant l'envoi n'en est pas. Un dépôt demandé dont le parcours n'a pas commencé compte dix minutes. « Activité
+  terminée » reste toujours possible.
+- **Une date donnée là où elle n'a pas de sens est refusée** : date de fin pour « Déclarée par erreur », date de reprise dans un pays où
+  l'activité n'a jamais cessé, clôture antérieure à la reprise.
+- **Plusieurs reprises dans la même période** : la mention cite la dernière. Elle ne remplace celle de la cessation que si la nouvelle
+  implantation doit la même taxe à coup sûr.
+- **Un numéro qui ne diffère que par des espaces ou des majuscules n'est pas un changement.**
+- **Une obligation d'une implantation « Déclarée par erreur » ne se réactive pas à la main** (`IMPLANTATION_DECLAREE_PAR_ERREUR`).
+- **AC-13** : le motif de la personne qui révoque n'est gardé nulle part en clair ; seule son empreinte reste au journal.
+- **AC-18** : `MANDAT_ABSENT` est rendu en 422.
+- **La demande de clôture change** : `choix` et `revisionAttendue` y sont obligatoires. L'écran de FE-113 doit suivre le service, pas le
+  précéder.
 
 ## À confirmer
 
