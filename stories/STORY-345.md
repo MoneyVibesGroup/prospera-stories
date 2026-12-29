@@ -186,6 +186,7 @@ autre, elle créait la suivante sans rien dire ; `BASE_CONCURRENTE` ne sortait q
   est en vigueur au moment d'écrire : `409 BASE_CONCURRENTE`, avec `details.versionEnVigueur`, et rien n'est écrit.
 - Le même contenu que la version en vigueur reste `INCHANGEE`.
 - Champ absent : rien ne change. Un écran doit donc l'envoyer (FE-114).
+- Champ présent mais vide, `false` ou texte : `400`. Il n'est jamais lu comme 0.
 - L'import d'un fichier (STORY-346) suit la même règle : `versionAttendue` est un champ du formulaire, à côté de
   `fichier`. Un texte qui n'est pas un entier, même vide, est refusé : `400 VERSION_ATTENDUE_INVALIDE`.
 - La paie a sa propre route (STORY-1092), qui n'accepte pas ce champ : sa base remplace toujours la précédente.
