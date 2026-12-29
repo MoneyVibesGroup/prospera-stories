@@ -99,7 +99,7 @@ ni refus ni version de plus.
 | Statut et code | Quand | `details` |
 |---|---|---|
 | `409 CONTROLE_FISCAL_MODIFIE_ENTRE_TEMPS` | la version lue n'est plus celle en vigueur ; **rien n'est écrit** | `versionEnVigueur`, `modifieLe`, `modifiePar` |
-| `409 CONTROLE_FISCAL_CLOS` | écriture (contenu ou brouillon) sur un contrôle clos | `closLe` |
+| `409 CONTROLE_FISCAL_CLOS` | écriture (contenu ou brouillon) sur un contrôle clos, **même clos pendant l'envoi** | `closLe` |
 | `409 CONTROLE_FISCAL_OUVERT` | rouvrir un contrôle qui n'est pas clos | — |
 | `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu | — |
 | `409 DOSSIER_ARCHIVE` | toute écriture ; la lecture reste ouverte | — |
@@ -107,6 +107,7 @@ ni refus ni version de plus.
 | `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; clôture avant une réception ; fin avant le début ; prorogation demandée avant l'avis ; échéance rangée sans notification, ou qui ne suit pas sa réception ; date avant report après la date limite | `raison`, `champ` |
 | `422 TROP_DE_CONTROLES_FISCAUX` | déjà 50 contrôles dans ce dossier | `maximum` |
 | `409 BROUILLON_MODIFIE_ENTRE_TEMPS`, `422 BROUILLON_PHRASE_SANS_SOURCE`, `BROUILLON_INCOHERENT`, `BROUILLON_TROP_LONG` | comme FE-190 | comme FE-190 |
+| `413 CORPS_TROP_VOLUMINEUX` | envoi de plus de 3 Mo ; rien n'est écrit. Le plus gros contrôle que les bornes admettent fait 2,8 Mo ; ces routes ont leur propre limite, les autres gardent 100 Ko | — |
 | `404 CONTROLE_FISCAL_INTROUVABLE` | inconnu, d'un autre dossier ou d'un autre cabinet, version inconnue | — |
 | `400`, `401`, `403`, `404 DOSSIER_INTROUVABLE` | comme le reste du module | — |
 
@@ -133,7 +134,7 @@ recevait `respectee: false`.
 | Entrée (dans `controle` ou `chefs`) | Sortie (dans `contenu`) |
 |---|---|
 | `mentions: [{ code, reponse }]` | `mentionsDeLAvis: [{ code, libelle, reponse, phrase, article }]`, trois lignes dès que l'avis est daté ; une mention non transmise vaut `A_VERIFIER` ; la nullité n'est dite que pour le droit à un conseil, au conditionnel |
-| `dateDemandeDeProrogation` | échéance `DEMANDE_DE_PROROGATION` : `dateLimite` (dernier jour du délai de 7 jours, sans report), `joursAuPlus: 8`, `respectee` si la demande est datée ; à `false`, `reserve` dit que cette date est prudente et que le droit n'est pas perdu pour autant |
+| `dateDemandeDeProrogation` | échéance `DEMANDE_DE_PROROGATION` : `dateLimite` (dernier jour du délai de 7 jours, sans report), `joursAuPlus: 8`, `respectee` si la demande est datée ; à `false`, `reserve` dit que cette date est prudente et que le texte ne précise pas le cas d'une demande tardive |
 | — | `REPONSE_NOTIFICATION` porte `dateAvantReport` et `articleDuReport` quand la date tombait un samedi ou un dimanche |
 | majoration de fondement `AUTRE`, ou sans taux | le montant connu entre dans `droitsReclames` ; `indisponibles: MAJORATION_NON_CONTROLEE` |
 | majoration avec un taux et sans montant | comptée 0, et `MAJORATION_SANS_MONTANT` le dit |
@@ -144,6 +145,10 @@ recevait `respectee: false`.
 
 `totaux.horsTotal` liste `[{ pointId, code }]` : ce qui est réclamé et que le total ne compte pas. **L'écran ne montre jamais un total
 réclamé sans dire ce qui n'y est pas.**
+
+**Un constat de reprise sous condition de fraude compte en entier dans `montantEnCauseRepere`** : l'écran montre donc sa `reserve` à côté du
+total. `montantEnCause` est absent quand le montant n'est pas connu (chef sans droits, durée dépassée sans aucun montant) : l'écran dit
+« montant inconnu », jamais rien ni 0.
 
 **Préparer à nouveau le même objet.** Demandé pour que rien ne s'empile dans « à valider ». **Déjà réglé sur la chaîne de B par `b7ae334`** :
 une analyse `NON_ENGAGEANT` sans effet n'entre plus dans la file. C'est le cas de `fiscal/controle-fiscal@1` et de
@@ -180,7 +185,10 @@ marque et restent dans la file jusqu'à leur expiration.
 - Les jours fériés ne sont pas connus du référentiel : une date reportée l'est pour un samedi ou un dimanche seulement.
 - La borne de 50 contrôles se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
 - `ia` doit être à jour avant l'écran : une version antérieure ignore les champs neufs.
-- À la fusion, la PR de fiscal-service se repose après la chaîne #123 → #134 (`app.module.ts`, `openapi.json`, index).
+- À la fusion, la PR de fiscal-service se repose après la chaîne #123 → #134 (`app.module.ts`, `openapi.json`, index), **après #133 en tout cas** :
+  le manifeste 1.4.0 contient la 1.3.0, qui n'est vraie qu'avec elle.
+- `ia` lit au plus 2,5 Mo : un contrôle aux bornes, écrit en français, en fait environ 1,3. Si un serveur frontal est posé devant les
+  services, il doit laisser passer 3 Mo ; aucun n'est décrit dans nos dépôts.
 - Essais sur un vrai MongoDB écrits ici et joués par C : remplacements simultanés, clé d'idempotence répétée en parallèle, journal chaîné dans
   la même transaction.
 
