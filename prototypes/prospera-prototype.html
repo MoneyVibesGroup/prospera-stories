@@ -7089,6 +7089,25 @@
   .page[data-page="instance"] .badge-admin .d { background: var(--orange-500); }
   .page[data-page="instance"] .badge-user .d { background: var(--muted-fg); }
   .ins-mob { display: none; }
+  /* STORY-1399 · « Mises à jour » : des phrases à lire avant de répondre. */
+  .ins-maj { padding: 1.1rem 1.15rem 1.25rem; display: grid; gap: 1rem; }
+  .ins-maj p, .ins-maj-txt p { margin: 0; font-size: 0.88rem; line-height: 1.55; max-width: 46rem; overflow-wrap: break-word; }
+  .ins-maj-prop { display: grid; gap: 0.85rem; }
+  .ins-maj-prop h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+  .ins-maj-txt { display: grid; gap: 0.55rem; min-width: 0; }
+  .ins-maj .ins-refus.ins-rappel { margin: 0; }
+  .ins-maj .ins-refus:not(.ins-rappel) p { color: inherit; }
+  .ins-maj-act { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .ins-maj-bloc .ins-maj-act { margin-top: 0.2rem; }
+  .ins-maj-case { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; font-weight: 600; line-height: 1.45; cursor: pointer; }
+  .ins-maj-case input { width: 1.1rem; height: 1.1rem; margin: 0.12rem 0 0; flex: none; accent-color: var(--orange-500); }
+  .ins-maj-sans { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.85rem; color: var(--muted-fg); line-height: 1.45; }
+  .ins-maj-sans svg { flex: none; margin-top: 0.12rem; }
+  .ins-maj button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ins-maj-demo { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
+  .ins-maj-demo select { font: inherit; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); max-width: 16rem; }
+  /* Texte pas encore arbitré : visible sur la maquette, jamais dans l'app. */
+  [data-prov] { text-decoration: underline dotted; text-underline-offset: 0.2em; }
   #insDlg .field select { padding-left: 0.85rem; }
   #insDlg .dialog { max-width: 30rem; }
   #insDlgOk:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -7098,6 +7117,7 @@
     .ins-mob-role { margin-left: 2.8rem; }
     .page[data-page="instance"] .panel-head { flex-wrap: wrap; }
     .ins-acts .btn { white-space: nowrap; }
+    .ins-maj-prop > .ins-maj-act .btn { flex: 1 1 100%; }
     table.tbl.ins-pile thead { display: none; }
     table.tbl.ins-pile tr { display: block; border-bottom: 1px solid var(--border); padding: 0.4rem 0; }
     table.tbl.ins-pile tr:last-child { border-bottom: 0; }
@@ -7598,6 +7618,7 @@
                   <button role="tab" data-v="dg" aria-selected="true">Awa (dirigeante)</button>
                   <button role="tab" data-v="admin" aria-selected="false">Emmanuel (administrateur)</button>
                   <button role="tab" data-v="kofi" aria-selected="false">Kofi (collaborateur)</button>
+                  <button role="tab" data-v="tech" aria-selected="false">Emmanuel (responsable technique)</button>
                 </div>
                 <div class="states-demo" role="tablist" aria-label="Où Prospera est installé (démo)" data-ins-ctl="site">
                   <button role="tab" data-v="heberge" aria-selected="true">Hébergée</button>
@@ -7618,6 +7639,8 @@
                   <button role="tab" data-v="illisible" aria-selected="false">Liste illisible</button>
                   <button role="tab" data-v="perdue" aria-selected="false">Réponse perdue</button>
                 </div>
+                <label class="ins-maj-demo">Mises à jour (démo) <select id="insMajCas" aria-label="Lecture des mises à jour (démo)"></select></label>
+                <label class="ins-maj-demo">Réponse (démo) <select id="insMajRep" aria-label="Réponse du serveur à la commande (démo)"><option value="ok">Notée</option><option value="PROPOSITION_CHANGEE">Proposition changée</option><option value="PROMOTION_EN_COURS">Mise à jour en cours</option><option value="COMMANDE_EN_COURS">Autre réponse en cours</option><option value="DROIT_INVERIFIABLE">Droit invérifiable</option><option value="JETON_EXPIRE">Session trop ancienne</option><option value="COMPTE_MONEY_VIBES">Compte Money Vibes</option><option value="AGENT_INJOIGNABLE">Réponse perdue</option><option value="AUTRE">Autre refus</option></select></label>
               </div>
               <div class="fin-tabs ins-tabs" role="tablist" aria-label="Sections de l'Administration" id="insTabs"></div>
               <div id="insBody"></div>
@@ -7645,6 +7668,15 @@
   <li><b>Refus</b>, dans la fenêtre, avec « Fermer » seul quand refaire le geste ne peut que refuser encore ; pour un compte suspendu ou une personne introuvable, le bouton reste éteint tant qu'une autre personne n'est pas choisie : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits : le bouton reste alors éteint tant que le rôle ou le droit choisi n'a pas changé), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
   <li><b>Réponse perdue</b> : la fenêtre se ferme, la liste est relue, et la section dit qu'on ne sait pas si c'est enregistré. Liste en attente ou illisible : jamais « personne ».</li>
   <li><b>Un collaborateur qui porte ce rôle</b> ouvre « Bilan d'installation » et « Rôles et droits » (<code>instance:bilan:consulter</code>). Les membres et les rôles restent aux administrateurs de l'organisation : l'écran le dit, au lieu d'une erreur.</li>
+  </ul></div>
+
+              <div class="dc-note" data-note><b>STORY-1399 · l'onglet « Mises à jour » (sur site seulement).</b> Chaque cas du ruban est une lecture de <code>GET /api/instance/v1/mises-a-jour/retour</code> ; les phrases viennent de la fiche (Fable, 25, 26 et 29/12/2026). Un texte <span data-prov>souligné en pointillé</span> n'est pas encore arbitré.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Qui le voit</b> : le droit <code>instance:mise-a-jour:consulter</code>. Un dirigeant qui ne porte pas le rôle « Administrateur de l'installation » ne voit pas l'onglet. Répondre demande <code>instance:mise-a-jour:revenir</code> ; sans lui, la phrase remplace les boutons.</li>
+  <li><b>Répondre</b> : <code>POST /api/instance/v1/commandes</code>, avec l'empreinte de ce qui est montré. 202 : « noté », jamais « fait ». Tout refus se dit sur place, au-dessus des boutons, et l'écran relit ; la case se décoche. <code>AGENT_INJOIGNABLE</code> : on ne sait pas, donc aucun bouton de réponse avant d'avoir relu, et le même identifiant repart.</li>
+  <li><b>« Rester »</b> ne se redemande jamais pour ce retour : une fenêtre confirme. « Revenir » n'en a pas : la case en tient lieu, et le geste s'annule tant que le retour n'a pas commencé. Après « Rester », le retour reste possible jusqu'à la date, sur la machine seulement : la fenêtre le dit.</li>
+  <li><b>Pendant l'arrêt</b> (<code>DANS_LE_REEL</code>), plus rien ne répond : l'écran garde sa dernière lecture au lieu d'annoncer une panne.</li>
+  <li><b>Écarts, avec leur porteur</b> : « J'ai vu » attend sa route dans le catalogue (<code>POST …/retour/vue</code>, forme acceptée par B) : vue par un administrateur, l'alerte l'est pour tous ; le téléphone de Money Vibes n'est pas dans la lecture (<b>B</b>), d'où « aux coordonnées de votre contrat » partout.</li>
   </ul></div>
 
               <!-- Fenêtre « Donner un droit » / « Changer de rôle » -->
@@ -49596,6 +49628,8 @@
       var reprise = mods.filter(function (m) { return m.code === "reprise"; })[0];
       if (reprise && ouvert(reprise)) e.push({ id: "reprise", t: "Reprise des données", lien: true });
       if (V.qui === "kofi") e = e.filter(function (x) { return x.id === "bilan" || x.id === "roles"; });
+      if (V.qui === "tech") e = [];
+      if (voitLesMaj()) e.push({ id: "maj", t: "Mises à jour" });
       return e;
     }
 
@@ -49763,6 +49797,316 @@
       return h;
     }
 
+    /* ── STORY-1399 : « Mises à jour », sur site seulement ──
+       Les lectures ont la forme de GET /api/instance/v1/mises-a-jour/retour ; les phrases sont celles de la fiche
+       (Fable, 25, 26 et 29/12/2026). `prov()` marque un texte pas encore arbitré. */
+    var MAJ = { cas: "proposition", rep: "ok" }, LU = null, COCHE = false, MSG = "", RELIRE = false, APRES = "";
+    var LISIBLE = { version: "2027.3.0", niveauCorrectif: 2 }, QUITTEE = { version: "2027.4.0", niveauCorrectif: 0 };
+    var PLAN = [{ code: "comptable-syscohada", versions: ["2027.1"] }], FISCAL = [{ code: "fiscal-tg", versions: ["2027.1"] }];
+    var LIMITE = "2027-01-12T10:00:00Z", JEU = "2027-01-05T01:30:00Z";
+    function copie(o) { return JSON.parse(JSON.stringify(o)); }
+    function base(o) {
+      return copie(Object.assign({
+        instanceId: "cabinet-diallo", enService: Object.assign({ depuis: "2027-01-05T02:10:00Z" }, QUITTEE), empechement: null, miseAJourFermee: null,
+        proposition: null, decision: null, suivi: null, dernierRetour: null, restauration: { avantMiseAJour: JEU, point: JEU, derniere: JEU }
+      }, o));
+    }
+    function propose(o) { return Object.assign({ de: QUITTEE, vers: LISIBLE, empreinte: "7f3a", avecPerte: false, jusqua: LIMITE, refus: null, seulePossible: LISIBLE, referentielsFermes: PLAN }, o); }
+    function revenir(o) { return Object.assign({ id: "r1", reponse: "REVENIR", de: QUITTEE, vers: LISIBLE, empreinte: "7f3a", voie: "ECRAN", nom: "Kofi Santos", le: "2027-01-08T09:15:00Z", jusqua: LIMITE, remplace: null }, o); }
+    function suivi(statut, o) { return Object.assign({ statut: statut, cause: null, le: "2027-01-08T09:20:00Z", sauvegarde: null, alerte: o && o.cause && o.cause !== "REMPLACEE" ? { cle: "reponse:r1:" + o.cause, vue: null } : null }, o); }
+    function alerteDuRetour(r) { return r.restaureAu ? { cle: "retour:" + r.id + ":" + r.restaureLe, vue: null } : null; }
+    function revenue(o) {
+      var r = Object.assign({ id: "retour-0001" }, o);
+      return { enService: Object.assign({ depuis: "2027-01-12T02:10:00Z" }, LISIBLE), dernierRetour: Object.assign({ id: "retour-0001", de: QUITTEE, vers: LISIBLE, automatique: false, le: "2027-01-12T02:10:00Z", voie: "ECRAN", avis: "ENVOYE", alerte: alerteDuRetour(r), referentielsFermes: PLAN }, o) };
+    }
+    var SANS_CONTACT = { empechement: "MISE_A_JOUR_FERMEE", miseAJourFermee: { cause: "SANS_CONTACT", jours: 30 } };
+    var FERMEE_ANOMALIE = { empechement: "MISE_A_JOUR_FERMEE", miseAJourFermee: { cause: "ANOMALIE", jours: null } };
+    var RESTAUREE = { automatique: true, voie: null, restaureAu: "2027-01-11T23:40:00Z" };
+    var CAS_MAJ = {
+      rien: ["Rien à décider", {}],
+      proposition: ["Un plan comptable se ferme", { proposition: propose() }],
+      fiscales: ["Des règles fiscales se ferment", { proposition: propose({ referentielsFermes: FISCAL }) }],
+      deux: ["Les deux se ferment, un code inconnu", { proposition: propose({ referentielsFermes: PLAN.concat(FISCAL), referentielsInconnus: ["comptable-sycebnl"] }) }],
+      inconnu: ["On ne sait pas", { proposition: propose({ referentielsFermes: undefined, referentielsInconnus: ["comptable-syscohada"] }) }],
+      aucun: ["Rien ne se ferme", { proposition: propose({ referentielsFermes: undefined }) }],
+      perte: ["Refus : données transformées", { proposition: propose({ avecPerte: true, refus: "RETOUR_AVEC_PERTE" }) }],
+      pertesansdate: ["Refus, date de sauvegarde inconnue", { proposition: propose({ avecPerte: true, refus: "RETOUR_AVEC_PERTE" }), restauration: { avantMiseAJour: null, point: null, derniere: null } }],
+      tard: ["Refus : trop tard", { proposition: propose({ refus: "RETOUR_TROP_TARD" }) }],
+      pas: ["Refus : un seul pas", { proposition: propose({ vers: { version: "2027.2.0", niveauCorrectif: 1 }, refus: "RETOUR_D_UN_SEUL_PAS" }) }],
+      contact: ["Fermées, sans contact", Object.assign({ proposition: propose() }, SANS_CONTACT)],
+      anomalie: ["Fermées, anomalie", Object.assign({ proposition: propose() }, FERMEE_ANOMALIE)],
+      executant: ["Exécutant absent", { proposition: propose(), empechement: "EXECUTANT_ABSENT" }],
+      manifeste: ["Description absente", { proposition: propose({ referentielsFermes: undefined, referentielsInconnus: ["comptable-syscohada"] }), empechement: "MANIFESTE_ABSENT" }],
+      occupe: ["Mise à jour en cours", { proposition: propose(), empechement: "PROMOTION_EN_COURS" }],
+      occupeseul: ["Mise à jour en cours, rien à décider", { empechement: "PROMOTION_EN_COURS" }],
+      executantseul: ["Exécutant absent, rien à décider", { empechement: "EXECUTANT_ABSENT" }],
+      contactseul: ["Fermées, rien à décider", SANS_CONTACT],
+      restaurer: ["À restaurer d'abord", { proposition: propose(), empechement: "RESTAURER_D_ABORD" }],
+      restaurerrefus: ["À restaurer d'abord, retour refusé", { proposition: propose({ refus: "RETOUR_TROP_TARD" }), empechement: "RESTAURER_D_ABORD" }],
+      perteferme: ["Refus, et mises à jour fermées", Object.assign({ proposition: propose({ avecPerte: true, refus: "RETOUR_AVEC_PERTE" }) }, SANS_CONTACT)],
+      manifesteseul: ["Description absente, rien à décider", { empechement: "MANIFESTE_ABSENT" }],
+      notee: ["Retour demandé", { decision: revenir(), suivi: suivi("NOTE") }],
+      gardee: ["Réponse gardée", Object.assign({ decision: revenir(), suivi: suivi("NOTE") }, SANS_CONTACT)],
+      gardeemachine: ["Gardée, donnée sur la machine", { decision: revenir({ voie: "MACHINE", nom: "K. Adjo" }), suivi: suivi("NOTE"), empechement: "EXECUTANT_ABSENT" }],
+      essai: ["En cours, dans l'essai", { decision: revenir(), suivi: suivi("DANS_L_ESSAI"), empechement: "PROMOTION_EN_COURS" }],
+      reel: ["En cours, dans le réel", { decision: revenir(), suivi: suivi("DANS_LE_REEL", { sauvegarde: "FAITE" }), empechement: "PROMOTION_EN_COURS" }],
+      reelsans: ["En cours, sauvegarde échouée", { decision: revenir(), suivi: suivi("DANS_LE_REEL", { sauvegarde: "EN_ECHEC" }), empechement: "PROMOTION_EN_COURS" }],
+      reelillisible: ["En cours, date illisible", { decision: revenir(), suivi: suivi("DANS_LE_REEL", { sauvegarde: "EN_ECHEC" }), empechement: "PROMOTION_EN_COURS", restauration: { avantMiseAJour: null, point: null, derniere: null } }],
+      fait: ["Retour fait", Object.assign({ decision: revenir(), suivi: suivi("FAIT", { sauvegarde: "FAITE" }) }, revenue())],
+      faitsans: ["Fait, sauvegarde échouée", Object.assign({ decision: revenir(), suivi: suivi("FAIT", { sauvegarde: "EN_ECHEC" }) }, revenue({ referentielsFermes: undefined }))],
+      echecessai: ["Échoué dans l'essai", { proposition: propose(), decision: revenir(), suivi: suivi("ECHEC_DANS_L_ESSAI") }],
+      echecreel: ["Échoué dans le réel", { proposition: propose(), decision: revenir(), suivi: suivi("ECHEC_DANS_LE_REEL", { sauvegarde: "FAITE" }), empechement: "RESTAURER_D_ABORD" }],
+      echecreelsans: ["Échoué dans le réel, sans sauvegarde", { proposition: propose(), decision: revenir(), suivi: suivi("ECHEC_DANS_LE_REEL", { sauvegarde: "EN_ECHEC" }), empechement: "RESTAURER_D_ABORD" }],
+      auto: ["Revenu tout seul", revenue({ automatique: true, voie: null })],
+      restaure: ["Revenu après une restauration", revenue(Object.assign({ restaureLe: "2027-01-12T01:55:00Z" }, RESTAUREE))],
+      depuis: ["Restauré depuis le retour", revenue(Object.assign({}, RESTAUREE, { restaureLe: "2027-01-13T08:00:00Z" }))],
+      depuisvu: ["Restauré depuis, déjà vu", revenue(Object.assign({}, RESTAUREE, { restaureLe: "2027-01-13T08:00:00Z", alerte: { cle: "retour:retour-0001:2027-01-13T08:00:00Z", vue: { le: "2027-01-13T09:00:00Z", nom: null } } }))],
+      sanscourrier: ["Courrier pas parti", revenue({ automatique: true, voie: null, avis: "NON_ENVOYE", referentielsFermes: undefined, referentielsInconnus: ["comptable-syscohada"] })],
+      delai: ["Tombée : délai passé", { proposition: propose({ refus: "RETOUR_TROP_TARD" }), decision: revenir(), suivi: suivi("ABANDONNE", { cause: "DELAI_PASSE" }) }],
+      changee: ["Tombée : proposition changée", { proposition: propose({ referentielsFermes: PLAN.concat(FISCAL) }), decision: revenir(), suivi: suivi("ABANDONNE", { cause: "PROPOSITION_CHANGEE" }) }],
+      tombeerestauree: ["Tombée : restauration", { proposition: propose(), decision: revenir(), suivi: suivi("ABANDONNE", { cause: "RESTAURATION" }) }],
+      depassee: ["Tombée, puis une mise à jour faite", { enService: { version: "2027.5.0", niveauCorrectif: 0, depuis: "2027-02-02T02:00:00Z" }, decision: revenir(), suivi: suivi("ABANDONNE", { cause: "DELAI_PASSE" }) }],
+      remplacee: ["Tombée : remplacée", { decision: revenir({ id: "r2", reponse: "RESTER", nom: "Emmanuel Koffi", le: "2027-01-09T14:00:00Z", jusqua: null, remplace: { id: "r1", voie: "ECRAN", nom: "Kofi Santos", le: "2027-01-08T09:15:00Z" } }), suivi: suivi("ABANDONNE", { cause: "REMPLACEE" }) }],
+      remplaceesansnom: ["Remplacée, noms illisibles", { decision: revenir({ id: "r2", reponse: "RESTER", nom: null, le: "2027-01-09T14:00:00Z", jusqua: null, remplace: { id: "r1", voie: "ECRAN", nom: null, le: "2027-01-08T09:15:00Z" } }), suivi: suivi("ABANDONNE", { cause: "REMPLACEE" }) }],
+      sansversion: ["Version inconnue", { enService: null }]
+    };
+    var REFUS_MAJ = {
+      PROPOSITION_CHANGEE: "Ce retour a changé depuis que vous avez ouvert cette page. Relisez-le avant de répondre.",
+      PROMOTION_EN_COURS: "Une mise à jour ou une restauration est en cours. Répondez quand elle sera finie.",
+      COMMANDE_EN_COURS: "Une autre réponse est en cours. Réessayez dans un instant.",
+      DROIT_INVERIFIABLE: "Prospera n'arrive pas à vérifier que vous avez le droit de répondre. Rien n'a changé. Réessayez dans quelques minutes.",
+      JETON_EXPIRE: "Votre connexion est trop ancienne pour ce geste. Reconnectez-vous, puis répondez de nouveau.",
+      COMPTE_MONEY_VIBES: "Seul un administrateur de l'installation peut répondre. Money Vibes ne répond pas à sa place.",
+      AGENT_INJOIGNABLE: "Prospera ne sait pas si votre réponse est notée. Relisez l'état des mises à jour avant de répondre de nouveau.",
+      AUTRE: "Cette demande n'a pas été acceptée. Rien n'a changé."
+    };
+    var LIMITEE = { MISE_A_JOUR_FERMEE: 1, EXECUTANT_ABSENT: 1 };
+
+    function peutRepondre() { return V.qui !== "tech" && enPlace(moi()); }
+    function voitLesMaj() { return V.site === "site" && V.espace === "reel" && (V.qui === "tech" || enPlace(moi())); }
+    function jour(iso) { var d = new Date(iso); return (d.getUTCDate() === 1 ? "1er" : d.getUTCDate()) + " " + d.toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }); }
+    function instant(iso) { var d = new Date(iso); return jour(iso) + " à " + d.getUTCHours() + " h " + ("0" + d.getUTCMinutes()).slice(-2); }
+    function ver(v, autre) { return autre && v.version === autre.version ? v.version + "+" + v.niveauCorrectif : v.version; }
+    function nomDonne(r) { return !r.nom ? "" : " par " + (r.voie === "MACHINE" ? "« " + r.nom + " »" : r.nom); }
+    function prov(t) { return "\u0001" + t + "\u0002"; }
+    /* Rien de ce qui se lit d'un trait ne passe à la ligne : la ponctuation double, les guillemets, l'heure. */
+    function liee(t) { return t.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h (\d)/g, "$1\u00a0h\u00a0$2"); }
+    function dire(t) { return esc(liee(t)).replace(/\u0001/g, '<span data-prov>').replace(/\u0002/g, "</span>"); }
+    function enListe(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1]; }
+    function fermees(f, fiscal) {
+      var l = []; (f.referentielsFermes || []).forEach(function (r) { if (/^fiscal-/.test(r.code) === fiscal) r.versions.forEach(function (v) { if (l.indexOf(v) === -1) l.push(v); }); });
+      return l;
+    }
+    var PREVENEZ = "Prévenez Money Vibes, aux coordonnées de votre contrat.";
+    var FIN_AVANT = "Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche.";
+    /* Une phrase par famille ; ce qui vaut pour toutes ne se dit qu'une fois, à la fin. */
+    function avant(f) {
+      var p = fermees(f, false), r = fermees(f, true), doute = (f.referentielsInconnus || []).length, l = [];
+      if (p.length) l.push("Cette version de Prospera ne sait pas lire " + (p.length > 1 ? "les plans comptables " : "le plan comptable ") + enListe(p) + ". Les exercices commencés avec " + (p.length > 1 ? "eux" : "lui") + ", s'il y en a, seront fermés tant qu'une version qui sait " + (p.length > 1 ? "les" : "le") + " lire n'est pas installée : ni saisie, ni calcul, ni dépôt.");
+      if (r.length) l.push((p.length ? "Elle ne sait pas non plus lire" : "Cette version de Prospera ne sait pas lire") + " les règles fiscales " + enListe(r) + ". Les déclarations préparées avec elles, s'il y en a, seront fermées tant qu'une version qui sait les lire n'est pas installée : ni saisie, ni calcul, ni dépôt.");
+            if (doute) l.push(l.length ? "Prospera ne sait pas ce qu'il en est des autres plans comptables et des autres règles fiscales utilisés ici : d'autres exercices ou d'autres déclarations pourraient être fermés."
+        : "Prospera ne sait pas si cette version sait lire toutes les règles et tous les plans comptables utilisés ici. Des exercices pourraient être fermés tant qu'une version de Prospera qui sait les lire n'est pas installée : ni saisie, ni calcul, ni dépôt.");
+      if (!l.length) return ["Cette version de Prospera sait lire toutes les règles et tous les plans comptables ouverts ici. Aucun exercice ne sera fermé."];
+      return l.concat(FIN_AVANT);
+    }
+    function apres(f) {
+      var p = fermees(f, false), r = fermees(f, true), doute = (f.referentielsInconnus || []).length ? "Prospera ne sait pas si des exercices sont fermés : ouvrez ceux en cours pour le vérifier." : "", l = [];
+      if (p.length) l.push("les exercices commencés avec " + (p.length > 1 ? "les plans comptables " : "le plan comptable ") + enListe(p));
+      if (r.length) l.push("les déclarations préparées avec les règles fiscales " + enListe(r));
+      return "Retour fait. " + (l.length ? (p.length ? "Fermés" : "Fermées") + " tant qu'une version qui sait " + (p.length === 1 && !r.length ? "le" : "les") + " lire n'est pas installée : " + enListe(l) + ", s'il y en a." + (doute ? " " + doute : "") : doute || "Aucun exercice n'est fermé.");
+    }
+    function laCase(f) {
+      var ferme = (f.referentielsFermes || []).length, doute = (f.referentielsInconnus || []).length;
+      return ferme && doute ? "J'ai lu ce qui sera fermé, et que d'autres exercices ou déclarations pourraient l'être." : ferme ? "J'ai lu ce qui sera fermé." : doute ? "J'ai lu que des exercices pourraient être fermés." : "";
+    }
+    var RIEN_NE_S_INSTALLE = "Aucune version ne peut être installée pour le moment ; rien n'a changé.";
+    function texteEmpechement(M) {
+      /* Rien n'attend si la proposition est refusée d'avance : seule une réponse possible, ou gardée, attend. */
+      var p = M.proposition && !M.proposition.refus ? M.proposition : null, attend = p || (M.suivi && M.suivi.statut === "NOTE" ? M.decision : null);
+      switch (M.empechement) {
+        case "MISE_A_JOUR_FERMEE": return M.miseAJourFermee.cause === "ANOMALIE"
+          ? "Les mises à jour et les retours sont fermés : Prospera a relevé une anomalie au démarrage de cette installation, et Money Vibes doit la vérifier. Votre travail de tous les jours n'est pas touché. " + PREVENEZ
+          : "Les mises à jour et les retours sont fermés : cette installation n'a pas eu de contact avec Money Vibes depuis plus de " + M.miseAJourFermee.jours + " jours. Votre travail de tous les jours n'est pas touché. Le contact se rétablit par internet, ou par un fichier que Money Vibes vous remet. " + PREVENEZ;
+        case "EXECUTANT_ABSENT": return (attend ? "" : RIEN_NE_S_INSTALLE + " ") + "La partie de Prospera qui installe les versions ne répond pas sur la machine." + (attend ? " Le retour attend ; rien n'a changé." : "") + " Prévenez la personne qui s'occupe de la machine dans votre entreprise, ou Money Vibes.";
+        case "MANIFESTE_ABSENT": return attend ? "Prospera n'a pas reçu la description de la version " + ver(attend.vers, attend.de) + ". Le retour attend ; rien n'a changé. Si ce message est encore là demain, prévenez Money Vibes." : RIEN_NE_S_INSTALLE + " Si ce message est encore là demain, prévenez Money Vibes.";
+        case "RESTAURER_D_ABORD": return "La dernière mise à jour s'est arrêtée en cours de route. Il faut d'abord restaurer une sauvegarde. " + PREVENEZ;
+        default: return p ? REFUS_MAJ.PROMOTION_EN_COURS : "Une mise à jour ou une restauration est en cours. Il n'y a rien à faire ici.";
+      }
+    }
+    var SAUVEGARDE_RATEE = "La sauvegarde d'avant ce retour n'avait pas réussi.";
+    function derniereSauvegarde(M) { return M.restauration.derniere ? "Dernière sauvegarde réussie : le " + instant(M.restauration.derniere) + "." : "Prospera n'arrive pas à dire de quand date la dernière sauvegarde réussie."; }
+    function phraseDuRetour(M) {
+      var r = M.dernierRetour, restaure = r.restaureAu && r.restaureLe, depuis = restaure && Date.parse(r.restaureLe) > Date.parse(r.le), l = [];
+      if (r.automatique) l.push("La mise à jour vers la version " + ver(r.de, r.vers) + " n'a pas marché le " + instant(r.le) + "." + (restaure && !depuis
+        ? " Une sauvegarde a été restaurée sur la machine où Prospera est installé, et Prospera est revenu à la version " + ver(r.vers, r.de) + "."
+        : " Prospera est revenu tout seul à la version " + ver(r.vers, r.de) + "."));
+      l.push(apres(r));
+      if (depuis) l.push("Une sauvegarde a été restaurée depuis, le " + jour(r.restaureLe) + ". Les données sont celles de la sauvegarde du " + instant(r.restaureAu) + " : ce qui a été saisi entre cette sauvegarde et la restauration est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau.");
+      else if (restaure) l.push("Les données sont celles de la sauvegarde du " + instant(r.restaureAu) + " : ce qui a été saisi après elle est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau.");
+      else if (r.automatique) l.push("Les données d'avant la mise à jour sont gardées. Si une saisie récente manque, prévenez Money Vibes.");
+      if (!r.automatique && M.suivi && M.suivi.statut === "FAIT" && M.suivi.sauvegarde === "EN_ECHEC") l.push(SAUVEGARDE_RATEE);
+      return l;
+    }
+
+    function bloc(ton, textes, pied) {
+      var alerte = ton === "alerte" || ton === "danger";
+      return '<div class="ins-maj-bloc' + (alerte ? " ins-refus" + (ton === "alerte" ? " ins-rappel" : "") : "") + '" role="' + (ton === "danger" ? "alert" : alerte ? "note" : "status") + '">' + (alerte ? ico(I.alerte) : "") + '<div class="ins-maj-txt">'
+        + textes.map(function (t) { return "<p>" + dire(t) + "</p>"; }).join("") + (pied ? '<div class="ins-maj-act">' + pied + "</div>" : "") + "</div></div>";
+    }
+    function bouton(attr, t, genre) { return '<button class="btn btn-sm ' + (genre || "btn-ghost") + '" type="button" ' + attr + ">" + t + "</button>"; }
+    var VOIR = bouton("data-maj-restauration", "Voir la restauration");
+    /* Vue par un administrateur, l'alerte l'est pour tous : c'est la lecture qui le dit, jamais ce poste. */
+    function vuOuPas(a, textes, pied) {
+      if (a.vue) return bloc("calme", textes.concat(prov("Vu le " + jour(a.vue.le) + (a.vue.nom ? " par " + a.vue.nom : "") + ".")), pied);
+      return bloc("alerte", textes, (pied || "") + (peutRepondre() && !V.moneyVibes ? bouton('data-maj-vu="' + esc(a.cle) + '"', "J'ai vu") : ""));
+    }
+    /* L'agent garde la dernière réponse après les mises à jour suivantes : « toujours en version … » n'est alors plus vrai. */
+    function depassee(M) {
+      var e = M.enService, s = M.suivi; if (!e) return false;
+      if (s.statut === "ECHEC_DANS_LE_REEL") return M.empechement !== "RESTAURER_D_ABORD" && Date.parse(e.depuis) > Date.parse(s.le);
+      return (s.statut === "ECHEC_DANS_L_ESSAI" || (s.statut === "ABANDONNE" && s.cause !== "RESTAURATION")) && e.version !== M.decision.de.version;
+    }
+    /* Où en est la dernière réponse. */
+    function blocDeLaReponse(M) {
+      var d = M.decision, s = M.suivi; if (!d || !s || depassee(M)) return "";
+      var de = ver(d.de, d.vers), vers = ver(d.vers, d.de), rester = peutRepondre() ? bouton("data-maj-annuler", "Finalement, rester sur cette version") : "";
+      switch (s.statut) {
+        case "NOTE":
+          if (LIMITEE[M.empechement]) return bloc("info", ["Réponse gardée : revenir à la version " + vers + ". Demandé le " + jour(d.le) + nomDonne(d) + ". Le retour commencera quand l'empêchement sera levé" + (d.jusqua ? ", s'il l'est avant le " + jour(d.jusqua) : "") + ". Prospera s'arrêtera alors le temps du retour, peut-être pendant vos heures de travail.", texteEmpechement(M)], rester);
+          return bloc("info", ["C'est noté. Prospera prépare le retour à la version " + vers + ". Suivez-le sur cette page."], rester);
+        case "DANS_L_ESSAI": return bloc("info", ["Retour en cours : l'ancienne version est essayée dans l'espace d'essai. Vous pouvez continuer à travailler ; Prospera s'arrêtera ensuite."]);
+        case "DANS_LE_REEL": return bloc("info", ["Retour en cours : Prospera s'arrête le temps d'installer l'ancienne version, puis revient."])
+          + (s.sauvegarde === "EN_ECHEC" ? bloc("alerte", ["La sauvegarde d'avant le retour n'a pas réussi ; le retour continue. " + derniereSauvegarde(M) + (M.restauration.derniere ? " Si le retour échoue, ce qui a été saisi depuis pourrait être perdu." : "")]) : "");
+        case "ECHEC_DANS_L_ESSAI": return bloc("alerte", ["Le retour n'a pas eu lieu : l'ancienne version n'a pas marché dans l'espace d'essai. Prospera est toujours en version " + de + ", rien n'a changé. " + PREVENEZ]);
+        case "ECHEC_DANS_LE_REEL": return bloc("danger", ["Le retour n'a pas abouti. Ne saisissez rien pour le moment. " + PREVENEZ].concat(s.sauvegarde === "EN_ECHEC" ? [SAUVEGARDE_RATEE + " " + derniereSauvegarde(M)] : []), M.empechement === "RESTAURER_D_ABORD" ? VOIR : "");
+        case "ABANDONNE":
+          var debut = "Le retour demandé le " + jour(d.le) + " n'a pas eu lieu : ";
+          if (s.cause === "DELAI_PASSE") return vuOuPas(s.alerte, [debut + "il n'a pas pu commencer avant le " + jour(d.jusqua) + ", date limite de ce retour. Prospera est toujours en version " + de + ", rien n'a changé. Pour revenir quand même, il faut restaurer une sauvegarde. Prévenez Money Vibes."], VOIR);
+          if (s.cause === "PROPOSITION_CHANGEE") return vuOuPas(s.alerte, [debut + "ce que ce retour fermerait a changé depuis la réponse. Prospera est toujours en version " + de + ", rien n'a changé. Relisez la proposition ci-dessous et répondez de nouveau."]);
+          if (s.cause === "RESTAURATION") return vuOuPas(s.alerte, [debut + "une sauvegarde a été restaurée depuis. S'il reste un retour à décider, il est proposé ci-dessous."]);
+          return bloc("calme", ["Le retour demandé le " + jour(d.remplace.le) + nomDonne(d.remplace) + " a été annulé le " + jour(d.le) + (nomDonne(d) ? nomDonne(d) + ", qui a choisi de rester" : ". Prospera reste") + " en version " + de + "."]);
+      }
+      return "";
+    }
+    function refusDit() { return MSG ? '<div class="ins-refus" role="alert" id="insMajRefus">' + ico(I.alerte) + "<span>" + dire(MSG) + "</span></div>" : ""; }
+    /* On peut répondre d'ici, maintenant : ni refus d'avance, ni empêchement qui ferme la réponse. */
+    function repondable(M) { return !!M.proposition && !M.proposition.refus && (!M.empechement || !!LIMITEE[M.empechement]) && peutRepondre() && !V.moneyVibes; }
+    function blocDeLaProposition(M) {
+      var p = M.proposition, de = ver(p.de, p.vers), vers = ver(p.vers, p.de), h = '<div class="ins-maj-prop" id="insMajProposition"><h3>Revenir à la version d\'avant\u00a0?</h3>', peut = peutRepondre();
+      var P = function (t) { h += "<p>" + dire(t) + "</p>"; };
+      if (M.empechement === "RESTAURER_D_ABORD") return bloc("danger", [texteEmpechement(M)].concat(!p.refus && p.jusqua ? ["La proposition de retour à la version " + vers + " tient jusqu'au " + jour(p.jusqua) + "."] : []), VOIR);
+      var intro = "Money Vibes propose de revenir de la version " + de + " à la version " + vers + ".";
+      if (p.refus) {
+        P(intro);
+        P(p.refus === "RETOUR_AVEC_PERTE" ? "La version en service a transformé vos données : la version d'avant ne saurait plus les lire. Prospera ne revient donc pas en arrière d'ici. Pour revenir quand même, il faut restaurer une sauvegarde faite avant cette mise à jour : tout ce qui a été saisi depuis sera perdu."
+          : p.refus === "RETOUR_TROP_TARD" ? "Le délai pour revenir à cette version est passé depuis le " + jour(p.jusqua) + ". Prospera ne le fait plus d'ici. Pour revenir quand même, il faut restaurer une sauvegarde : tout ce qui a été saisi après elle sera perdu."
+          : "Prospera ne revient que d'une version à la fois, vers celle juste avant" + (p.seulePossible ? " (" + ver(p.seulePossible, p.de) + ")" : "") + ". Pour revenir à une version plus ancienne, il faut restaurer une sauvegarde : tout ce qui a été saisi après elle sera perdu.");
+        return h + '<div class="ins-maj-act">' + VOIR + "</div></div>" + (M.empechement ? bloc("alerte", [texteEmpechement(M)]) : "");
+      }
+      P(intro + " " + (peut ? "Rien ne change tant que vous n'avez pas répondu." : "Rien ne change tant qu'un administrateur de l'installation n'a pas répondu."));
+      var bloque = M.empechement && !LIMITEE[M.empechement];
+      if (M.empechement === "MANIFESTE_ABSENT") h += bloc("alerte", [texteEmpechement(M), "Vous ne pouvez pas répondre pour le moment. Attention : ce retour n'est possible que jusqu'au " + jour(p.jusqua) + ", même si cet empêchement dure. Après cette date, il faudra restaurer une sauvegarde, et ce qui aura été saisi depuis sera perdu. Prévenez Money Vibes sans attendre."]);
+      else {
+        if (p.jusqua) P((peut ? "Vous pouvez" : "Un administrateur de l'installation peut") + " revenir à cette version jusqu'au " + jour(p.jusqua) + ". Après, il faudra restaurer une sauvegarde.");
+        if (M.empechement) h += bloc("alerte", [texteEmpechement(M)].concat(LIMITEE[M.empechement] && peut ? ["Vous pouvez répondre maintenant : votre réponse sera gardée. Le retour commencera quand l'empêchement sera levé" + (p.jusqua ? ", s'il l'est avant le " + jour(p.jusqua) : "") + ". Prospera s'arrêtera alors le temps du retour, peut-être pendant vos heures de travail." + (p.jusqua ? " Si l'empêchement dure au-delà de cette date, le retour n'aura pas lieu : il faudra restaurer une sauvegarde, et ce qui aura été saisi depuis sera perdu." : "") + " Prévenez Money Vibes sans attendre."] : []));
+      }
+      if (bloque) return h + "</div>";
+      var ferme = laCase(p);
+      if (ferme) h += bloc("alerte", avant(p)); else avant(p).forEach(P);
+      P("Prospera essaie d'abord l'ancienne version dans l'espace d'essai. Si l'essai échoue, rien ne change. S'il réussit, Prospera tente une sauvegarde, puis s'arrête le temps d'installer l'ancienne version, et revient. Si la sauvegarde échoue, le retour se fait quand même et cette page le dit.");
+      if (V.moneyVibes || !peut) return h + '<div class="ins-maj-sans">' + ico(I.cadenas) + "<span>" + esc(V.moneyVibes ? REFUS_MAJ.COMPTE_MONEY_VIBES : "Seul un administrateur de l'installation peut revenir à la version d'avant.") + "</span></div></div>";
+      h += refusDit();
+      if (RELIRE) return h + '<div class="ins-maj-act">' + bouton("data-maj-relire", ico(I.retry) + " " + "Relire") + "</div></div>";
+      if (ferme) h += '<label class="ins-maj-case"><input type="checkbox" id="insMajLu"' + (COCHE ? " checked" : "") + "><span>" + dire(ferme) + "</span></label>";
+      return h + '<div class="ins-maj-act">' + '<button class="btn btn-primary" type="button" data-maj-revenir' + (ferme && !COCHE ? " disabled" : "") + ">Revenir à la version d'avant</button>"
+        + '<button class="btn btn-ghost" type="button" data-maj-rester>Rester sur cette version</button></div></div>';
+    }
+    function ecranMaj() {
+      if (!LU) LU = base(CAS_MAJ[MAJ.cas][1]);
+      var M = LU, lue = V.etat === "data", h = '<div class="card-surface" id="insMaj"><div class="panel-head"><div><h2>Mises à jour</h2>'
+        + (lue ? "<p>" + dire(M.enService ? "Version en service : " + M.enService.version + ", depuis le " + jour(M.enService.depuis) + "." : "Prospera ne sait pas dire quelle version est en service. Réessayez dans un instant.") + "</p>" : "") + "</div></div>";
+      /* Pendant l'arrêt, plus rien ne répond : c'est attendu, et l'écran garde ce qu'il vient de lire. */
+      if (V.etat === "error" && M.suivi && M.suivi.statut === "DANS_LE_REEL") lue = true;
+      var attente = lue ? null : etatsCommuns("L'état des mises à jour n'a pas pu être lu", "Prospera n'arrive pas à lire l'état des mises à jour. On ne sait pas s'il y a une décision à prendre. Réessayez dans un instant.");
+      if (attente) return h + attente + "</div>";
+      var reponse = blocDeLaReponse(M), st = M.suivi && M.decision && !depassee(M) ? M.suivi.statut : "";
+      /* L'empêchement déjà dit par la réponse, ou qui n'est que le retour lui-même, ne se répète pas. */
+      var dejaDit = (st === "NOTE" && LIMITEE[M.empechement]) || (st === "ECHEC_DANS_LE_REEL" && M.empechement === "RESTAURER_D_ABORD") || (/^DANS_/.test(st || "") && M.empechement === "PROMOTION_EN_COURS");
+      var tard = st === "ABANDONNE" && M.suivi.cause === "DELAI_PASSE" && M.proposition && M.proposition.refus === "RETOUR_TROP_TARD";
+      if (APRES && st === "ABANDONNE" && M.suivi.cause === "REMPLACEE") reponse = "";
+      /* Une annulation s'est perdue : « C'est noté » contredirait « on ne sait pas », jusqu'à la relecture. */
+      if (RELIRE && st === "NOTE") reponse = "";
+      var corps = (APRES ? bloc("info", [APRES]) : "") + (repondable(M) ? "" : refusDit() + (RELIRE ? '<div class="ins-maj-act">' + bouton("data-maj-relire", ico(I.retry) + " Relire") + "</div>" : "")) + reponse;
+      if (M.proposition && !dejaDit && !tard) corps += blocDeLaProposition(M);
+      else if (M.empechement && !dejaDit) corps += bloc("alerte", [texteEmpechement(M)], M.empechement === "RESTAURER_D_ABORD" ? VOIR : "");
+      var attend = M.proposition || /^(NOTE|DANS_L_ESSAI|DANS_LE_REEL|ECHEC_DANS_LE_REEL)$/.test(st) || /^(RESTAURER_D_ABORD|RESTAURATION_EN_COURS|PROMOTION_EN_COURS)$/.test(M.empechement || "");
+      if (!attend && !APRES) corps += '<p class="ins-maj-rien">Aucune décision à prendre.</p>';
+      h += '<div class="ins-maj">' + corps + "</div></div>";
+      var r = M.dernierRetour;
+      if (r) {
+        var x = phraseDuRetour(M);
+        h += '<div class="card-surface" id="insMajRetour"><div class="panel-head"><div><h2>' + "Dernier retour" + '</h2></div></div><div class="ins-maj">' + (r.alerte ? vuOuPas(r.alerte, x) : bloc("calme", x))
+          + (r.avis === "NON_ENVOYE" ? bloc("alerte", ["Le courrier qui annonce ce retour n'est pas parti. Prévenez vous-même les autres administrateurs de l'installation."]) : "") + "</div></div>";
+      }
+      return h;
+    }
+
+    function voirRestauration() {
+      var p = LU.restauration.point;
+      ouvrirDlg("Restaurer une sauvegarde", "", '<div class="ins-maj-txt"><p>Prospera ne restaure pas depuis cet écran. La restauration se fait sur la machine où Prospera est installé, par la personne qui s\'en occupe dans votre entreprise, ou par Money Vibes si vous le demandez.</p><p>'
+        + dire(p ? "Sauvegarde qui serait reprise : celle du " + instant(p) + ". Tout ce qui a été saisi après elle sera perdu." : "Prospera n'arrive pas à dire quelle sauvegarde serait reprise. La personne qui s'occupe de la machine le verra.")
+        + "</p><p>" + dire("Avant de la demander : prévenez les personnes qui travaillent dans Prospera" + (p ? ", et faites la liste de ce qui a été saisi depuis cette date." : ". Demandez à la personne qui s'occupe de la machine la date de la sauvegarde, puis faites la liste de ce qui a été saisi depuis.") + " Il faudra le saisir de nouveau.") + "</p></div>", "", null);
+      document.getElementById("insDlgOk").style.display = "none"; dlg.querySelector("[data-ins-fermer]").textContent = "Fermer";
+    }
+    /* La réponse part, avec l'empreinte de ce qui est montré ; un refus se dit sur place, et l'écran relit. */
+    function repondre(reponse) {
+      var M = LU, r = MAJ.rep, d = M.proposition || M.decision, annule = !M.proposition;
+      fermerDlg(); MSG = ""; RELIRE = false; APRES = "";
+      if (r !== "ok") {
+        COCHE = false; MSG = REFUS_MAJ[r]; RELIRE = r === "AGENT_INJOIGNABLE";
+        if (r === "PROPOSITION_CHANGEE" && M.proposition) M.proposition = copie(propose({ referentielsFermes: PLAN.concat(FISCAL) }));
+        rendre(); return;
+      }
+      M.proposition = null;
+      if (reponse === "REVENIR") { M.decision = copie(revenir({ nom: personne(moi()).nom, de: d.de, vers: d.vers, jusqua: d.jusqua })); M.suivi = suivi("NOTE"); }
+      else {
+        APRES = annule ? "C'est noté. Le retour demandé est annulé ; Prospera reste en version " + ver(d.de, d.vers) + "." : "C'est noté. Prospera reste en version " + ver(d.de, d.vers) + " et ne vous reposera pas la question pour ce retour.";
+        var avant = M.decision;
+        M.decision = copie(revenir({ id: "r3", reponse: "RESTER", nom: personne(moi()).nom, de: d.de, vers: d.vers, jusqua: null, remplace: annule ? { id: avant.id, voie: avant.voie, nom: avant.nom, le: avant.le } : null }));
+        M.suivi = annule ? suivi("ABANDONNE", { cause: "REMPLACEE" }) : null;
+      }
+      rendre();
+    }
+    /* « Rester » ne se défait pas à l'écran, mais la machine peut encore revenir jusqu'à la date : la fenêtre le dit. */
+    function encorePossible(jusqua) { return jusqua ? "<p>Revenir restera possible jusqu'au " + jour(jusqua) + ", mais seulement sur la machine où Prospera est installé, par la personne qui s'en occupe.</p>" : ""; }
+    function rester() {
+      var p = LU.proposition;
+      ouvrirDlg("Rester sur cette version", "", '<div class="ins-maj-txt"><p>Prospera restera en version ' + ver(p.de, p.vers) + " et ne reposera pas la question pour ce retour.</p>" + encorePossible(p.jusqua) + "</div>", "Rester sur cette version", function () { repondre("RESTER"); });
+    }
+    function annuler() {
+      var d = LU.decision;
+      ouvrirDlg("Finalement, rester sur cette version", "", '<div class="ins-maj-txt"><p>Le retour demandé le ' + jour(d.le) + " sera annulé. Prospera restera en version " + ver(d.de, d.vers) + " et ne reposera pas la question pour ce retour.</p>" + encorePossible(d.jusqua) + "</div>", "Rester sur cette version", function () { repondre("RESTER"); });
+    }
+    function choisirCas(c) { MAJ.cas = c; LU = base(CAS_MAJ[c][1]); COCHE = false; MSG = ""; RELIRE = false; APRES = ""; }
+    page.addEventListener("change", function (ev) {
+      if (ev.target.id === "insMajLu") { COCHE = ev.target.checked; page.querySelector("[data-maj-revenir]").disabled = !COCHE; }
+      if (ev.target.id === "insMajCas") { choisirCas(ev.target.value); rendre(); }
+      if (ev.target.id === "insMajRep") { MAJ.rep = ev.target.value; MSG = ""; RELIRE = false; rendre(); }
+    });
+    page.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-maj-restauration")) voirRestauration();
+      else if (t.hasAttribute("data-maj-revenir")) repondre("REVENIR");
+      else if (t.hasAttribute("data-maj-rester")) rester();
+      else if (t.hasAttribute("data-maj-annuler")) annuler();
+      else if (t.hasAttribute("data-maj-relire")) { RELIRE = false; MSG = ""; rendre(); }
+      else if (t.dataset.majVu) {
+        [LU.suivi, LU.dernierRetour].forEach(function (x) { if (x && x.alerte && x.alerte.cle === t.dataset.majVu) x.alerte.vue = { le: "2027-01-13T09:00:00Z", nom: personne(moi()).nom }; });
+        rendre();
+      }
+    });
+    document.getElementById("insMajCas").innerHTML = Object.keys(CAS_MAJ).map(function (c) { return '<option value="' + c + '">' + esc(CAS_MAJ[c][0]) + "</option>"; }).join("");
+
     function accesNonAccorde() {
       return '<div class="card-surface"><div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Accès non accordé</h3><p>Votre rôle ne donne pas accès à cet écran. Voir votre administrateur.</p></div></div>";
     }
@@ -49772,7 +50116,7 @@
       page.querySelectorAll("[data-ins-ctl]").forEach(function (g) {
         g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(V[g.dataset.insCtl] === b.dataset.v)); });
       });
-      if (roleSegRole() !== "admin" || (V.qui === "kofi" && !(V.site === "site" && enPlace("kofi")))) { tabs.hidden = true; body.innerHTML = accesNonAccorde(); return; }
+      if (roleSegRole() !== "admin" || (V.qui === "kofi" && !(V.site === "site" && enPlace("kofi"))) || (V.qui === "tech" && !voitLesMaj())) { tabs.hidden = true; body.innerHTML = accesNonAccorde(); return; }
       tabs.hidden = false;
       var es = entrees(mods);
       if (!es.some(function (e) { return e.id === V.onglet && !e.lien; })) V.onglet = es[0].id;
@@ -49781,7 +50125,10 @@
           ? '<button type="button" role="tab" aria-selected="false" data-ins-reprise>' + e.t + " " + ico(I.ext, 14) + "</button>"
           : '<button type="button" role="tab" aria-selected="' + (V.onglet === e.id) + '" data-ins-onglet="' + e.id + '">' + e.t + "</button>";
       }).join("");
-      var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai }[V.onglet];
+      /* Écran étroit : l'onglet actif est amené dans la vue, sans faire bouger la page. */
+      var actif = tabs.querySelector('[aria-selected="true"]');
+      if (actif) tabs.scrollLeft = Math.max(0, actif.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - actif.offsetWidth) / 2);
+      var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai, maj: ecranMaj }[V.onglet];
       body.innerHTML = '<div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1rem">' + f(mods) + "</div>";
     }
 
@@ -50002,6 +50349,62 @@
         });
         T.rejouer({ cas: "seul" }); if (T.refusDuMembre("Kofi Santos") !== INSTALLATION.refus.DERNIER || T.refusDuMembre("Emmanuel Koffi")) err.push("refus du dernier, dans Utilisateurs");
         V = JSON.parse(sauve[0]); PORTEURS = sauve[1]; ROLES = sauve[2]; INCERTAIN = sauve[3]; rendre();
+        return err;
+      }
+    };
+
+    /* STORY-1399 : rejouer une lecture, et le contrôle des règles de la fiche. */
+    window.__s1399 = {
+      cas: Object.keys(CAS_MAJ),
+      rejouer: function (o) {
+        window.__s1379.rejouer(Object.assign({ onglet: "maj", qui: "kofi" }, o));
+        choisirCas(o.maj || "proposition"); MAJ.rep = o.repMaj || "ok";
+        document.getElementById("insMajCas").value = MAJ.cas; document.getElementById("insMajRep").value = MAJ.rep;
+        rendre();
+      },
+      verifier: function () {
+        var err = [], sauve = JSON.stringify(V), T = window.__s1399, maj = JSON.stringify(MAJ);
+        var ecran = function () { return document.getElementById("insMaj"); }, a = function (s) { return ecran().querySelector(s); }, dit = function (r) { return r.test(body.textContent); };
+        ["dg", "admin", "kofi", "tech"].forEach(function (q) { T.rejouer({ site: "heberge", qui: q }); if (ecran() || page.querySelector('[data-ins-onglet="maj"]')) err.push("onglet montré sur l'instance hébergée, " + q); });
+        T.rejouer({ qui: "dg" }); if (ecran()) err.push("onglet montré sans le droit de consulter");
+        Object.keys(CAS_MAJ).forEach(function (c) {
+          ["kofi", "tech"].forEach(function (q) {
+            T.rejouer({ maj: c, qui: q }); var ou = c + "/" + q, M = LU, p = M.proposition;
+            if (!ecran()) { err.push(ou + " : écran absent"); return; }
+            var repond = !!p && !p.refus && (!M.empechement || !!LIMITEE[M.empechement]) && q === "kofi";
+            if (!!a("[data-maj-revenir]") !== repond || !!a("[data-maj-rester]") !== repond) err.push(ou + " : boutons de réponse");
+            if (q === "tech" && page.querySelector("[data-maj-annuler], [data-maj-vu]")) err.push(ou + " : geste sans le droit");
+            if (repond) {
+              var ferme = !!(p.referentielsFermes || p.referentielsInconnus);
+              if (!!a("#insMajLu") !== ferme || a("[data-maj-revenir]").disabled !== ferme) err.push(ou + " : case à cocher");
+              if (dit(/Aucun exercice ne sera fermé/) === ferme) err.push(ou + " : « aucun exercice » sans preuve");
+            }
+            if (dit(/Aucune décision à prendre/) && (p || /^(NOTE|DANS_)/.test((M.suivi || {}).statut || "") || M.empechement === "RESTAURER_D_ABORD")) err.push(ou + " : « aucune décision » à tort");
+            if (p && p.refus && !a("[data-maj-restauration]")) err.push(ou + " : refus sans la restauration");
+            var r = M.dernierRetour;
+            if (r && r.restaureAu && (dit(/sont gardées/) || (dit(/tout seul/) && Date.parse(r.restaureLe) <= Date.parse(r.le)))) err.push(ou + " : « gardées » ou « tout seul » après une restauration");
+            if (r && (r.referentielsFermes || r.referentielsInconnus) && dit(/Aucun exercice n'est fermé/)) err.push(ou + " : « aucun exercice n'est fermé » sans preuve");
+          });
+        });
+        ["loading", "error"].forEach(function (e) { T.rejouer({ maj: "rien", etat: e }); if (dit(/Aucune décision|Version en service/)) err.push(e + " : un fait montré sans lecture"); });
+        T.rejouer({ maj: "reel", etat: "error" }); if (!dit(/Prospera s'arrête le temps/) || dit(/On ne sait pas/)) err.push("arrêt attendu montré comme une panne");
+        T.rejouer({ repMaj: "PROPOSITION_CHANGEE" }); a("#insMajLu").click(); a("[data-maj-revenir]").click();
+        if (!a("#insMajRefus") || a("#insMajLu").checked || !a("[data-maj-revenir]").disabled) err.push("proposition changée : la lecture d'avant vaut encore");
+        T.rejouer({ repMaj: "AGENT_INJOIGNABLE" }); a("#insMajLu").click(); a("[data-maj-revenir]").click();
+        if (a("[data-maj-revenir]") || !a("[data-maj-relire]")) err.push("réponse perdue : on peut répondre sans relire");
+        T.rejouer({}); a("#insMajLu").click(); a("[data-maj-revenir]").click();
+        if (!dit(/prépare le retour/) || !a("[data-maj-annuler]")) err.push("réponse notée");
+        T.rejouer({ maj: "depuis" }); page.querySelector("[data-maj-vu]").click();
+        if (page.querySelector("[data-maj-vu]") || !dit(/restaurée depuis/) || !dit(/Vu le 13 janvier 2027/)) err.push("alerte vue");
+        T.rejouer({ maj: "notee", repMaj: "AGENT_INJOIGNABLE" }); a("[data-maj-annuler]").click(); document.getElementById("insDlgOk").click();
+        if (!a("#insMajRefus") || !a("[data-maj-relire]") || a("[data-maj-annuler]") || dit(/C'est noté/)) err.push("annulation perdue : elle se tait, ou se redonne sans relire");
+        T.rejouer({ maj: "notee" }); a("[data-maj-annuler]").click(); document.getElementById("insDlgOk").click();
+        if (!dit(/Le retour demandé est annulé/) || dit(/a été annulé le/)) err.push("annulation dite deux fois");
+        ["essai", "reel"].forEach(function (c) { T.rejouer({ maj: c }); if (dit(/Il n'y a rien à faire ici/)) err.push(c + " : le retour lui-même montré comme un empêchement"); });
+        T.rejouer({ maj: "restaurer" }); if (dit(/Rien ne change tant que|Vous pouvez revenir/) || !dit(/tient jusqu'au 12 janvier 2027/) || a("h3")) err.push("restaurer d'abord : une réponse promise");
+        T.rejouer({ maj: "depassee" }); if (dit(/2027\.4/) || !dit(/Aucune décision à prendre/)) err.push("réponse d'une version quittée encore montrée");
+        T.rejouer({ maj: "restaurerrefus" }); if (dit(/tient jusqu'au/) || !dit(/restaurer une sauvegarde/)) err.push("restaurer d'abord, retour refusé");
+        maj = JSON.parse(maj); choisirCas(maj.cas); MAJ.rep = maj.rep; V = JSON.parse(sauve); rendre();
         return err;
       }
     };
