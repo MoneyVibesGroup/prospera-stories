@@ -110,6 +110,13 @@ Quatre règles : « tunnel » ne s'écrit nulle part ; « Prospera », jamais «
 | Droit refusé | la phrase nomme le geste refusé : ouvrir, prolonger, ou « Seuls un administrateur de l'installation et le dirigeant peuvent fermer l'accès de Money Vibes. » |
 | Journal, la machine | « Accès à la machine fermé. », et s'il y avait une session : « La session en cours a été coupée. » |
 | Journal, une personne de Money Vibes | « Connexion à Prospera de Sena Adjo, de Money Vibes. » / « Session de Sena Adjo, de Money Vibes, terminée : l'accès a été fermé. » |
+| Fermer a échoué, ou l'accès ne se lit pas | « Si l'accès doit être fermé tout de suite, prévenez Money Vibes, aux coordonnées de votre contrat. » (nouveau, à arbitrer) |
+
+**Où joindre Money Vibes (29/12, donné par l'utilisateur)** : +228 70 51 77 94, de 8 h à 18 h ; les jours ne sont pas précisés, l'écran n'en dit aucun.
+- C'est un réglage de l'installation : `SUPPORT_TELEPHONE` (celui que `notification` lit déjà) et `SUPPORT_HORAIRES` (« 08:00-18:00 »). Aucun écran ne porte le numéro en dur ; un essai le garde.
+- Réglé : « Prévenez Money Vibes au +228 70 51 77 94, de 8 h à 18 h. », et le numéro s'appelle d'un toucher. Vide ou mal formé : « Prévenez Money Vibes, aux coordonnées de votre contrat. »
+- Les phrases de « Mises à jour » (STORY-1399) qui disent de prévenir Money Vibes suivent le même réglage.
+- Reste à faire, côté plateforme : la valeur livrée dans le gabarit d'installation, le raccordement de la coque, et le guide d'installation. Sans cela, la coque installée chez un client ne reçoit pas le numéro.
 
 Les lignes après « ne se renouvelle plus », et la formule du journal sans nom, sont de Fable (2026-12-29).
 
