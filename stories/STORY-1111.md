@@ -325,6 +325,26 @@ fixes, par exercice) : rien n'y sépare l'activité actuelle du projet. La trés
   valeurs de démonstration (`MAINTENANCE_NON_SAISIE`), « 150 % du CA 2025 » au lieu de « +150 % » ; la jeune société
   (origine `QUESTIONNAIRE`) → **STORY-1109** ; les seuils par banque → STORY-1085.
 
+## Correction du 2026-12-29 — la demande modifiée après l'ajustement, le prêt demandé (groupe C)
+
+Quatre défauts trouvés à l'écriture de FE-157, corrigés dans bilan (branche `c-financement-aides`, sur bilan #268).
+
+- **D-1111-24 — Revenir n'efface jamais une saisie.** L'ajustement compte tant que la demande est celle qu'il a écrite :
+  montant, apport et capital du prêt demandé. Dès que le cabinet change l'un des trois, `ajustement` vaut `null` dans
+  `GET …/montant-soutenable` et `DELETE …/montant-soutenable/appliquer` répond **409 `DEMANDE_MODIFIEE_DEPUIS_AJUSTEMENT`**,
+  sans rien écrire. `details` = `{ demandeAjustee, demandeActuelle }`, chacune
+  `{ montant, apport: { saisie, montant, pourcentage }, capitalDuPret }` (`capitalDuPret: null` si le prêt a été retiré).
+  Exemple : demande de 25 000 000 ajustée à 22 284 000, puis montant saisi à 21 000 000. Avant : revenir remettait
+  25 000 000 en silence. Maintenant : refus, et 21 000 000 reste.
+- **D-1111-25 — Ajuster de nouveau après une saisie** garde cette saisie comme demande d'avant, pas la toute première.
+- **D-1111-26 — Sans date d'acquisition**, le motif est `DATE_ACQUISITION_ABSENTE` (dans `motif` en lecture, 422 en
+  ajustant), jugé avant le prêt. Avant : `PRET_DU_PROJET_ABSENT`, qui envoyait le cabinet au mauvais endroit.
+- **D-1111-27 — Une seule règle pour le prêt demandé** : le prêt lié au projet, sinon le premier de nature `DEMANDE`. Elle
+  sert aux aides, aux documents générés et au dossier pour la banque. Un prêt modifié à la main n'est plus lié (D-1104-19) :
+  son montant soutenable se calcule quand même, ajuster ne change que son capital, revenir le rétablit.
+- L'écriture de l'ajustement et du retour porte la demande lue (montant, prêt et capital) : une saisie faite entre-temps
+  donne `CONFLIT_CONCURRENT`, elle n'est pas écrasée.
+
 ## Hors périmètre
 
 - Les seuils propres à chaque banque (STORY-1085, AP-50).
