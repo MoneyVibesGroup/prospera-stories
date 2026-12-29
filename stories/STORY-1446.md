@@ -35,6 +35,7 @@ personne, comme les implantations. `preparer` et `valider` sont `fiscalite:decla
 | `GET /{controleId}/historique` | lecture | `200 { versions: [{ version, geste, faitLe, faitPar, motif? }] }`, la dernière d'abord |
 | `POST /{controleId}/cloture` | `valider` | `200 Contrôle` : `{ versionAttendue, closLe, motif }` |
 | `POST /{controleId}/reouverture` | `valider` | `200 Contrôle` : `{ versionAttendue, motif }` |
+| `PUT /{controleId}/echeance-de-reponse` | `preparer` | `200 ÉchéanceGardée` ; n'avance pas la version du contrôle |
 | `GET /{controleId}/brouillons/{objet}` | lecture | `200 Brouillon` ; jamais rangé : `version: 0`, `contenu: null` |
 | `PUT /{controleId}/brouillons/{objet}` | `preparer` | `200 Brouillon` |
 | `DELETE /{controleId}/brouillons/{objet}?versionAttendue=n` | `preparer` | `200 Brouillon`, `contenu: null` |
@@ -66,6 +67,20 @@ une valeur de repli.
 passe telles quelles à `ia` : rien n'est recopié ni traduit dans le navigateur. `Résumé` = identité, statut, type, périmètre, dates clés,
 nombre de chefs, `modifieLe`, `modifiePar`. Une date de geste ou un auteur envoyé par le client rend `400`.
 
+**Échéance de réponse gardée.** `ia` calcule la date ; elle ne répond plus quand l'abonnement est expiré ou le module suspendu, alors que le
+délai court. L'écran range donc ici, module en service, la dernière échéance qu'`ia` a rendue : `{ versionDuControle, propositionId,
+dateLimite, dateAvantReport }`, les trois derniers pouvant être `null`.
+
+- **La version du contrôle n'avance pas.** `versionDuControle` doit être celle en vigueur, sinon `409` et rien n'est écrit : un calcul fait
+  sur une version ancienne n'écrase jamais celui d'une version plus récente, même lancé en même temps.
+- **`ia` ne rend plus de date** (notification retirée, `indisponibles`) : `dateLimite: null` remplace l'ancienne par « pas de date », avec le
+  jour du calcul.
+- Le contrôle rend `echeanceDeReponse` : `null` (jamais calculée) ou `{ dateLimite, dateAvantReport, joursRestants, calculeeLe,
+  versionDuControle, aJour, propositionId, rangeePar }`. `calculeeLe` et `joursRestants` viennent du jour du serveur ; `joursRestants` est
+  négatif quand la date est passée. `aJour` est faux si le contenu a changé depuis ; clore ou rouvrir ne change pas le contenu.
+- La même échéance pour la même version n'est pas réécrite.
+- Qui ne peut pas préparer ouvre l'écran normalement : rien n'est rangé, aucune erreur ne s'affiche.
+
 **Brouillons.** `objet` : `REPONSE_A_UN_AVIS` ou `DEMANDE_DE_DELAI`, un de chaque par contrôle. **Même forme que celle de FE-190 dans
 `cabinet-service`** (`type: NOTE_OTR`, `objet`, `destinataire`, `provenance`, `modele`, `propositionId`, `phrases[]` avec `texte`, `nature`,
 `sources`, `modifiee`, `confirmee`, `porte`), mêmes bornes, mêmes refus, `gesteLe` et `gestePar` par phrase rendus par le serveur. Sa version
@@ -89,7 +104,7 @@ ni refus ni version de plus.
 | `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu | — |
 | `409 DOSSIER_ARCHIVE` | toute écriture ; la lecture reste ouverte | — |
 | `422 CONTROLE_FISCAL_INCOHERENT` | rien de relevé (ni avis, ni intervention, ni notification) ; chef, pièce ou mention en double | `raison`, `champ` |
-| `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; intervention avant l'avis ; fin avant le début ; prorogation demandée avant l'avis | `raison`, `champ` |
+| `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; intervention avant l'avis ; fin avant le début ; prorogation demandée avant l'avis ; échéance rangée sans notification, ou qui ne suit pas sa réception ; date avant report après la date limite | `raison`, `champ` |
 | `422 TROP_DE_CONTROLES_FISCAUX` | déjà 50 contrôles dans ce dossier | `maximum` |
 | `409 BROUILLON_MODIFIE_ENTRE_TEMPS`, `422 BROUILLON_PHRASE_SANS_SOURCE`, `BROUILLON_INCOHERENT`, `BROUILLON_TROP_LONG` | comme FE-190 | comme FE-190 |
 | `404 CONTROLE_FISCAL_INTROUVABLE` | inconnu, d'un autre dossier ou d'un autre cabinet, version inconnue | — |
@@ -152,14 +167,21 @@ marque et restent dans la file jusqu'à leur expiration.
 | AC-10 | `demandeAssistant` passé tel quel à `ia` rend les délais, les mentions et le dossier de justification |
 | AC-11 | `ia` ne tait plus un chef, une majoration, une pénalité ou une fraude qu'elle n'a pas contrôlés ; le total dit ce qui n'y est pas |
 | AC-12 | L'article 227 n'est opposé qu'aux formes qu'il vise ; un contrôle inopiné régulier n'est plus signalé en faute |
+| AC-13 | Abonnement expiré ou module suspendu : les lectures passent, les écritures sont refusées |
+| AC-14 | Ranger l'échéance n'avance pas la version du contrôle ; « pas de date » remplace l'ancienne ; un calcul ancien n'écrase pas un plus récent |
+| AC-15 | Sans droit de préparer, l'écran s'ouvre sans rien ranger et sans erreur |
 
 ## Limites dites
 
 - Le fichier de l'avis n'est pas gardé ici : seulement sa référence, que ce service ne vérifie pas auprès de `document-service`.
+- **L'échéance gardée est celle que l'écran a transmise** : ce service la borne, il ne la recalcule pas et ne la vérifie pas auprès d'`ia`.
 - La nature d'une phrase et ses sources sont déclarées par l'écran : le service vérifie leur cohérence, pas leur vérité.
 - Les jours fériés ne sont pas connus du référentiel : une date reportée l'est pour un samedi ou un dimanche seulement.
 - La borne de 50 contrôles se compte avant d'écrire : deux créations au même instant peuvent la dépasser d'une.
 - `ia` doit être à jour avant l'écran : une version antérieure ignore les champs neufs.
+- À la fusion, la PR de fiscal-service se repose après la chaîne #123 → #134 (`app.module.ts`, `openapi.json`, index).
+- Essais sur un vrai MongoDB écrits ici et joués par C : remplacements simultanés, clé d'idempotence répétée en parallèle, journal chaîné dans
+  la même transaction.
 
 ## Points du PO (recommandation appliquée)
 
@@ -167,9 +189,14 @@ marque et restent dans la file jusqu'à leur expiration.
 2. Un contrôle clos par erreur se rouvre, avec un motif ; l'historique garde les deux gestes.
 3. Un contrôle ne se supprime pas : une saisie faite par erreur se clôt avec son motif.
 4. Une seule réponse et une seule demande de délai par contrôle.
-5. **Abonnement expiré** (`LECTURE_SEULE`) : le contrôle se lit toujours, les écritures rendent `403 ABONNEMENT_EXPIRE` ; la garde ouvre
-   toute lecture, sans changement au manifeste. **Module suspendu** (`SUSPENDU`) : seuls les exports passent, donc ni le contrôle, ni le
-   calendrier, ni les déclarations. À arbitrer pour l'ensemble : un délai de réponse court toujours, et le silence vaut acceptation.
+5. **Abonnement expiré, module suspendu ou désinstallé : le contrôle, son historique et ses brouillons se lisent toujours**, les écritures
+   sont fermées. Un délai de réponse court toujours, et le silence vaut acceptation. Il y faut les trois : `@SorteDeRoute('export')` sur
+   les lectures, `ROUTES_D_EXPORT_ET_D_ETATS`, et `routesLectureSeule` du manifeste `declarations` **1.4.0** (après la 1.3.0 de
+   STORY-1414). Le calendrier et les déclarations, eux, ne s'ouvrent pas sous suspension : hors de cette story.
+6. Texte de l'écran, module fermé et échéance gardée : « À répondre avant le …, calculé le … », avec les jours restants du service ; si le
+   contrôle a changé depuis, il le dit.
+7. Texte de repli, rien de gardé : « Notification reçue le …. Prospera ne calcule pas le délai de réponse pendant la suspension : vérifiez
+   la date limite sur la notification. »
 
 ## Pour le fiscaliste (non tranché par le texte)
 
