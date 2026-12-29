@@ -348,7 +348,9 @@ Six défauts trouvés à l'écriture et à la relecture de FE-157, corrigés dan
   le différé, le plan mensuel et le dossier pour la banque étaient faux. Maintenant :
   - jeu construit depuis l'historique, et son prudent : coût, apport et exercice d'acquisition sont ceux du dossier, que le
     changement vienne d'un ajustement ou d'une saisie ; le résultat égale, au franc, une projection recréée de zéro ;
-  - jeu fait à la main : il suit l'apport à partir d'un ajustement (`ajustement.jeux`), rien d'autre ;
+  - jeu fait à la main : il suit l'apport à partir d'un ajustement, rien d'autre (`aides.jeuxSuivis` : le jeu, l'exercice
+    d'acquisition, le financement qu'il portait et l'apport du dossier à ce moment-là). Revenir à la demande d'avant ne
+    l'efface pas ; si la date d'acquisition change d'exercice, l'écart d'apport la suit ;
   - jeu repris à la main dans le prévisionnel (il ne porte plus les montants d'origine) : lu tel quel, sinon l'apport
     compterait deux fois. Dans tous les cas le jeu lui-même n'est jamais modifié.
 - **Ancienne forme** : un ajustement rangé avant cette correction ne dit ni l'apport écrit ni le capital d'avant. Il est lu
