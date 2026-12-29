@@ -271,7 +271,7 @@ range, lit, retire et convertit un DOCX ou un XLSX en PDF pour l'aperçu, mais *
     - prudent 1,26 / 1,02 / 1,04 ;
     - trésorerie 2 897 678 / 4 891 155 / 7 746 604 ;
     - soutenable 22 284 000 ;
-    - différé de 6 mois : trésorerie prudente 2028 de −3 679 017 à −2 885 655.
+    - différé de 6 mois : trésorerie prudente 2028 de −3 679 017 à −2 885 655 (−2 885 656 depuis D-1110-22, voir STORY-1111).
 
     La caution du gérant est retenue sur son patrimoine, soit 72 % du prêt. Les valeurs de la maquette (1,76, 197 %,
     20 492 000) restent celles de démonstration. Le test pur des modèles les met en forme telles quelles.
