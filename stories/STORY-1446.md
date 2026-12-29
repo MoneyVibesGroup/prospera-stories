@@ -56,7 +56,7 @@ une valeur de repli.
 | `notification` | `null` ou `{ recueLe, agissementsFrauduleux: booléen ou null, chefs: Chef[≤ 50] }` |
 
 `Chef` : `id` (choisi par l'écran, unique dans le contrôle, 64 au plus), `libelle` (200), `impot`, `exercice`, `droits`, `base`, `taux` (0 à 1),
-`majoration` (`null` ou `{ fondement: DISSIMULATION | TAXATION_OFFICE | AUTRE, taux, montant, dissimulationQualifiee, regulariseeSous15Jours }`),
+`majoration` (`null` ou `{ fondement: DISSIMULATION | TAXATION_OFFICE | AUTRE, taux, montant, dissimulationQualifiee, regulariseeSous15Jours }`), le `taux` de la majoration va de 0 à 5,
 `penaliteRetard` (`null` ou `{ montantDiffere, moisDeRetard, montant }`), `articlesCites` (20 × 120), `pieces` (`[≤ 50] { id, libelle, presente }`).
 **Montants en francs CFA entiers**, de 0 à 1 000 000 000 000 : jamais de centimes, jamais d'unités mineures.
 
@@ -83,7 +83,7 @@ dateLimite, dateAvantReport }`, les trois derniers pouvant être `null`.
 
 **Brouillons.** `objet` : `REPONSE_A_UN_AVIS` ou `DEMANDE_DE_DELAI`, un de chaque par contrôle. **Même forme que celle de FE-190 dans
 `cabinet-service`** (`type: NOTE_OTR`, `objet`, `destinataire`, `provenance`, `modele`, `propositionId`, `phrases[]` avec `texte`, `nature`,
-`sources`, `modifiee`, `confirmee`, `porte`), mêmes bornes, mêmes refus, `gesteLe` et `gestePar` par phrase rendus par le serveur. Sa version
+`sources`, `modifiee`, `confirmee`, `porte`), mêmes bornes (20 sources par phrase), mêmes refus, `gesteLe` et `gestePar` par phrase rendus par le serveur. Sa version
 est la sienne : ranger la réponse ne gêne pas la saisie d'un chef. `versionAttendue: 0` la première fois. Retirer efface le texte et garde
 qui et quand ; la version continue.
 
@@ -104,7 +104,7 @@ ni refus ni version de plus.
 | `409 CLE_IDEMPOTENCE_REUTILISEE` | même clé, autre contenu | — |
 | `409 DOSSIER_ARCHIVE` | toute écriture ; la lecture reste ouverte | — |
 | `422 CONTROLE_FISCAL_INCOHERENT` | rien de relevé (ni avis, ni intervention, ni notification) ; chef, pièce ou mention en double | `raison`, `champ` |
-| `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; intervention avant l'avis ; fin avant le début ; prorogation demandée avant l'avis ; échéance rangée sans notification, ou qui ne suit pas sa réception ; date avant report après la date limite | `raison`, `champ` |
+| `422 DATES_DU_CONTROLE_INCOHERENTES` | réception, fin ou clôture dans le futur ; clôture avant une réception ; fin avant le début ; prorogation demandée avant l'avis ; échéance rangée sans notification, ou qui ne suit pas sa réception ; date avant report après la date limite | `raison`, `champ` |
 | `422 TROP_DE_CONTROLES_FISCAUX` | déjà 50 contrôles dans ce dossier | `maximum` |
 | `409 BROUILLON_MODIFIE_ENTRE_TEMPS`, `422 BROUILLON_PHRASE_SANS_SOURCE`, `BROUILLON_INCOHERENT`, `BROUILLON_TROP_LONG` | comme FE-190 | comme FE-190 |
 | `404 CONTROLE_FISCAL_INTROUVABLE` | inconnu, d'un autre dossier ou d'un autre cabinet, version inconnue | — |
@@ -173,6 +173,7 @@ marque et restent dans la file jusqu'à leur expiration.
 
 ## Limites dites
 
+- Une intervention qui commence avant l'avis **se garde** : c'est un fait à relever contre l'administration, pas une faute de saisie.
 - Le fichier de l'avis n'est pas gardé ici : seulement sa référence, que ce service ne vérifie pas auprès de `document-service`.
 - **L'échéance gardée est celle que l'écran a transmise** : ce service la borne, il ne la recalcule pas et ne la vérifie pas auprès d'`ia`.
 - La nature d'une phrase et ses sources sont déclarées par l'écran : le service vérifie leur cohérence, pas leur vérité.
