@@ -1,7 +1,9 @@
 # STORY-1461 : noter le dépôt d'une déclaration rectificative
 
 Status: proposed. Fiche écrite le 2026-12-30 par A, relevée en écrivant l'écran de STORY-1454.
-**Complexité :** moyenne. **Dépôt :** `prospera-fiscal-service` (service de C).
+**Complexité :** moyenne. **Dépôts :** `prospera-fiscal-service` (service de C, #146) et `prospera-bilan-service` (#274).
+**Ordre de fusion :** fiscal #143, #144, puis #146 ; bilan #271, #273, puis #274. #272 (C, valeurs brutes) part aussi de #271 : elle se réunit avec #273 et #274
+(DTO, dont trois lignes de `deposer-liasse.dto.ts`), puis `openapi.json` se régénère. Les deux services se fusionnent dans l'ordre qu'on veut : l'événement ne change pas.
 **Dépend de :** STORY-1435 (#143, #144). **Débloque :** STORY-1454 (front #237). **Pour :** la v1.0.
 
 ---
@@ -33,6 +35,9 @@ déclaré seul, sur la même liasse. C'est la version de la déclaration qui com
 | AC-11 | Une déclaration déjà « Déposée » sans dépôt noté : son dépôt se note, pour tout plan comptable, avec une trace. Avant, `CLASSEUR_REQUIS` le refusait en système normal |
 | AC-12 | Une rectificative déjà ouverte, dépôt d'origine non noté : le service dit quelle liasse et quelle version étaient parties, et ce dépôt se note |
 | AC-13 | Dossier repris d'un autre outil : un premier dépôt fait hors de Prospera peut dater d'avant le jour où la liasse a été figée ici, au plus tôt la fin de l'exercice, jamais dans le futur. Le journal garde le jour où la liasse a été figée. Un dépôt parti de Prospera garde la limite d'avant |
+| AC-14 | `bilan-service` accepte l'accusé de ce premier dépôt, avec la même limite : la liasse passe « déposée », et le journal garde le jour où la version a été figée. La saisie à la main dans `bilan-service` garde la limite d'avant |
+| AC-15 | Aucun accusé ne se perd : un second accusé sur une liasse déjà « déposée » s'ajoute à `depots[]`, sans changer l'état. Le même accusé rejoué ne s'ajoute pas deux fois |
+| AC-16 | L'accusé d'une version ancienne de la liasse, une autre figée depuis, est gardé, mais la liasse reste « validée ». Elle passe « déposée » avec l'accusé de sa dernière version |
 
 ## Contrat pour l'écran (STORY-1454)
 
@@ -122,10 +127,18 @@ Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_R
 - Rectificative ouverte sur une déclaration **rejetée** jamais redéposée : rien n'a été reçu, le retard d'origine reste dit.
 - Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
 - Une retransmission ou une rectificative faite hors de Prospera ne peut pas être datée avant le jour où sa version de la liasse a été figée.
-- Dépôt d'avant ce jour, une fois accepté : `bilan-service` refuse cette date (`DEPOT_DATE_INVALIDE`, `jeu-etats.service.ts`). La liasse y reste
-  « validée », et l'écran garde l'écart `ACCUSE_NON_REPORTE_SUR_LA_LIASSE`. À corriger dans `bilan-service` avec la même limite.
+- `bilan-service` ne connaît pas l'exercice du jeu : la limite du jour figé reste, l'accusé est refusé (`DEPOT_DATE_INVALIDE`).
+- Liasse **rouverte** quand l'accusé arrive : `bilan-service` l'écarte toujours (`JEU_NON_VALIDE`), comme avant ; il reste dans `fiscal-service`.
+- `POST …/deposer` de `bilan-service` ne change pas : une version ancienne nommée à la main y dit encore la liasse « déposée ».
+- Accusé déjà saisi à la main dans `bilan-service` : reconnu s'il porte la même version et le même numéro ; sinon il s'ajoute.
 - Une déclaration déposée avant STORY-1435 ne dit pas quelle liasse était partie : `depotANoter` reste `null`. Aucun client n'en a.
 - Le jour gardé avec la première version ne se récrit pas quand son dépôt est noté après coup.
+
+## Contrat de `bilan-service`
+
+L'événement `fiscal.declaration.deposee` ne change pas : `canal.type` à `NON_CONNU` y dit déjà « hors de Prospera », aussi chez un émetteur
+ancien. `depots[]` est rendu par version puis par date de dépôt : **le dernier est celui qui fait foi**. Une liasse `VALIDE` peut en porter.
+Au journal, `LIASSE_DEPOSEE` a deux clés de plus, seulement quand elles servent : `versionFigeeLe`, et `effet: ACCUSE_AJOUTE`.
 
 ## À reprendre par C dans STORY-1457
 
