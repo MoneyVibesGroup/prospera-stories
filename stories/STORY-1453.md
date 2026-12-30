@@ -44,12 +44,13 @@ Le jeton s'appelle `token` dans tous les liens.
 
 ## Ce que le relevé change
 
-- **AC-9, compte suspendu** : `auth` répond exprès comme pour un mot de passe faux. L'écran dit les deux causes possibles et vers qui aller.
+- **AC-9, compte suspendu** : depuis STORY-1456, `auth` le dit après un mot de passe juste (`COMPTE_SUSPENDU`, `ORGANISATION_SUSPENDUE`) et nomme la pause
+  (`CONNEXION_EN_PAUSE`). L'écran affiche la phrase d'`auth` telle quelle. Avec un `auth` plus ancien, une personne suspendue lit seulement « refusé ».
 - **AC-5** : le journal d'accès du bord de développement (`infra/compose.coque.yml`) écrivait l'adresse entière. Il n'écrit plus l'adresse.
 - **Une panne n'est pas une déconnexion** : « Le service ne répond pas », la session est gardée, un bouton réessaie.
 - **Le défi est lié à l'onglet** qui a donné le mot de passe (règle de FE-166) : la page garde une preuve en mémoire, le cookie n'en a que l'empreinte.
-- **Limites d'essais** : `auth` compte 5 connexions par minute et par adresse réseau. Il voit celle du serveur de la coque : la limite est donc commune à toute l'organisation.
-  La régler demande l'en-tête `X-Forwarded-For` et la confiance d'`auth` dans la coque, ensemble (règle de FE-072). Pas dans cette story.
+- **Limites d'essais** : `auth` compte par adresse réseau. L'adresse de la personne lui est transmise par la coque depuis STORY-1374 (prospera-app #34). Sans elle, la limite
+  serait commune à toute l'organisation : les deux partent ensemble.
 
 ## Hors de cette story
 
