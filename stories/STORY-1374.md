@@ -34,7 +34,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 | AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
 | AC-16 | **Ajouté le 2026-12-26 (STORY-1433).** Une application arrêtée, ou toutes pendant une restauration, donne une page simple en français, jamais l'erreur brute de Traefik (502, 504) ; elle disparaît seule quand l'application répond | essai, vrai Traefik, conteneurs arrêtés |
-| AC-17 | **Ajouté le 2026-12-30.** Derrière l'écran, auth voit l'adresse de la PERSONNE : la limite de connexion et « Sessions ouvertes » se jugent poste par poste, jamais sur l'adresse du serveur de l'écran ; un `X-Forwarded-For` écrit par le navigateur, ou par un autre conteneur, n'est jamais cru | juge du gabarit, essais, vrai Traefik et vraie coque (auth simulé) |
+| AC-17 | **Ajouté le 2026-12-30.** Derrière l'écran, auth voit l'adresse de la PERSONNE : la limite de connexion et « Sessions ouvertes » se jugent poste par poste, jamais sur l'adresse du serveur de l'écran ; un `X-Forwarded-For` écrit par le navigateur, ou par un autre conteneur à l'entrée interne de Traefik, n'est jamais cru (limite : un conteneur de l'espace qui appelle l'écran lui-même, plus bas) | juge du gabarit, essais, vrai Traefik et vraie coque (auth simulé) |
 
 ## Traefik : quelle version
 
@@ -89,6 +89,7 @@ Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien d
 
 ⚠ Le manifeste de version est diffusé, **le même pour tous les clients** : seul, il ne peut pas dire quel écran a tel client. Il dit quels modules chaque écran sert (`raccordement.modules` : un service qui n'est pas du socle n'est lancé que si la licence ouvre l'un de ses modules), et la licence signée nomme ceux du client. Ce qui choisit est donc **le manifeste et la licence signée**, confirmé par B. La règle : si l'application du métier est lancée, elle prend la racine et la coque n'est pas lancée.
 
+- **Le critère passera des modules au MÉTIER du client avec STORY-1460** (B, décidé le 2026-12-30) : la licence signée dira le métier, et le raccordement d'un écran les métiers qu'il sert. Un cabinet sans l'option `missions` garde ainsi son application. Rien ne change dans le code de cette story.
 - **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
 - **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase, arbitrée le 2026-12-30 : « Ce contrat demande deux applications pour la même installation. Une installation n'en porte qu'une. Rien n'a été signé. Retirez du contrat les modules de l'une des deux. » (Les noms des applications ne sont pas au manifeste : la phrase ne les dit pas.) Un module déjà retiré, mais qui compte encore : « Le module « {module} » a été retiré, mais il compte encore. Une installation ne change pas d'application. Rien n'a été signé. » La centrale entre donc dans les dépôts de cette story.
 - ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
@@ -281,6 +282,9 @@ Le navigateur se connecte par l'écran (`/coque/session/…`), qui appelle auth 
   B se connecte ; un `X-Forwarded-For` écrit par le navigateur ne change rien, ni pour A ni pour B. Jouée avec la règle d'aujourd'hui (cinq demandes par minute et par adresse) et avec celle
   de STORY-1456 (cinq échecs sur le couple adresse + compte : 429 `CONNEXION_EN_PAUSE` ; trente sur l'adresse). Puis : deux postes donnent deux adresses dans « Sessions ouvertes », le
   renouvellement porte celle de chacun, et la coque **recréée** garde la sienne. ⚠ Traefik et la coque y sont vrais, **auth y est simulé** ; le vrai auth derrière la coque reste à voir en L5.
+- ⚠ **Limite connue** (relevée par B, 2026-12-30) : un autre conteneur de l'espace peut appeler l'écran lui-même (`http://<écran>:3200/coque/session/ouvrir`) avec un
+  `X-Forwarded-For` forgé. L'écran le reporte tel que reçu, puis Traefik et auth le croient. Il faut déjà tenir un conteneur de l'espace, et la limite par compte de STORY-1456
+  reste. Le fermer demande un réseau propre à Traefik et aux écrans : hors de cette story. `docker.sh adresses` montre ce qui se passe, sans le juger.
 - ⚠ Sur Docker Desktop (Windows, macOS), le port publié montre l'adresse de la passerelle de Docker à la place de celle du poste. À vérifier sur la machine du client dès le montage.
 
 ## La page quand une application est arrêtée (AC-16)
