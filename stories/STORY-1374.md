@@ -102,7 +102,7 @@ PRA-11 fait l'image, cette story la pose. Au 29/12, la coque n'a ni image ni rac
 - **L'image, vue par PRA-11 (2026-12-29)** : utilisateur `node` (1000), commande `node --import ./brancher-journal.mjs server.js`, aucun fichier écrit, étiquettes `org.opencontainers.image.version` et `.revision`.
 - ⚠ **Le raccordement d'aujourd'hui ne sait pas décrire un écran** (lu dans `prospera-plateforme`, `origin/dev`, le 2026-12-29) : `sante` n'accepte que `/api/v1/…`, donc pas `/coque/sante` ; `audience`, `mongo`, `kafka` et `espaceDans` (`PROSPERA_ESPACE` convient) sont obligatoires, et la coque n'a ni base ni Kafka ; la garde de publication joue `dist/config/env.validation.js` et `dist/config/configuration.js`, que la coque n'a pas. À ouvrir ici, dans le schéma et dans la garde, sans affaiblir la règle des services.
 
-## Raccordement d'un écran (contrat ; 2026-12-30, à relire par B)
+## Raccordement d'un écran (contrat ; 2026-12-30, approuvé par B sur le fond, corrigé le même jour)
 
 Étiquette **`contrats-agent-v1.27`**. Les mêmes fichiers `raccordements/<service>.json`, le même manifeste signé (`services[].raccordement`). La source
 est `scripts/raccordements.ts` de `prospera-plateforme` ; en cas d'écart avec cette section, c'est elle qui fait foi.
@@ -115,6 +115,7 @@ Un champ de plus, `genre`. **Absent : un service, comme aujourd'hui.** Aucun cha
 |---|---|---|
 | `mongo`, `kafka`, `audience` | obligatoires | **interdits** |
 | `minio`, `redis`, `identite`, `jetons`, `public` | permis | **interdits** |
+| `pages` (chemins de pages, §2) | facultatif : où il envoie une personne | obligatoire : ce qu'il sert (liste vide permise) |
 | `sante` | `/api/v1/…` | `/coque/…` ; la seule forme permise |
 | `sortie` | vrai ou faux | toujours `false` |
 | `port`, `espaceDans`, `services`, `adresses`, `deduites`, `reglages`, `installation`, `secrets`, `memoireMio` | obligatoires | obligatoires (listes vides permises) |
@@ -124,7 +125,8 @@ Un champ de plus, `genre`. **Absent : un service, comme aujourd'hui.** Aucun cha
 - `socle: true`, `modules: []` : la coque. `socle: false` et des `modules` : l'application d'un métier. Un écran ne nomme que des modules propres à son métier.
 - **Un module peut être nommé par un service ET par un écran** (missions : `cabinet` et l'écran du cabinet), jamais par deux services ni par deux écrans.
 - Un écran n'est ni dans `AUDIENCES`, ni dans `SERVICES_PAR_MODULE`, ni dans `SERVICES_DU_SOCLE` : personne ne l'appelle. Il n'a ni compte, ni base, ni secret Mongo.
-- Deux valeurs déduites de plus, ouvertes à tous : `AUTRE_ESPACE` (l'adresse `https://` de l'autre espace) et `PROXY` (`http://<adresse de Traefik dans l'espace>:8080`,
+- Deux valeurs déduites de plus, ouvertes à tous : `AUTRE_ESPACE` (l'adresse `https://` de l'autre espace ; **rien** quand l'organisation n'en a pas, et ce n'est pas un manque
+  au bilan) et `PROXY` (`http://<adresse de Traefik dans l'espace>:8080`,
   une entrée à lui, jamais publiée, qui sert les mêmes API que l'adresse publique).
 
 Le raccordement de la coque (`raccordements/coque.json`) :
@@ -132,11 +134,11 @@ Le raccordement de la coque (`raccordements/coque.json`) :
 ```json
 {
   "genre": "ECRAN", "service": "coque", "socle": true, "modules": [], "port": 3200, "sante": "/coque/sante", "espaceDans": "PROSPERA_ESPACE",
-  "services": [], "adresses": [], "reglages": [], "secrets": [], "sortie": false, "memoireMio": 512,
+  "services": [], "adresses": [], "pages": [], "reglages": [], "secrets": [], "sortie": false, "memoireMio": 512,
   "deduites": [
     { "variable": "PROSPERA_DEPLOIEMENT_ID", "de": "INSTANCE", "requise": true },
     { "variable": "PROSPERA_PROXY_URL_INTERNE", "de": "PROXY", "requise": true },
-    { "variable": "PROSPERA_AUTRE_ESPACE_URL", "de": "AUTRE_ESPACE", "requise": true }
+    { "variable": "PROSPERA_AUTRE_ESPACE_URL", "de": "AUTRE_ESPACE", "requise": false }
   ],
   "installation": [{ "variable": "SUPPORT_TELEPHONE", "requise": false }, { "variable": "SUPPORT_HORAIRES", "requise": false }]
 }
@@ -152,12 +154,25 @@ Un champ facultatif au schéma, `public`. **Sans lui, un service n'est jamais jo
 
 - `codes` : `/api/<code>/v1/<reste>` mène à `/api/v1/<reste>` du service, la forme de la coque et du cabinet (1408). Un code n'a qu'un service ; `v1` est interdit.
 - `directs` : des chemins servis tels quels, pour les liens que le service bâtit lui-même. Seulement ce chemin et ce qui est dessous.
-- **Toujours fermés, quoi que déclare un service** : sa route de santé (lue dans `sante`), et tout ce qui commence par `interne`, `service`, `instance`, `health`,
-  `metrics` ou `docs` sous `/api/v1/`, sans tenir compte des majuscules. Vu dans le code du 30/12 : les routes appelées de service à service sont là, et nulle part ailleurs.
-- `internes` : les préfixes de plus qu'un service veut fermer.
+- **Toujours fermés, quoi que déclare un service** : sa route de santé (lue dans `sante`), et tout ce qui est sous `/api/v1/` puis `interne`, `service`, `instance`, `admin`,
+  `console`, `health`, `metrics` ou `docs`, sans tenir compte des majuscules. Vu dans le code du 30/12 : les routes appelées de service à service sont là (celle des corrections de
+  document y passe, `3d2867d`). `admin` et `console` sont à la console de Money Vibes : ni la coque (#28 à #33), ni l'écran du cabinet (`eec5ed9a`) ne les appellent.
+- **La santé d'un écran l'est aussi** : `/coque/sante`, lue dans `sante`, se demande sur le réseau de l'espace et n'a aucune route à l'adresse publique.
+- **La fermeture se juge sur le chemin qui ARRIVE au service**, après réécriture et décodage, pas sur l'adresse tapée. `/api/instance/v1/etat-publie/…` arrive en
+  `/api/v1/etat-publie/…` : ouvert, `instance` n'est là qu'un code. `/api/dossier/v1/instance/…` arrive en `/api/v1/instance/…` : fermé. Une barre oblique, une contre-oblique ou un
+  caractère nul encodés sont refusés à l'entrée. Les mêmes routes, les mêmes fermetures sur l'entrée interne (`PROXY`).
+- `internes` : les préfixes de plus qu'un service veut fermer. Le catalogue ferme `catalog/admin`, `naissances` et `offres`. **Pas `mises-en-service`** : `GET /mises-en-service/{organisationId}`
+  est ouvert au membre qui détient `instance:bilan:consulter` (PRA-09), pour la date que le bilan de la coque attend ; ses autres routes exigent un droit de la plateforme.
 - `minio.public.buckets` : les buckets qu'un lien présigné peut ouvrir, à nommer un par un. Lecture seule, avec une signature dans l'adresse.
 
-Nouvelles fautes à la publication : `CODE_EN_DOUBLE`, `CHEMIN_EN_DOUBLE`, `CHEMIN_FERME` (un `directs` sous un préfixe fermé), `LIEN_SANS_ROUTE` (une adresse envoyée à une
+**Les pages envoyées aux personnes** (AC-7). `LIEN_SANS_ROUTE` ne voit que les adresses sous `/api/`. Les autres sont des pages, servies par un écran : un écran dit les siennes dans `pages` ;
+un service dit dans `pages` celles qu'il bâtit lui-même (auth : `/accept-invitation`), ses `adresses` disent le reste. La publication compare, écran par écran, avec tous les services qui
+peuvent tourner avec lui, et refuse la version (`PAGE_SANS_ECRAN`).
+
+⚠ **Aujourd'hui, la coque n'en sert aucune** : `/reinitialiser-mot-de-passe` et `/accept-invitation` (auth), `/acceptation` (cabinet), `/espace-declarant` (fiscal). L'écran du cabinet a les deux
+premières, pas les deux autres. Une version qui porte la coque est donc refusée tant que ces pages manquent : un client recevrait un lien mort.
+
+Nouvelles fautes à la publication : `PAGE_SANS_ECRAN`, `CODE_EN_DOUBLE`, `CHEMIN_EN_DOUBLE`, `CHEMIN_FERME` (un `directs` sous un préfixe fermé), `LIEN_SANS_ROUTE` (une adresse envoyée à une
 personne, sous `/api/`, que rien ne sert), `BUCKET_PUBLIC_INCONNU`, `DEUX_ECRANS_DU_SOCLE`.
 
 ⚠ **Trois adresses d'aujourd'hui ne mènent nulle part** et sont corrigées ici : `APP_PUBLIC_URL` d'auth (`/api/v1` → `/api/auth/v1`), les trois liens de ventes
@@ -183,13 +198,19 @@ module que personne ne lit.
 
 1. Un écran de métier est lancé si la licence nomme l'un de ses modules.
 2. S'il y en a un, l'écran du socle n'est pas lancé : l'écran de métier prend la racine.
-3. Deux écrans de métier : la centrale ne signe pas la licence ; si elle arrive quand même, l'agent refuse la version avant de rien changer (`DEUX_ECRANS_DE_METIER`).
+3. Deux écrans de métier (`DEUX_ECRANS_DE_METIER`) : la centrale ne signe pas la licence. Si elle arrive quand même :
+   - **une licence, sans changement de version** : l'agent la refuse, garde la précédente et l'écran en service, et le signale (son journal, son état, le contact suivant) ;
+   - **une version** qui apporte le second écran : refusée à la première étape, avant de rien changer.
 
 ### 5. Versions et ordre
 
 - **Agent minimal : `agent-0.23.0`.** Un agent plus ancien refuse un manifeste qui porte un écran, ou un champ `public` : il garde sa version, sans rien casser.
-  La **centrale** lit ce schéma elle aussi : elle passe à la v1.27 avant de recevoir la première version qui en porte.
+  La **centrale** lit ce schéma elle aussi : elle passe à la v1.27 avant de recevoir la première version qui en porte. Le catalogue, non : `version-recue.ts` ne valide pas le schéma et ne
+  lit pas `raccordement` (contrôlé par B sur `a473ea3`).
 - Ordre : plateforme (contrat) → agent et centrale → l'image de la coque → la première version publiée avec la coque.
+- **Traefik** : v3.8.3, à son empreinte. Les deux failles des règles par chemin y sont corrigées : CVE-2025-47952 (GHSA-vrch-868g-9jx5) depuis la 3.4.1, CVE-2025-66490 (GHSA-gm3x-23wp-hc2c)
+  depuis la 3.6.3 ; la v3.3.7 d'avant avait les deux. Le comportement se prouve sur un vrai Traefik, dans la passe Docker : `INTERNE`, `%69nterne`, `%2f`, `//interne`, `/./interne`,
+  `x/../interne`, à l'adresse publique et par l'entrée interne ; aucune ne doit atteindre le service. **Écrit, pas joué au 30/12.**
 - `prospera-cabinet` (1408) : le même contrat, avec `socle: false`, ses modules, et sa santé sous `/coque/…`.
 
 ## La page quand une application est arrêtée (AC-16)
