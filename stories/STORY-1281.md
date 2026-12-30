@@ -50,7 +50,7 @@ déposer, payer, écrire à une personne, engager le client) reste une **proposi
 
 ## Contrat annoncé avant le code (« ⚠ Contrats » du journal de D, 17/12)
 
-**Routes** (toutes sous `/api/v1/instance/automatisations/{organisationId}/`, jeton RS256, organisation du jeton
+**Routes** (toutes sous `/api/v1/automatisations/{organisationId}/`, jeton RS256, organisation du jeton
 seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommés ; les écritures portent `auteurNom`, le
 « Prénom Nom » d'affichage fourni par le BFF, l'identité de référence étant `userId` du jeton, D-1281-12) :
 

@@ -5,6 +5,7 @@
 
 ## État
 
+- **STORY-1281, 1282 et FE-192 — les routes de l’écran quittent `instance/`** (30/12, demande de B) : `/api/v1/automatisations/{organisationId}/…` (ia, front). Dans une installation, le proxy réserve `/api/v1/instance/…` au moteur. Seule la santé du module y reste.
 - **STORY-1456 — in-progress** (D, 30/12) : la connexion compte les échecs, plus les réussites. Auth `b4c88c7` (avec 1451), relue par B, à tester ; cabinet et espace client `0e5b53f0`, console `23ae983`. → A : la coque transmet l’adresse du navigateur. ⛔ Pas chez un client avant la preuve de l’AC-12.
 - **STORY-1431 — in-progress** (D, 26/12) : un service prévenu par Docker s’arrête de lui-même. Notification écrite (`563c7b1`), à prouver dans Docker. → A, B, C : vos services et le correctif sont dans la fiche.
 - 🖥 **poste 2 : STORY-1327 → 1336 réservées (24/12), backend seul, sans toucher à `paiement-service`** (lot 7 du
