@@ -4,6 +4,8 @@
 
 ## État
 
+- 🖥 **poste 2** : STORY-1289 en cours (30/12, accord de l'utilisateur) : `dossier-service` envoie `document.lecture.validee@1`.
+  Sans Docker, PR non fusionnée, à intégrer ensuite par C. **Aucune session du poste 1 ne la prend.** Suivi : `journal-poste-2.md`.
 - 🖥 STORY-1428 — **code** : sinistres PR #72 (`MNV-1428`, tête `53f607a`, base `MNV-1424`) et auth PR #110 (base `MNV-1412`), non fusionnées, à intégrer par le poste 1 (après #71, et #107 pour auth). Module `expertises` : mission avec dossier et visite, mission médicale, avis du médecin-conseil. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_TROUSSEAU`), e2e sur la pile, suites Kafka, `/moi/droits` réel. Fiche : `stories/STORY-1428.md`.
 - 🖥 STORY-1429 — **code** : sinistres PR #73 (`MNV-1429`, tête `8f29bf3`, base `MNV-1428`), non fusionnée, à intégrer par le poste 1 (après #72). Barèmes d'honoraires datés, notes d'honoraires comparées au convenu, liste à viser. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile, suites Kafka. Fiche : `stories/STORY-1429.md`.
 - 🖥 STORY-1427 — **code** : document-service PR #69 (`MNV-1427`, tête `63210ca`, base `MNV-1426`), non fusionnée, à intégrer par le poste 1 (après #68). Dépôt du rapport par l'expert désigné, recherche d'un dossier par numéro, listes de la numérisation et des archives. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_SERVICE_URL`), appel réel à `expertises`, e2e sur la pile. Fiche : `stories/STORY-1427.md`.
