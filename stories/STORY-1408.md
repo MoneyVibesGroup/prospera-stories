@@ -57,12 +57,12 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 | AC-10 | Chaque lien d'un courrier ouvre une page qui existe, dans le bon espace : invitation, mot de passe oublié, vérification et changement d'adresse. **Aucun geste, aucun courrier n'envoie un client du cabinet vers une page qui n'existe pas** (invitation d'un client, demande de pièce, partage d'un document) : le geste est absent, ou dit le texte du point 4 | essai qui compare les chemins des raccordements aux pages de l'image, puis parcours ; un essai par geste de l'espace du client |
 | AC-11 | Le bandeau de l'essai est sur **toutes** les pages, connexion comprise ; jamais dans le réel (texte de 1374). Une session de l'essai ne sert à rien dans le réel | captures à 1280 et 360 ; cookies relus |
 | AC-12 | Un service que la licence n'ouvre pas ne casse aucune page : l'entrée est absente ou l'écran le dit. Aucun nom de variable ni code technique à l'écran. **expert-comptable et kyc, jamais livrés ici, ne sont plus obligatoires** (`src/lib/env.ts` les exige aujourd'hui), et aucune page n'en dépend | un essai par service retiré, dont « expert-comptable absent » et « kyc absent » ; `/kyc` et `/billing` tapées à la main donnent le texte du point 2 ; `KYC_NOT_APPROVED` donne le texte de 1410 |
-| AC-13 | Le front monte et revient en arrière **avec** les services de sa version, jamais seul. Une page ouverte pendant la mise à jour le dit au lieu d'échouer en silence | mise à jour, puis retour |
+| AC-13 | Le front monte et revient en arrière **avec** les services de sa version, jamais seul. Une page ouverte pendant la mise à jour le dit au lieu d'échouer en silence, et prévient que la saisie non enregistrée est à refaire | mise à jour, puis retour |
 | AC-14 | L'image tourne sans être racine, en lecture seule, sans secret dedans ni dans sa composition | garde de publication, `docker inspect` |
 | AC-15 | ⛔ **Un cabinet neuf peut vraiment travailler** : du premier administrateur (1379) à un bilan ouvert, dans l'essai **et dans le réel**. ⛔ **Bloqué par STORY-1410** | parcours entier, vrai Docker |
 | AC-16 | **Rien ne change sur l'hébergé** pour qui s'en sert ; seuls les noms des réglages changent (AC-2) | les mêmes parcours en `PLATEFORME`, suite entière du front |
 | AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). **Tranché le 2026-12-30** : le choix entre elle et la coque se lit dans le **métier signé par la licence** (STORY-1460) ; aucun module n'y entre, ni aucun réglage posé chez le client. Une installation n'a qu'une des deux | essai : un cabinet **sans** `missions` ouvre bien l'application du cabinet ; la licence d'un autre métier ouvre la coque ; jamais les deux. ⛔ **Ne peut pas passer avant STORY-1460** : non coché |
-| AC-18 | **Ajouté le 2026-12-29.** Un cabinet n'a pas la coque : son application montre **le même numéro de Money Vibes**, avec la même règle. `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` réglés : le numéro, cliquable, et les heures ; vide ou mal formé : « aux coordonnées de votre contrat ». Aucun numéro écrit dans une phrase | essai : réglage changé, toutes les phrases changent ; réglage vide, aucun trou |
+| AC-18 | **Ajouté le 2026-12-29.** Un cabinet n'a pas la coque : son application montre **le même numéro de Money Vibes**, avec la même règle. `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` réglés : le numéro, cliquable, et les heures ; vide ou mal formé : « aux coordonnées de votre contrat ». Aucun numéro écrit dans une phrase. **Précisé le 2026-12-30** : une seule formule partout, écrite à un seul endroit du code, « Prévenez Money Vibes au +228 70 51 77 94, de 8 h à 18 h. », sans nommer de jour | essai : réglage changé, toutes les phrases changent ; réglage vide, aucun trou |
 
 ## Comment (proposé)
 
@@ -92,7 +92,11 @@ Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie su
 | `installation` | `SUPPORT_TELEPHONE`, `SUPPORT_HORAIRES`, non requises | AC-18 |
 | `services` | `PROSPERA_<SERVICE>_URL` : auth, catalogue et dossier requis ; document, balance, bilan, comptabilite, fiscal, cabinet, paie, ventes, ia non requis | dit seulement **quels services sont là**. L'adresse interne ne quitte jamais le serveur |
 | `omises` | `PROSPERA_EC_URL`, `PROSPERA_KYC_URL`, `PROSPERA_ESPACE_CLIENT_URL`, `PROSPERA_VERTICAL` | les trois premiers ne sont pas livrés sur site ; le métier absent, c'est le cabinet |
-| `pages` | `/accept-invitation`, `/reinitialiser-mot-de-passe`, `/verify-email`, `/confirmer-adresse`, `/acceptation` | chaque lien d'un courrier ouvre une page (AC-10) |
+| `pages` | `/accept-invitation`, `/reinitialiser-mot-de-passe`, `/verify-email`, `/confirmer-adresse`, `/acceptation`, `/devis`, `/facture` | chaque lien d'un courrier ouvre une page (AC-10) |
+
+Trouvé par B à la relecture, vérifié dans `prospera-ventes-service` : les liens du devis et de la facture envoyés (`FACTURATION_DEVIS_LIENS_BASE_URL`, `FACTURATION_FACTURES_LIENS_BASE_URL`) menaient à des routes de l'API, qui rendent du JSON. Dans `raccordements/ventes.json`, ils mènent maintenant à `/devis` et `/facture`, et un essai fige les deux chemins. `FACTURATION_LIENS_BASE_URL` reste sous `/api/` : cette route rend un PDF.
+
+⚠ **La coque n'a pas ces deux pages.** Une version qui la porte avec les ventes est refusée (`PAGE_SANS_ECRAN`), et c'est voulu : le refus tombera quand la coque servira `/devis/{jeton}` et `/facture/{jeton}`. À porter dans la fiche de STORY-1453, en cours de modification dans une autre branche.
 
 ### Ce qui se règle au démarrage, et plus à la compilation
 
@@ -111,11 +115,18 @@ Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie su
 - L'écran transmet à auth l'adresse reçue de Traefik, renouvellement compris (1374, AC-17) : l'AC-6 ne demande rien de plus à auth.
 - ⚠ **Limite de l'AC-6**, la même que celle de l'AC-17 de 1374 : un autre conteneur de l'espace qui appelle l'écran **directement**, avec un `X-Forwarded-For` forgé, est cru. L'écran ne sait pas qui l'appelle ; il transmet la chaîne reçue. Le navigateur, lui, passe toujours par Traefik, qui efface la sienne.
 
-### ⛔ Une route fermée que l'écran appelle
+### Une route fermée que l'écran appelait
 
-« Agents et automatisations » (FE-192) appelle `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374, et il le reste.
+« Agents et automatisations » (FE-192) appelait `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374, et il le reste.
 
-Tranché avec B le 2026-12-30 : **D sert ces routes sous `/api/v1/automatisations/{organisation}/…` (STORY-1282) et FE-192 suit**. `ia` est donc un service non requis du raccordement ; sans son module, la page dit que ce n'est pas ouvert. ⚠ Tant que ces deux changements ne sont pas en service, une licence qui ouvre `ia` donnerait une page en erreur sur site : ils passent **avant** la première version publiée avec cet écran.
+Tranché avec B le 2026-12-30, puis fait par D : `ia` (`b28d149`) sert ces routes sous `/api/v1/automatisations/{organisation}/…`, et l'écran suit (front `0da967b0`, branche `d-chaine-front-3`). `ia` est un service non requis du raccordement ; sans son module, la page dit que ce n'est pas ouvert.
+
+⚠ `0da967b0` n'est pas encore dans la branche de #238. Quand il y entre, l'exception `EN_COURS` de `src/app/adresses.test.ts` s'enlève. Les deux changements passent **avant** la première version publiée avec cet écran.
+
+### À faire à la fusion
+
+- **Front #181 (`fe-166-preuve`, FE-166) n'est pas dans la branche de #238** et doit être fusionné avant la première installation d'un cabinet : c'est là que l'associé réinitialise le second facteur d'un membre. #181 ajoute `/api/auth/second-code`, `/api/auth/activation` et `/api/auth/activation/confirmation`. Git ne verra aucun conflit, mais l'agent n'envoie rien à l'écran sous `/api/` : ces routes passent sous `/coque/session/…`, et la liste fermée des essais s'allonge d'autant. **La seconde des deux à fusionner s'en charge**, en corrigeant les routes, pas l'essai.
+- **`lu.commit` du raccordement et `ORIGINE.json` de l'agent** citent des commits de branches : les remettre sur les commits de `dev`.
 
 ## Tranché (Fable, le 2026-12-26, par délégation de l'utilisateur ; `arbitrage-1408.md`)
 
@@ -130,6 +141,10 @@ Textes, au mot près :
 
 - Point 2 : « Cette page n'existe pas dans une installation chez vous. Votre abonnement et la vérification de votre cabinet sont réglés par votre contrat avec Money Vibes. »
 - Point 4 : « L'espace de vos clients n'est pas disponible dans cette installation. »
+- Espace réel pas encore ouvert : « L'espace réel n'est pas ouvert : Money Vibes n'a pas terminé la vérification de votre cabinet. », suivi de la formule de l'AC-18.
+- Après une mise à jour (AC-13), la phrase finit par : « Ce que vous étiez en train de saisir sans l'avoir enregistré sera à refaire. »
+
+**Ce que la phrase du point 4 remplace** (précisé le 2026-12-30) : les quatre vues de l'onglet « Avec le client » (Demandes, Accès, Relances, Commentaires). Toutes dépendent de l'espace des clients ; les commentaires aussi, car un fil s'ouvre sur une demande ou sur une pièce envoyée par le client. **« Facturation de l'entreprise » n'en dépend pas : elle reste**, si la licence l'ouvre, et disparaît sinon. Le geste qui l'installe chez une entreprise est absent : son dirigeant s'en sert depuis l'espace des clients. L'écran dit alors « Pas installée chez {entreprise}. Le dirigeant s'en sert depuis l'espace de vos clients. » (texte de A, à relire par le PO).
 
 ## Reste à l'utilisateur
 
