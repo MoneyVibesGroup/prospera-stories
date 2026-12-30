@@ -41,7 +41,7 @@ Après la fusion de la chaîne fiscale. Champ accepté d'abord, l'écran ensuite
 2. `prospera-frontend-expert-comptable` #236 (l'écran l'envoie), posée sur #230 (STORY-1438) ;
 3. `prospera-fiscal-service` #144 (la liasse est exigée), posée sur #143.
 
-⛔ #144 ne se fusionne pas avant que l'écran #236 fasse passer la déclaration à « Déposée » après un dépôt noté : la page des déclarations ne le fait plus.
+⛔ #144 ne se fusionne pas avant #236 : c'est l'écran « Dépôt » qui envoie la liasse et fait passer la déclaration à « Déposée ».
 
 Textes arbitrés le 29 et le 30/12/2026. Relecture et essais MongoDB par le groupe C.
 
@@ -49,13 +49,13 @@ Textes arbitrés le 29 et le 30/12/2026. Relecture et essais MongoDB par le grou
 
 - `POST obligations/:id/transition` prend `jeuEtatsId` et `versionLiasse` (la version que la personne a lue, facultative). La réponse dit `reposeSurUneLiasse` : l'écran n'envoie la liasse que si le service la connaît.
 - Seule la DSF de l'entreprise repose sur une liasse. La DSF d'un dirigeant, la TVA, les retenues et les acomptes ne changent pas.
-- Refus, rien n'est écrit : `LIASSE_REQUISE`, `LIASSE_AUTRE_EXERCICE`, `LIASSE_INTROUVABLE` (même réponse pour un autre dossier), `LIASSE_SANS_EXERCICE`, `LIASSE_NON_FIGEE`, `LIASSE_VERSION_DEPASSEE`, `VISA_AUTRE_VERSION`. Service des liasses muet : 503 `LIASSE_NON_LUE`.
+- Refus, rien n'est écrit : `LIASSE_REQUISE`, `LIASSE_AUTRE_EXERCICE`, `LIASSE_INTROUVABLE` (même réponse pour un autre dossier), `LIASSE_SANS_EXERCICE`, `EXERCICE_DE_LA_LIASSE_INTROUVABLE` (la liasse dit son exercice, le service ne le connaît pas encore), `LIASSE_NON_FIGEE`, `LIASSE_VERSION_DEPASSEE`, `VISA_AUTRE_VERSION`. Service des liasses muet : 503 `LIASSE_NON_LUE`.
 - Viser de nouveau se fait en un geste (`vers: VALIDEE` depuis « Validée » ou « À déposer »), seulement si le visa ne vaut plus.
 - Engager un dépôt par le portail vérifie aussi le visa.
 
 ### Une version déjà partie
 
-La version 2 est déposée, puis la version 3 est figée. « Déposée » garde la version 2 et son visa ; la version 3 passe par une rectificative.
+La version 2 est déposée, puis la version 3 est figée. « À déposer » et « Déposée » gardent la version 2 et son visa ; la version 3 passe par une rectificative.
 
 - Preuve du départ : un dépôt engagé qui porte le visa, ou un dépôt de cette liasse et de cette version, en attente ou accepté (STORY-538). Un dépôt rejeté ne prouve rien.
 - La personne qui dit avoir lu la version 3 n'est pas détournée vers la version 2 : elle reçoit le refus. L'écran propose « Noter que la version 2 a été déposée ».
@@ -67,8 +67,20 @@ La version 2 est déposée, puis la version 3 est figée. « Déposée » garde 
 - Seconde demande refusée : « Le dépôt est noté, mais la déclaration est encore « À déposer ». » Le bouton « Noter la déclaration déposée » la finit.
 - Pas de réponse à la seconde demande : l'écran n'affirme rien, il relit la déclaration.
 - Le bouton vaut dès que la version visée est partie et pas rejetée, version d'aujourd'hui comprise. Depuis « Validée », il franchit les deux étapes.
-- ⛔ Un dépôt rejeté ne fait jamais passer la déclaration à « Déposée ».
+- ⛔ Un dépôt rejeté ne fait jamais passer la déclaration à « Déposée » : `DERNIER_DEPOT_REJETE` tant que rien n'est reparti.
+- La version scellée garde le jour du dépôt (`scellee.deposeLe`), lu dans la suite des dépôts (538) ou l'engagement (330), à côté de l'instant du geste (`le`). Le retard, les pénalités, l'ordre de règlement et le calendrier lisent ce jour. Un dépôt fait à temps et noté en retard n'est pas en retard. Aucun dépôt trouvé : l'instant du geste compte, comme avant. Un jour futur est refusé.
 - Sans le module fiscal, le cabinet n'a pas de déclaration : constater un dépôt n'en note aucune.
+
+### Un dépôt rejeté
+
+- Le rejet noté sur la suite des dépôts (538) s'écrit aussi sur la déclaration « Déposée » avec cette liasse et cette version, dans la même transaction et avec un acte au journal. Son étape ne bouge pas : elle porte `rejet`, « à redéposer » (même règle que 334, D-334-8).
+- Une personne fait le retour (`POST /obligations/:id/retour`, vers « À déposer », motif de 10 à 500 caractères). Il ouvre la version suivante de la déclaration. La preuve se lit dans deux sources : le rejet de 334, sinon celui de la suite 538.
+- Le rejet d'une autre version, d'une autre liasse ou d'une version précédente de la déclaration ne la touche pas. Un rejet de 334 déjà là est gardé.
+- Accusé déjà reçu : `REJET_NON_CONSIGNABLE`, et le rejet n'est pas noté non plus dans la suite. Déclaration pas encore « Déposée » : la suite passe seule.
+- « Déposée » et le rejet au même instant : le rejet gagne toujours.
+- Nouveau dépôt noté avant le retour : la déclaration reste « à redéposer ». Après le retour, elle se note « Déposée » avec le jour du second dépôt.
+- Pénalités après un rejet : la règle de STORY-1414 reste, le risque se dit « non calculable » et la déclaration compte comme non déposée.
+- L'écran « Dépôt » le dit et propose « Reprendre la déclaration pour la redéposer », puis viser et déposer. Il ne propose plus de viser tant que le retour n'est pas fait. Droit : celui de déposer.
 
 ### Les visas donnés avant
 
