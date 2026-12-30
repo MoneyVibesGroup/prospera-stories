@@ -11089,10 +11089,11 @@
                     </div>
                     <div class="fac-wrap" data-fxe-root data-fx43-root></div>
                     <!-- ═════ STORY-1468 · Clore la comptabilité de l'exercice : ce qui manque, confirmer, clos, rouvrir ═════ -->
-                    <div class="dc-note" data-note><b>STORY-1468 · clore la comptabilité de l’exercice.</b> Ce bloc vient sous la liste des huit travaux et porte le geste « Clore la comptabilité de 2026 » (arbitrage du 30/12 : le mot d’avant a disparu de tous les écrans). Le service (STORY-970) ne rend qu’un refus à la fois et n’a pas de route « ce qui manque » : la liste se compose avec les lectures qui existent (mois, travaux, risques, brouillard, exercice suivant). <b>Deux clôtures restent deux gestes</b> : la comptabilité d’abord, puis la liasse et le dépôt, puis l’exercice au dossier ; un exercice clos au dossier refuse de figer la liasse. Une lecture en échec ne se lit jamais « rien ne manque ». Rouvrir ne rouvre ni les mois ni l’exercice au dossier. Les montants sont des exemples. <b>À livrer avec le pas 3 de STORY-1439 (deux exercices ouverts) ou après, jamais avant.</b>
+                    <div class="dc-note" data-note><b>STORY-1468 · clore la comptabilité de l’exercice.</b> Ce bloc vient sous la liste des huit travaux et porte le geste « Clore la comptabilité de 2026 » (arbitrage du 30/12 : le mot d’avant a disparu de tous les écrans). Le service (STORY-970) ne rend qu’un refus à la fois et n’a pas de route « ce qui manque » : la liste se compose avec les lectures qui existent (mois, travaux, risques, brouillard, exercice suivant). <b>Deux clôtures restent deux gestes</b> : la comptabilité d’abord, puis la liasse et le dépôt, puis l’exercice au dossier ; un exercice clos au dossier refuse de figer la liasse. Une lecture en échec ne se lit jamais « rien ne manque ». Rouvrir ne rouvre ni les mois ni l’exercice au dossier. Après la clôture, la ligne des soldes dit où lire l’écriture ; elle ne l’ouvre pas : le service ne rend pas encore son lien. Les écrans de l’Atelier grisent ce qui ouvre une saisie. Deux refus disparaîtront : systèmes différents et suivant tenu aux cahiers (STORY-1469), tenue qui ne se corrige pas (STORY-1470). Les montants sont des exemples. <b>À livrer avec le pas 3 de STORY-1439 (deux exercices ouverts) ou après, jamais avant.</b>
                       <div class="dp-rig" style="margin-top:0.5rem" data-cex-rig><b>Banc d’essai (STORY-1468).</b>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="manque">Il manque cinq choses</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="suivant">2027 n’est pas ouvert</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="suivantcompta">2027 n’est pas ouvert à la comptabilité</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="cahiers">2027 est tenu aux cahiers</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="nonlu">Une lecture en échec</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="manquenonlu">Il manque une chose, et une lecture en échec</button>
@@ -11117,7 +11118,12 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refusservice">Refus : service muet</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refussuivant">Refus : 2027 est clos</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refusdates">Refus : les dates ne se suivent pas</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refusreglage">Refus : réglage du dossier</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refussysteme">Refus : deux systèmes comptables</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refuscahiers">Refus : 2027 aux cahiers</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refusdevise">Refus : deux monnaies</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refusjournal">Refus : journal absent</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refusmontant">Refus : montant trop grand</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="refustrop">Refus : trop de factures</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refusmodule">Refus : abonnement</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refusdroits">Refus : droits illisibles</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="refusfin">Refus : exercice pas fini</button>
@@ -11128,6 +11134,11 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="illisible">L’état ne se lit pas</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="dossier">La fenêtre du dossier avertit</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="dossiernonlu">La fenêtre du dossier, lecture en échec</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="dossierdeux">Rouvrir au dossier refusé : deux ouverts</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="dossierrepris">Rouvrir au dossier refusé : exercice repris</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="dossierrouvert">Rouvert au dossier</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="liasserefus">La liasse refusée : exercice clos</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="saisiefermee">Les saisies des autres écrans</button>
                       </div>
                     </div>
                     <div class="fac-wrap" data-fxe-root data-cex-root></div>
@@ -39870,7 +39881,7 @@
       function somme(l, i) { return l.reduce(function (s, x) { return s + x[i]; }, 0); }
       var MALGRE = ['« Tenir compte des clients qui ne paient pas » : sans objet, malgré un calcul de 300\u00a0000\u00a0F\u00a0CFA de dotation, par ' + AFI + '.', '« Mettre de côté ce que les risques connus peuvent coûter » : sans objet, malgré un risque ouvert au registre : « Litige Kossi », par ' + AFI + '.'];
 
-      var MOIS = 12, FIN = 'décembre ' + EX, ADMIN = 'Demandez-le à un administrateur du cabinet.', JOINDRE = ' aux coordonnées de votre contrat', NOMBRES = ['', 'une chose', 'deux choses', 'trois choses', 'quatre choses', 'cinq choses'];
+      var MOIS = 12, FIN = 'décembre ' + EX, ADMIN = 'Demandez-le à un administrateur du cabinet.', JOINDRE = ' aux coordonnées de votre contrat', PREVENEZ = 'Prévenez Money Vibes' + JOINDRE + '.', AUX_CAHIERS = 'L’exercice ' + SUIV + ' est tenu aux cahiers : il ne peut pas recevoir les soldes de ' + EX + ', et ce choix ne se change pas. ' + PREVENEZ, NOMBRES = ['', 'une chose', 'deux choses', 'trois choses', 'quatre choses', 'cinq choses'];
       function neuf() { return { etat: 'NON_CLOTURE', droit: true, mois: 12, travaux: 0, risques: 0, brouillards: 0, suivant: 'ouvert', resultat: 'BENEFICE', histoire: [], form: null, motif: '', message: '', erreur: '' }; }
       function clore(quoi) { S.etat = 'CLOTURE'; S.numero = S.histoire.length + 1; S.histoire = S.histoire.concat({ par: S.par || AFI, le: S.histoire.length ? '19 janvier 2027' : '14 janvier 2027' }); S.message = quoi || ''; S.form = null; S.erreur = ''; }
       function rouvrir(m) { var h = S.histoire[S.histoire.length - 1]; h.rouvert = { par: AFI, le: '18 janvier 2027', motif: m }; S.etat = 'ROUVERT'; S.form = null; S.erreur = ''; S.message = 'La comptabilité de l’exercice ' + EX + ' est rouverte. Les à-nouveaux passés dans ' + SUIV + ' sont annulés.'; }
@@ -39878,6 +39889,7 @@
       var CAS = {
         manque: function () { S.mois = 9; S.travaux = 2; S.risques = 1; S.brouillards = 3; S.suivant = 'absent'; },
         suivant: function () { S.suivant = 'absent'; },
+        suivantcompta: function () { S.suivant = 'compta'; },
         cahiers: function () { S.suivant = 'cahiers'; },
         nonlu: function () { S.brouillards = null; },
         manquenonlu: function () { S.brouillards = null; S.risques = 1; },
@@ -39899,10 +39911,16 @@
         refuspiste: function () { S.erreur = RIEN + 'Le journal d’audit de l’exercice ' + EX + ' ne se vérifie plus à partir de la ligne 412. Ne modifiez rien et prévenez Money Vibes' + JOINDRE + '.'; },
         refusbalance: function () { S.erreur = RIEN + 'La balance n’est pas équilibrée : le débit et le crédit diffèrent. Ne modifiez rien et prévenez Money Vibes' + JOINDRE + '.'; },
         refuscomptes: function () { S.erreur = RIEN + 'Ces comptes ont un solde et ne se reportent pas : 902, 906. Corrigez-les, puis recommencez.'; },
-        refusservice: function () { S.erreur = RIEN + 'L’exercice ' + SUIV + ' n’a pas pu être lu. Réessayez dans un moment.'; },
+        refusservice: function () { S.erreur = RIEN + 'Les exercices du dossier n’ont pas pu être lus. Réessayez dans un moment.'; },
         refussuivant: function () { S.erreur = RIEN + 'L’exercice ' + SUIV + ' est clos : il ne peut pas recevoir les soldes de ' + EX + '. Rouvrez d’abord ' + SUIV + '.'; },
-        refusdates: function () { S.erreur = RIEN + 'L’exercice ' + SUIV + ' ne commence pas le lendemain de la fin de ' + EX + '. Corrigez ses dates dans la fiche du dossier.'; },
-        refusreglage: function () { S.erreur = RIEN + 'Un réglage du dossier empêche de reporter les soldes. Prévenez Money Vibes' + JOINDRE + '.'; },
+        refusdates: function () { S.erreur = RIEN + 'L’exercice ' + SUIV + ' ne commence pas le lendemain de la fin de ' + EX + '. Voyez la fiche du dossier.'; },
+        /* STORY-1469 retirera ces deux refus. */
+        refussysteme: function () { S.erreur = RIEN + 'L’exercice ' + EX + ' et l’exercice ' + SUIV + ' ne suivent pas le même système comptable : les soldes ne peuvent pas être reportés. ' + PREVENEZ; },
+        refuscahiers: function () { S.suivant = 'cahiers'; S.erreur = RIEN + AUX_CAHIERS; },
+        refusdevise: function () { S.erreur = RIEN + 'Cet exercice a des écritures dans deux monnaies : les soldes ne peuvent pas être reportés. ' + PREVENEZ; },
+        refusjournal: function () { S.erreur = RIEN + 'Le journal des à-nouveaux manque dans l’exercice ' + SUIV + '. ' + PREVENEZ; },
+        refusmontant: function () { S.erreur = RIEN + 'Un solde à reporter est trop grand pour être écrit. ' + PREVENEZ; },
+        refustrop: function () { S.erreur = RIEN + 'Il y a trop de factures non réglées à reporter une par une. Lettrez d’abord les factures déjà réglées, puis recommencez. Si le refus revient, prévenez Money Vibes' + JOINDRE + '.'; },
         refusmodule: function () { S.erreur = RIEN + 'La comptabilité n’est pas comprise dans l’abonnement du cabinet. ' + ADMIN; },
         refusdroits: function () { S.erreur = RIEN + 'Vos droits n’ont pas pu être lus. Réessayez dans un moment.'; },
         refusfin: function () { S.erreur = RIEN + 'L’exercice ' + EX + ' finit le 31 décembre ' + EX + '. Il se clôt après cette date.'; },
@@ -39912,7 +39930,12 @@
         droitclos: function () { clore(); S.message = ''; S.droit = false; },
         illisible: function () { S.illisible = true; },
         dossier: function () { S.dossier = true; },
-        dossiernonlu: function () { S.dossier = true; S.nonLu = true; }
+        dossiernonlu: function () { S.dossier = true; S.nonLu = true; },
+        dossierdeux: function () { S.ailleurs = 'deux'; },
+        dossierrepris: function () { S.ailleurs = 'repris'; },
+        dossierrouvert: function () { S.ailleurs = 'rouvert'; },
+        liasserefus: function () { S.ailleurs = 'liasse'; },
+        saisiefermee: function () { S.ailleurs = 'saisie'; }
       };
 
       /* Ce qu'il faut avant de clore. ok : true, false, ou null quand la lecture a échoué. */
@@ -39923,7 +39946,7 @@
           { ok: !S.travaux, t: 'Les huit travaux de fin d’exercice sont faits', f: 'Finir les travaux de fin d’exercice', n: S.travaux + ' travaux restent dans la liste ci-dessus.', a: 'Voir les travaux', court: 'les travaux' },
           { ok: !S.risques, t: 'Chaque risque ouvert est revu', f: 'Revoir chaque risque ouvert', n: 'Un risque n’a pas été revu à la fin de l’exercice : « Litige Kossi ».', a: 'Faire la revue', court: 'la revue des risques' },
           { ok: b === null ? null : !b, t: 'Aucune écriture au brouillard', f: b === null ? 'Écritures au brouillard' : 'Valider les écritures au brouillard', n: b + ' écritures attendent d’être validées.', a: 'Ouvrir le brouillard', court: 'le brouillard' },
-          { ok: s === 'ouvert', t: 'L’exercice ' + SUIV + ' est ouvert, au dossier et à la comptabilité', f: 'Ouvrir l’exercice ' + SUIV + ', au dossier et à la comptabilité', n: s === 'cahiers' ? 'L’exercice ' + SUIV + ' est tenu aux cahiers : il ne peut pas recevoir les soldes de ' + EX + '.' : 'L’exercice ' + SUIV + ' n’est pas ouvert. La clôture y reporte les soldes de ' + EX + '.', a: s === 'cahiers' ? '' : 'Ouvrir l’exercice ' + SUIV, court: 'l’exercice ' + SUIV }
+          { ok: s === 'ouvert', t: 'L’exercice ' + SUIV + ' est ouvert, au dossier et à la comptabilité', f: 'Ouvrir l’exercice ' + SUIV + ', au dossier et à la comptabilité', n: s === 'cahiers' ? AUX_CAHIERS : s === 'compta' ? 'L’exercice ' + SUIV + ' n’est pas ouvert à la comptabilité. Ouvrez-le au journal, pas aux cahiers : ce choix est définitif, et seul un exercice tenu au journal reçoit les soldes de ' + EX + '.' : 'L’exercice ' + SUIV + ' n’est pas ouvert. La clôture y reporte les soldes de ' + EX + '. Ouvrez-le au dossier, puis à la comptabilité, au journal : ce dernier choix est définitif.', a: s === 'cahiers' ? '' : 'Ouvrir l’exercice ' + SUIV, court: 'l’exercice ' + SUIV }
         ];
       }
       function ligneCondition(c, i) {
@@ -39967,9 +39990,8 @@
         if (S.vide) return '<ol class="fxe-ol">' + fait('Aucun solde à reporter', 'L’exercice n’a aucune écriture : ni à-nouveaux, ni balance.') + '</ol>';
         var perte = S.resultat === 'PERTE', nL = somme(AN, 4), v = 2 + S.numero;
         var h = '<ol class="fxe-ol">' + fait(perte ? 'Une perte de ' + fcfa(1240000) : 'Un bénéfice de ' + fcfa(4672000), 'Le résultat passe dans ' + SUIV + ' au compte ' + (perte ? '139' : '131') + '.');
-        h += fait('Les soldes sont passés dans ' + SUIV, perte ? 'Écriture AN-000001 du 1er janvier ' + SUIV + '. Les factures non réglées y sont reportées une par une.' : 'Écriture AN-00000' + (2 * S.numero - 1) + ' du 1er janvier ' + SUIV + ' : ' + nL + ' lignes, ' + fcfa(somme(AN, 2)) + ' au débit comme au crédit, dont 15 factures non réglées reportées une par une.', 'Voir l’écriture');
-        h += fait(S.reprise ? 'La balance définitive était déjà publiée' : 'La balance définitive est partie vers les états financiers', S.reprise ? 'C’est la version ' + v + ', inchangée. Les états financiers préparés sur elle ne changent pas.' : 'C’est la version ' + v + '. Elle attend d’être validée ; des états financiers préparés sur une version d’avant sont à reprendre sur elle.', 'Voir la balance') + '</ol>';
-        if (!perte) h += '<details class="fxe-det"><summary>' + p('Les soldes reportés dans ' + SUIV) + '</summary><table class="fxe-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>' + AN.map(function (l) { return '<tr><td><span class="cpt">' + l[0] + '</span> ' + p(l[1]) + '</td><td class="n">' + (l[2] ? nb(l[2]) : '') + '</td><td class="n">' + (l[3] ? nb(l[3]) : '') + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total</td><td class="n">' + nb(somme(AN, 2)) + '</td><td class="n">' + nb(somme(AN, 3)) + '</td></tr></tbody></table></details>';
+        h += fait('Les soldes sont passés dans ' + SUIV, perte ? 'Écriture d’à-nouveaux AN-000001 du 1er janvier ' + SUIV + ', à lire dans le journal des à-nouveaux de ' + SUIV + '. Les factures non réglées y sont reportées une par une.' : 'Écriture d’à-nouveaux AN-00000' + (2 * S.numero - 1) + ' du 1er janvier ' + SUIV + ', à lire dans le journal des à-nouveaux de ' + SUIV + ' : ' + nL + ' lignes, ' + fcfa(somme(AN, 2)) + ' au débit comme au crédit, dont 15 factures non réglées reportées une par une.');
+        h += fait(S.reprise ? 'La balance définitive était déjà publiée' : 'La balance définitive est partie vers les états financiers', S.reprise ? 'C’est la version ' + v + ', inchangée. Les états financiers préparés sur elle ne changent pas.' : 'C’est la version ' + v + '. Elle doit être validée avant de figer la liasse ; des états financiers préparés sur une version d’avant sont à reprendre sur elle.', 'Voir la balance') + '</ol>';
         if (!perte) h += '<details class="fxe-det"><summary>' + p('Les totaux des journaux, arrêtés pour les ' + MOIS + ' mois') + '</summary><table class="fxe-tbl"><thead><tr><th>Journal</th><th class="n">Pièces</th><th class="n">Débit = crédit</th></tr></thead><tbody>' + JOURNAUX.map(function (l) { return '<tr><td>' + l[0] + '</td><td class="n">' + nb(l[1]) + '</td><td class="n">' + nb(l[2]) + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total</td><td class="n">' + nb(somme(JOURNAUX, 1)) + '</td><td class="n">' + nb(somme(JOURNAUX, 2)) + '</td></tr></tbody></table></details>';
         return h;
       }
@@ -39995,7 +40017,23 @@
       function fenetreDossier() {
         return '<div class="fxe-form" role="group" aria-labelledby="cex-titre-d" data-cex-form style="color:var(--foreground)"><b id="cex-titre-d" style="font-size:1rem">' + p('Clore l’exercice ' + EX + ' au dossier ?') + '</b><div class="fxe-note warn">' + WARN + '<div><b>' + p('À lire avant de clore.') + '</b><ul style="margin:0;padding-left:1.1rem"><li>' + p('La comptabilité de ' + EX + (S.nonLu ? ' n’a pas pu être lue. Vérifiez avant de clore.' : ' n’est pas close.')) + '</li><li>' + p('La liasse de ' + EX + ' n’est pas figée. Une fois l’exercice clos au dossier, elle ne pourra plus l’être.') + '</li></ul></div></div><span style="font-size:0.86rem">' + p('Plus personne n’écrira dans ' + EX + ' : ni cahiers, ni relevés, ni immobilisations, ni balance. Seul un administrateur du cabinet peut rouvrir l’exercice, avec un motif.') + '</span><div class="fxe-acts">' + bt('rien', 'Aller à « Fin d’exercice »', 'btn-primary') + bt('rien', 'Clore quand même l’exercice ' + EX + ' au dossier') + bt('rien', 'Annuler') + '</div></div>';
       }
+      /* Ce que la clôture change ailleurs : la fiche du dossier, la liasse, les saisies de l'Atelier. */
+      function ailleurs() {
+        var a = S.ailleurs, CLOSE = 'La comptabilité de l’exercice ' + EX + ' est close.', h;
+        function refus(t, actes) { return '<div class="fxe-note bad" role="alert" data-cex-refus>' + WARN + '<div>' + p(t) + (actes ? '<div class="fxe-acts" style="margin-top:0.45rem">' + actes + '</div>' : '') + '</div></div>'; }
+        function saisies(titre, gris, vifs) { return '<li class="fxe-et" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t" style="color:var(--foreground)">' + p(titre) + '</div><small data-cex-ferme>' + p(CLOSE) + '</small></div><div class="fxe-et-r"><div class="acts">' + gris.map(function (t) { return '<button type="button" class="btn btn-ghost btn-sm" disabled style="white-space:normal;height:auto;min-height:2rem">' + p(t) + '</button>'; }).join('') + vifs.map(lien).join('') + '</div></div></li>'; }
+        if (a === 'saisie') {
+          h = '<ol class="fxe-ol">' + saisies('Les sources', ['Importer un export Sage', 'Saisir une balance'], []) + saisies('Les factures', ['Choisir des factures'], []) + saisies('La caisse', ['Compter la caisse', 'Ajouter un mouvement'], ['Voir le journal']) + saisies('Le mobile money', ['Importer le relevé', 'Ajouter un mouvement'], ['Voir le journal']) + saisies('Les lettrages proposés', ['Accepter le lettrage', 'Rejeter'], []) + '</ol>';
+          return ['Les saisies de l’Atelier', 'Ce qui ouvre une saisie dans ' + EX + ' est gris. Tout se lit encore.', h + '<h4 class="fxe-h">Close pendant une saisie</h4>' + refus(CLOSE + ' Rien n’a été enregistré.')];
+        }
+        if (a === 'liasse') return ['Dans les états financiers', DOSSIER + ', figer la liasse de ' + EX + '.', refus('Cet exercice est clos au dossier. Demandez à un administrateur du cabinet de le rouvrir. S’il vient d’être rouvert, attendez un instant, puis réessayez.', lien('Aller à la fiche du dossier') + lien('Réessayer'))];
+        if (a === 'rouvert') h = note('', 'L’exercice ' + EX + ' est rouvert au dossier. La comptabilité de ' + EX + ', si elle est close, le reste.', 'role="status"');
+        else if (a === 'repris') h = refus('Cet exercice a été repris d’avant Prospera : il ne se rouvre pas et reste en lecture seule. Rien n’a été changé.');
+        else h = refus('Ce dossier a déjà deux exercices ouverts : il ne peut pas en avoir un troisième. L’exercice ' + EX + ' n’a pas été rouvert. Closez d’abord l’un des deux au dossier.', lien('Clore 2027') + lien('Clore 2028'));
+        return ['Dans la fiche du dossier', DOSSIER + ', exercices : rouvrir un exercice au dossier.', h];
+      }
       function rend() {
+        if (S.ailleurs) { var x = ailleurs(); root.innerHTML = '<div class="fxe-head"><div><h3>' + p(x[0]) + '</h3><p>' + p(x[1]) + '</p></div></div>' + x[2]; return; }
         var h = '<div class="fxe-head"><div><h3>' + (S.dossier ? 'Dans la fiche du dossier' : p((S.etat === 'CLOTURE' ? 'Comptabilité' : 'Clore la comptabilité') + ' de l’exercice ' + EX)) + '</h3>' + (S.etat === 'CLOTURE' ? '' : '<p>' + p(S.dossier ? DOSSIER + ', exercices : la fenêtre « Clore l’exercice » qui existe déjà.' : 'La clôture arrête les comptes de ' + EX + ' et passe les soldes dans ' + SUIV + '.') + '</p>') + '</div></div>';
         if (S.message) h += note('', S.message, 'role="status" data-cex-message');
         if (S.erreur) h += note('bad', S.erreur, 'role="alert" data-cex-erreur');
@@ -40036,6 +40074,7 @@
           if (S.erreur && !/[Rr]ien n’a été écrit/.test(t)) bad.push(c + ' : un refus dit que rien n’a été écrit');
           if (!S.droit && root.querySelectorAll('[data-cex-act]').length) bad.push(c + ' : un geste offert sans le droit');
           if (!rig.querySelector('[data-cex="' + c + '"]')) bad.push(c + ' : absent du banc');
+          if (/Voir l’écriture|Les soldes reportés dans|réglage du dossier|STORY|changez de système/i.test(t)) bad.push(c + ' : une promesse retirée est restée');
         });
         poser(garde); return bad;
       } };

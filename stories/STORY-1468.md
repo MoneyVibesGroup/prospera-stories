@@ -42,8 +42,8 @@ Le bon ordre n'existe qu'après le pas 3 de STORY-1439. **Cet écran s'écrit av
 |:--:|---|
 | AC-1 | Le bouton « Clore la comptabilité de {exercice} » remplace l'ancien mot, qui disparaît de tous les écrans. Il est gris tant qu'il manque quelque chose, et tout ce qui manque se lit d'un coup, chaque ligne avec le lien qui y mène. Une lecture en échec ne donne ni vert, ni « rien ne manque », ni « prête » |
 | AC-2 | Avant de clore, on lit : l'exercice et ses dates, ce qui va s'écrire, ce qui ne sera plus possible, et que la réouverture laisse une trace. Les étapes déclarées malgré un élément connu (STORY-1443) y sont redites |
-| AC-3 | Après : le résultat et son compte, l'écriture d'à-nouveaux (numéro, date, lignes, total, pièces reportées une par une), la balance définitive et ce qu'elle attend, les totaux par journal, qui et quand. Aucune phrase sur l'affectation du résultat |
-| AC-4 | Un exercice clos le dit dans l'Atelier. Les gestes que le service refuserait n'y sont plus offerts ; la lecture reste ouverte |
+| AC-3 | Après : le résultat et son compte, l'écriture d'à-nouveaux (date, lignes, total, pièces reportées une par une, et son numéro si le service le rend) avec l'endroit où la lire : « à lire dans le journal des à-nouveaux de 2027 » ; la balance définitive et ce qu'elle attend, les totaux par journal, qui et quand. Aucune phrase sur l'affectation du résultat. Ni « Voir l'écriture », ni tableau des soldes reportés dans la V1 : le service ne rend pas de quoi ouvrir l'écriture (demandé à D, non bloquant) |
+| AC-4 | Un exercice clos le dit sur tous les écrans de l'Atelier. Les boutons qui **ouvrent une saisie** (facture, écriture, caisse, import, lettrage) y sont gris, avec « La comptabilité de l'exercice 2026 est close. » dessous. Un geste resté vif et refusé dit « La comptabilité de l'exercice 2026 est close. Rien n'a été enregistré. » et laisse la saisie à l'écran. La lecture reste ouverte |
 | AC-5 | Rouvrir demande un motif (500 caractères au plus, pas que des espaces). La fenêtre dit : les à-nouveaux sont annulés par l'écriture contraire, rien ne s'efface, **les mois restent clos**, l'exercice clos au dossier le reste |
 | AC-6 | Un exercice rouvert dit qui, quand et pourquoi, et propose de rouvrir le dernier mois |
 | AC-7 | L'historique garde chaque clôture et chaque réouverture |
@@ -107,6 +107,34 @@ Refus de rouvrir : `A_NOUVEAUX_LETTRES` (`numero`, `codes` : délettrer d'abord 
 
 Ce qui n'est pas lettré ne bloque pas.
 
+### Les textes des refus de clore (arbitrés le 30/12 au soir)
+
+Tous après « La comptabilité n'a pas été close. Rien n'a été écrit. » « {joindre} » : « aux coordonnées de votre contrat ». Money Vibes ne promet ni délai ni résultat.
+
+| Refus | Texte |
+|---|---|
+| `EXERCICE_SUIVANT_NON_OUVERT`, pas ouvert du tout | « L'exercice 2027 n'est pas ouvert. La clôture y reporte les soldes de 2026. Ouvrez-le au dossier, puis à la comptabilité, au journal : ce dernier choix est définitif. » |
+| Ouvert au dossier, pas à la comptabilité (dans la liste) | « L'exercice 2027 n'est pas ouvert à la comptabilité. Ouvrez-le au journal, pas aux cahiers : ce choix est définitif, et seul un exercice tenu au journal reçoit les soldes de 2026. » |
+| `EXERCICE_SUIVANT_TENU_AUX_CAHIERS` | « L'exercice 2027 est tenu aux cahiers : il ne peut pas recevoir les soldes de 2026, et ce choix ne se change pas. Prévenez Money Vibes {joindre}. » |
+| `REFERENTIELS_DIFFERENTS` | « L'exercice 2026 et l'exercice 2027 ne suivent pas le même système comptable : les soldes ne peuvent pas être reportés. Prévenez Money Vibes {joindre}. » |
+| `DEVISE_A_PRECISER` | « Cet exercice a des écritures dans deux monnaies : les soldes ne peuvent pas être reportés. Prévenez Money Vibes {joindre}. » |
+| `JOURNAL_DES_A_NOUVEAUX_ABSENT` | « Le journal des à-nouveaux manque dans l'exercice 2027. Prévenez Money Vibes {joindre}. » |
+| `MONTANT_HORS_BORNE` | « Un solde à reporter est trop grand pour être écrit. Prévenez Money Vibes {joindre}. » |
+| `A_NOUVEAUX_TROP_VOLUMINEUX` | « Il y a trop de factures non réglées à reporter une par une. Lettrez d'abord les factures déjà réglées, puis recommencez. Si le refus revient, prévenez Money Vibes {joindre}. » |
+| `EXERCICES_NON_CONTIGUS` | « L'exercice 2027 ne commence pas le lendemain de la fin de 2026. Voyez la fiche du dossier. » Les dates d'un exercice ne se corrigent pas aujourd'hui (STORY-1437) |
+| `DOSSIER_SERVICE_INDISPONIBLE`, clore et rouvrir | « Les exercices du dossier n'ont pas pu être lus. Réessayez dans un moment. » |
+
+**Deux impasses, à retirer.** B confirme que `REFERENTIELS_DIFFERENTS` n'a aucune sortie au cabinet : aucun texte ne conseille de changer le système, et avant l'ouverture à la comptabilité le refus est `EXERCICE_SUIVANT_NON_OUVERT`. Un suivant ouvert aux cahiers est refusé même si rien n'y est saisi. STORY-1469 (système différent, suivant aux cahiers) et STORY-1470 (corriger la tenue) supprimeront ces refus : leurs phrases sont seules dans `src/features/cloture-exercice/impasses.ts`, qui dit quoi retirer avec chacune. Leurs numéros ne s'écrivent jamais à l'écran.
+
+### Rouvrir au dossier
+
+| Où | Texte |
+|---|---|
+| Réussite, dans la fiche du dossier | « L'exercice 2026 est rouvert au dossier. La comptabilité de 2026, si elle est close, le reste. » Dit seulement une fois l'exercice relu ouvert |
+| `DEUX_EXERCICES_DEJA_OUVERTS` | « Ce dossier a déjà deux exercices ouverts : il ne peut pas en avoir un troisième. L'exercice 2026 n'a pas été rouvert. Closez d'abord l'un des deux au dossier. » Un bouton par exercice : le choix est au cabinet |
+| `EXERCICE_MIGRATION_NON_REOUVRABLE` | « Cet exercice a été repris d'avant Prospera : il ne se rouvre pas et reste en lecture seule. Rien n'a été changé. » |
+| Liasse refusée, exercice clos au dossier | « Cet exercice est clos au dossier. Demandez à un administrateur du cabinet de le rouvrir. S'il vient d'être rouvert, attendez un instant, puis réessayez. » avec « Réessayer » |
+
 ## Arbitré le 30/12/2026 (Fable, par délégation de l'utilisateur)
 
 | # | Décision |
@@ -132,7 +160,7 @@ Les mots : « F CFA » ; dates entières ; pas de « pas encore » ; aucune dur�
 | « Dans la fenêtre de centralisation » | « Dans la fenêtre de clôture » |
 | le tableau par journal | « Les totaux des journaux, arrêtés pour les 12 mois » |
 
-**À confirmer par un expert-comptable** : les mots « clore la comptabilité » et « Comptabilité close » ; l'associé seul ; la phrase et le conseil sur les comptes qui ne se reportent pas ; les comptes 131 et 139 à l'écran ; l'ordre balance, liasse, dépôt, dossier.
+**À confirmer par un expert-comptable** : les mots « clore la comptabilité » et « Comptabilité close » ; l'associé seul ; la phrase et le conseil sur les comptes qui ne se reportent pas ; les comptes 131 et 139 à l'écran ; « au journal » et « aux cahiers » pour la tenue, « système comptable » pour le référentiel ; l'ordre balance, liasse, dépôt, dossier.
 
 ## Maquette
 
