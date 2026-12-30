@@ -3668,7 +3668,8 @@
   .dp-sub { margin: 0; font-size: 0.85rem; color: var(--muted-fg); line-height: 1.45; }
   .dp-go { display: flex; gap: 0.7rem 1rem; align-items: center; flex-wrap: wrap; }
   .dp-go .hint { font-size: 0.82rem; color: var(--muted-fg); }
-  .dp-lg { height: 2.8rem; padding: 0 1.4rem; font-size: 0.95rem; }
+  /* Un texte long passe à la ligne au lieu de sortir de la carte (360). */
+  .dp-lg { height: auto; min-height: 2.8rem; max-width: 100%; padding: 0.4rem 1.4rem; font-size: 0.95rem; white-space: normal; text-align: center; }
   .dp-wrap .btn[disabled], .dp-box .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
   .dp-link { font: inherit; font-size: 0.84rem; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
   .dp-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
