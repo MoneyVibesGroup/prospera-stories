@@ -14874,7 +14874,7 @@
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="suite">Noter : jour du suivi</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="connecteur">Noter : jour du dépôt automatisé</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="acompte">Noter : avant la fin de la période</button>
-                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="reprise">Noter : déclaration reprise</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="reprise">Noter : rectificative</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="surprise">Le jour devient connu pendant la saisie</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="autre">Déjà notée par quelqu’un d’autre</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="attente">Lecture en attente</button>
@@ -14882,13 +14882,15 @@
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="personne">Détails : donné par une personne</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="releve">Détails : relevé par Prospera</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="geste">Détails : aucun jour donné</button>
-                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="rectificative">Détails : déclaration reprise, retard inconnu</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="rectificative">Détails : rectificative, retard non calculé</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="ancienne">Détails : origine inconnue</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="corrigee">Détails : corrigé deux fois</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="sansdroit">Détails : sans le droit de déposer</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="detechec">Détails : lecture en échec</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="change">Corriger : quelqu’un d’autre a corrigé</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="cloturee">Corriger : clôturée entre-temps</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="prouve">Corriger : relevé entre-temps</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="perdue">Noter : réponse perdue</button>
                         </div>
                       </div>
                       <div class="dp-wrap" data-fx57-root style="margin-top:0.9rem"></div>
@@ -32410,11 +32412,13 @@
       var PAR = { SUITE: 'Il a été relevé dans le suivi du dépôt et ne se change pas.', CONNECTEUR: 'Il a été relevé par le dépôt automatisé et ne se change pas.' };
       var REFUS = {
         FUTURE: function (d) { return 'Un dépôt ne peut pas être après aujourd’hui, ' + d + '. Choisissez un autre jour.'; },
-        AVANT_VERSION: function (d) { return 'Cette déclaration a été reprise après un premier dépôt : le nouveau ne peut pas être avant le ' + d + '. Choisissez un autre jour.'; },
+        AVANT_VERSION: function (d) { return 'Cette déclaration est une rectificative : son dépôt ne peut pas être avant le ' + d + '. Choisissez un autre jour.'; },
         DEJA_CONNU: function (d) { return 'Prospera connaît déjà le jour de ce dépôt : ' + d + '. Votre date n’a pas été enregistrée. Notez le dépôt avec ce jour.'; },
         IDENTIQUE: function () { return 'C’est le jour déjà noté : il n’y a rien à corriger. Choisissez un autre jour.'; },
         CHANGE: function () { return 'Ce jour vient d’être corrigé par une autre personne. Votre correction n’a pas été enregistrée. La page vient d’être mise à jour : vérifiez le jour noté.'; },
-        CLOTUREE: function () { return 'Cette déclaration est clôturée : son jour de dépôt ne change plus.'; }
+        CLOTUREE: function () { return 'Cette déclaration est clôturée : son jour de dépôt ne change plus. Rien n’a été changé.'; },
+        INCONNU: function () { return 'On ne sait pas si c’est enregistré. Vérifiez avant de recommencer.'; },
+        RELEVE: function () { return 'Ce jour ne se corrige pas : Prospera l’a relevé.'; }
       };
 
       /* ── les états ── */
@@ -32447,7 +32451,9 @@
         sansdroit: function () { return deposee({ droit: false }); },
         detechec: function () { return deposee({ lecture: 'echec' }); },
         change: function () { return deposee({ f: fenetre('corriger'), prochain: 'CHANGE' }); },
-        cloturee: function () { return deposee({ f: fenetre('corriger'), prochain: 'CLOTUREE' }); }
+        cloturee: function () { return deposee({ f: fenetre('corriger'), prochain: 'CLOTUREE' }); },
+        perdue: function () { return neuf({ f: fenetre('noter'), prochain: 'INCONNU' }); },
+        prouve: function () { return deposee({ f: fenetre('corriger') }, { origine: 'SUITE', corrigeable: false }); }
       };
 
       /* Ce que le service refuserait pour ce jour, dit avant l'envoi : mêmes bornes, mêmes phrases. */
@@ -32466,9 +32472,9 @@
       /* ── l'écran ── */
       function alerte(t) { return '<div class="fin-notice ko" role="alert">' + WARN + '<span>' + lie(t) + '</span></div>'; }
       function lectureKo() { return '<div class="ob-act" role="alert"><span style="font-size:0.88rem">Le jour du dépôt n’a pas pu être lu.</span><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="relire">Réessayer</button></div>'; }
-      /* Le service sert le retard. Une déclaration reprise n'en a pas : l'écran n'en dit rien, jamais « à temps ». */
+      /* Le service sert le retard. Une rectificative n'en a pas : l'écran le dit, sinon le jour seul se lirait « à temps ». */
       function retardDe(n) { return S.auPlusTot ? null : Math.max(0, Math.round((Date.parse(n.le) - Date.parse(S.ech)) / 86400000)); }
-      function dureeDite(n) { var r = retardDe(n); return r === null ? '' : r === 0 ? ', à temps' : ', avec ' + r + '\u00a0jour' + (r > 1 ? 's' : '') + ' de retard'; }
+      function dureeDite(n) { var r = retardDe(n); return r === null ? ', retard non calculé' : r === 0 ? ', à temps' : ', avec ' + r + '\u00a0jour' + (r > 1 ? 's' : '') + ' de retard'; }
       function texteDuJour(n) {
         return '<b>' + lettres(n.le) + '</b>' + dureeDite(n) + ' <span class="dp-sub" style="display:block">' + lie(ORIGINE[n.origine] || ORIGINE.INCONNUE) + ' · ' + (n.par ? 'notée par ' + esc(n.par) + ' le ' : 'notée le ') + lettres(n.noteLe) + '</span>'
           + n.corrections.map(function (c) { return '<span class="dp-sub" style="display:block;margin-top:0.25rem;overflow-wrap:anywhere" data-fx57-correction>' + lie('Corrigé par ' + c.par + ' le ' + lettres(c.le) + ' : ' + lettres(c.ancien) + ' remplacé par ' + lettres(c.nouveau) + '. Motif : « ' + c.motif + ' »') + '</span>'; }).join('');
@@ -32492,6 +32498,7 @@
       function corps() {
         var f = S.f, noter = f.geste === 'noter';
         if (f.refus && (f.refus.k === 'CHANGE' || f.refus.k === 'CLOTUREE')) return ['<div class="dp-f">' + alerte(REFUS[f.refus.k]()) + '</div>', pied()];
+        if (!noter && !S.note.corrigeable) return ['<div class="dp-f">' + alerte(REFUS.RELEVE()) + '</div>', pied()];
         if (S.lecture === 'echec') return ['<div class="dp-f">' + lectureKo() + '</div>', pied()];
         if (S.lecture === 'attente') return ['<div class="dp-f"><p class="ob-ap-txt" role="status">Lecture du jour du dépôt…</p></div>', pied()];
         if (noter && S.note) return ['<div class="dp-f"><div role="status" style="font-size:0.9rem"><p class="ob-ap-txt" style="margin-bottom:0.4rem">' + lie('Cette déclaration est déjà notée « Déposée » :') + '</p>' + texteDuJour(S.note) + '</div></div>', pied()];
@@ -32523,6 +32530,8 @@
         if (code === 'DEJA_CONNU') { S.connu = { le: '2026-12-14', origine: 'SUITE' }; f.refus = { k: code, d: S.connu.le }; return; }
         if (code === 'CHANGE') { S.note = CAS.corrigee().note; f.refus = { k: code }; return; }
         if (code === 'CLOTUREE') { S.note.corrigeable = false; f.refus = { k: code }; return; }
+        /* Réponse perdue : le jour est relu, ici rien n'était noté. */
+        if (code === 'INCONNU') { f.refus = { k: code }; return; }
         if (f.geste === 'noter') {
           S.note = note({ le: j.jour, par: MOI, origine: S.connu ? S.connu.origine : f.choisi === null ? 'GESTE' : 'PERSONNE', corrigeable: !S.connu });
           S.st = 'Déposée'; S.det = true; S.message = S.lib + ' est maintenant « Déposée ». Prochaine étape : noter l’accusé.';
@@ -32562,7 +32571,9 @@
         sur('reprise', function (s) { s.f.choisi = '2026-12-09'; s.f.confirmee = true; dit(!juge(s).pret, 'avant la version précédente'); });
         sur('surprise', function (s) { s.f.choisi = '2026-12-12'; valider(); dit(s.f && s.f.refus.k === 'DEJA_CONNU' && !s.note && juge(s).pret, 'jour devenu connu'); });
         sur('personne', function (s) { s.f = fenetre('corriger'); dit(!juge(s).pret, 'correction sans motif'); s.f.motif = 'Quittance'; valider(); dit(s.f && s.f.refus.k === 'IDENTIQUE', 'correction identique'); s.f.refus = null; s.f.choisi = '2026-12-15'; valider(); dit(!s.f && s.note.corrections.length === 1 && s.note.corrections[0].ancien === '2026-12-14', 'ancien jour perdu'); });
-        sur('rectificative', function (s) { dit(!/à temps|retard/.test(texteDuJour(s.note)), 'un retard inconnu se dit'); });
+        sur('rectificative', function (s) { dit(/, retard non calculé/.test(texteDuJour(s.note)) && !/à temps|de retard/.test(texteDuJour(s.note)), 'un retard inconnu se tait'); });
+        sur('perdue', function (s) { valider(); dit(s.f && s.f.refus.k === 'INCONNU' && !s.note && juge(s).pret, 'réponse perdue'); });
+        sur('prouve', function () { dit(corps()[1].indexOf('valider') < 0, 'un jour relevé se corrige dans la fenêtre'); });
         sur('releve', function () { dit(detail().indexOf('Corriger') < 0, 'un jour relevé se corrige'); });
         sur('sansdroit', function () { dit(detail().indexOf('Corriger') < 0, 'corriger sans le droit'); });
         sur('detechec', function () { dit(detail().indexOf('décembre') < 0, 'un échec montre un jour'); });

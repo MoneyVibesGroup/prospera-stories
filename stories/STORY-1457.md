@@ -81,9 +81,11 @@ Maquette : `prototypes/prospera-prototype.html`, Atelier, « Impôts et taxes »
 - Un dépôt sort du geste groupé, comme le visa : chaque déclaration a son jour. La carte le dit.
 - « Détails » d'une déclaration déposée : le jour, son origine, qui l'a noté, chaque correction avec l'ancien jour et le motif.
   « Corriger le jour » n'apparaît que si `corrigeable` est vrai et si la personne a le droit de déposer.
-- Le retard se lit à côté du jour : « à temps », ou « avec 3 jours de retard ». Quand le service ne le connaît pas (`null`), l'écran n'en dit
-  rien : jamais « à temps ».
+- Le retard se lit à côté du jour : « à temps », ou « avec 3 jours de retard ». Quand le service ne le connaît pas (`null`), l'écran
+  dit « retard non calculé » : un jour sans rien à côté se lirait « à temps ». L'échéance se lit sur la même carte.
 - Le jour non lu (attente, échec) se dit, avec « Réessayer » ; il n'est jamais présenté comme « aucun jour ».
+- Réponse perdue en notant ou en corrigeant : l'écran dit qu'il ne sait pas si c'est enregistré, et relit le jour avant qu'on recommence.
+- Déclaration introuvable : sa phrase, sans « Réessayer ».
 - Une liasse, et une déclaration qui repose sur une liasse, gardent l'écran « Dépôt », seul chemin.
 
 ## Hors périmètre
