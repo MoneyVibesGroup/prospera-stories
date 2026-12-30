@@ -29,11 +29,12 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-9 | Sans rien demander au client, l'instance a son certificat, signé par une **autorité propre à elle** ; un certificat du client peut le remplacer | essai |
 | AC-10 | Cette autorité ne peut signer **que** pour les noms de l'instance ; un certificat pour un autre nom est refusé par les navigateurs | essai sur Chrome, Edge, Firefox, Safari, Android |
 | AC-11 | Un certificat renouvelé est servi **sans arrêter Traefik** ni couper une connexion en cours | vrai Traefik |
-| AC-12 | Certificat du client : l'écran prévient 30 jours avant l'échéance ; expiré, faux nom ou clé qui ne va pas, refusé à la pose et dit | essai |
-| AC-13 | Le bandeau de l'essai est sur toutes ses pages, connexion comprise ; jamais dans le réel | essai d'écran |
+| AC-12 | Certificat du client : on prévient 30 jours avant l'échéance ; expiré, faux nom ou clé qui ne va pas, refusé à la pose et dit ; fini en service, celui de l'instance reprend et c'est dit | essai par phrase |
+| AC-13 | **Amendé le 2026-12-30.** Le ruban « Mode démo » est sur toutes les pages de l'essai, connexion comprise, jamais dans le réel ; la phrase « Mode démo : rien de ce que vous saisissez ici n'est réel. » à deux endroits seulement, la connexion et l'accueil ; aucun bandeau | essais d'écran, un essai qui relit chaque page |
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 | AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
 | AC-16 | **Ajouté le 2026-12-26 (STORY-1433).** Une application arrêtée, ou toutes pendant une restauration, donne une page simple en français, jamais l'erreur brute de Traefik (502, 504) ; elle disparaît seule quand l'application répond | essai, vrai Traefik, conteneurs arrêtés |
+| AC-17 | **Ajouté le 2026-12-30.** Derrière l'écran, auth voit l'adresse de la PERSONNE : la limite de connexion et « Sessions ouvertes » se jugent poste par poste, jamais sur l'adresse du serveur de l'écran ; un `X-Forwarded-For` écrit par le navigateur, ou par un autre conteneur, n'est jamais cru | juge du gabarit, essais, vrai Traefik et vraie coque (auth simulé) |
 
 ## Traefik : quelle version
 
@@ -51,12 +52,22 @@ Depuis la 3.6, chaque version mineure est suivie environ six mois : le choix se 
 ## Les adresses (tranché)
 
 - L'essai est `essai.<nom du réel>`. Si le réseau du client l'interdit, Money Vibes en fixe une autre à l'installation, toujours avec « essai » dedans.
-- Bandeau : « Essai : rien de ce que vous saisissez ici n'est réel. »
+- ~~Bandeau~~ : remplacé le 2026-12-30 par le ruban « Mode démo » et une phrase à deux endroits (AC-13).
 - Guide : « Créez deux adresses dans votre réseau : prospera.votre-cabinet.tg pour le réel, essai.prospera.votre-cabinet.tg pour l'essai. »
 
 ## Le certificat (tranché : autorité de l'instance par défaut, certificat du client permis)
 
 Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaque ordinateur et chaque téléphone qui ouvre Prospera. Sans lui, le navigateur affiche un avertissement : n'entrez pas votre mot de passe tant qu'il n'a pas disparu. »
+
+Et, pour qui fournit le sien : « Le certificat doit couvrir les deux adresses. » Le guide n'est pas dans ces dépôts : la phrase est à y porter.
+
+Ce qu'on dit à la personne (arbitré le 2026-12-30, `src/certificats/phrases.ts`) :
+
+- refusé à la pose : « Ce certificat est refusé : {raison}. Rien n'a été changé, le certificat d'avant reste en service. », puis le geste à faire quand la raison ne le dit pas ;
+- une adresse manque : « Ce certificat ne couvre pas l'adresse de l'essai, {adresse}. Il doit couvrir les deux adresses. Rien n'a été changé. » ; « l'adresse du réel » dans l'autre sens ;
+- fini en service : « Le certificat fourni par votre entreprise n'est plus valable depuis le {date}. Prospera utilise de nouveau son propre certificat. Sur un poste où celui-ci n'est pas installé, le navigateur affiche un avertissement. Posez un certificat valable. » (`GET /etat` et le bilan). « Prospera utilise de nouveau » n'est écrit que si c'est vrai.
+
+⚠ **Pas prouvé, parce que pas possible aujourd'hui** : que l'alerte parte aussi aux adresses d'alerte de l'installation. C'est STORY-1434, qui n'est pas codée. D'ici là l'alerte se lit au journal, à `GET /etat`, au bilan du montage et au parc de Money Vibes ; aucun courrier ne part.
 
 - **Limitée aux noms de l'instance** : contrainte de noms critique, qui liste **chaque** nom servi, un nom d'essai d'exception compris (il peut ne pas être sous le nom du réel) ; toute adresse IP exclue, usage serveur seul.
 - ⚠ Un navigateur **n'est pas tenu** d'appliquer cette contrainte à une racine installée à la main (RFC 5280). La racine signe donc **une** autorité intermédiaire, contrainte elle aussi (contrainte critique sur les deux, `pathlen:0` sur l'intermédiaire). Tous vérifient la contrainte de l'intermédiaire.
@@ -79,7 +90,7 @@ Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien d
 ⚠ Le manifeste de version est diffusé, **le même pour tous les clients** : seul, il ne peut pas dire quel écran a tel client. Il dit quels modules chaque écran sert (`raccordement.modules` : un service qui n'est pas du socle n'est lancé que si la licence ouvre l'un de ses modules), et la licence signée nomme ceux du client. Ce qui choisit est donc **le manifeste et la licence signée**, confirmé par B. La règle : si l'application du métier est lancée, elle prend la racine et la coque n'est pas lancée.
 
 - **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
-- **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase claire. Proposée, à relire par Fable : « Cette licence ouvre deux applications de métier. Une installation n'en a qu'une : retirez les modules de l'une des deux. » La centrale entre donc dans les dépôts de cette story.
+- **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase, arbitrée le 2026-12-30 : « Ce contrat demande deux applications pour la même installation. Une installation n'en porte qu'une. Rien n'a été signé. Retirez du contrat les modules de l'une des deux. » (Les noms des applications ne sont pas au manifeste : la phrase ne les dit pas.) Un module déjà retiré, mais qui compte encore : « Le module « {module} » a été retiré, mais il compte encore. Une installation ne change pas d'application. Rien n'a été signé. » La centrale entre donc dans les dépôts de cette story.
 - ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
 
 ## Poser la coque : ce que son raccordement porte (AC-6 ; ajouté le 2026-12-29)
@@ -177,8 +188,12 @@ peuvent tourner avec lui, et refuse la version (`PAGE_SANS_ECRAN`).
 | `/acceptation` | cabinet | déjà écrite dans FE-144 (branche `fe-144`, pas encore sur `dev`) : l'écran du cabinet (1408) doit porter FE-144 |
 | `/espace-declarant/invitation` | fiscal | FE-119, bloquée. D'ici là, `ESPACE_DECLARANT_URL` n'est **pas** posée dans `raccordements/fiscal.json` et la page n'est pas déclarée ; FE-119 lèvera les deux ensemble (le lien est `${ESPACE_DECLARANT_URL}/invitation?jeton=…`) |
 
-**Limite, tant que FE-119 n'est pas là** : l'employeur peut encore cliquer « inviter », et il verra « non aboutie ». Aucun message ne part (B, lu dans fiscal `origin/dev`,
+**Limite, tant que FE-119 n'est pas là** : l'employeur peut encore demander une invitation, et elle finit « non aboutie ». Aucun message ne part (B, lu dans fiscal `origin/dev`,
 `invitations.service.ts:228-244` ; pas rejoué).
+Arbitré le 2026-12-30 : cacher le geste, avec « L'invitation des salariés n'est pas disponible dans cette installation. », si l'écran **sait** que la page manque. Il ne le sait pas : au
+30/12, aucun écran d'invitation n'existe dans `prospera-app` ni dans `prospera-frontend-expert-comptable` (`origin/dev`), et l'API de fiscal ne dit que `ECHEC_ENVOI`. Rien n'est donc
+touché. **Demande au service fiscal** : un indicateur, ou un refus nommé, quand `ESPACE_DECLARANT_URL` n'est pas posée, avec « L'invitation n'est pas disponible dans cette installation. Aucun
+message n'est parti. » FE-119 le lira.
 
 Nouvelles fautes à la publication : `PAGE_SANS_ECRAN`, `CODE_EN_DOUBLE`, `CHEMIN_EN_DOUBLE`, `CHEMIN_FERME` (un `directs` sous un préfixe fermé), `LIEN_SANS_ROUTE` (une adresse envoyée à une
 personne, sous `/api/`, que rien ne sert), `BUCKET_PUBLIC_INCONNU`, `DEUX_ECRANS_DU_SOCLE`.
@@ -218,21 +233,55 @@ module que personne ne lit.
 - `adresses.espaces[]` : `espace`, `nom`, et `routes` (`ABSENTES`, `SERVIES`, `NON_CONFIRMEES`, `REFUSEES`) ;
 - `adresses.certificat` : `null`, ou `source` (`INSTANCE`, `CLIENT`) et `expireLe` ;
 - `adresses.alertes[]` : ce qui demande quelqu'un, un code et parfois une échéance ;
-- `licenceRefusee` : `null`, ou `code` (`DEUX_ECRANS_DE_METIER`) et `depuis`.
+- `licenceRefusee` : **absent** quand rien n'est refusé (jamais `null`) ; sinon `code` (`DEUX_ECRANS_DE_METIER`) et `depuis` ;
+- `texte`, sur une alerte, quand un code et une date ne suffisent pas à la personne (le certificat du client fini).
 
-Le contact ne porte pas ces champs : son schéma est fermé. Il continue de dire l'ancienne révision et l'ancienne licence.
-La centrale rend le refus à `PUT` et `GET …/modules` et au parc, avec sa phrase dans `texte` (contact 1.20.0).
+**Ce que le contact en porte** (`supervision.adresses`, contact 1.20.0 ; relevé par B le 2026-12-30) : `certificat`, `alertes[]` (`code`, `echeance`) et `licenceRefusee`. Un état,
+redit à chaque contact ; ni nom d'hôte, ni phrase. Une centrale d'avant refuse tout le contact : l'agent repart sans ce champ, et l'écrit à son journal (`CENTRALE_EN_RETARD`).
+
+**Ce que la centrale en fait** : une alerte au parc par code qui coupe l'accès (`ROUTES_REFUSEES`, `AUTORITE_ILLISIBLE`, `CERTIFICAT_NON_RENOUVELE`, `CERTIFICAT_DU_CLIENT_REFUSE`,
+`CERTIFICAT_ABSENT`), levée au premier contact qui ne la dit plus ; `ROUTES_NON_CONFIRMEES` au deuxième contact de suite seulement. Le reste est un avertissement daté. Une alerte
+ou une licence refusée passe le voyant à l'orange. Aucun courrier. Un contact sans ce champ ne lève rien. Le contact est quotidien : une alerte se voit au contact suivant.
+
+**Où la centrale refuse deux applications** : à `PUT` et `GET …/modules`, au parc, à la signature, et **au choix de la version** (`PUT …/version-cible` : 409, `code` et `texte`), avant
+d'écrire. Un correctif de sécurité qui ferait deux applications n'est jamais imposé (état `DEUX_ECRANS_DE_METIER` de son horloge). Limites :
+
+- un contrat créé avec une version **pas encore publiée** n'est pas jugé à sa création ; dès la publication, le refus se voit au parc (orange) ;
+- « retirez les modules » ne suffit pas pour un module déjà signé : retiré, il compte encore (d'où la seconde phrase) ;
+- un écran de métier qui **change de nom** d'une version à l'autre voudrait l'adresse `.4` pendant que l'ancien l'a encore : la version échoue et revient.
 
 ### 5. Versions et ordre
 
 - **Agent minimal : `agent-0.23.0`.** Un agent plus ancien refuse un manifeste qui porte un écran, ou un champ `public` : il garde sa version, sans rien casser.
   La **centrale** lit ce schéma elle aussi : elle passe à la v1.27 avant de recevoir la première version qui en porte. Le catalogue, non : `version-recue.ts` ne valide pas le schéma et ne
   lit pas `raccordement` (contrôlé par B sur `a473ea3`).
-- Ordre : plateforme (contrat) → agent et centrale → l'image de la coque → la première version publiée avec la coque.
+- Ordre : plateforme (contrat) → **centrale en service** → agent → l'image de la coque → la première version publiée avec la coque. La centrale AVANT l'agent : devant une
+  centrale plus ancienne, l'agent tait `supervision.adresses` et l'éditeur ne voit aucune de ces alertes.
+- ⛔ **AC-17 en service (agent, puis image de la coque) AVANT l'image d'auth de STORY-1456.** Cette story met une adresse entière en pause après 30 échecs en 15 minutes : si auth voit
+  l'adresse de l'écran à la place de celle des personnes, 30 fautes de frappe ferment la connexion à toute l'organisation.
 - **Traefik** : v3.8.3, à son empreinte. Les deux failles des règles par chemin y sont corrigées : CVE-2025-47952 (GHSA-vrch-868g-9jx5) depuis la 3.4.1, CVE-2025-66490 (GHSA-gm3x-23wp-hc2c)
   depuis la 3.6.3 ; la v3.3.7 d'avant avait les deux. Le comportement se prouve sur un vrai Traefik, dans la passe Docker : `INTERNE`, `%69nterne`, `%2f`, `//interne`, `/./interne`,
   `x/../interne`, à l'adresse publique et par l'entrée interne ; aucune ne doit atteindre le service. **Écrit, pas joué au 30/12.**
 - `prospera-cabinet` (1408) : le même contrat, avec `socle: false`, ses modules, et sa santé sous `/coque/…`.
+
+## L'adresse de la personne, derrière l'écran (AC-17)
+
+Le navigateur se connecte par l'écran (`/coque/session/…`), qui appelle auth par l'entrée interne de Traefik. Sans rien faire, auth voit toutes les personnes à l'adresse de l'écran.
+
+| Maillon | Ce qu'il fait | Ce qui l'empêche de mentir |
+|---|---|---|
+| Traefik, entrée publique | écrit `X-Forwarded-For` avec l'adresse du poste | aucun `trustedIPs` : l'en-tête du navigateur est effacé (juge `ORIGINE_CRUE`) |
+| L'écran | le reporte **tel que reçu**, à chaque appel à auth : connexion, second facteur, enrôlement, invitation, mot de passe, **renouvellement** compris (auth compare l'adresse à celle de la session ; B et D, 2026-12-30) | un seul endroit écrit ces en-têtes (`entetesAmont`) ; un essai refuse un appel à auth qui s'en passe |
+| Traefik, entrée `interne-<espace>` | croit l'écran, et ajoute l'adresse de l'écran à la suite | `trustedIPs` : les deux adresses de l'écran, `.3` (socle) et `.4` (métier), jamais une plage ; la route rend 404 à tout autre conteneur ; l'entrée n'est pas publiée sur l'hôte |
+| auth | remonte la chaîne de droite à gauche | `TRUSTED_PROXIES` (`MANDATAIRES`) : Traefik **et** les deux adresses de l'écran ; Traefik seul, auth retiendrait celle de l'écran |
+
+- **Un conteneur recréé garde son adresse** : elle est écrite dans la composition (`ipv4_address`), hors de la plage où Docker tire les autres (`.128/25`). Si elle est prise, le conteneur ne
+  démarre pas et la version échoue : on ne retombe jamais sans bruit sur une adresse commune.
+- **La preuve** (`passe-traefik.ts`, `docker.sh adresses`) ne dépend pas de la règle d'auth. Sur un même compte : cinq échecs depuis le poste A ; A est en pause même avec le bon mot de passe ;
+  B se connecte ; un `X-Forwarded-For` écrit par le navigateur ne change rien, ni pour A ni pour B. Jouée avec la règle d'aujourd'hui (cinq demandes par minute et par adresse) et avec celle
+  de STORY-1456 (cinq échecs sur le couple adresse + compte : 429 `CONNEXION_EN_PAUSE` ; trente sur l'adresse). Puis : deux postes donnent deux adresses dans « Sessions ouvertes », le
+  renouvellement porte celle de chacun, et la coque **recréée** garde la sienne. ⚠ Traefik et la coque y sont vrais, **auth y est simulé** ; le vrai auth derrière la coque reste à voir en L5.
+- ⚠ Sur Docker Desktop (Windows, macOS), le port publié montre l'adresse de la passerelle de Docker à la place de celle du poste. À vérifier sur la machine du client dès le montage.
 
 ## La page quand une application est arrêtée (AC-16)
 
@@ -262,3 +311,6 @@ Textes arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur (`ar
 ## Décisions
 
 La racine à clé jamais écrite, l'intermédiaire et les durées : B, le 2026-12-25. L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur. Qui répond à la racine (AC-6) : Fable, le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1408.md`, point 3), d'accord avec B.
+
+Les textes du 2026-12-30 (ruban et phrase de l'essai, deux applications, module retiré, certificat, invitation) : Fable, par délégation de l'utilisateur (`arbitrage-1374-1453.md`, points a à f), avec une exception :
+le mot du ruban reste « Mode démo », choisi par l'utilisateur le 08/12. L'adresse de la personne transmise aussi au renouvellement : B et D, le 2026-12-30.
