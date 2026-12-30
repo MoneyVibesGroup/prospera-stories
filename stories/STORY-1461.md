@@ -39,6 +39,7 @@ déclaré seul, sur la même liasse. C'est la version de la déclaration qui com
 | AC-14 | `bilan-service` accepte l'accusé de ce premier dépôt, avec la même limite : la liasse passe « déposée », et le journal garde le jour où la version a été figée. La saisie à la main dans `bilan-service` garde la limite d'avant |
 | AC-15 | Aucun accusé ne se perd : un second accusé sur une liasse déjà « déposée » s'ajoute à `depots[]`, sans changer l'état. Le même accusé rejoué ne s'ajoute pas deux fois |
 | AC-16 | L'accusé d'une version ancienne de la liasse, une autre figée depuis, est gardé, mais la liasse reste « validée ». Elle passe « déposée » avec l'accusé de sa dernière version |
+| AC-17 | L'accusé qui arrive sur une liasse **rouverte** est gardé ; la liasse reste un brouillon et rien n'est publié. Un brouillon jamais validé n'a pas de version : l'accusé est refusé |
 
 ## Contrat pour l'écran (STORY-1454)
 
@@ -129,9 +130,12 @@ Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_R
 - Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
 - Une retransmission ou une rectificative faite hors de Prospera ne peut pas être datée avant le jour où sa version de la liasse a été figée.
 - `bilan-service` ne connaît pas l'exercice du jeu : la limite du jour figé reste, l'accusé est refusé (`DEPOT_DATE_INVALIDE`).
-- Liasse **rouverte** quand l'accusé arrive : `bilan-service` l'écarte toujours (`JEU_NON_VALIDE`), comme avant ; il reste dans `fiscal-service`.
+- Liasse **rouverte** : l'accusé est gardé par `bilan-service`, mais `GET /v1/depots` montre `ACCUSE_NON_REPORTE_SUR_LA_LIASSE` jusqu'à la version suivante,
+  car il ne lit que l'état de la liasse. Il n'y a rien à noter à la main.
 - `POST …/deposer` de `bilan-service` ne change pas : une version ancienne nommée à la main y dit encore la liasse « déposée ».
-- Accusé déjà saisi à la main dans `bilan-service` : reconnu s'il porte la même version et le même numéro ; sinon il s'ajoute.
+  L'écran envoie toujours la dernière version : seul un appel direct de l'API y arrive.
+- Accusé déjà saisi à la main dans `bilan-service` : reconnu s'il porte la même version et le même numéro ; sinon il s'ajoute, et `depots[]` a deux
+  entrées pour le même dépôt. L'état de la liasse reste juste.
 - Une déclaration déposée avant STORY-1435 ne dit pas quelle liasse était partie : `depotANoter` reste `null`. Aucun client n'en a.
 - Le jour gardé avec la première version ne se récrit pas quand son dépôt est noté après coup.
 
