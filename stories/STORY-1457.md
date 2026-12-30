@@ -52,10 +52,11 @@ peut-être une pénalité, qui n'existent pas.
    `GET /obligations/:id/versions`. La liste des obligations ne change pas. La réponse porte : `version`, `aujourdhui` (le jour du
    service, le plus tard admis), `finDePeriode`, `auPlusTot` (la borne du point 5, ou `null`), `connu`
    (`{ le, origine: 'SUITE' | 'CONNECTEUR' }`, ou `null`) et `note` (`null` tant que la version n'est pas déposée ; sinon `le`,
-   `origine`, `par`, `noteLe`, `revision`, `corrections`, `corrigeable`). `origine` vaut `null` pour une version scellée avant cette
-   story : l'écran dit alors que Prospera ne sait pas d'où vient ce jour.
+   `origine`, `par`, `noteLe`, `revision`, `joursDeRetard`, `corrections`, `corrigeable`). `revision` est toujours servie. `origine` vaut `null` pour une version scellée avant cette
+   story : l'écran dit alors que Prospera ne sait pas d'où vient ce jour. `joursDeRetard` : 0, à temps ; `null`, échéance inconnue, ou
+   version 2 et suivantes.
 9. La transition accepte `dateConfirmee` (booléen, faux par défaut), pour un jour avant la fin de la période : le nom déjà servi par les
-   dépôts antérieurs. Avec `deposeLe`, il n'est admis que vers `DEPOSEE`.
+   dépôts antérieurs. Sans `deposeLe`, il confirme le jour que le service retient. Les deux ne sont admis que vers `DEPOSEE`.
 10. La correction a sa propre route, `POST /obligations/:id/jour-du-depot/correction` : même droit que « Déposée », mêmes bornes, corps
     `{ deposeLe, dateConfirmee?, motif, revision }`, réponse de la même forme que la lecture. Elle est refusée sur une déclaration
     clôturée, qui ne change plus que par une rectificative (règle de 325).
@@ -80,6 +81,8 @@ Maquette : `prototypes/prospera-prototype.html`, Atelier, « Impôts et taxes »
 - Un dépôt sort du geste groupé, comme le visa : chaque déclaration a son jour. La carte le dit.
 - « Détails » d'une déclaration déposée : le jour, son origine, qui l'a noté, chaque correction avec l'ancien jour et le motif.
   « Corriger le jour » n'apparaît que si `corrigeable` est vrai et si la personne a le droit de déposer.
+- Le retard se lit à côté du jour : « à temps », ou « avec 3 jours de retard ». Quand le service ne le connaît pas (`null`), l'écran n'en dit
+  rien : jamais « à temps ».
 - Le jour non lu (attente, échec) se dit, avec « Réessayer » ; il n'est jamais présenté comme « aucun jour ».
 - Une liasse, et une déclaration qui repose sur une liasse, gardent l'écran « Dépôt », seul chemin.
 

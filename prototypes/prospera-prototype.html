@@ -14882,6 +14882,7 @@
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="personne">Détails : donné par une personne</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="releve">Détails : relevé par Prospera</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="geste">Détails : aucun jour donné</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="rectificative">Détails : déclaration reprise, retard inconnu</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="ancienne">Détails : origine inconnue</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="corrigee">Détails : corrigé deux fois</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-fx57="sansdroit">Détails : sans le droit de déposer</button>
@@ -32436,6 +32437,7 @@
         personne: function () { return deposee(); },
         releve: function () { return deposee({}, { origine: 'SUITE', corrigeable: false }); },
         geste: function () { return deposee({}, { le: AUJ, origine: 'GESTE' }); },
+        rectificative: function () { return deposee({ auPlusTot: '2026-12-10' }); },
         ancienne: function () { return deposee({}, { origine: null, par: null }); },
         corrigee: function () {
           return deposee({}, { le: '2026-12-15', corrections: [
@@ -32464,8 +32466,11 @@
       /* ── l'écran ── */
       function alerte(t) { return '<div class="fin-notice ko" role="alert">' + WARN + '<span>' + lie(t) + '</span></div>'; }
       function lectureKo() { return '<div class="ob-act" role="alert"><span style="font-size:0.88rem">Le jour du dépôt n’a pas pu être lu.</span><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="relire">Réessayer</button></div>'; }
+      /* Le service sert le retard. Une déclaration reprise n'en a pas : l'écran n'en dit rien, jamais « à temps ». */
+      function retardDe(n) { return S.auPlusTot ? null : Math.max(0, Math.round((Date.parse(n.le) - Date.parse(S.ech)) / 86400000)); }
+      function dureeDite(n) { var r = retardDe(n); return r === null ? '' : r === 0 ? ', à temps' : ', avec ' + r + '\u00a0jour' + (r > 1 ? 's' : '') + ' de retard'; }
       function texteDuJour(n) {
-        return '<b>' + lettres(n.le) + '</b> <span class="dp-sub" style="display:block">' + lie(ORIGINE[n.origine] || ORIGINE.INCONNUE) + ' · ' + (n.par ? 'notée par ' + esc(n.par) + ' le ' : 'notée le ') + lettres(n.noteLe) + '</span>'
+        return '<b>' + lettres(n.le) + '</b>' + dureeDite(n) + ' <span class="dp-sub" style="display:block">' + lie(ORIGINE[n.origine] || ORIGINE.INCONNUE) + ' · ' + (n.par ? 'notée par ' + esc(n.par) + ' le ' : 'notée le ') + lettres(n.noteLe) + '</span>'
           + n.corrections.map(function (c) { return '<span class="dp-sub" style="display:block;margin-top:0.25rem;overflow-wrap:anywhere" data-fx57-correction>' + lie('Corrigé par ' + c.par + ' le ' + lettres(c.le) + ' : ' + lettres(c.ancien) + ' remplacé par ' + lettres(c.nouveau) + '. Motif : « ' + c.motif + ' »') + '</span>'; }).join('');
       }
       function detail() {
@@ -32557,6 +32562,7 @@
         sur('reprise', function (s) { s.f.choisi = '2026-12-09'; s.f.confirmee = true; dit(!juge(s).pret, 'avant la version précédente'); });
         sur('surprise', function (s) { s.f.choisi = '2026-12-12'; valider(); dit(s.f && s.f.refus.k === 'DEJA_CONNU' && !s.note && juge(s).pret, 'jour devenu connu'); });
         sur('personne', function (s) { s.f = fenetre('corriger'); dit(!juge(s).pret, 'correction sans motif'); s.f.motif = 'Quittance'; valider(); dit(s.f && s.f.refus.k === 'IDENTIQUE', 'correction identique'); s.f.refus = null; s.f.choisi = '2026-12-15'; valider(); dit(!s.f && s.note.corrections.length === 1 && s.note.corrections[0].ancien === '2026-12-14', 'ancien jour perdu'); });
+        sur('rectificative', function (s) { dit(!/à temps|retard/.test(texteDuJour(s.note)), 'un retard inconnu se dit'); });
         sur('releve', function () { dit(detail().indexOf('Corriger') < 0, 'un jour relevé se corrige'); });
         sur('sansdroit', function () { dit(detail().indexOf('Corriger') < 0, 'corriger sans le droit'); });
         sur('detechec', function () { dit(detail().indexOf('décembre') < 0, 'un échec montre un jour'); });
