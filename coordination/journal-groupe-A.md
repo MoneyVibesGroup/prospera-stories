@@ -5,6 +5,10 @@
 
 ## État
 
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1437, 1440, 1452, 1469 et 1470 réservées, **partie serveur seule** ; leurs écrans
+  restent à A.
+  Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
+  Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1447 — **code** : 16 PR `MNV-1447` non fusionnées, à intégrer par le poste 1, dans n'importe quel ordre :
   admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36.
   Reste à vous : `paiement`. ⚠ **Une balance d'environ 580 comptes ne passe pas** par `POST …/balances` (100 Ko) : limite à relever,
