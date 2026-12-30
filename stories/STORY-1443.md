@@ -57,9 +57,21 @@ Piste des travaux : `travail.vu`, de la même forme. Piste d'audit : `donnees.vu
 5. **« Sans objet » malgré un risque jamais revu** : l'étape tient, mais la clôture demande toujours la revue de chaque risque ouvert (`REVUE_DES_PROVISIONS_MANQUANTE`, STORY-1151), avant même de lire les travaux. Règle inchangée.
 6. **Une seule lecture** : la revue des provisions et les risques ouverts viennent de la même lecture ; déclarer ne change ni une créance ni un risque, donc les faits lus avant l'écriture servent à la réponse.
 
-## Textes de l'écran (FE-161)
+## L'écran (FE-161)
 
-Ceux de l'arbitrage, §5 : `_passation-groupe-A/arbitrage-1152-sans-objet.md`.
+`prospera-frontend-expert-comptable` #241, au-dessus de FE-162 (`src/features/fin-d-exercice`). Maquette : `prototypes/prospera-prototype.html`, « Fin d'exercice », banc d'essai STORY-1443. Textes : ceux de l'arbitrage, §5 (`_passation-groupe-A/arbitrage-1152-sans-objet.md`).
+
+- L'écran compare le `statut` rendu à celui demandé : une déclaration gardée mais rouverte ne se dit jamais faite, ni après avoir passé les écritures.
+- `vu` part tel que la fenêtre l'a montré, sans `au` ni `description` (le service les refuse). Si le fait a changé pendant l'écriture, la fenêtre reste ouverte avec le nouveau montant et le motif gardé.
+- Service d'avant cette story : rien de neuf à l'écran, aucune erreur. Une lecture en échec n'affirme rien.
+
+Choix de l'écran, à relire :
+
+1. **Unité « FCFA »**, celle de tout l'écran, et non « F CFA » comme dans l'arbitrage.
+2. **Créances** : « Déclarer malgré ce calcul » s'offre dès que le calcul laisse un montant, même si l'étape n'a jamais été déclarée. Avec des écritures liées, l'étape se dit « faite » ; sinon « sans objet ».
+3. **Risques** : « Redire sans objet » seulement sur une étape rouverte. La fenêtre prévient que la centralisation demandera quand même la revue.
+4. **La liste « malgré un fait » se lit sur cet écran**, sous les travaux : aucun écran ne centralise encore l'exercice (STORY-970). La phrase du refus de centraliser est prête, sans bouton.
+5. **Textes ajoutés à l'arbitrage** : « Le calcul a changé depuis : il laissait alors… », « Le registre a changé depuis. », « Votre déclaration est gardée, mais l'étape reste à faire. », « 2 écritures sont passées, mais l'étape reste à faire. », le fait changé pendant l'écriture, l'exercice centralisé (« Centralisé », « Non déclaré »), les mois clos qui ne se lisent pas.
 
 ## Questions
 
