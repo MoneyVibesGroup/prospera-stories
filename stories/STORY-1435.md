@@ -57,7 +57,7 @@ Textes arbitrés le 29 et le 30/12/2026. Relecture et essais MongoDB par le grou
 
 La version 2 est déposée, puis la version 3 est figée. « À déposer » et « Déposée » gardent la version 2 et son visa ; la version 3 passe par une rectificative.
 
-- Preuve du départ : un dépôt engagé qui porte le visa, ou un dépôt de cette liasse et de cette version, en attente ou accepté (STORY-538). Un dépôt rejeté ne prouve rien.
+- Preuve du départ : un dépôt engagé qui porte le visa, ou un dépôt de cette liasse et de cette version, en attente ou accepté (STORY-538). Un dépôt rejeté ne prouve rien. Le dépôt d'une version précédente de la déclaration non plus : son rejet peut n'être noté que dans 334.
 - La personne qui dit avoir lu la version 3 n'est pas détournée vers la version 2 : elle reçoit le refus. L'écran propose « Noter que la version 2 a été déposée ».
 - La version 3 demande une déclaration rectificative. Aucun écran ne l'ouvre encore : « Dépôt » dit de prévenir Money Vibes. Ce geste a sa propre story.
 
@@ -67,8 +67,8 @@ La version 2 est déposée, puis la version 3 est figée. « À déposer » et �
 - Seconde demande refusée : « Le dépôt est noté, mais la déclaration est encore « À déposer ». » Le bouton « Noter la déclaration déposée » la finit.
 - Pas de réponse à la seconde demande : l'écran n'affirme rien, il relit la déclaration.
 - Le bouton vaut dès que la version visée est partie et pas rejetée, version d'aujourd'hui comprise. Depuis « Validée », il franchit les deux étapes.
-- ⛔ Un dépôt rejeté ne fait jamais passer la déclaration à « Déposée » : `DERNIER_DEPOT_REJETE` tant que rien n'est reparti.
-- La version scellée garde le jour du dépôt (`scellee.deposeLe`), lu dans la suite des dépôts (538) ou l'engagement (330), à côté de l'instant du geste (`le`). Le retard, les pénalités, l'ordre de règlement et le calendrier lisent ce jour. Un dépôt fait à temps et noté en retard n'est pas en retard. Aucun dépôt trouvé : l'instant du geste compte, comme avant. Un jour futur est refusé.
+- ⛔ Un dépôt rejeté ne fait jamais passer la déclaration à « Déposée » : `DERNIER_DEPOT_REJETE` tant que rien n'est reparti. Un dépôt engagé avant ce rejet, ou le même jour sans ordre sûr, ne suffit pas.
+- La version scellée garde le jour du dépôt (`scellee.deposeLe`), noté dans la suite des dépôts (538), sinon relevé par le connecteur quand le portail a accepté l'envoi (562), à côté de l'instant du geste (`le`). ⛔ Jamais le jour d'un engagement (330) : engager n'est pas transmettre (D-330-7). Le retard, les pénalités, l'ordre de règlement et le calendrier lisent ce jour. Un dépôt fait à temps et noté en retard n'est pas en retard. Personne n'a dit le jour : l'instant du geste compte, comme avant. Un jour futur est refusé.
 - Sans le module fiscal, le cabinet n'a pas de déclaration : constater un dépôt n'en note aucune.
 
 ### Un dépôt rejeté
@@ -79,7 +79,7 @@ La version 2 est déposée, puis la version 3 est figée. « À déposer » et �
 - Accusé déjà reçu : `REJET_NON_CONSIGNABLE`, et le rejet n'est pas noté non plus dans la suite. Déclaration pas encore « Déposée » : la suite passe seule.
 - « Déposée » et le rejet au même instant : le rejet gagne toujours.
 - Nouveau dépôt noté avant le retour : la déclaration reste « à redéposer ». Après le retour, elle se note « Déposée » avec le jour du second dépôt.
-- Pénalités après un rejet : la règle de STORY-1414 reste, le risque se dit « non calculable » et la déclaration compte comme non déposée.
+- Pénalités après un rejet : la règle de STORY-1414 reste, le risque se dit « non calculable » et la déclaration compte comme non déposée. « Dépôt » dit pourquoi et n'annonce plus une pénalité qui « continue de croître » (texte de FE-095, remplacé).
 - L'écran « Dépôt » le dit et propose « Reprendre la déclaration pour la redéposer », puis viser et déposer. Il ne propose plus de viser tant que le retour n'est pas fait. Droit : celui de déposer.
 
 ### Les visas donnés avant
@@ -89,3 +89,5 @@ Ils ne disent pas leur version. Ils ne permettent plus « À déposer », ni « 
 ## Limite
 
 L'obligation ne garde que l'année de clôture. Si deux exercices finissent la même année, le service ne crée qu'une DSF : la seconde liasse n'a pas de déclaration à elle, et l'une ou l'autre liasse passe pour la seule déclaration. Cette limite existait avant STORY-1435. Le rapprochement, lui, compare l'exercice exact.
+
+« Déposée » se note sans date (`POST /obligations/:id/transition` n'en prend pas). Pour une liasse, le vrai jour se saisit avec le dépôt, dans « Dépôt », qui dit que ce jour a été noté par une personne. Pour les autres déclarations (TVA, retenues…), une personne qui note « Déposée » plusieurs jours après ne peut pas donner le vrai jour : le jour du geste compte, et le retard peut être annoncé à tort. Ce manque existait avant STORY-1435 et demande sa propre story.

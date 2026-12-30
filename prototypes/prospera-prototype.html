@@ -31692,12 +31692,14 @@
           pill = '<span class="dp-pill todo">' + IC.warn + ' À redéposer</span>'; big = 'Le dépôt a été rejeté le 27/07/2026. La déclaration est à redéposer.'; sub = 'Reprenez-la d’abord. Ensuite, visez la liasse de nouveau si elle a changé, puis redéposez-la.';
         }
         h += '<div>' + pill + '</div><p class="dp-big">' + big + '</p>' + (sub ? '<p class="dp-sub">' + sub + '</p>' : '');
+        if (m === 'transmise' || m === 'retransmise' || m === 'acceptee') h += '<p class="dp-sub" data-dp-jour-note>Le jour du dépôt est celui qu’une personne a noté ici. Prospera ne l’a pas relevé auprès de l’administration.</p>';
         if (m === 'refigee') h += '<p style="margin:0;font-size:0.9rem" data-dp-ancien-visa>Visa du 23 juillet 2026, par Awa Diallo : donné à la version 2. Il ne vaut pas pour la version 3.</p>';
         if (m === 'rejetee') {
           h += '<div><p class="dp-motif-k">Motif, tel que l’administration l’a écrit</p><pre class="dp-motif">' + esc(D.rejMotif) + '</pre></div>'
             + (D.rejCorr ? '<div data-dp-correction><p class="dp-motif-k">Correction proposée par l’administration</p><pre class="dp-motif">' + esc(D.rejCorr) + '</pre></div>' : '')
             + (D.rejRef ? '<p class="dp-sub">Référence du rejet : <b>' + esc(D.rejRef) + '</b></p>' : '')
-            + '<div class="fin-notice ko" style="margin:0">' + IC.warn + '<span><b>Ce n’est pas terminé.</b> L’échéance reste ouverte : le retard court et la pénalité continue de croître.</span></div>'
+            + '<div class="fin-notice ko" style="margin:0">' + IC.warn + '<span><b>Ce n’est pas terminé</b> : la déclaration est à redéposer.</span></div>'
+            + '<p style="margin:0;font-size:0.9rem" data-dp-risque>Un dépôt de cette déclaration a été rejeté par l’administration, et aucun dépôt valable n’a été fait avant la date limite. Prospera ne sait pas si le dépôt rejeté compte pour le délai : le risque de pénalités n’est pas calculable.</p>'
             + '<p class="dp-sub">Prospera garde le motif tel quel. La version 2 reste figée : la correction fera une version 3.</p>';
         }
         /* Le rejet seul ne ramène pas la déclaration : une personne la reprend, avec un motif */
