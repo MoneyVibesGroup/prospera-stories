@@ -61,7 +61,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 | AC-14 | L'image tourne sans être racine, en lecture seule, sans secret dedans ni dans sa composition | garde de publication, `docker inspect` |
 | AC-15 | ⛔ **Un cabinet neuf peut vraiment travailler** : du premier administrateur (1379) à un bilan ouvert, dans l'essai **et dans le réel**. ⛔ **Bloqué par STORY-1410** | parcours entier, vrai Docker |
 | AC-16 | **Rien ne change sur l'hébergé** pour qui s'en sert ; seuls les noms des réglages changent (AC-2) | les mêmes parcours en `PLATEFORME`, suite entière du front |
-| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). Le choix entre elle et la coque se lit dans ce qui est **signé**, jamais dans un réglage posé chez le client ; une installation n'a qu'une des deux. ⚠ Le manifeste de version est le même pour tous les clients : il dit **quels modules** chaque écran sert (`raccordement.modules`), et la licence signée nomme ceux du client, quel que soit leur état du jour. Cette liste ne porte que des modules **propres au cabinet**, à fixer ici | essai : la licence d'un cabinet, celle d'un autre métier ; l'application du cabinet lancée, la coque ne l'est pas |
+| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). **Tranché le 2026-12-30** : le choix entre elle et la coque se lit dans le **métier signé par la licence** (STORY-1460) ; aucun module n'y entre, ni aucun réglage posé chez le client. Une installation n'a qu'une des deux | essai : un cabinet **sans** `missions` ouvre bien l'application du cabinet ; la licence d'un autre métier ouvre la coque ; jamais les deux. ⛔ **Ne peut pas passer avant STORY-1460** : non coché |
 | AC-18 | **Ajouté le 2026-12-29.** Un cabinet n'a pas la coque : son application montre **le même numéro de Money Vibes**, avec la même règle. `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` réglés : le numéro, cliquable, et les heures ; vide ou mal formé : « aux coordonnées de votre contrat ». Aucun numéro écrit dans une phrase | essai : réglage changé, toutes les phrases changent ; réglage vide, aucun trou |
 
 ## Comment (proposé)
@@ -73,6 +73,49 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 - **Les réglages.** Le serveur lit son environnement et donne à la page une petite configuration : l'espace, l'hébergement, les services présents. L'adresse interne d'auth reste au serveur. Une page rendue à la compilation figerait ces valeurs : `connection()` l'interdit, comme dans `src/lib/instance.ts`.
 - **Où joindre Money Vibes** (AC-18). La règle est écrite dans la coque, `src/coque/espace/money-vibes.ts` (`prospera-app` #30, STORY-1402) : mêmes noms, mêmes formes, mêmes mots. Les deux réglages sont à son raccordement, `installation`, non requis ; la valeur livrée est au gabarit de l'agent.
 - **L'image.** `standalone`, Node 24, comme la coque ; les mesures d'usage de Next coupées. Les polices se prennent à la fabrication, chez Money Vibes, qui a internet.
+
+## Contrat (A, le 2026-12-30)
+
+Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) ; le champ `metiers` y viendra avec STORY-1460, qu'écrit B. Aucune ligne n'est jouée.
+
+### Ce que le raccordement `prospera-cabinet` dit
+
+| Champ | Valeur | Pourquoi |
+|---|---|---|
+| `genre`, `socle` | `ECRAN`, `false` | un écran de métier : adresse fixe `.4`, page de panne `/cabinet/{status}` |
+| `modules` | `["missions"]`, **provisoire** | devient `metiers: ["cabinet"]` avec STORY-1460 (AC-17). D'ici là, un cabinet dont la licence ne nomme pas `missions` ouvre la coque. Le choix n'est écrit qu'à cette ligne du raccordement |
+| `port`, `sante` | `3100`, `/coque/sante` | libre au manifeste ; forme exigée d'un écran |
+| `memoireMio` | `512` | comme la coque, à mesurer en L5 |
+| `espaceDans` | `INSTANCE_ESPACE` | `ESSAI` ou `REEL` : le ruban |
+| `reglages` | `INSTANCE_HEBERGEMENT=SITE` | AC-8 ; `prospera-cabinet` entre dans `HEBERGEMENT.lecteurs` : absent, `HEBERGEMENT_ABSENT` |
+| `deduites` | `PROSPERA_PROXY_URL_INTERNE` (`PROXY`), requise | auth, joint par l'entrée interne |
+| `installation` | `SUPPORT_TELEPHONE`, `SUPPORT_HORAIRES`, non requises | AC-18 |
+| `services` | `PROSPERA_<SERVICE>_URL` : auth, catalogue et dossier requis ; document, balance, bilan, comptabilite, fiscal, cabinet, paie, ventes, ia non requis | dit seulement **quels services sont là**. L'adresse interne ne quitte jamais le serveur |
+| `omises` | `PROSPERA_EC_URL`, `PROSPERA_KYC_URL`, `PROSPERA_ESPACE_CLIENT_URL`, `PROSPERA_VERTICAL` | les trois premiers ne sont pas livrés sur site ; le métier absent, c'est le cabinet |
+| `pages` | `/accept-invitation`, `/reinitialiser-mot-de-passe`, `/verify-email`, `/confirmer-adresse`, `/acceptation` | chaque lien d'un courrier ouvre une page (AC-10) |
+
+### Ce qui se règle au démarrage, et plus à la compilation
+
+- Un réglage par service, **`PROSPERA_<SERVICE>_URL`** à la place de `NEXT_PUBLIC_<SERVICE>_URL`. La valeur ne change pas : sur l'hébergé et les postes, on renomme.
+- **Transition** : hors installation, l'ancien nom est encore lu quand le nouveau manque, à l'exécution seulement, par un seul fichier (`src/lib/reglages/anciens-noms.ts`), et le journal le dit. L'image livrée ne contient ni ne lit aucun ancien nom : un essai de son contenu le vérifie. **L'ancien nom sera retiré quand la file du front sera vide** ; c'est alors que l'AC-2 (« une ancienne variable posée seule ne fait rien démarrer ») sera tenu partout, et pas seulement dans l'image.
+- **Une seule adresse** dès que `PROSPERA_PROXY_URL_INTERNE` est posée : le navigateur appelle `/api/<code>/v1/…` sur l'adresse de la page, le serveur appelle auth à `<entrée interne>/api/auth/v1/…`. Non posée (développement, hébergé d'aujourd'hui) : chaque service à son adresse, comme avant.
+- `INSTANCE_HEBERGEMENT=SITE` sans entrée interne, ou sans `INSTANCE_ESPACE` : le serveur ne démarre pas.
+- AC-11 suit l'AC-13 de 1374, amendé le 2026-12-30 : le ruban « Mode démo » sur toutes les pages de l'essai ; la phrase « Mode démo : rien de ce que vous saisissez ici n'est réel. » à la connexion et à l'accueil seulement.
+- Le serveur écrit dans la page une petite configuration (hébergement, espace, chemins des services présents, numéro de Money Vibes). Aucune adresse interne n'y est.
+- `dist/config/env.validation.js` et `dist/config/configuration.js` sont dans l'image, sans dépendance : la garde de publication les joue, comme pour la coque.
+
+### Ce que l'agent doit savoir
+
+- **Rien de neuf** : la route d'un écran de métier, son adresse `.4`, l'entrée interne et le refus de deux écrans de métier sont ceux de 1374.
+- ⚠ **La session change de chemin** : `/api/auth/{login,refresh,logout,accept-invitation}` devient `/coque/session/…`, cookie compris. L'écran ne reçoit rien sous `/api/` : sans cela, personne ne se connecterait. Effet sur l'hébergé : chacun se reconnecte une fois.
+- L'écran transmet à auth l'adresse reçue de Traefik, renouvellement compris (1374, AC-17) : l'AC-6 ne demande rien de plus à auth.
+- ⚠ **Limite de l'AC-6**, la même que celle de l'AC-17 de 1374 : un autre conteneur de l'espace qui appelle l'écran **directement**, avec un `X-Forwarded-For` forgé, est cru. L'écran ne sait pas qui l'appelle ; il transmet la chaîne reçue. Le navigateur, lui, passe toujours par Traefik, qui efface la sienne.
+
+### ⛔ Une route fermée que l'écran appelle
+
+« Agents et automatisations » (FE-192) appelle `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374, et il le reste.
+
+Tranché avec B le 2026-12-30 : **D sert ces routes sous `/api/v1/automatisations/{organisation}/…` (STORY-1282) et FE-192 suit**. `ia` est donc un service non requis du raccordement ; sans son module, la page dit que ce n'est pas ouvert. ⚠ Tant que ces deux changements ne sont pas en service, une licence qui ouvre `ia` donnerait une page en erreur sur site : ils passent **avant** la première version publiée avec cet écran.
 
 ## Tranché (Fable, le 2026-12-26, par délégation de l'utilisateur ; `arbitrage-1408.md`)
 
