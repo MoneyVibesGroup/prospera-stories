@@ -1,6 +1,8 @@
 # STORY-1457 : dire le vrai jour du dépôt d'une déclaration sans liasse
 
-Status: proposed. Fiche écrite le 2026-12-30 par A ; contrat proposé par C le même jour, accepté par A. C fait le service dès qu'une place se libère, A fait l'écran ensuite.
+Status: proposed. Fiche écrite le 2026-12-30 par A ; contrat figé par C le même jour, après accord de A
+(deux noms ont changé : `dateConfirmee`, et le jour connu, lu sur sa propre route). C fait le service, A fait l'écran
+(`prospera-frontend-expert-comptable` #242).
 **Complexité :** petite. **Dépôts :** `prospera-fiscal-service` (C), `prospera-frontend-expert-comptable` (A).
 **Dépend de :** STORY-1435. **Pour :** la v1.0.
 
@@ -46,17 +48,40 @@ peut-être une pénalité, qui n'existent pas.
    se corrige pas à la main.
 
 8. L'écran n'envoie `deposeLe` que si la personne a choisi une date. Sans elle, le service prend le jour prouvé, sinon aujourd'hui.
-   Pour montrer le bon jour avant de valider, la fiche de la déclaration rend `jourDuDepotConnu` :
-   `{ le, origine: 'SUITE' | 'CONNECTEUR' }`, ou `null`.
-9. La transition accepte `confirmee` (booléen, faux par défaut), pour un jour avant la fin de la période.
-10. La correction a sa propre route : même droit que « Déposée », mêmes bornes, motif obligatoire. Elle est refusée sur une déclaration
+   Pour montrer le bon jour avant de valider, l'écran lit `GET /obligations/:id/jour-du-depot`, même accès que
+   `GET /obligations/:id/versions`. La liste des obligations ne change pas. La réponse porte : `version`, `aujourdhui` (le jour du
+   service, le plus tard admis), `finDePeriode`, `auPlusTot` (la borne du point 5, ou `null`), `connu`
+   (`{ le, origine: 'SUITE' | 'CONNECTEUR' }`, ou `null`) et `note` (`null` tant que la version n'est pas déposée ; sinon `le`,
+   `origine`, `par`, `noteLe`, `revision`, `corrections`, `corrigeable`). `origine` vaut `null` pour une version scellée avant cette
+   story : l'écran dit alors que Prospera ne sait pas d'où vient ce jour.
+9. La transition accepte `dateConfirmee` (booléen, faux par défaut), pour un jour avant la fin de la période : le nom déjà servi par les
+   dépôts antérieurs. Avec `deposeLe`, il n'est admis que vers `DEPOSEE`.
+10. La correction a sa propre route, `POST /obligations/:id/jour-du-depot/correction` : même droit que « Déposée », mêmes bornes, corps
+    `{ deposeLe, dateConfirmee?, motif, revision }`, réponse de la même forme que la lecture. Elle est refusée sur une déclaration
     clôturée, qui ne change plus que par une rectificative (règle de 325).
 
-| Refus | Code | Ce que la réponse porte |
-|---|---|---|
-| Jour futur | `DATE_DE_DEPOT_FUTURE` (existe) | |
-| Jour avant la fin de la période, sans `confirmee` | `DATE_AVANT_FIN_DE_PERIODE` (existe) | `finDePeriode` |
-| Jour différent du jour prouvé | `JOUR_DU_DEPOT_DEJA_CONNU` (neuf) | `le`, `origine` |
+| Refus | HTTP | Code | Ce que la réponse porte |
+|---|:--:|---|---|
+| Jour futur | 422 | `DATE_DE_DEPOT_FUTURE` (existe) | `aujourdhui` |
+| Jour avant la fin de la période, sans `dateConfirmee` | 422 | `DATE_AVANT_FIN_DE_PERIODE` (existe) | `finDePeriode` |
+| Jour avant la version précédente (point 5), sans confirmation possible | 422 | `DATE_AVANT_VERSION_PRECEDENTE` (neuf) | `auPlusTot` |
+| Jour différent du jour prouvé, ou correction d'un jour prouvé | 409 | `JOUR_DU_DEPOT_DEJA_CONNU` (neuf) | `le`, `origine` |
+| Corriger une version pas encore déposée | 409 | `JOUR_DU_DEPOT_NON_NOTE` (neuf) | |
+| Corriger un jour qu'une autre personne vient de corriger | 409 | `JOUR_DU_DEPOT_CHANGE` (neuf) | |
+| Corriger sans rien changer | 422 | `JOUR_DU_DEPOT_IDENTIQUE` (neuf) | |
+| Corriger une déclaration clôturée | 409 | `OBLIGATION_CLOTUREE` | |
+
+## L'écran
+
+Maquette : `prototypes/prospera-prototype.html`, Atelier, « Impôts et taxes », « Obligations », bloc STORY-1457.
+
+- « Noter le dépôt » ouvre une fenêtre. Le jour retenu s'y lit avant de valider : le jour connu, qui ne se change pas, sinon aujourd'hui,
+  que la personne peut changer.
+- Un dépôt sort du geste groupé, comme le visa : chaque déclaration a son jour. La carte le dit.
+- « Détails » d'une déclaration déposée : le jour, son origine, qui l'a noté, chaque correction avec l'ancien jour et le motif.
+  « Corriger le jour » n'apparaît que si `corrigeable` est vrai et si la personne a le droit de déposer.
+- Le jour non lu (attente, échec) se dit, avec « Réessayer » ; il n'est jamais présenté comme « aucun jour ».
+- Une liasse, et une déclaration qui repose sur une liasse, gardent l'écran « Dépôt », seul chemin.
 
 ## Hors périmètre
 
