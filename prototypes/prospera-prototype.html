@@ -14867,6 +14867,30 @@
                             </select></label>
                         </div>
                       </div>
+                      <!-- ═════ STORY-1457 · Le vrai jour du dépôt d'une déclaration sans liasse : la fenêtre « Noter le dépôt », le jour dans les détails, sa correction ═════ -->
+                      <div class="dc-note" data-note><b>STORY-1457 · le vrai jour du dépôt.</b> Le geste « Noter le dépôt » ouvre une fenêtre : la personne voit le jour retenu avant de valider, et le change si Prospera ne le connaît pas déjà. Dans « Détails » : le jour, d’où il vient, qui l’a noté, chaque correction. Tout se lit sur <code>GET /obligations/{id}/jour-du-depot</code> à l’ouverture de la fenêtre ou des détails ; « aujourd’hui » est celui du service. Noter : <code>POST …/transition</code> avec <code>deposeLe</code> seulement si la personne a choisi une date, <code>dateConfirmee</code> si elle a confirmé. Corriger : <code>POST …/jour-du-depot/correction</code>, droit <code>deposer</code>. Une liasse garde l’écran « Dépôt », seul chemin. <b>Un dépôt se note un à un</b> : il sort du geste groupé, comme le visa. L’exemple est au 18 décembre 2026, pour une TVA à déposer le 15.
+                        <div class="dp-rig" data-fx57-rig><b>Banc d’essai (STORY-1457).</b>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="aujourdhui">Noter : aucun jour connu</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="suite">Noter : jour du suivi</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="connecteur">Noter : jour du dépôt automatisé</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="acompte">Noter : avant la fin de la période</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="reprise">Noter : déclaration reprise</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="surprise">Le jour devient connu pendant la saisie</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="autre">Déjà notée par quelqu’un d’autre</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="attente">Lecture en attente</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="echec">Lecture en échec</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="personne">Détails : donné par une personne</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="releve">Détails : relevé par Prospera</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="geste">Détails : aucun jour donné</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="ancienne">Détails : origine inconnue</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="corrigee">Détails : corrigé deux fois</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="sansdroit">Détails : sans le droit de déposer</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="detechec">Détails : lecture en échec</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="change">Corriger : quelqu’un d’autre a corrigé</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-fx57="cloturee">Corriger : clôturée entre-temps</button>
+                        </div>
+                      </div>
+                      <div class="dp-wrap" data-fx57-root style="margin-top:0.9rem"></div>
                     </div><!-- /panel obligations -->
 
                     <!-- ═════ LOT 9 · FE-113, FE-114, FE-193, FE-052 (paquet 2 de A) ═════ -->
@@ -32361,6 +32385,185 @@
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !ap.hidden) apFermer(); });
       window.__lot7p3 = function () { return O; };
       rendre();
+    })();
+
+    /* ═══ STORY-1457 · Le vrai jour du dépôt : les états, avec les phrases de l'écran (features/obligations, « jourDuDepot » de fr.json) ═══
+       Bloc à part, sous l'écran FE-112 : il n'en change rien. window.__s1457.verifier() rend [] si tout tient. */
+    (function () {
+      var root = document.querySelector('[data-fx57-root]'), rig = document.querySelector('[data-fx57-rig]');
+      if (!root || !rig) return;
+      var AUJ = '2026-12-18', MOI = 'Kofi Ametepe', AFI = 'Afi Mensah', S = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">' + p + '</svg>'; }
+      var OK = ico('<path d="M20 6 9 17l-5-5"/>'), WARN = ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>');
+      function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function lie(t) { return esc(t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ (?=[:;!?](?:\s|$))/g, '\u00a0')); }
+      function lettres(i) { var p = i.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + '\u00a0' + MOIS[+p[1] - 1] + '\u00a0' + p[0]; }
+      function valide(j) { return /^\d{4}-\d{2}-\d{2}$/.test(j); }
+
+      var ORIGINE = {
+        SUITE: 'jour relevé dans le suivi du dépôt', CONNECTEUR: 'jour relevé par le dépôt automatisé',
+        PERSONNE: 'jour donné par une personne, pas relevé par Prospera', GESTE: 'aucun jour donné : c’est celui où le dépôt a été noté',
+        INCONNUE: 'Prospera ne sait pas si ce jour a été relevé ou donné par une personne'
+      };
+      var PAR = { SUITE: 'Il a été relevé dans le suivi du dépôt et ne se change pas.', CONNECTEUR: 'Il a été relevé par le dépôt automatisé et ne se change pas.' };
+      var REFUS = {
+        FUTURE: function (d) { return 'Un dépôt ne peut pas être après aujourd’hui, ' + d + '. Choisissez un autre jour.'; },
+        AVANT_VERSION: function (d) { return 'Cette déclaration a été reprise après un premier dépôt : le nouveau ne peut pas être avant le ' + d + '. Choisissez un autre jour.'; },
+        DEJA_CONNU: function (d) { return 'Prospera connaît déjà le jour de ce dépôt : ' + d + '. Votre date n’a pas été enregistrée. Notez le dépôt avec ce jour.'; },
+        IDENTIQUE: function () { return 'C’est le jour déjà noté : il n’y a rien à corriger. Choisissez un autre jour.'; },
+        CHANGE: function () { return 'Ce jour vient d’être corrigé par une autre personne. Votre correction n’a pas été enregistrée. La page vient d’être mise à jour : vérifiez le jour noté.'; },
+        CLOTUREE: function () { return 'Cette déclaration est clôturée : son jour de dépôt ne change plus.'; }
+      };
+
+      /* ── les états ── */
+      function note(x) { return Object.assign({ le: '2026-12-14', origine: 'PERSONNE', par: AFI, noteLe: AUJ, corrections: [], corrigeable: true }, x); }
+      function neuf(x) {
+        return Object.assign({ lib: 'TVA de novembre 2026', ech: '2026-12-15', st: 'À déposer', droit: true, det: false, lecture: 'ok', fin: '2026-11-30', auPlusTot: null, connu: null, note: null, prochain: null, message: '', f: null }, x);
+      }
+      function fenetre(geste) { return { geste: geste, choisi: null, confirmee: false, motif: '', refus: null }; }
+      function deposee(x, n) { return neuf(Object.assign({ st: 'Déposée', det: true, note: note(n) }, x)); }
+      var CAS = {
+        aujourdhui: function () { return neuf({ f: fenetre('noter') }); },
+        suite: function () { return neuf({ connu: { le: '2026-12-14', origine: 'SUITE' }, f: fenetre('noter') }); },
+        connecteur: function () { return neuf({ connu: { le: '2026-12-14', origine: 'CONNECTEUR' }, f: fenetre('noter') }); },
+        acompte: function () { return neuf({ lib: 'Acompte d’impôt sur les sociétés n° 4', ech: '2026-12-31', fin: '2026-12-31', f: fenetre('noter') }); },
+        reprise: function () { return neuf({ auPlusTot: '2026-12-10', f: fenetre('noter') }); },
+        surprise: function () { return neuf({ f: fenetre('noter'), prochain: 'DEJA_CONNU' }); },
+        autre: function () { return neuf({ note: note(), f: fenetre('noter') }); },
+        attente: function () { return neuf({ lecture: 'attente', f: fenetre('noter') }); },
+        echec: function () { return neuf({ lecture: 'echec', f: fenetre('noter') }); },
+        personne: function () { return deposee(); },
+        releve: function () { return deposee({}, { origine: 'SUITE', corrigeable: false }); },
+        geste: function () { return deposee({}, { le: AUJ, origine: 'GESTE' }); },
+        ancienne: function () { return deposee({}, { origine: null, par: null }); },
+        corrigee: function () {
+          return deposee({}, { le: '2026-12-15', corrections: [
+            { le: '2026-12-16', par: AFI, ancien: '2026-12-13', nouveau: '2026-12-14', motif: 'Erreur de frappe' },
+            { le: AUJ, par: MOI, ancien: '2026-12-14', nouveau: '2026-12-15', motif: 'Date de la quittance' }] , noteLe: '2026-12-16' });
+        },
+        sansdroit: function () { return deposee({ droit: false }); },
+        detechec: function () { return deposee({ lecture: 'echec' }); },
+        change: function () { return deposee({ f: fenetre('corriger'), prochain: 'CHANGE' }); },
+        cloturee: function () { return deposee({ f: fenetre('corriger'), prochain: 'CLOTUREE' }); }
+      };
+
+      /* Ce que le service refuserait pour ce jour, dit avant l'envoi : mêmes bornes, mêmes phrases. */
+      function avant(s, jour) {
+        if (jour > AUJ) return { k: 'FUTURE', d: AUJ };
+        if (s.auPlusTot && jour < s.auPlusTot) return { k: 'AVANT_VERSION', d: s.auPlusTot };
+        return s.fin && jour < s.fin ? { k: 'A_CONFIRMER', d: s.fin } : null;
+      }
+      function jourDe(s) { var f = s.f; return f.geste === 'corriger' ? (f.choisi === null ? s.note.le : f.choisi) : s.connu ? s.connu.le : f.choisi === null ? AUJ : f.choisi; }
+      function juge(s) {
+        var f = s.f, jour = jourDe(s), fige = f.geste === 'noter' && !!s.connu, dit = (valide(jour) && !fige ? avant(s, jour) : null) || f.refus;
+        var bloque = !!dit && (dit.k === 'FUTURE' || dit.k === 'AVANT_VERSION');
+        return { jour: jour, fige: fige, dit: dit, bloque: bloque, pret: valide(jour) && !bloque && (!dit || dit.k !== 'A_CONFIRMER' || f.confirmee) && (f.geste === 'noter' || f.motif.trim().length > 2) };
+      }
+
+      /* ── l'écran ── */
+      function alerte(t) { return '<div class="fin-notice ko" role="alert">' + WARN + '<span>' + lie(t) + '</span></div>'; }
+      function lectureKo() { return '<div class="ob-act" role="alert"><span style="font-size:0.88rem">Le jour du dépôt n’a pas pu être lu.</span><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="relire">Réessayer</button></div>'; }
+      function texteDuJour(n) {
+        return '<b>' + lettres(n.le) + '</b> <span class="dp-sub" style="display:block">' + lie(ORIGINE[n.origine] || ORIGINE.INCONNUE) + ' · ' + (n.par ? 'notée par ' + esc(n.par) + ' le ' : 'notée le ') + lettres(n.noteLe) + '</span>'
+          + n.corrections.map(function (c) { return '<span class="dp-sub" style="display:block;margin-top:0.25rem;overflow-wrap:anywhere" data-fx57-correction>' + lie('Corrigé par ' + c.par + ' le ' + lettres(c.le) + ' : ' + lettres(c.ancien) + ' remplacé par ' + lettres(c.nouveau) + '. Motif : « ' + c.motif + ' »') + '</span>'; }).join('');
+      }
+      function detail() {
+        if (S.lecture === 'echec') return lectureKo();
+        if (S.lecture === 'attente') return '<span role="status">Lecture du jour du dépôt…</span>';
+        return texteDuJour(S.note) + (S.note.corrigeable && S.droit ? '<div class="ob-act" style="margin-top:0.5rem"><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="corriger">Corriger le jour</button></div>' : '');
+      }
+      function ligne() {
+        var fait = S.st === 'Déposée', retard = !fait && S.ech < AUJ, p = S.ech.split('-').reverse().join('/');
+        return (S.message ? '<div class="fin-notice okk" role="status">' + OK + '<span>' + lie(S.message) + '</span></div>' : '')
+          + '<ul class="ob-list"><li class="ob-row' + (retard ? ' late' : '') + '"><div class="ob-top"><div class="ob-t"><b>' + esc(S.lib) + '</b><small' + (retard ? ' class="late"' : '') + '>Échéance du ' + p + ' · ' + (fait ? 'déposée' : retard ? '3 jours de retard' : 'dans 13 jours') + '</small></div>'
+          + '<span class="dp-pill ' + (fait ? 'done' : 'todo') + '">' + (fait ? OK + ' ' : '') + S.st + '</span>'
+          + (fait ? '' : '<div class="ob-act"><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="noter">Noter le dépôt</button></div>') + '</div>'
+          + (fait ? '<div class="ob-act"><button class="dp-link" type="button" data-fx57-act="det" aria-expanded="' + S.det + '">' + (S.det ? 'Masquer les détails' : 'Détails') + '</button></div>' : '')
+          + (fait && S.det ? '<div class="ob-more"><table class="dp-tbl"><tbody><tr><td class="k">Où elle en est</td><td>Déposée · visa de Awa Diallo le 11/12/2026</td></tr><tr><td class="k">Jour du dépôt</td><td data-fx57-jour>' + detail() + '</td></tr></tbody></table></div>' : '')
+          + '</li></ul>';
+      }
+      function pied(ok, pret) { return '<div class="plan-ap-foot" style="justify-content:flex-end"><button class="btn btn-ghost btn-sm" type="button" data-fx57-act="fermer">' + (ok ? 'Annuler' : 'Fermer') + '</button>' + (ok ? '<button class="btn btn-primary btn-sm" type="button" data-fx57-act="valider"' + (pret ? '' : ' disabled') + '>' + ok + '</button>' : '') + '</div>'; }
+      function corps() {
+        var f = S.f, noter = f.geste === 'noter';
+        if (f.refus && (f.refus.k === 'CHANGE' || f.refus.k === 'CLOTUREE')) return ['<div class="dp-f">' + alerte(REFUS[f.refus.k]()) + '</div>', pied()];
+        if (S.lecture === 'echec') return ['<div class="dp-f">' + lectureKo() + '</div>', pied()];
+        if (S.lecture === 'attente') return ['<div class="dp-f"><p class="ob-ap-txt" role="status">Lecture du jour du dépôt…</p></div>', pied()];
+        if (noter && S.note) return ['<div class="dp-f"><div role="status" style="font-size:0.9rem"><p class="ob-ap-txt" style="margin-bottom:0.4rem">' + lie('Cette déclaration est déjà notée « Déposée » :') + '</p>' + texteDuJour(S.note) + '</div></div>', pied()];
+        var j = juge(S), h = '<div class="dp-f">';
+        if (!noter) h += '<p class="ob-ap-txt">' + lie('Jour noté : ' + lettres(S.note.le) + '. Il restera lisible, avec votre nom et votre motif.') + '</p>';
+        else if (!j.fige) h += '<p class="ob-ap-txt">Donnez le jour où la déclaration a été déposée. C’est lui qui dit si elle est en retard, pas le jour où vous le notez.</p>';
+        if (!j.fige) h += '<label>Date du dépôt<small>La date réelle, celle de l’accusé ou de la quittance.</small><input type="date" data-fx57-f="date" min="' + (S.auPlusTot || '2000-01-01') + '" max="' + AUJ + '" value="' + j.jour + '"></label>';
+        if (!noter) h += '<label>Motif de la correction<small>Une phrase suffit. Elle reste au journal.</small><textarea data-fx57-f="motif" maxlength="500" style="min-height:4rem">' + esc(f.motif) + '</textarea></label>';
+        if (noter && valide(j.jour) && !j.bloque) h += '<p class="ob-ap-txt" data-fx57-retenu><b>' + lie(j.fige ? 'Prospera connaît le jour de ce dépôt : ' + lettres(j.jour) + '. ' + PAR[S.connu.origine] : f.choisi === null ? 'Jour retenu si vous ne changez rien : aujourd’hui, ' + lettres(j.jour) + '.' : 'Jour retenu : ' + lettres(j.jour) + '.') + '</b></p>';
+        if (j.dit && j.dit.k === 'A_CONFIRMER') h += '<div class="fin-notice warn" role="alert">' + WARN + '<span>' + lie('Cette date est avant la fin de la période déclarée (' + lettres(j.dit.d) + '). Vérifiez-la.') + '<label style="flex-direction:row;align-items:center;gap:0.5rem;margin-top:0.4rem"><input type="checkbox" data-fx57-f="confirmee"' + (f.confirmee ? ' checked' : '') + '> La date est exacte.</label></span></div>';
+        else if (j.dit) h += alerte(REFUS[j.dit.k](j.dit.d && lettres(j.dit.d)));
+        return [h + '</div>', pied(noter ? 'Noter le dépôt' : 'Enregistrer la correction', j.pret)];
+      }
+      var boite = document.createElement('div');
+      boite.className = 'fin-ap'; boite.hidden = true; boite.setAttribute('data-fx57-ap', ''); boite.setAttribute('role', 'dialog'); boite.setAttribute('aria-modal', 'true');
+      document.body.appendChild(boite);
+      function rendre() {
+        root.innerHTML = ligne(); boite.hidden = !S.f;
+        if (!S.f) { boite.innerHTML = ''; return; }
+        var titre = S.f.geste === 'noter' ? 'Noter le dépôt' : 'Corriger le jour du dépôt', c = corps();
+        boite.setAttribute('aria-label', titre);
+        boite.innerHTML = '<div class="fin-ap-box dp-box"><div class="fin-ap-h"><div><b>' + titre + '</b><small>' + lie('Ets Kossi Distribution · ' + S.lib + ' · échéance du ' + lettres(S.ech)) + '</small></div></div>' + c[0] + c[1] + '</div>';
+      }
+
+      /* ── les gestes ── */
+      function valider() {
+        var f = S.f, j = juge(S), code = S.prochain; if (!j.pret) return;
+        S.prochain = null;
+        if (code === 'DEJA_CONNU') { S.connu = { le: '2026-12-14', origine: 'SUITE' }; f.refus = { k: code, d: S.connu.le }; return; }
+        if (code === 'CHANGE') { S.note = CAS.corrigee().note; f.refus = { k: code }; return; }
+        if (code === 'CLOTUREE') { S.note.corrigeable = false; f.refus = { k: code }; return; }
+        if (f.geste === 'noter') {
+          S.note = note({ le: j.jour, par: MOI, origine: S.connu ? S.connu.origine : f.choisi === null ? 'GESTE' : 'PERSONNE', corrigeable: !S.connu });
+          S.st = 'Déposée'; S.det = true; S.message = S.lib + ' est maintenant « Déposée ». Prochaine étape : noter l’accusé reçu.';
+        } else {
+          if (j.jour === S.note.le) { f.refus = { k: 'IDENTIQUE' }; return; }
+          S.note.corrections.push({ le: AUJ, par: MOI, ancien: S.note.le, nouveau: j.jour, motif: f.motif.trim() });
+          S.note.le = j.jour; S.message = 'Jour du dépôt corrigé.';
+        }
+        S.f = null;
+      }
+      function agir(a) {
+        if (a === 'noter' || a === 'corriger') { S.f = fenetre(a); S.message = ''; }
+        else if (a === 'fermer') { if (S.f.geste === 'noter' && S.note) { S.st = 'Déposée'; S.det = true; } S.f = null; }
+        else if (a === 'relire') S.lecture = 'ok';
+        else if (a === 'det') S.det = !S.det;
+        else if (a === 'valider') valider();
+        rendre();
+      }
+      function clic(ev) { var b = ev.target.closest('[data-fx57-act]'); if (b && !b.disabled) agir(b.getAttribute('data-fx57-act')); }
+      root.addEventListener('click', clic); boite.addEventListener('click', clic);
+      rig.addEventListener('click', function (ev) { var b = ev.target.closest('[data-fx57]'); if (b) { S = CAS[b.getAttribute('data-fx57')](); rendre(); } });
+      boite.addEventListener('change', function (ev) {
+        var k = ev.target.getAttribute('data-fx57-f'); if (!k || k === 'motif') return;
+        if (k === 'date') { S.f.choisi = ev.target.value; S.f.confirmee = false; S.f.refus = null; } else S.f.confirmee = ev.target.checked;
+        rendre();
+      });
+      boite.addEventListener('input', function (ev) { if (ev.target.getAttribute('data-fx57-f') === 'motif') { S.f.motif = ev.target.value; boite.querySelector('[data-fx57-act="valider"]').disabled = !juge(S).pret; } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.f) agir('fermer'); });
+
+      /* ── ce qui doit rester vrai ── */
+      function verifier() {
+        var mal = [], garde = S;
+        function sur(cas, f) { S = CAS[cas](); f(S); }
+        function dit(vrai, quoi) { if (!vrai) mal.push(quoi); }
+        sur('aujourdhui', function (s) { dit(juge(s).jour === AUJ && juge(s).pret, 'aujourd’hui par défaut'); s.f.choisi = '2026-12-19'; dit(!juge(s).pret, 'jour futur accepté'); s.f.choisi = '2026-11-20'; dit(!juge(s).pret, 'avant la fin de période sans confirmer'); s.f.confirmee = true; dit(juge(s).pret, 'date confirmée refusée'); s.f.choisi = ''; dit(!juge(s).pret, 'sans date'); });
+        sur('suite', function (s) { s.f.choisi = '2026-12-01'; dit(juge(s).jour === '2026-12-14' && juge(s).fige, 'un jour connu se change'); valider(); dit(s.note.origine === 'SUITE' && !s.note.corrigeable, 'origine perdue'); });
+        sur('reprise', function (s) { s.f.choisi = '2026-12-09'; s.f.confirmee = true; dit(!juge(s).pret, 'avant la version précédente'); });
+        sur('surprise', function (s) { s.f.choisi = '2026-12-12'; valider(); dit(s.f && s.f.refus.k === 'DEJA_CONNU' && !s.note && juge(s).pret, 'jour devenu connu'); });
+        sur('personne', function (s) { s.f = fenetre('corriger'); dit(!juge(s).pret, 'correction sans motif'); s.f.motif = 'Quittance'; valider(); dit(s.f && s.f.refus.k === 'IDENTIQUE', 'correction identique'); s.f.refus = null; s.f.choisi = '2026-12-15'; valider(); dit(!s.f && s.note.corrections.length === 1 && s.note.corrections[0].ancien === '2026-12-14', 'ancien jour perdu'); });
+        sur('releve', function () { dit(detail().indexOf('Corriger') < 0, 'un jour relevé se corrige'); });
+        sur('sansdroit', function () { dit(detail().indexOf('Corriger') < 0, 'corriger sans le droit'); });
+        sur('detechec', function () { dit(detail().indexOf('décembre') < 0, 'un échec montre un jour'); });
+        S = garde; return mal;
+      }
+      window.__s1457 = { verifier: verifier, etat: function () { return S; } };
+      S = CAS.personne(); rendre();
     })();
 
     /* ═══ FE-040 · le profil de la société (lot 7, paquet 3) ═══
