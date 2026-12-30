@@ -51057,13 +51057,13 @@
   function pied113(ok, danger, off) { return '<div class="a9-act">' + btn(ok, 'data-a9-a="enregistrer"', 1, off) + btn("Annuler", 'data-a9-a="fermer"') + '</div>'; }
   function doute113(s) {
     if (s.sit === "doute") return notice("warn", "alerte", "On ne sait pas si c'est enregistré.", "La vérification n'a pas abouti. Rien ne peut repartir avant.", btn("Relire", 'data-a9-a="fermer"'));
-    if (s.sit === "compte") return notice("ko", "erreur", "Les effets de ce geste n'ont pas pu être comptés.", "Rien ne s'enregistre sans ce compte.", btn("Réessayer", 'data-a9-a="recompter"'));
+    if (s.sit === "compte") return notice("ko", "erreur", "Prospera n'a pas pu compter ce que ce geste change.", "Tant que ce compte manque, rien ne peut être enregistré. Réessayez.", btn("Réessayer", 'data-a9-a="recompter"'));
     return "";
   }
   function fenetreCorriger(s, r) {
-    var e = EFFETS113[r.pays] || [0, 0, 0], g = s.g, change = (g.ident || "").trim() || g.regime;
+    var e = EFFETS113[r.pays] || [0, 0, 0], g = s.g, change = (g.ident || "").trim() || g.regime, d = s.sit === "compte" && !g.regime ? "" : doute113(s);
     return '<div class="a9-edit" role="group" aria-label="Corriger l\'implantation"><b>Corriger l\'implantation : ' + esc(r.pays) + '</b>' +
-      '<span>Aujourd\'hui : ' + esc(r.identifiant) + ', ' + (r.regime ? REGIMES113[r.regime].toLowerCase() : "régime fiscal non précisé") + '. Le pays et le type d\'organisme ne se corrigent pas.</span>' +
+      '<span>Enregistré : ' + esc(r.identifiant) + ', ' + (r.regime ? REGIMES113[r.regime].toLowerCase() : "régime fiscal non précisé") + '. Le pays et le type d\'organisme ne se corrigent pas.</span>' +
       champ113("Nouvel identifiant fiscal", txt113("g-ident", g.ident), "Laissez vide pour ne pas le changer.") +
       ((g.ident || "").trim() ? champ113("Saisissez-le une seconde fois", txt113("g-ident2", g.ident2)) : "") +
       champ113("Régime fiscal", '<select data-a9-c="g-regime"><option value="">Ne pas changer</option>' + ["REEL", "SYNTHETIQUE"].filter(function (k) { return k !== r.regime; }).map(function (k) { return '<option value="' + k + '"' + (g.regime === k ? " selected" : "") + '>' + REGIMES113[k] + '</option>'; }).join("") + '</select>') +
@@ -51071,10 +51071,10 @@
       '<div class="a9-why">' + (g.regime ? '<p style="margin:0">' + ecartees113(r.regime ? e : [0, 0, 0]) + ' D\'autres peuvent apparaître : Prospera refait le calcul ensuite.</p>' : '') +
       ((g.ident || "").trim() ? '<p style="margin:0">Les ordres de règlement demandés ensuite porteront le nouvel identifiant. Un ordre déjà remis au client garde l\'ancien.</p>' : '') +
       '<p style="margin:0">' + (e[2] ? pl(e[2], "déclaration déjà déposée pour ce pays : rien n'y change.", "déclarations déjà déposées pour ce pays : rien n'y change.") : "Aucune déclaration n'a été déposée pour ce pays.") + '</p></div>' +
-      doute113(s) + pied113("Corriger", 0, !change || !(g.motif || "").trim() || !!doute113(s)) + '</div>';
+      d + pied113("Corriger", 0, !change || !(g.motif || "").trim() || !!d) + '</div>';
   }
   function envoi113(s) {
-    return '<div class="a9-why"><p style="margin:0"><b>TVA, février 2026</b></p><p style="margin:0">Un envoi au portail du 12 mars 2026 n\'a pas d\'issue connue : la déclaration a peut-être été déposée. Vérifiez sur le portail, puis notez le résultat ici.</p><p style="margin:0">Si la déclaration est sur le portail, notez-la « Déposée » dans « Obligations ».</p>' +
+    return '<div class="a9-why"><p style="margin:0"><b>On ne sait pas si un envoi au portail a abouti</b></p><p style="margin:0"><b>TVA, février 2026</b></p><p style="margin:0">Un envoi au portail du 12 mars 2026 n\'a pas d\'issue connue : la déclaration a peut-être été déposée. Vérifiez sur le portail, puis notez le résultat ici.</p><p style="margin:0">Si la déclaration est sur le portail, notez-la « Déposée » dans « Obligations ».</p>' +
       (s.conf ? '<p style="margin:0"><b>J\'ai vérifié sur le portail : cette déclaration n\'y est pas.</b> Votre nom et la date seront gardés.</p><div class="a9-act">' + btn("Noter ce résultat", 'data-a9-a="noterRien"', 1) + btn("Annuler", 'data-a9-a="rienDepose"') + '</div>' : '<div class="a9-act">' + btn("Rien n'a été déposé", 'data-a9-a="rienDepose"') + '</div>') +
       '<p style="margin:0">Ce pays pourra ensuite être marqué « Déclarée par erreur » si rien n\'a été déposé.</p></div>';
   }
@@ -51085,7 +51085,7 @@
     return '<div class="a9-edit" role="group" aria-label="Clôturer l\'implantation"><b>Clôturer l\'implantation : ' + esc(r.pays) + '</b>' +
       opt("TERMINEE", "Activité terminée dans ce pays", "L'entreprise a bien eu une activité ici, et elle s'arrête. Vous indiquez la date de fin. Les déclarations des périodes déjà commencées restent à faire.") +
       opt("ERREUR", "Déclarée par erreur", "L'entreprise n'aurait pas dû être déclarée ici : mauvais pays ou mauvais type. Tout ce qui n'est pas déposé est écarté.", refuse) +
-      (envoi ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » tant qu'un envoi au portail n'est pas éclairci.", "") + envoi113(s) : "") +
+      (envoi ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » tant qu'on ne sait pas si un envoi au portail a abouti.", "") + envoi113(s) : "") +
       (refuse && !envoi ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » : 2 déclarations y ont déjà été déposées.", "Si seul le numéro ou le régime est faux, utilisez « Corriger… ». Sinon, clôturez avec « Activité terminée dans ce pays » et écrivez dans le motif ce qui s'est passé. Les déclarations déposées restent dans le dossier.") : "") +
       (g.choix === "TERMINEE" ? champ113("Date de fin d'activité dans ce pays", txt113("g-date", g.date, "date")) : "") +
       (g.choix ? champ113(err ? "Expliquez l'erreur" : "Motif", '<textarea data-a9-c="g-motif">' + esc(g.motif || "") + '</textarea>', "Entre 3 et 500 caractères. Votre cabinet pourra le relire.") : "") +
@@ -51097,7 +51097,7 @@
     return '<div class="a9-edit" role="group" aria-label="Remplacer le NIF"><b>Remplacer le NIF de ' + esc(r.nom) + '</b>' +
       '<span>Vous corrigez le numéro de la même personne. Pour une autre personne, ajoutez un redevable. Son mandat reste attesté.</span><span>NIF actuel : se termine par ' + (s.fin[r.id] || "482") + '.</span>' +
       champ113("Nouveau NIF", txt113("g-ident", g.ident)) + champ113("Saisissez-le une seconde fois", txt113("g-ident2", g.ident2)) +
-      champ113("Motif", '<textarea data-a9-c="g-motif">' + esc(g.motif || "") + '</textarea>', "Entre 3 et 500 caractères, sans aucun NIF : le motif reste au journal.") +
+      champ113("Motif", '<textarea data-a9-c="g-motif">' + esc(g.motif || "") + '</textarea>', "Entre 3 et 500 caractères. N'y écrivez aucun NIF : le motif est gardé au journal.") +
       (enCours ? notice("warn", "alerte", "Un dépôt par le portail est en cours pour cette personne.", "Attendez qu'il soit fini, puis recommencez.") :
         '<div class="a9-why"><p style="margin:0">' + (dep ? "2 déclarations ont été déposées avant ce changement. Vérifiez sous quel NIF auprès de l'administration." : "Aucune déclaration n'a été déposée pour cette personne.") + '</p>' + (dep ? '<p style="margin:0">Pour 1 d\'entre elles, aucun paiement n\'est noté. Si un ordre de règlement a déjà été remis, il porte l\'ancien NIF : produisez-en un neuf.</p>' : '') + '</div>') +
       (s.diff ? notice("ko", "erreur", "Les deux saisies ne sont pas identiques.", "Rien n'a été enregistré.") : "") +
@@ -51110,7 +51110,7 @@
       ligne(esc(r.identifiant) + ' · ' + (r.regime ? REGIMES113[r.regime] : "régime fiscal non précisé"));
     if (r.reprise) h += ligne("Activité reprise le " + jl(r.reprise) + ".");
     if (active && i && !r.regime) h += ligne("Sans son régime fiscal, certaines obligations de ce pays ne sont pas calculées.");
-    if (r.cloture) h += ligne((err ? "Déclarée par erreur, noté " : "Clôture enregistrée ") + acte113(r.geste || r.cloture) + ". " + (r.motif ? "Motif : « " + esc(r.motif) + " »" : "Le motif n'a pas été gardé."));
+    if (r.cloture) h += ligne((err ? "Marquée « Déclarée par erreur » " : "Clôture enregistrée ") + acte113(r.geste || r.cloture) + ". " + (r.motif ? "Motif : « " + esc(r.motif) + " »" : "Le motif n'a pas été gardé."));
     if (r.corrige) h += ligne("Corrigée " + acte113(r.corrige) + ". Motif : « " + esc(r.corrige[2]) + " »");
     if (!i) return h + ligne('<span class="f188-mute">Suit la fiche du dossier.</span>') + '</div></div>';
     h += '<div class="a9-act">' + (err ? '' : btn(r.regime ? "Corriger…" : "Indiquer le régime…", 'data-a9-a="corriger" data-a9-id="' + i + '"', 0, !val)) + (active ? btn("Clôturer…", 'data-a9-a="cloturer" data-a9-id="' + i + '"', 0, !val) : '<span class="f188-mute">Ne se rouvre pas</span>') + '</div>';
@@ -51132,7 +51132,7 @@
       if (!val) h += sansDroit("Corriger ou clôturer une implantation", "le droit « valider » : demandez à un administrateur du cabinet");
       var fin = pays113(s).filter(function (r) { return r.pays === s.pays && r.cloture && r.choix !== "ERREUR"; }).map(function (r) { return r.cloture[0]; }).sort().pop();
       h += '<div class="a9-edit"><b>Déclarer une implantation dans un autre pays</b><div class="a9-tools"><label>Pays ' + sel("pays", [["Bénin", "Bénin"], ["Togo", "Togo"], ["Mali", "Mali"], ["Niger", "Niger"]], s.pays) + '</label><label>Identifiant fiscal <input class="a9-in" type="text" size="16" data-a9-c="ident" value="' + esc(s.ident) + '"></label></div>' +
-        (fin ? champ113("Ce pays a déjà été clôturé le " + jl(fin) + ". À quelle date l'activité reprend-elle ?", txt113("reprise", s.reprise, "date"), "Les obligations sont calculées à partir de cette date. L'ancienne ligne reste dans la liste, clôturée.") : "") +
+        (fin ? champ113("Ce pays a déjà été clôturé le " + jl(fin) + ". À quelle date l'activité reprend-elle ?", txt113("reprise", s.reprise, "date"), "Prospera calcule les déclarations dont la période finit ce jour-là ou après, et les acomptes dus ce jour-là ou après. L'ancienne ligne reste dans la liste, clôturée.") : "") +
         (fin && s.reprise && s.reprise <= fin ? notice("ko", "erreur", "La date de reprise doit être après le " + jl(fin) + ", date de la clôture.", "") : "") +
         '<div class="a9-act">' + btn("Déclarer", 'data-a9-a="declarer"', 1, !!fin && !(s.reprise > fin)) + '</div></div>';
       return h;
@@ -51149,7 +51149,7 @@
         if (rv) h += '<p>Dernier rattachement révoqué ' + acte113(rv) + '. Motif : « ' + esc(rv[2]) + ' »</p>';
         if (r.id === "afi") h += '<p>Dernier rattachement révoqué le 9 décembre 2026 par cette personne.</p>';
         h += '<div class="a9-act">' + (!m ? btn("Attester le mandat", 'data-a9-a="attester" data-a9-id="' + r.id + '"', 1, !val) : '') + btn("Remplacer le NIF…", 'data-a9-a="nif" data-a9-id="' + r.id + '"', 0, !val) +
-          (ra ? (s.motifRev === r.id ? '<label class="a9-motif">Motif <input class="a9-in" type="text" size="24" data-a9-c="motif" value="' + esc(s.motif || "") + '" placeholder="fin de mandat"></label>' + btn("Révoquer", 'data-a9-a="revoquer" data-a9-id="' + r.id + '"', 1, !(s.motif || "").trim()) : btn("Révoquer le rattachement…", 'data-a9-a="motifRev" data-a9-id="' + r.id + '"', 0, !val)) : (m && !s.propose[r.id] ? btn("Proposer le rattachement", 'data-a9-a="proposer" data-a9-id="' + r.id + '"', 0, !val) : '')) + '</div>';
+          (ra ? (s.motifRev === r.id ? '<label class="a9-motif">Motif <input class="a9-in" type="text" size="24" data-a9-c="motif" value="' + esc(s.motif || "") + '" placeholder="fin de mandat"></label><span class="f188-mute" style="font-size:0.76rem">Entre 3 et 500 caractères. Votre cabinet pourra le relire. La personne ne le lira pas.</span>' + btn("Révoquer", 'data-a9-a="revoquer" data-a9-id="' + r.id + '"', 1, !(s.motif || "").trim()) : btn("Révoquer le rattachement…", 'data-a9-a="motifRev" data-a9-id="' + r.id + '"', 0, !val)) : (m && !s.propose[r.id] ? btn("Proposer le rattachement", 'data-a9-a="proposer" data-a9-id="' + r.id + '"', 0, !val) : '')) + '</div>';
         if (s.g && s.g.quoi === "nif" && s.g.id === r.id) h += fenetreNif(s, r);
         h += '</div></div>';
       });
@@ -51187,7 +51187,7 @@
       if ((g.ident || "").trim() && g.ident.replace(/\s/g, "") !== (g.ident2 || "").replace(/\s/g, "")) { s.msg = ["ko", "Les deux saisies ne sont pas identiques.", "Rien n'a été enregistré."]; return; }
       if ((g.ident || "").trim() && g.ident.replace(/\s/g, "") === String(r.identifiant).replace(/\s/g, "")) { s.msg = ["ko", "C'est le même numéro.", "Rien n'a été changé."]; return; }
       if ((g.ident || "").trim()) r.identifiant = g.ident.trim(); if (g.regime) r.regime = g.regime;
-      r.corrige = [D.auj, moi(), g.motif]; s.msg = ["ok", "Implantation corrigée : " + r.pays + ".", g.regime ? "Prospera refait le calcul : ses obligations seront à jour dans quelques minutes." : ""];
+      r.corrige = [D.auj, moi(), g.motif]; s.msg = ["ok", "Implantation corrigée : " + r.pays + ".", g.regime ? "Ses obligations sont en cours de calcul. Ouvrez « Obligations » dans quelques minutes." : ""];
     } else {
       r.etat = "CLOTUREE"; r.choix = g.choix; r.cloture = [g.choix === "ERREUR" ? D.auj : g.date, moi()]; r.geste = [D.auj, moi()]; r.motif = g.motif;
       s.msg = ["ok", g.choix === "ERREUR" ? r.pays + " est marqué « Déclarée par erreur »." : "Implantation clôturée : " + r.pays + ", au " + jl(g.date) + "."];
@@ -51214,7 +51214,7 @@
     if (a === "declarer") {
       if (pays113(s).some(function (r) { return r.pays === s.pays && r.etat === "ACTIVE"; })) { s.msg = ["ko", "Ce dossier a déjà une implantation active dans ce pays.", "Il n'y en a qu'une par pays."]; return; }
       s.ajouts = (s.ajouts || []).concat([{ pays: s.pays, identifiant: s.ident || "—", regime: "REEL", etat: "ACTIVE", reprise: s.reprise || null }]);
-      s.msg = ["ok", "Implantation déclarée : " + s.pays + ".", "Ses obligations se calculent : elles arrivent dans « Obligations » dans quelques minutes."]; s.reprise = ""; s.sit = ""; return;
+      s.msg = ["ok", "Implantation déclarée : " + s.pays + ".", "Ses obligations sont en cours de calcul. Ouvrez « Obligations » dans quelques minutes."]; s.reprise = ""; s.sit = ""; return;
     }
     if (a === "attester") { s.attest[id] = [D.auj, moi()]; return; }
     if (a === "proposer") { s.propose[id] = [D.auj, moi()]; return; }
