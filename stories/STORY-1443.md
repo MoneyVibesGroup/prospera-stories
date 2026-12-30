@@ -65,13 +65,14 @@ Piste des travaux : `travail.vu`, de la même forme. Piste d'audit : `donnees.vu
 - `vu` part tel que la fenêtre l'a montré, sans `au` ni `description` (le service les refuse). Si le fait a changé pendant l'écriture, la fenêtre reste ouverte avec le nouveau montant et le motif gardé.
 - Service d'avant cette story : rien de neuf à l'écran, aucune erreur. Une lecture en échec n'affirme rien.
 
-Choix de l'écran, à relire :
+Choix de l'écran, arbitrés le 30/12 (`arbitrage-1152-sans-objet.md`, « Suite du 30/12 ») :
 
-1. **Unité « FCFA »**, celle de tout l'écran, et non « F CFA » comme dans l'arbitrage.
+1. **Unité « FCFA »** pour le moment, celle de la fonction commune. La règle est « F CFA » pour toute l'application, corrigée en une seule passe, dans une story à part.
 2. **Créances** : « Déclarer malgré ce calcul » s'offre dès que le calcul laisse un montant, même si l'étape n'a jamais été déclarée. Avec des écritures liées, l'étape se dit « faite » ; sinon « sans objet ».
-3. **Risques** : « Redire sans objet » seulement sur une étape rouverte. La fenêtre prévient que la centralisation demandera quand même la revue.
+3. **Risques** : « Déclarer de nouveau sans objet » seulement sur une étape rouverte. La fenêtre prévient que la centralisation demandera quand même la revue.
 4. **La liste « malgré un fait » se lit sur cet écran**, sous les travaux : aucun écran ne centralise encore l'exercice (STORY-970). La phrase du refus de centraliser est prête, sans bouton.
-5. **Textes ajoutés à l'arbitrage** : « Le calcul a changé depuis : il laissait alors… », « Le registre a changé depuis. », « Votre déclaration est gardée, mais l'étape reste à faire. », « 2 écritures sont passées, mais l'étape reste à faire. », le fait changé pendant l'écriture, l'exercice centralisé (« Centralisé », « Non déclaré »), les mois clos qui ne se lisent pas.
+5. **Textes ajoutés à l'arbitrage** : « Le calcul a changé depuis : il laissait alors… », « Le registre des risques a changé depuis. », « Votre déclaration est gardée, mais l'étape reste à faire. », « 2 écritures sont passées, mais l'étape reste à faire. », le fait changé pendant l'écriture, l'exercice centralisé (« Centralisé », « Non déclaré »), les mois clos qui ne se lisent pas.
+6. **« 4 travaux restent, dont 3 qui dépendent du premier »** : les deux résultats, et l'impôt déjà déclaré que l'étape rouverte entraîne (`RESULTAT_AVANT_IMPOT_NON_ARRETE`), se comptent à part. « Des autres » dès que deux travaux se font pour eux-mêmes ; rien de rouvert, la phrase ordinaire. Un impôt jamais déclaré est un travail à faire.
 
 ## Questions
 
