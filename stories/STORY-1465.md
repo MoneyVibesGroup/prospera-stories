@@ -39,37 +39,39 @@ membre » du prototype cumulatif. L'état de la story est dans la PR de la coque
 
 Toute autre réponse en 2xx, un 5xx ou une coupure est une réponse perdue : l'écran relit `GET /users`.
 
-## Ce qu'auth tient aujourd'hui (lu le 2026-12-30 sur `1ef82c4` et `6b2078c`, rien de joué)
+## Ce qu'auth tient (branche `STORY-1465-auth`, `aecdf3d`, lu le 2026-12-30 ; relu par B)
+
+**Pas encore joué sur MongoDB. Cette story ne se livre que lorsque D confirme MongoDB, les types et la suite complète.**
 
 | Question | Réponse |
 |---|---|
-| Dernier administrateur (AC-2) | Refusé (409, sans code), compté dans la transaction. **Deux trous** : deux administrateurs qui se désactivent l'un l'autre au même instant passent tous les deux ; un administrateur invité qui n'a pas encore accepté compte comme actif |
-| Sessions (AC-4) | Toutes fermées, dans la même transaction ; la connexion et le renouvellement sont refusés. **Pas « tout de suite »** : un jeton déjà donné sert jusqu'à sa fin, quinze minutes au plus par défaut |
-| Son propre compte (AC-1) | **Pas refusé** par auth, sauf pour qui administre l'installation. L'écran ne le propose pas |
-| Qui fait le geste | Lu dans le jeton, **pas relu en base** : un administrateur désactivé peut encore agir, et se réactiver, pendant ces quinze minutes |
+| Dernier administrateur (AC-2) | 409 `DERNIER_ADMINISTRATEUR`. Les gestes sur les membres d'une organisation passent un par un, et un invité ne compte plus |
+| Son propre compte (AC-1) | 403 `SON_PROPRE_COMPTE`, pour désactiver, réactiver et supprimer |
+| Qui fait le geste | Relu en base. Son compte est désactivé : 401. Il n'administre plus : 403 sans code. Un rôle de plateforme retiré ou changé : 401 |
+| Sessions (AC-4) | Toutes fermées, dans la même transaction. **Un compte fermé garde jusqu'à 15 minutes son accès aux autres services** : ils lisent le jeton déjà donné, sans relire le compte. Dans auth, ce jeton ne sert plus |
 | Réactivation | Même rôle, même mot de passe, même double authentification ; les anciennes sessions restent fermées |
 | Membre de deux organisations | Le statut est celui du compte : désactivé par l'une, il l'est partout. L'invitation refuse une adresse déjà connue, donc le cas est rare |
-| Date (AC-5) et trace | **Rien** : ni date, ni auteur gardés |
+| Date (AC-5) | `suspenduLe`, date ou `null`, dans `GET /users` et la réponse du `PATCH`. `null` aussi pour un compte désactivé avant ce champ : l'écran dit « Désactivé, date inconnue ». Absent pour un collaborateur qui lit la liste |
+| Trace | Qui, quand, sur qui, quel geste |
 
-## Demandes à D (auth)
+Les 15 minutes viennent du réglage par défaut d'auth (`JWT_ACCESS_TTL`) : si une installation l'allonge, la phrase de l'écran devient fausse.
 
-1. Garder et rendre `suspenduLe` (date, ou `null`) dans `GET /users` et la réponse du `PATCH` ; ne pas la changer si le compte est déjà désactivé.
-2. Relire l'auteur en base avant d'écrire : compte et appartenance actifs, rôle d'administrateur.
-3. Refuser de désactiver son propre compte : 403 `SON_PROPRE_COMPTE`.
-4. Dernier administrateur : code `DERNIER_ADMINISTRATEUR` sur le 409, un verrou commun pour deux gestes au même instant, et ne compter que les comptes
-   actifs, pas les invités. Preuve sur MongoDB.
-5. Une trace : qui, quand, sur qui, désactivé ou réactivé.
-6. Un jeton déjà donné à un compte désactivé ne sert plus, au moins dans auth. L'écran retirera alors sa phrase sur les quelques minutes.
+## Reste à faire, hors de cette story
 
-La coque marche sans ces changements : elle montre « Désactivé » sans date, et dit que l'accès peut durer encore quelques minutes.
+- La phrase de connexion qui s'affiche est celle d'auth (`suspension.erreurs.ts`) : « Votre compte est suspendu » doit y devenir « Votre compte est
+  désactivé ». La coque a changé la sienne, qui ne sert que si celle d'auth manque. **Demande 7 à D.**
+- Annuler une invitation : STORY-1472.
+- Signaler que la personne désactivée est le dirigeant enregistré : quand auth dira qui il est dans la liste.
 
-## Choix faits
+## Choix faits (arbitrés par Fable, 2026-12-30)
 
-- D-1465-1 : « désactiver », le mot de l'arbitrage de STORY-1462, et non « suspendre » comme le cabinet. Ses phrases de résultat sont reprises telles quelles.
+- D-1465-1 : « désactivé » pour le compte d'une personne, partout ; « suspendu » reste pour l'organisation.
 - D-1465-2 : le geste reste ouvert quand Administration est en lecture seule, comme celui de STORY-1462.
-- D-1465-3 : pas de geste sur un invité, comme au cabinet.
-- D-1465-4 : à deux administrateurs, la fenêtre dit qu'on restera la seule personne à administrer.
-- D-1465-5 : sous le nom aussi, « Désactivé » se voit sur un téléphone, où la colonne du statut est cachée.
+- D-1465-3 : pas de geste de désactivation sur un invité ; annuler son invitation est la STORY-1472.
+- D-1465-4 : à deux administrateurs, « Vous serez ensuite la seule personne à administrer votre organisation. »
+- D-1465-5 : « Sur un appareil déjà connecté, l'accès peut durer encore 15 minutes au plus. »
+- D-1465-6 : désactiver le dirigeant enregistré n'est pas refusé.
+- Sous le nom aussi, « Désactivé » se voit sur un téléphone, où la colonne du statut est cachée.
 
 ## Dépend de
 
