@@ -89,8 +89,25 @@ balance et manifestes, groupe C.
 **Quatre `POST` n'écrivent rien** et portent déjà `@LectureSeule()`. Trois restent libres comme les lectures : `imports/analyser`,
 `balances/suggest-comptes`, `devises/reevaluation`. Le quatrième, simuler un scénario, exige `conseil:scenario:simuler` même sans écriture.
 
-**À trancher en écrivant :** un aperçu (`dryRun`, valeur par défaut des dotations et de l'inventaire) exige le même droit que l'écriture. C'est
-la même route, et le contraire demanderait de lire le corps dans la garde.
+**Les aperçus calculés se lisent sans droit** (tranché le 30/12/2026 : choix du produit par délégation de l'utilisateur, forme par C). Cinq routes
+servent l'aperçu et l'écriture, et seul `dryRun` les distingue (aperçu par défaut). L'aperçu part de ce qui est déjà enregistré et n'écrit
+rien : il suit l'AC-5. L'écriture garde le droit de la table.
+
+| Route | Où se lit `dryRun` | Droit de l'écriture |
+|---|---|---|
+| `POST inventaire/appliquer` | requête | `balance:inventaire:realiser` |
+| `POST immobilisations/dotations/publier` | requête | `balance:inventaire:realiser` |
+| `POST fiscal/provisions/appliquer` | requête | `balance:fiscal:calculer` |
+| `POST balance/depuis-cahiers` | requête | `balance:balance:importer` |
+| `POST balance/a-nouveaux` | corps | `balance:a-nouveaux:reprendre` |
+
+- **La garde juge, sans route neuve.** Le décorateur de la route dit où lire `dryRun`. La garde passe avant la validation : elle lit la valeur
+  telle que reçue.
+- **Est un aperçu :** `dryRun` absent, ou exactement `true` (le texte `true` dans la requête, le booléen dans le corps). **Tout le reste compte
+  comme une écriture** : `false`, vide, `null`, `0`, `TRUE`, une valeur répétée, le texte `"true"` dans le corps. Sans le droit : 403.
+- **Les imports de fichier gardent leur droit, même en aperçu** : `balance/import`, `balance/import/sage`, `tresorerie/{compteId}/releves`.
+  Leur aperçu ne sert qu'à celui qui va importer.
+- Seul le droit change. La portée du dossier, l'accès au module et un abonnement en lecture seule jugent ces routes comme avant.
 
 ## Plan
 
@@ -104,6 +121,8 @@ la même route, et le contraire demanderait de lire le corps dans la garde.
 ## Essais
 
 - Chaque droit : une personne qui l'a passe, une personne qui a **tous les autres** est refusée, et la base n'a pas bougé.
+- Chacune des cinq routes à aperçu : sans le droit, l'aperçu répond et la base n'a pas bougé ; `dryRun=false` et chaque valeur illisible
+  donnent 403. Une route qui dispense l'aperçu hors de cette liste fait échouer le parcours.
 - Le parcours des routes échoue si l'on retire un décorateur, et si l'on ajoute une route d'écriture sans droit.
 - Auth muet, lent, en erreur ou hors contrat : 503, rien d'écrit. Appartenance inactive : 403.
 - Figement d'une liasse et calcul d'une déclaration par un collaborateur sans droit `balance:*` : lisent balance comme avant.
