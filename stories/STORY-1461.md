@@ -31,6 +31,8 @@ déclaré seul, sur la même liasse. C'est la version de la déclaration qui com
 | AC-9 | Deux seconds dépôts au même instant : un seul est enregistré, l'autre reçoit un refus nommé (essai MongoDB) |
 | AC-10 | Dépôt manuel, connecteur et assisté suivent la même règle, écrite une seule fois |
 | AC-11 | Une déclaration déjà « Déposée » sans dépôt noté : son dépôt se note, pour tout plan comptable, avec une trace. Avant, `CLASSEUR_REQUIS` le refusait en système normal |
+| AC-12 | Une rectificative déjà ouverte, dépôt d'origine non noté : le service dit quelle liasse et quelle version étaient parties, et ce dépôt se note |
+| AC-13 | Dossier repris d'un autre outil : un premier dépôt fait hors de Prospera peut dater d'avant le jour où la liasse a été figée ici, au plus tôt la fin de l'exercice, jamais dans le futur. Le journal garde le jour où la liasse a été figée. Un dépôt parti de Prospera garde la limite d'avant |
 
 ## Contrat pour l'écran (STORY-1454)
 
@@ -41,12 +43,27 @@ Les champs d'aujourd'hui ne changent pas. En plus :
 | Champ | Valeur |
 |---|---|
 | `depotRectificatif` | `true`, toujours |
-| `depotDejaFait` | `true` : la déclaration est « Déposée » (ou au-delà), et aucun dépôt n'est noté. Proposer « Noter ce dépôt » par `POST /v1/depots/hors-prospera`, texte d de l'arbitrage |
+| `depotDejaFait` | `true` : la déclaration est « Déposée » (ou au-delà), et aucun dépôt n'est noté. Proposer « Noter ce dépôt », texte d de l'arbitrage |
+| `depotANoter` | `null`, ou ce qu'il faut envoyer : `{ jeuEtatsId, version, declaration, auPlusTot, auPlusTard }`. Voir ci-dessous |
 | `dernierAccepte` | `{ depotId, version, declaration, accepteLe }` ou `null` : le dernier dépôt accepté de la suite. `version` : celle de la liasse ; `declaration` : le numéro de la version de la déclaration, ou `null` |
 | `depots[].declaration` | `{ obligationId, numero }` ou `null` (dépôt noté avant cette story, ou déclaration non trouvée) |
 | `depots[].sansReponse` | `{ le, enregistreLe, par }` ou `null`. `le` : `AAAA-MM-JJ`. **Reste rempli après une vraie réponse** : pour afficher « aucune réponse », lire aussi `statut === 'TRANSMISE'` |
 
 `depots[].statut` garde ses trois valeurs. « Aucune réponse à ce jour » est `TRANSMISE` avec `sansReponse`.
+
+### Noter le dépôt d'origine : `POST /v1/depots/hors-prospera`
+
+Envoyer `jeuEtatsId` et `version` de **`depotANoter`**, jamais ceux de l'écran : la rectificative peut porter une autre version, ou une
+autre liasse. `precedentId` absent. La suite de la liasse d'origine et celle de la rectificative rendent le même `depotANoter`.
+
+| Champ | Valeur |
+|---|---|
+| `declaration` | le numéro de la version de la déclaration à noter |
+| `auPlusTot` | la date la plus ancienne permise : la fin de l'exercice. `null` : exercice non connu ; ne pas mettre de minimum, le service juge |
+| `auPlusTard` | la date la plus récente permise : le jour d'ouverture de la rectificative, sinon le jour du service |
+
+Hors de ces dates : 422 `DATE_HORS_BORNES` (`auPlusTot`, `auPlusTard`), ou `DEPOT_D_ORIGINE_NON_NOTE` après l'ouverture de la
+rectificative. Ensuite, noter la réponse, puis le dépôt de la rectificative. Si celle-ci est sur une autre liasse, `precedentId` reste absent.
 
 ### Noter « Aucune réponse à ce jour » : `POST /v1/depots/:id/sans-reponse`
 
@@ -70,7 +87,7 @@ Corps inchangé. **`precedentId` = le dernier de `depots[]`**, accepté, rejeté
 | `RECTIFICATIVE_NON_LIEE` | la rectificative est prête, mais `precedentId` manque | `precedentId` à citer |
 | `PRECEDENT_NON_TETE` | un autre dépôt que le dernier est cité | `precedentId` à citer |
 | `DEPOT_DEJA_RETRANSMIS` | un second dépôt vient d'être noté par quelqu'un d'autre : relire la suite | |
-| `DEPOT_D_ORIGINE_NON_NOTE` | une rectificative est ouverte, et le dépôt d'origine n'est noté nulle part : texte d. Un dépôt daté au plus tard du jour d'ouverture est noté comme celui d'origine | `ouverteLe` |
+| `DEPOT_D_ORIGINE_NON_NOTE` | une rectificative est ouverte, et le dépôt d'origine n'est noté nulle part : texte d. Un dépôt daté au plus tard du jour d'ouverture est noté comme celui d'origine | `ouverteLe, jeuEtatsId, version` : la liasse à noter |
 
 422 `DATE_HORS_BORNES` : la date ne peut pas être avant le dépôt cité (avant le jour du rejet, s'il est rejeté).
 `RETRANSMISSION_NON_LIEE`, `PRECEDENT_HORS_CHAINE` et les autres refus ne changent pas.
@@ -100,8 +117,18 @@ Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_R
 
 - Rectificative ouverte sur une déclaration **rejetée** jamais redéposée : rien n'a été reçu, le retard d'origine reste dit.
 - Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
-- Un dépôt fait hors de Prospera ne peut pas être daté avant le jour où la version de la liasse a été figée (règle d'avant).
+- Une retransmission ou une rectificative faite hors de Prospera ne peut pas être datée avant le jour où sa version de la liasse a été figée.
+- Dépôt d'avant ce jour, une fois accepté : `bilan-service` refuse cette date (`DEPOT_DATE_INVALIDE`, `jeu-etats.service.ts`). La liasse y reste
+  « validée », et l'écran garde l'écart `ACCUSE_NON_REPORTE_SUR_LA_LIASSE`. À corriger dans `bilan-service` avec la même limite.
+- Une déclaration déposée avant STORY-1435 ne dit pas quelle liasse était partie : `depotANoter` reste `null`. Aucun client n'en a.
 - Le jour gardé avec la première version ne se récrit pas quand son dépôt est noté après coup.
+
+## À reprendre par C dans STORY-1457
+
+- **Même limite** pour une déclaration qui porte une liasse : au plus tôt la fin de l'exercice (`borneBasseHorsProspera`, `src/domain/depot/depot.ts`),
+  par un refus. Le point 4 de STORY-1457 (« à confirmer ») vaut pour les autres déclarations : un acompte se verse avant la fin de sa période.
+- Dépôt d'origine noté **après** « Déposée » : la suite prouve le vrai jour, mais la version gardée porte encore le jour du geste, et le
+  retard se compte dessus. La correction de STORY-1457 doit reprendre ce jour prouvé.
 
 ## Questions au fiscaliste
 
