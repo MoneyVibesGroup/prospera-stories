@@ -3,7 +3,8 @@
 Status: proposed. Fiche écrite le 2026-12-30 par A, relevée en écrivant l'écran de STORY-1454.
 **Complexité :** moyenne. **Dépôts :** `prospera-fiscal-service` (service de C, #146) et `prospera-bilan-service` (#274).
 **Ordre de fusion :** fiscal #143, #144, puis #146 ; bilan #271, #273, puis #274. #272 (C, valeurs brutes) part aussi de #271 : elle se réunit avec #273 et #274
-(DTO, dont trois lignes de `deposer-liasse.dto.ts`), puis `openapi.json` se régénère. Les deux services se fusionnent dans l'ordre qu'on veut : l'événement ne change pas.
+(DTO, dont trois lignes de `deposer-liasse.dto.ts`), puis `openapi.json` se régénère. À l'installation, `bilan-service` passe avant `fiscal-service`, ou avec
+lui : un accusé refusé par l'ancien `bilan-service` est écarté pour de bon, il ne se rejoue pas.
 **Dépend de :** STORY-1435 (#143, #144). **Débloque :** STORY-1454 (front #237). **Pour :** la v1.0.
 
 ---
