@@ -169,8 +169,16 @@ Un champ facultatif au schéma, `public`. **Sans lui, un service n'est jamais jo
 un service dit dans `pages` celles qu'il bâtit lui-même (auth : `/accept-invitation`), ses `adresses` disent le reste. La publication compare, écran par écran, avec tous les services qui
 peuvent tourner avec lui, et refuse la version (`PAGE_SANS_ECRAN`).
 
-⚠ **Aujourd'hui, la coque n'en sert aucune** : `/reinitialiser-mot-de-passe` et `/accept-invitation` (auth), `/acceptation` (cabinet), `/espace-declarant` (fiscal). L'écran du cabinet a les deux
-premières, pas les deux autres. Une version qui porte la coque est donc refusée tant que ces pages manquent : un client recevrait un lien mort.
+⚠ **Au 30/12, la coque n'en sert aucune.** Une version qui la porte est refusée tant qu'une page manque : un client recevrait un lien mort. Tranché le 2026-12-30 :
+
+| Page | Qui l'envoie | Où elle s'écrit |
+|---|---|---|
+| `/reinitialiser-mot-de-passe`, `/accept-invitation` | auth | dans la coque, par une fiche à part du groupe A. L'écran du cabinet les a déjà |
+| `/acceptation` | cabinet | déjà écrite dans FE-144 (branche `fe-144`, pas encore sur `dev`) : l'écran du cabinet (1408) doit porter FE-144 |
+| `/espace-declarant/invitation` | fiscal | FE-119, bloquée. D'ici là, `ESPACE_DECLARANT_URL` n'est **pas** posée dans `raccordements/fiscal.json` et la page n'est pas déclarée ; FE-119 lèvera les deux ensemble (le lien est `${ESPACE_DECLARANT_URL}/invitation?jeton=…`) |
+
+**Limite, tant que FE-119 n'est pas là** : l'employeur peut encore cliquer « inviter », et il verra « non aboutie ». Aucun message ne part (B, lu dans fiscal `origin/dev`,
+`invitations.service.ts:228-244` ; pas rejoué).
 
 Nouvelles fautes à la publication : `PAGE_SANS_ECRAN`, `CODE_EN_DOUBLE`, `CHEMIN_EN_DOUBLE`, `CHEMIN_FERME` (un `directs` sous un préfixe fermé), `LIEN_SANS_ROUTE` (une adresse envoyée à une
 personne, sous `/api/`, que rien ne sert), `BUCKET_PUBLIC_INCONNU`, `DEUX_ECRANS_DU_SOCLE`.
@@ -201,6 +209,19 @@ module que personne ne lit.
 3. Deux écrans de métier (`DEUX_ECRANS_DE_METIER`) : la centrale ne signe pas la licence. Si elle arrive quand même :
    - **une licence, sans changement de version** : l'agent la refuse, garde la précédente et l'écran en service, et le signale (son journal, son état, le contact suivant) ;
    - **une version** qui apporte le second écran : refusée à la première étape, avant de rien changer.
+4. La centrale lit les applications de métier et leurs modules au manifeste **signé de la version visée** ; version pas encore publiée, elle ne juge rien. Un module payé qui ouvrirait
+   la seconde application attend hors de la licence.
+5. ⚠ **Limite** : un module retiré reste nommé dans la licence, donc il compte. Un client qui change de métier n'a pas de chemin aujourd'hui.
+
+**Ce que l'agent dit** (`GET /etat`, exécuteur 1.23.0) :
+
+- `adresses.espaces[]` : `espace`, `nom`, et `routes` (`ABSENTES`, `SERVIES`, `NON_CONFIRMEES`, `REFUSEES`) ;
+- `adresses.certificat` : `null`, ou `source` (`INSTANCE`, `CLIENT`) et `expireLe` ;
+- `adresses.alertes[]` : ce qui demande quelqu'un, un code et parfois une échéance ;
+- `licenceRefusee` : `null`, ou `code` (`DEUX_ECRANS_DE_METIER`) et `depuis`.
+
+Le contact ne porte pas ces champs : son schéma est fermé. Il continue de dire l'ancienne révision et l'ancienne licence.
+La centrale rend le refus à `PUT` et `GET …/modules` et au parc, avec sa phrase dans `texte` (contact 1.20.0).
 
 ### 5. Versions et ordre
 
