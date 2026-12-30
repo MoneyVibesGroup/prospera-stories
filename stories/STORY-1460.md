@@ -2,7 +2,7 @@
 
 Status: proposed  <!-- réservée le 2026-12-30 par le groupe B, après la question de STORY-1408, AC-17 -->
 
-**Epic :** EPIC-153 (moteur d'installation) · **Groupe :** B
+**Epic :** EPIC-148 · **Groupe :** B
 **Dépôts :** `prospera-plateforme` (licence, contrat de l'agent, `scripts/raccordements.ts`), `centrale-service`, `agent-instance`
 **S'appuie sur :** STORY-1374 (qui répond à la racine), STORY-1379 (ordre de naissance), STORY-1382 (licence). **Attendue par :** STORY-1408 (AC-17).
 
