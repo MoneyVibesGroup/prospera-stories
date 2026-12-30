@@ -23483,7 +23483,7 @@
     }
     function actif(restants, suite, pendant) {
       var peu = restants <= 3;
-      return ligne("bouclier", "profil.secondFacteur.titre", dire("profil.secondFacteur.quoi"), '<span class="badge badge-active"><span class="d"></span>' + dire("profil.secondFacteur.activeeDepuis", { date: "02/11/2026" }) + "</span>", 1) +
+      return ligne("bouclier", "profil.secondFacteur.titre", dire("profil.secondFacteur.quoi"), '<span class="badge badge-active"><span class="d"></span>' + dire("profil.secondFacteur.activeeDepuis", { date: "2 novembre 2026" }) + "</span>", 1) +
         (pendant ? geste(pendant) : ligne("feuille", "profil.codes.titre", dire(peu ? "profil.codes.presqueVides" : "profil.codes.restants", { n: restants }) + " " + dire("profil.codes.plusAffiches"), petit("profil.codes.refaire", peu ? "primary" : "ghost"))) + (suite ? sousLigne(suite) : "");
     }
     function refaire(message) {
