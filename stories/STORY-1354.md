@@ -1,7 +1,7 @@
 # STORY-1354 : notification s'installe, et l'espace d'essai n'envoie rien
 
-Status: in-progress (2026-12-25) — groupe D, hors lot. Fiche écrite juste avant le code. **Code écrit** (tête `248be4e`, sur
-l'étage 10 `d0fef0e`), specs ciblées vertes ; suite complète, e2e, build et mutations attendent la file.
+Status: in-progress (2026-12-30) — groupe D, hors lot. **Code fusionné** : `prospera-notification-service` #123, dev `2d8e1ea`.
+Reste à prouver sur un vrai MongoDB et un vrai Redis, et par un appel réel du moteur (voir « Preuves »).
 
 **Points :** 8 · **Dépôt :** `prospera-notification-service` (branche `MNV-pile-11-installation`, au-dessus de l'étage 10).
 **Sources :** contrat de module `CONTRAT-DE-MODULE-2026-11-09.md` (C2, C12, C13), manifeste `notification` 1.4.0, PRD de
@@ -162,7 +162,9 @@ Communs : 401 (jeton absent, ou `JETON_DE_SERVICE_INVALIDE`), 403 `IDENTITE_DE_S
   `instance-c13` a été vert dès son premier essai : ce sont ces mutants, et non un rouge d'avant le code, qui prouvent que ses
   essais mordent. Pour D-1354-5, « les trois messages partent », la marque et le texte de la plateforme ont été rouges avant le
   code ; « le reste est intercepté » était vert d'avance (tout était fermé), et ne tient que par les mutants.
-- **Pas joué** : suite complète, e2e, build, `schemas:verifier`, mutations dans la file, image Docker.
+- **À la fusion (30/12/2026)** : types, build et suite unitaire entière verts (7 493 essais) à `ab096a7` ; bout en bout 360 / 360 et
+  essais natifs 12 / 12 à `df44ab8`, quatre commits plus tôt.
+- **Pas joué** : `schemas:verifier`, mutations dans la file, image Docker.
 - **Pas prouvé** : l'effacement, sa transaction, les index et la file sur un vrai MongoDB et un vrai Redis (doublures
   seulement) ; un appel réel par le moteur ou le catalogue ; un des trois messages parti pour de vrai d'un essai, avec le vrai
   jeton d'auth.
