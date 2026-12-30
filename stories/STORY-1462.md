@@ -86,7 +86,7 @@ pas. Le nouvel enrôlement forcé et le courriel au membre limitent le risque.
 
 - Le compte vient d'auth (`administrateursActifs`, sur toute l'organisation) : ni la liste des utilisateurs, ni une liste coupée n'y changent rien.
 - Une seule personne administre : « Vous êtes la seule personne à administrer : personne d'autre ne sera prévenu. »
-- Deux personnes, et l'on réinitialise l'autre : « Vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu. »
+- Deux personnes, et l'on réinitialise l'autre : « {nom} et vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu. »
 - La lecture échoue, ou le compte manque : l'écran n'affirme rien.
 
 ### Choix de la coque
