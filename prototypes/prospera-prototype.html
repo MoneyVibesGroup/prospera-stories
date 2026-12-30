@@ -14839,6 +14839,7 @@
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Personne ne peut être nommé responsable</b> : le champ <code>responsable</code> existe (liste, calendrier, filtre <code>responsable=AUCUN</code>) mais <b>aucune route ne l’écrit</b>, il vaut toujours <code>null</code>. L’écran ne montre donc aucun responsable et ne propose aucune attribution ; dès qu’une route existe, une ligne « Confier à… » viendra derrière « Détails ». Porté par <b>C et D</b>.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Pas de motif lisible pour l’abonnement échu</b> : la fiche (STORY-727) promet un 403 sur toute écriture, mais aucun code n’est publié pour ce refus dans le contrat de <code>fiscal-service</code> : l’écran se fie au statut 403 et à l’état de l’abonnement lu ailleurs. À nommer par <b>C et D</b>.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">hors février</span><span><b>Implantations, redevables et mandats</b> (FE-113) : le blocage « mandat non attesté » se règle dans la fiche du redevable ; ici, le bouton y renvoie. <b>Le calendrier du portefeuille</b> (FE-094) et <b>le statut d’un barème</b> (FE-102) sont d’autres écrans.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">STORY-1435</span><span><b>La DSF ne se vise ni ne se dépose ici.</b> Le service dit qu’elle repose sur une liasse (<code>reposeSurUneLiasse</code>) : la page mène à « Dépôt » sur la liasse de cet exercice, ou à « Validation » si elle manque ou n’est pas figée. La TVA, les retenues et les acomptes gardent leurs gestes.</span></div>
                         <div class="dp-rig"><b>Banc d’essai (FE-112).</b>
                           <button class="btn btn-ghost btn-sm" type="button" data-ob-bench="normal">Exercice en cours</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-ob-bench="vide">Rien de calculé encore</button>
@@ -14848,6 +14849,12 @@
                             <select data-ob-rig-role aria-label="Votre rôle (démo)">
                               <option value="associe">associé (Awa Diallo) : droits préparer, valider, déposer</option>
                               <option value="collab">collaborateur (Kofi Santos) : droit préparer seul</option>
+                            </select></label>
+                          <label>La liasse 2025 (STORY-1435) :
+                            <select data-ob-rig-liasse aria-label="La liasse de l’exercice (démo)">
+                              <option value="figee">figée</option>
+                              <option value="aFiger">pas encore figée</option>
+                              <option value="aucune">pas préparée</option>
                             </select></label>
                           <label>Prochaine réponse du serveur :
                             <select data-ob-rig aria-label="Prochaine réponse du serveur (obligations)">
@@ -21218,6 +21225,7 @@
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le cycle de l’obligation ne suit pas la chaîne de dépôts</b> : <code>CORRESPONDANCE_DEPOT</code> existe en domaine, mais STORY-333 et 334 (relier les deux) ne sont pas livrées. L’écran lit donc la chaîne (<code>/depots</code>) pour le dépôt, et l’obligation pour le visa. <b>Porteurs : C et D.</b></span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le fichier produit n’est pas gardé côté serveur</b> (<code>POST /livrables-depot</code> le renvoie sans le stocker) : le navigateur le garde le temps de la séance et le joint tout seul ; revenu plus tard, le cabinet le rejoint à la main. <b>Porteurs : C et D</b>, si on veut le joindre toujours.</span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">arbitrage</span><span><b>Deux chemins mènent à « déposée »</b> : la chaîne de <code>fiscal-service</code> (dessinée ici) quand le cabinet détient le module <code>declarations</code> ou <code>fiscalite</code>, le constat <code>POST /dossiers/{id}/bilan/etats/{id}/deposer</code> de <code>bilan-service</code> sinon (réservé à l’administrateur, <code>LIASSE_DEJA_DEPOSEE</code> sur un second dépôt). Recommandation de A : question n° 3.</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">STORY-1435</span><span><b>Le visa vaut pour une version.</b> L’écran envoie la liasse affichée et la version lue (<code>jeuEtatsId</code>, <code>versionLiasse</code>) à « Validée », « À déposer » et « Déposée ». Figée de nouveau : l’ancien visa reste écrit, jamais barré ; l’état est « À viser », le bouton « Viser la version 3 ». La version visée est déjà partie : c’est elle qui se note, la nouvelle passe par une rectificative. Moments « Figée de nouveau » et « Version déjà partie » ci-dessus.</span></div>
                       <div class="dp-rig"><b>Banc d’essai (FE-081 · FE-095).</b>
                         <label>Vous êtes :
                           <select data-dp-rig-role aria-label="Votre rôle (démo)">
@@ -21237,6 +21245,12 @@
                             <option value="FICHIER_TROP_VOLUMINEUX">413 · FICHIER_TROP_VOLUMINEUX</option>
                             <option value="DROIT_FISCAL_REFUSE">403 · DROIT_FISCAL_REFUSE</option>
                             <option value="SERVICE_AMONT_INDISPONIBLE">503 · SERVICE_AMONT_INDISPONIBLE</option>
+                            <option value="LIASSE_AUTRE_EXERCICE">409 · LIASSE_AUTRE_EXERCICE</option>
+                            <option value="LIASSE_INTROUVABLE">404 · LIASSE_INTROUVABLE</option>
+                            <option value="LIASSE_SANS_EXERCICE">409 · LIASSE_SANS_EXERCICE</option>
+                            <option value="LIASSE_NON_LUE">503 · LIASSE_NON_LUE</option>
+                            <option value="VISA_AUTRE_VERSION">409 · VISA_AUTRE_VERSION (figée de nouveau)</option>
+                            <option value="VISA_AUTRE_BALANCE">409 · VISA_AUTRE_VERSION (autre balance)</option>
                           </select></label>
                       </div>
                     </div>
@@ -31576,15 +31590,17 @@
       /* ═══════════════ FE-081 · FE-095 · LE DÉPÔT, SON ACCUSÉ ET SON REJET ═══════════════ */
       var MOM = {
         visa: { auj: '22/07/2026', lib: 'Visa manquant' }, pret: { auj: '23/07/2026', lib: 'Prête à déposer' }, fichier: { auj: '24/07/2026', lib: 'Fichier prêt' },
-        transmise: { auj: '24/07/2026', lib: 'Transmise' }, acceptee: { auj: '25/07/2026', lib: 'Acceptée' }, rejetee: { auj: '27/07/2026', lib: 'Rejetée' }, retransmise: { auj: '29/07/2026', lib: 'Redéposée' }
+        transmise: { auj: '24/07/2026', lib: 'Transmise' }, acceptee: { auj: '25/07/2026', lib: 'Acceptée' }, rejetee: { auj: '27/07/2026', lib: 'Rejetée' }, retransmise: { auj: '29/07/2026', lib: 'Redéposée' },
+        /* STORY-1435 : le visa vaut pour une version de la liasse */
+        refigee: { auj: '24/07/2026', lib: 'Figée de nouveau' }, partie: { auj: '29/07/2026', lib: 'Version déjà partie' }
       };
-      var ORDRE = ['visa', 'pret', 'fichier', 'transmise', 'acceptee', 'rejetee', 'retransmise'];
+      var ORDRE = ['visa', 'pret', 'fichier', 'transmise', 'acceptee', 'rejetee', 'retransmise', 'refigee', 'partie'];
       var CORRECTION_BRUTE = 'Reporter le total de la note 8 sur le poste « CREANCES ET EMPLOIS ASSIMILES » du bilan actif, puis relancer le contrôle de cohérence avant de redéposer.';
       var MOTIF_BRUT = 'REJET DSF 2025 — CONTROLE DE COHERENCE : LA NOTE 8 (CREANCES ET EMPLOIS ASSIMILES) NE CONCORDE PAS AVEC LE POSTE « CREANCES ET EMPLOIS ASSIMILES » DU BILAN ACTIF. MERCI DE CORRIGER LE CLASSEUR ET DE LE TRANSMETTRE A NOUVEAU.';
       var D;
       function dInit(m) {
         var i = ORDRE.indexOf(m);
-        D = { m: m, role: (D && D.role) || 'associe', ecart: !!(D && D.ecart), visa: i >= 1 ? { nom: 'Awa Diallo', le: '23/07/2026' } : null, fichier: i >= 2 ? 'DSF-2025-v2.xlsx' : null,
+        D = { m: m, ver: m === 'refigee' || m === 'partie' ? 3 : VER, notee: false, role: (D && D.role) || 'associe', ecart: !!(D && D.ecart), visa: i >= 1 ? { nom: 'Awa Diallo', le: '23/07/2026' } : null, fichier: i >= 2 ? 'DSF-2025-v2.xlsx' : null,
           reV: 3, rejMotif: MOTIF_BRUT, rejRef: 'REJ-2026-0042', rejCorr: CORRECTION_BRUTE, pick: null, err: null, notice: null, sheet: null, redepot: false };
       }
       dInit('visa');
@@ -31592,7 +31608,7 @@
       function chaine() {
         var m = D.m, c = [];
         var t1 = { n: 1, v: 2, tr: '24/07/2026', st: 'TRANSMISE' };
-        if (m === 'transmise') c.push(t1);
+        if (m === 'transmise' || m === 'partie') c.push(t1);
         if (m === 'acceptee') c.push({ n: 1, v: 2, tr: '24/07/2026', st: 'ACCEPTEE', rep: '25/07/2026', piece: 'accusé ACC-2026-004182' });
         if (m === 'rejetee' || m === 'retransmise') c.push({ n: 1, v: 2, tr: '24/07/2026', st: 'REJETEE', rep: '27/07/2026', piece: D.rejRef ? 'rejet ' + D.rejRef : 'rejet' });
         if (m === 'retransmise') c.push({ n: 2, v: D.reV, tr: '29/07/2026', st: 'TRANSMISE', prec: 1 });
@@ -31601,7 +31617,8 @@
       var STLIB = { TRANSMISE: ['En attente', 'todo'], ACCEPTEE: ['Acceptée', 'done'], REJETEE: ['Rejetée', 'ko'] };
       function pas(i) { /* ① visa ② fichier ③ déposé ④ réponse */
         var m = D.m, st = [0, 0, 0, 0];
-        if (m === 'visa') st = ['now', '', '', ''];
+        if (m === 'visa' || m === 'refigee') st = ['now', '', '', ''];
+        else if (m === 'partie') st = D.notee ? ['done', 'done', 'done', 'now'] : ['done', 'done', 'now', ''];
         else if (m === 'pret') st = ['done', 'now', '', ''];
         else if (m === 'fichier') st = ['done', 'done', 'now', ''];
         else if (m === 'transmise' || m === 'retransmise') st = ['done', 'done', 'done', 'now'];
@@ -31612,7 +31629,7 @@
       function dpRendre() {
         var m = D.m, M = MOM[m], ch = chaine(), h = '';
         var lab = ['Visa de l’associé', 'Fichier à déposer', 'Déposé sur GUDEF', m === 'rejetee' ? 'Rejetée' : 'Réponse'];
-        h += '<div class="dp-head"><div><h3>Déposer la liasse ' + EXO + '</h3><p>' + esc(DOS) + ' · version ' + (m === 'retransmise' ? D.reV : VER) + ' figée le ' + (m === 'retransmise' && D.reV === 3 ? '28/07/2026' : FIGE) + '</p></div><span class="grow"></span>'
+        h += '<div class="dp-head"><div><h3>Déposer la liasse ' + EXO + '</h3><p>' + esc(DOS) + ' · version ' + (m === 'retransmise' ? D.reV : D.ver) + ' figée le ' + (m === 'partie' || (m === 'retransmise' && D.reV === 3) ? '28/07/2026' : D.ver === 3 ? '24/07/2026' : FIGE) + '</p></div><span class="grow"></span>'
           + '<div class="atelier-demo" role="tablist" aria-label="Moment du dépôt (démo)"><span class="lbl">Le même dépôt, moment par moment</span>'
           + ORDRE.map(function (k) { return '<button class="btn btn-ghost btn-sm" type="button" role="tab" data-dp-m="' + k + '" aria-selected="' + (k === m) + '">' + MOM[k].lib + '</button>'; }).join('') + '</div></div>';
         h += '<div class="dp-steps" aria-label="Les étapes du dépôt">' + lab.map(function (l, i) { var s = pas(i); return '<span class="' + s + '"><i>' + (s === 'done' ? '✓' : s === 'stop' ? '!' : i + 1) + '</i>' + l + '</span>'; }).join('') + '</div>';
@@ -31623,19 +31640,25 @@
         if (D.err) h += '<div class="fin-notice ko" role="alert">' + IC.warn + '<span>' + esc(D.err) + '</span></div>';
         if (D.notice) h += '<div class="fin-notice okk" role="status">' + IC.ok + '<span>' + esc(D.notice) + '</span></div>';
         /* la carte du geste principal */
-        var ouvert = (m === 'visa' || m === 'pret' || m === 'fichier');
+        var ouvert = (m === 'visa' || m === 'refigee' || m === 'pret' || m === 'fichier');
         var ecartBloque = D.ecart && ouvert;
         if (ouvert) {
           if (ecartBloque) h += '<div class="fin-notice warn">' + IC.warn + '<span><b>Un écart bloque le dépôt :</b> le chiffre d’affaires déclaré en TVA ne concorde pas avec la liasse (mars et avril ne sont pas déclarés).</span><button class="btn btn-ghost btn-sm" type="button" data-dp-act="ecart">Voir l’écart</button></div>';
           else h += '<div class="fin-notice okk">' + IC.ok + '<span>Vos déclarations de l’exercice concordent avec la liasse.</span></div>';
         }
-        var cls = m === 'rejetee' ? 'ko' : m === 'acceptee' ? 'ok' : (m === 'visa' ? 'warn' : '');
+        var cls = m === 'rejetee' ? 'ko' : m === 'acceptee' ? 'ok' : (m === 'visa' || m === 'refigee' ? 'warn' : '');
         h += '<div class="dp-card ' + cls + '">';
         var pill = '', big = '', sub = '', go = '';
         if (m === 'visa') {
           pill = '<span class="dp-pill todo">' + IC.warn + ' Visa manquant</span>'; big = 'Il manque le visa de l’associé.'; sub = 'Rien ne se dépose sans lui : un associé relit la liasse et la vise.';
           go = can('valider') ? '<button class="btn btn-primary dp-lg" type="button" data-dp-act="visa">Poser mon visa</button>'
             : '<button class="btn btn-primary dp-lg" type="button" disabled>Préparer le fichier à déposer</button><span class="hint">Le visa de l’associé manque : seul un associé peut le poser.</span>';
+        } else if (m === 'refigee') {
+          pill = '<span class="dp-pill todo">' + IC.warn + ' À viser</span>'; big = 'Il manque le visa de l’associé.'; sub = 'Rien ne se dépose sans lui : un associé relit la liasse et la vise.';
+          go = can('valider') ? '<button class="btn btn-primary dp-lg" type="button" data-dp-act="visa">Viser la version ' + D.ver + '</button>'
+            : '<button class="btn btn-primary dp-lg" type="button" disabled>Préparer le fichier à déposer</button><span class="hint">Demandez à la personne qui vise les déclarations du cabinet de relire la liasse et de la viser.</span>';
+        } else if (m === 'partie') {
+          pill = '<span class="dp-pill">Déjà déposée</span>'; big = 'La version déposée est celle d’avant : cette version n’est pas déposée.'; sub = 'Une correction après dépôt appelle une déclaration rectificative.';
         } else if (m === 'pret') {
           pill = '<span class="dp-pill done">' + IC.ok + ' Visée</span>'; big = 'La liasse est visée. Il reste à la déposer.'; sub = 'Visée par ' + esc(D.visa.nom) + ' le ' + D.visa.le + '.';
           go = '<button class="btn btn-primary dp-lg" type="button" data-dp-act="preparer"' + (ecartBloque ? ' disabled' : '') + '>Préparer le fichier à déposer</button>'
@@ -31659,6 +31682,7 @@
             + (can('valider') ? '<button class="dp-link" type="button" data-dp-act="redeposer">Le fichier seul était en cause ? Redéposer la même version</button>' : '<span class="hint">Seul un associé peut rouvrir la liasse.</span>');
         }
         h += '<div>' + pill + '</div><p class="dp-big">' + big + '</p>' + (sub ? '<p class="dp-sub">' + sub + '</p>' : '');
+        if (m === 'refigee') h += '<p style="margin:0;font-size:0.9rem" data-dp-ancien-visa>Visa du 23 juillet 2026, par Awa Diallo : donné à la version 2. Il ne vaut pas pour la version 3.</p>';
         if (m === 'rejetee') {
           h += '<div><p class="dp-motif-k">Motif, tel que l’administration l’a écrit</p><pre class="dp-motif">' + esc(D.rejMotif) + '</pre></div>'
             + (D.rejCorr ? '<div data-dp-correction><p class="dp-motif-k">Correction proposée par l’administration</p><pre class="dp-motif">' + esc(D.rejCorr) + '</pre></div>' : '')
@@ -31673,6 +31697,12 @@
             + '<button class="btn btn-ghost btn-sm" type="button" data-dp-act="corriger"' + (can('valider') ? '' : ' disabled') + '>Rouvrir la liasse</button></details>';
         }
         h += '</div>';
+        /* STORY-1435 : la version partie se note elle-même, jamais celle qu’on regarde */
+        if (m === 'partie') {
+          h += '<div class="dp-card" data-dp-partie><p style="margin:0;font-size:0.9rem">Déposée le 24 juillet 2026, avec la version 2 de la liasse. Cette version reste le dépôt daté ; la version courante n’est pas déposée. Une correction après dépôt appelle une déclaration rectificative.</p>'
+            + (D.notee ? '' : '<p style="margin:0;font-size:0.9rem">La déclaration est encore « À déposer ». Notez la version qui a été déposée.</p><div class="dp-go">'
+              + (can('deposer') ? '<button class="btn btn-primary dp-lg" type="button" data-dp-act="noterpartie">C’est la version 2 qui a été déposée</button>' : '<span class="hint">Votre rôle ne permet pas de consigner un dépôt.</span>') + '</div>') + '</div>';
+        }
         /* l’historique de la chaîne : le rejeté n’est jamais écrasé */
         if (ch.length) {
           h += '<details class="tn-more"' + (m === 'rejetee' || m === 'retransmise' ? ' open' : '') + '><summary>Historique des dépôts (' + ch.length + ')</summary><table class="dp-tbl"><thead><tr><th>N°</th><th>Version</th><th>Déposé le</th><th>Réponse</th><th>Pièce</th></tr></thead><tbody>'
@@ -31680,7 +31710,7 @@
             + '</tbody></table></details>';
         }
         /* les détails : version, empreinte, format, canal, journal */
-        var vD = m === 'retransmise' ? D.reV : VER;
+        var vD = m === 'retransmise' ? D.reV : m === 'partie' ? 2 : D.ver;
         h += '<details class="tn-more"><summary>Détails</summary><table class="dp-tbl"><tbody>'
           + '<tr><td class="k">Version déposée</td><td>Version ' + vD + ' · empreinte <code>' + (vD === 2 ? EMPR : 'sha256:7d09e3b2…41b6') + '</code></td></tr>'
           + '<tr><td class="k">Canal</td><td>Téléservice GUDEF · déclaré par vous (Prospera ne se connecte à aucun portail)</td></tr>'
@@ -31697,7 +31727,7 @@
         D.sheet = kind; D.pick = D.pick && kind === 'reponse' ? D.pick : null;
         var t = ap.querySelector('[data-dp-ap-titre]'), s = ap.querySelector('[data-dp-ap-sous]'), c = ap.querySelector('[data-dp-ap-corps]'), ok = ap.querySelector('[data-dp-ap-ok]');
         if (kind === 'visa') {
-          t.textContent = 'Viser la liasse ' + EXO + ', version ' + VER + ' ?'; s.textContent = '';
+          t.textContent = 'Viser la liasse ' + EXO + ', version ' + D.ver + ' ?'; s.textContent = '';
           c.innerHTML = '<p style="margin:0;font-size:0.9rem">Votre nom et la date seront gardés avec le dépôt. <b>Un visa engage le cabinet.</b></p>';
           ok.textContent = 'Oui, je vise'; ok.disabled = false;
         } else if (kind === 'transmettre') {
@@ -31743,7 +31773,13 @@
         PAQUET_DEPOT_NON_PUBLIE: 'Le format de dépôt de ce pays n’est pas encore publié.',
         VERSION_FORMAT_ABSENTE: 'Ce fichier ne vient pas de Prospera. Utilisez le classeur préparé dans l’onglet Classeur.',
         CLASSEUR_ILLISIBLE: 'Ce fichier n’est pas un classeur lisible (abîmé, chiffré ou avec macros).',
-        FICHIER_TROP_VOLUMINEUX: 'Le fichier dépasse 15 Mo.'
+        FICHIER_TROP_VOLUMINEUX: 'Le fichier dépasse 15 Mo.',
+        LIASSE_AUTRE_EXERCICE: 'Cette liasse est celle de l’exercice 2025. La déclaration est celle de l’exercice 2026. Rien n’a été changé. Ouvrez la liasse 2026, onglet « Dépôt ».',
+        LIASSE_INTROUVABLE: 'Prospera ne retrouve pas cette liasse dans ce dossier. Rien n’a été changé. Rechargez la page, puis recommencez. Si le message revient, prévenez Money Vibes.',
+        LIASSE_SANS_EXERCICE: 'Prospera ne sait pas de quel exercice est cette liasse, et ne le devine pas. Rien n’a été changé. Prévenez Money Vibes.',
+        LIASSE_NON_LUE: 'Prospera n’a pas pu lire la liasse. Rien n’a été changé. Réessayez dans quelques minutes. Si le message revient, prévenez Money Vibes.',
+        VISA_AUTRE_VERSION: 'Le visa du 23 juillet 2026 a été donné à la version 2 de la liasse. La liasse a été figée de nouveau : elle en est à la version 3. Rien n’a été changé. Relisez la version 3, puis visez-la.',
+        VISA_AUTRE_BALANCE: 'Le visa du 23 juillet 2026 a été donné à la liasse quand elle reposait sur une autre balance. Ses chiffres ont pu changer. Rien n’a été changé. Relisez la liasse, puis visez-la.'
       };
       function apValider() {
         var kind = D.sheet, r = sel('data-dp-rig');
@@ -31751,7 +31787,7 @@
           if (!can('valider')) { apErr(REFUS_COMMUN.DROIT_FISCAL_REFUSE); return; }
           apFermer(); selReset('data-dp-rig');
           if (r) { D.err = DPREFUS[r] || REFUS_COMMUN[r] || r; dpRendre(); return; }
-          D.err = null; D.visa = { nom: 'Awa Diallo', le: '23/07/2026' }; D.m = 'pret'; D.notice = 'Visa posé. Il reste à préparer le fichier.'; notify('success', 'Visa posé', 'La liasse est visée par Awa Diallo.'); dpRendre(); return;
+          D.err = null; D.visa = { nom: 'Awa Diallo', le: D.ver === 3 ? '24/07/2026' : '23/07/2026' }; D.m = 'pret'; D.notice = 'Visa posé. Il reste à préparer le fichier.'; notify('success', 'Visa posé', 'La liasse est visée par Awa Diallo.'); dpRendre(); return;
         }
         if (kind === 'transmettre') {
           if (!D.fichier) { apErr('Ajoutez le fichier que vous avez déposé : il est la preuve du dépôt.'); return; }
@@ -31785,6 +31821,11 @@
           if (a === 'visa') apOuvrir('visa');
           else if (a === 'preparer') goTab('classeur');
           else if (a === 'transmettre') { D.redepot = false; apOuvrir('transmettre'); }
+          else if (a === 'noterpartie') {
+            var rp = sel('data-dp-rig'); selReset('data-dp-rig'); D.notice = null; D.err = rp ? DPREFUS[rp] || REFUS_COMMUN[rp] || rp : null;
+            if (!rp) { D.notee = true; D.notice = 'La déclaration est notée déposée, avec la version 2 de la liasse.'; notify('success', 'Dépôt noté', 'Version 2 de la liasse.'); }
+            dpRendre();
+          }
           else if (a === 'reponse') { D.pick = null; apOuvrir('reponse'); }
           else if (a === 'redeposer') { D.redepot = true; D.fichier = null; apOuvrir('transmettre'); }
           else if (a === 'corriger') { goTab('validation'); notify('success', 'Retour à la validation', 'Rouvrez la liasse en disant pourquoi : la correction fera une nouvelle version.'); }
@@ -31989,7 +32030,7 @@
             montants: { calcule: 1395000, origine: 'MOTEUR', declare: 1395000, paye: 1395000 }, visa: { nom: 'Awa Diallo', le: '12/06/2026' }, anomalies: [], blocage: null }
         ];
       }
-      var O = { mode: 'normal', role: 'associe', rows: jeu(), notice: null, err: null, suite: null, open: {}, fold: {}, busy: false, sheet: null, derive: null };
+      var O = { mode: 'normal', role: 'associe', liasse: 'figee', rows: jeu(), notice: null, err: null, suite: null, open: {}, fold: {}, busy: false, sheet: null, derive: null };
       function has(d) { return O.role === 'associe' ? true : d === 'preparer'; }
       function lectureSeule() { return O.mode === 'echu'; }
       function ouvertes(r) { return r.anomalies.filter(function (a) { return a.etat === 'OUVERTE'; }); }
@@ -32004,8 +32045,11 @@
         var n = suivant(r.st);
         if (!n) return { k: 'fini' };
         if (r.blocage) return { k: 'bloque' };
-        if (r.liasse && idx(r.st) >= idx('A_DEPOSER')) return { k: 'depot', label: 'Ouvrir le dépôt' };
+        var parLiasse = r.liasse && ['VALIDEE', 'A_DEPOSER', 'DEPOSEE'].indexOf(n) >= 0;
+        if (r.liasse && !parLiasse && idx(r.st) >= idx('A_DEPOSER')) return { k: 'depot', label: 'Ouvrir le dépôt' };
         if (bloquantePourSuivante(r)) return { k: 'lever', label: 'Régler le point' };
+        /* STORY-1435 : la page ne connaît aucune liasse ; elle mène à celle de l’exercice */
+        if (parLiasse) return { k: 'liasse', vers: n, permis: has(DROIT[n]) };
         if (!has(DROIT[n])) return { k: 'attente', vers: n };
         return { k: 'transition', vers: n, label: VERBE[n] };
       }
@@ -32038,6 +32082,12 @@
       function lotDe() { return O.rows.filter(function (r) { var g = geste(r); return g.k === 'transition' && g.vers !== 'VALIDEE'; }); }
       function dis() { return lectureSeule() ? ' disabled' : ''; }
 
+      function parLaLiasse(r, principal) {
+        var c = O.liasse, txt = c === 'aucune' ? 'L’exercice ' + EXO + ' n’a pas de liasse. Préparez-la d’abord.' : c === 'aFiger' ? 'La liasse ' + EXO + ' n’est pas figée. Figez-la avant de viser cette déclaration.' : 'Cette déclaration se vise et se dépose avec la liasse de l’exercice ' + EXO + '.';
+        return '<div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem" data-ob-liasse="' + c + '"><p style="margin:0;font-size:0.9rem">' + txt + '</p><button class="btn ' + (principal ? 'btn-primary dp-lg' : 'btn-ghost btn-sm') + '" style="height:auto;min-height:' + (principal ? '2.8rem' : '2.1rem') + ';white-space:normal;text-align:left" type="button" data-ob-act="' + (c === 'figee' ? 'depot' : 'etats') + '" data-ob-id="' + r.id + '">'
+          + (c === 'figee' ? 'Ouvrir le dépôt de la liasse ' : 'Ouvrir les états financiers ') + EXO + '</button></div>';
+      }
+
       /* ── une ligne ── */
       function ligne(r) {
         var g = geste(r), late = retard(r), h = '<li class="ob-row' + (late ? ' late' : '') + (!r.active ? ' off' : '') + '" data-ob-id="' + r.id + '">';
@@ -32051,6 +32101,7 @@
         else if (g.k === 'bloque') h += '<span class="dp-pill ko">' + IC.warn + ' Bloquée</span>';
         else if (g.k === 'ecartee') h += '<button class="btn btn-ghost btn-sm" type="button" data-ob-act="retablir" data-ob-id="' + r.id + '"' + (has('valider') && !lectureSeule() ? '' : ' disabled') + '>Rétablir</button>' + (has('valider') ? '' : '<span class="hint">Réservé à un associé.</span>');
         h += '</div></div>';
+        if (g.k === 'liasse') h += parLaLiasse(r, false);
         if (r.active) {
           h += '<div class="ob-act">' + seg(r.st);
           if (g.k === 'bloque') h += '<span class="hint">' + esc(r.blocage.motif) + ' ' + esc(r.blocage.manque) + '</span><button class="dp-link" type="button" data-ob-act="fiche" data-ob-id="' + r.id + '">Ouvrir la fiche de cette personne</button>';
@@ -32119,18 +32170,19 @@
         var elig = lotDe();
         var memeVerbe = elig.length > 0 && elig.every(function (r) { return geste(r).vers === geste(elig[0]).vers; });
         var prem = null;
-        ['retard', 'avenir', 'sansdate'].forEach(function (gr) { O.rows.forEach(function (r) { if (!prem && groupe(r) === gr && ['transition', 'depot', 'lever'].indexOf(geste(r).k) >= 0) prem = r; }); });
-        var attente = O.rows.filter(function (r) { return r.active && geste(r).k === 'attente' && retard(r); })[0];
+        ['retard', 'avenir', 'sansdate'].forEach(function (gr) { O.rows.forEach(function (r) { var gr1 = geste(r); if (!prem && groupe(r) === gr && (gr1.k === 'liasse' ? gr1.permis : ['transition', 'depot', 'lever'].indexOf(gr1.k) >= 0)) prem = r; }); });
+        var attente = O.rows.filter(function (r) { var g2 = geste(r); return r.active && (g2.k === 'attente' || (g2.k === 'liasse' && !g2.permis)) && retard(r); })[0];
         /* la carte du geste principal */
         h += '<div class="dp-card' + (prem && retard(prem) ? ' warn' : '') + '">';
         if (prem) {
           var gp = geste(prem);
           h += '<div>' + pill(prem.st) + '</div>';
-          if (gp.k === 'transition') h += '<p class="dp-big">' + esc(prem.court) + ' : ' + ATTEND[gp.vers] + '.</p>';
+          if (gp.k === 'transition' || gp.k === 'liasse') h += '<p class="dp-big">' + esc(prem.court) + ' : ' + ATTEND[gp.vers] + '.</p>';
           else if (gp.k === 'depot') h += '<p class="dp-big">' + esc(prem.court) + ' est prête : il reste à la déposer.</p>';
           else h += '<p class="dp-big">' + esc(prem.court) + ' : un point doit d’abord être réglé.</p>';
           h += '<p class="dp-sub">' + echeanceTxt(prem) + '.</p>';
-          h += '<div class="dp-go"><button class="btn btn-primary dp-lg" type="button" data-ob-act="' + (gp.k === 'transition' ? 'go' : gp.k) + '" data-ob-id="' + prem.id + '"' + (gp.k === 'transition' ? dis() : '') + '>' + gp.label + '</button>';
+          if (gp.k === 'liasse') h += parLaLiasse(prem, true);
+          h += '<div class="dp-go">' + (gp.k === 'liasse' ? '' : '<button class="btn btn-primary dp-lg" type="button" data-ob-act="' + (gp.k === 'transition' ? 'go' : gp.k) + '" data-ob-id="' + prem.id + '"' + (gp.k === 'transition' ? dis() : '') + '>' + gp.label + '</button>');
           if (elig.length > 1) h += '<button class="btn btn-ghost dp-lg" type="button" data-ob-act="lot"' + dis() + '>' + (memeVerbe ? VERBE[geste(elig[0]).vers] + ' les ' : 'Faire avancer d’un cran les ') + elig.length + ' obligations</button>' + (O.rows.some(function (r) { var g = geste(r); return g.k === 'transition' && g.vers === 'VALIDEE'; }) ? '<span class="hint">Un visa se donne toujours un à un.</span>' : '');
           h += '</div>';
           if (attente && attente !== prem) h += '<p class="dp-sub">' + esc(attente.court) + ' attend le visa d’un associé : ' + 'vous ne pouvez pas le donner.</p>';
@@ -32330,6 +32382,7 @@
         else if (a === 'lot') lot();
         else if (a === 'deriver') deriver();
         else if (a === 'depot') allerDepot(r);
+        else if (a === 'etats') { var nb1 = document.querySelector('.nav-item[data-page="bilan"]'); if (nb1) nb1.click(); var tv = document.querySelector('[data-bil-tab="validation"]'); if (tv) tv.click(); }
         else if (a === 'lever') apOuvrir('lever', id);
         else if (a === 'ecarter') apOuvrir('ecarter', id);
         else if (a === 'retablir') apOuvrir('retablir', id);
@@ -32356,7 +32409,7 @@
         if (t.dataset.obF === 'montant') { var v = t.value.replace(/[^0-9]/g, ''); t.value = v ? v.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : ''; ok.disabled = !v; }
         else ok.disabled = t.value.trim().length < 3;
       });
-      document.addEventListener('change', function (ev) { var t = ev.target; if (t.matches && t.matches('[data-ob-rig-role]')) { O.role = t.value; O.notice = null; O.err = null; rendre(); } });
+      document.addEventListener('change', function (ev) { var t = ev.target; if (t.matches && t.matches('[data-ob-rig-role]')) { O.role = t.value; O.notice = null; O.err = null; rendre(); } if (t.matches && t.matches('[data-ob-rig-liasse]')) { O.liasse = t.value; rendre(); } });
       root.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.dataset && d.dataset.obFold) O.fold[d.dataset.obFold] = d.open; }, true);
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !ap.hidden) apFermer(); });
       window.__lot7p3 = function () { return O; };
