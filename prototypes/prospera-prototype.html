@@ -24927,12 +24927,12 @@
       var zone = document.querySelector('[data-arc-reste]'), confirmer = document.querySelector('[data-arc-confirmer]');
       if (!zone) { return; }
       var TROIS = 'Il reste sur ce dossier\u00a0: 1 chrono en marche (Afi Mensah), 1 lettre de mission envoyée et non signée, 2 factures non réglées.</p><p>'
-        + 'Après l’archivage\u00a0: le chrono pourra être arrêté, mais plus relancé\u00a0; la lettre ne pourra plus être signée\u00a0; vous ne pourrez plus saisir de paiement sur ces factures\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Vous pourrez rouvrir le dossier pour les saisir.';
+        + 'Après l’archivage\u00a0: le chrono pourra être arrêté, mais plus relancé\u00a0; la lettre ne pourra plus être signée\u00a0; vous ne pourrez plus saisir de paiement sur ces factures\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Le dossier pourra être réactivé pour les saisir.';
       var PARTIELLE = 'Vous ne voyez que votre propre chrono. D’autres personnes du cabinet ont peut-être un chrono en marche sur ce dossier.';
       var CAS = {
         reste: { alerte: TROIS },
         pluriel: { alerte: 'Il reste sur ce dossier\u00a0: 3 chronos en marche (Afi Mensah, Kofi Santos, un ancien membre du cabinet), 2 lettres de mission envoyées et non signées, 1 facture non réglée.</p><p>'
-          + 'Après l’archivage\u00a0: les chronos pourront être arrêtés, mais plus relancés\u00a0; les lettres ne pourront plus être signées\u00a0; vous ne pourrez plus saisir de paiement sur cette facture\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Vous pourrez rouvrir le dossier pour les saisir.' },
+          + 'Après l’archivage\u00a0: les chronos pourront être arrêtés, mais plus relancés\u00a0; les lettres ne pourront plus être signées\u00a0; vous ne pourrez plus saisir de paiement sur cette facture\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Le dossier pourra être réactivé pour les saisir.' },
         rien: {},
         cours: { note: 'Lecture de ce qui reste ouvert sur ce dossier…', attend: true },
         panne: { alerte: 'Prospera n’a pas pu lire ce qui reste ouvert sur ce dossier. Il reste peut-être un chrono en marche, une lettre de mission non signée ou une facture non réglée. '
