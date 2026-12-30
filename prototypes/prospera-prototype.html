@@ -7109,6 +7109,7 @@
     <button role="tab" aria-selected="false" data-view="cabinet-etat">Cabinet · état publié</button>
     <button role="tab" aria-selected="false" data-view="coque">Coque · bandeaux et essai</button>
     <button role="tab" aria-selected="false" data-view="accueil">Coque · accueil et habillage</button>
+    <button role="tab" aria-selected="false" data-view="coque-connexion">Coque · connexion</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -23336,6 +23337,221 @@
       </div>
     </div>
   </section>
+
+  <!-- ═════════ STORY-1453 · Coque · écrans de connexion de l'application installée ═════════
+       Reprend .login / .login-brand / .login-form / .field / .btn de la vue Connexion et le ruban .cq-demo.
+       Les phrases (#cnxData) sont celles de src/coque/i18n/messages/fr.json, espace « connexion ».
+       Personnes, adresses, clé et codes fictifs ; le carré n'est pas un vrai QR code. Préfixe cnx-. window.__cnx.verifier() rend []. -->
+  <style>
+    #view-coque-connexion { overflow: auto; background: var(--content-bg); }
+    .cnx-stage { padding: 1.2rem 1.2rem 3rem; }
+    .cnx-banc { max-width: 76rem; margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+    .cnx-banc label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); min-width: 0; max-width: 100%; }
+    .cnx-banc select { min-width: 0; max-width: 100%; height: 2.1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-weight: 500; padding: 0 0.6rem; }
+    .cnx-cadre { container: cnx / inline-size; max-width: 76rem; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); background: var(--background); }
+    .cnx-cadre[data-w="360"] { max-width: 360px; }
+    .cnx { display: grid; grid-template-columns: 0.85fr 1fr; min-height: 44rem; }
+    .cnx .login-brand { justify-content: space-between; }
+    .cnx .login-brand h2 { margin: 0; max-width: 24rem; font-size: 1.85rem; line-height: 1.18; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+    .cnx .login-brand p { margin: 0.8rem 0 0; max-width: 26rem; font-size: 0.95rem; line-height: 1.55; color: var(--sb-muted); }
+    .cnx .cq-ruban { margin-bottom: 0; }
+    .cnx-panneau { display: grid; place-items: center; padding: 2rem 1.25rem; min-width: 0; }
+    .cnx-forme { width: 100%; max-width: 23rem; display: grid; gap: 1rem; min-width: 0; }
+    .cnx-forme h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+    .cnx-forme p { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+    .cnx-gris { color: var(--muted-fg); }
+    .cnx-tete { display: grid; gap: 0.3rem; }
+    .cnx-champs { display: grid; gap: 0.9rem; }
+    .cnx .field input { padding-left: 0.85rem; }
+    .cnx .field input.faux { border-color: var(--danger); }
+    .cnx .field .oeil { position: absolute; right: 0.35rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted-fg); border-radius: 0.4rem; cursor: pointer; }
+    .cnx .field .oeil svg { width: 1.05rem; height: 1.05rem; }
+    .cnx-aide { font-size: 0.78rem !important; color: var(--muted-fg); }
+    .cnx-faute { font-size: 0.8rem !important; color: var(--danger); font-weight: 500; }
+    .cnx .btn { width: 100%; height: 2.6rem; }
+    .cnx .cnx-rang { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cnx .cnx-rang .btn { width: auto; height: 2.1rem; }
+    .cnx-lien { color: var(--link); font: inherit; font-size: 0.88rem; font-weight: 500; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+    .cnx-dit { display: flex; gap: 0.6rem; border-radius: 0.55rem; padding: 0.7rem 0.8rem; font-size: 0.86rem; line-height: 1.5; }
+    .cnx-dit svg { width: 1.05rem; height: 1.05rem; flex: none; margin-top: 0.12rem; }
+    .cnx-dit.refus { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
+    .cnx-dit.info { background: var(--hover-surface); color: var(--foreground); border: 1px solid var(--border); }
+    .cnx-code { height: 3.2rem !important; text-align: center; font-family: var(--font-mono) !important; font-size: 1.4rem !important; letter-spacing: 0.16em; padding: 0 0.5rem !important; }
+    .cnx-etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.76rem; color: var(--muted-fg); }
+    .cnx-etapes li { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .cnx-etapes li b { width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border-radius: 50%; background: var(--hover-surface); font-size: 0.7rem; }
+    .cnx-etapes li.ici { color: var(--foreground); font-weight: 700; }
+    .cnx-etapes li.ici b { background: var(--primary); color: var(--primary-fg); }
+    .cnx-carre { width: 11.5rem; height: 11.5rem; background: #fff; border: 1px solid var(--border); border-radius: 0.5rem; }
+    .cnx-cle { font-family: var(--font-mono); overflow-wrap: anywhere; }
+    .cnx-feuille { margin: 0; padding: 0.8rem; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; border: 1px solid var(--border); border-radius: 0.55rem; background: var(--hover-surface); font-family: var(--font-mono); font-weight: 700; }
+    .cnx-attente { display: flex; align-items: center; gap: 0.6rem; }
+    .cnx-rond { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--primary); animation: cnx-tour 0.9s linear infinite; }
+    @keyframes cnx-tour { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .cnx-rond { animation: none; } }
+    .cnx-notes { max-width: 76rem; margin: 1rem auto 0; }
+    @container cnx (max-width: 60rem) {
+      .cnx { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 40rem; }
+      .cnx .login-brand { display: flex; padding: 1.1rem 1.25rem; }
+      .cnx .cnx-pitch { display: none; }
+      .cnx-panneau { place-items: start center; padding: 1.6rem 1.25rem 2rem; }
+    }
+  </style>
+  <section class="view" id="view-coque-connexion">
+    <div class="cnx-stage">
+      <div class="cnx-banc" role="group" aria-label="Réglages de la maquette">
+        <label>Écran <select id="cnxEtat"></select></label>
+        <label>Espace <select id="cnxEspace"><option value="ESSAI">ESSAI (démo)</option><option value="REEL">REEL</option></select></label>
+        <label>Largeur <select id="cnxLargeur"><option value="full">Bureau</option><option value="360">360 px</option></select></label>
+      </div>
+      <div class="cnx-cadre" id="cnxCadre" data-w="full">
+        <div class="cnx">
+          <aside class="login-brand">
+            <div class="login-brand-glow" aria-hidden="true"></div>
+            <div>
+              <div class="wordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <defs>
+                    <linearGradient id="cnxMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="cnxMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#cnxMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#cnxMkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="cq-ruban" id="cnxRuban"><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
+            </div>
+            <div class="cnx-pitch"><h2 id="cnxPitch"></h2><p id="cnxPitchTexte"></p></div>
+            <span></span>
+          </aside>
+          <div class="cnx-panneau"><div class="cnx-forme" id="cnxForme"></div></div>
+        </div>
+      </div>
+      <div class="cnx-notes">
+        <div class="dc-note" data-note><b>STORY-1453 · quatre adresses.</b> <code>/connexion</code>, <code>/accept-invitation</code>, <code>/mot-de-passe-oublie</code>, <code>/reinitialiser-mot-de-passe</code>. Le jeton du lien quitte la barre d'adresse dès la lecture. Le second code et l'activation sont dans <code>/connexion</code> et dans <code>/accept-invitation</code>, jamais à une adresse à eux.</div>
+        <div class="dc-note" data-note><b>Compte suspendu.</b> <code>auth</code> répond comme pour un mot de passe faux, exprès : la phrase dit les deux causes et vers qui aller.</div>
+        <div class="dc-note" data-note><b>Une panne n'est pas une déconnexion.</b> « Le service ne répond pas » garde la session et propose de réessayer. « Mot de passe oublié » répond pareil que le compte existe ou non.</div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="cnxData">{"panneauTitre":"Votre organisation, dans un seul espace","panneauTexte":"Connectez-vous pour retrouver vos modules et votre travail en cours.","attente":"Vérification de votre connexion…","entree":"Connexion en cours…","enCours":"Un instant…","reessayer":"Réessayer","versConnexion":"Se connecter","retourConnexion":"Retour à la connexion","voirMotDePasse":"Afficher le mot de passe","cacherMotDePasse":"Masquer le mot de passe","indisponible":{"titre":"Le service ne répond pas","texte":"Prospera n'arrive pas à vérifier votre connexion pour le moment. Vous n'êtes pas déconnecté : réessayez dans un instant."},"champs":{"email":"Adresse e-mail","motDePasse":"Mot de passe","nouveau":"Nouveau mot de passe","confirmer":"Le même mot de passe, une seconde fois","aide":"8 caractères au moins.","emailVide":"Écrivez votre adresse e-mail.","emailFaux":"Cette adresse e-mail n'est pas complète.","motDePasseVide":"Écrivez votre mot de passe.","tropCourt":"Il faut 8 caractères au moins.","tropLong":"Il faut 128 caractères au plus.","differents":"Les deux mots de passe sont différents."},"connexion":{"titre":"Connexion","texte":"Entrez dans l'espace de votre organisation.","retour":"Connectez-vous pour revenir à la page demandée.","bouton":"Se connecter","oublie":"Mot de passe oublié ?","reprise":"Votre mot de passe est déjà enregistré. Connectez-vous avec lui pour finir l'activation de la double authentification."},"invitation":{"titre":"Rejoindre votre organisation","texte":"Choisissez le mot de passe de votre compte pour entrer.","bouton":"Entrer","incompletTitre":"Ce lien est incomplet","incompletTexte":"Ouvrez-le directement depuis l'e-mail que vous avez reçu.","refuseTitre":"Ce lien ne marche plus","refuseTexte":"Il a expiré, ou il a déjà servi. Si vous avez déjà choisi votre mot de passe, connectez-vous. Sinon, demandez un nouveau lien ici ou à l'administrateur de votre organisation.","nouveauLien":"Recevoir un nouveau lien","incertain":"Nous n'avons pas reçu la réponse du service : votre compte est peut-être déjà prêt. Essayez d'abord de vous connecter avec ce mot de passe."},"oubli":{"titre":"Mot de passe oublié","texte":"Écrivez l'adresse e-mail de votre compte : un lien pour choisir un nouveau mot de passe y sera envoyé.","bouton":"Recevoir un lien","faitTitre":"Regardez vos e-mails","faitTexte":"Si un compte existe pour {email}, un lien vient d'y être envoyé.","faitConseil":"Rien reçu après quelques minutes ? Regardez dans les courriers indésirables, puis vérifiez l'adresse avec l'administrateur de votre organisation.","autreAdresse":"Essayer une autre adresse","tropPourAdresse":"Trop de demandes pour cette adresse. Regardez d'abord les e-mails déjà reçus, puis réessayez dans une heure."},"reinitialisation":{"titre":"Nouveau mot de passe","texte":"Choisissez le nouveau mot de passe de votre compte. Vous serez déconnecté de tous vos appareils.","bouton":"Changer le mot de passe","faitTitre":"Votre mot de passe est changé","faitTexte":"Connectez-vous avec le nouveau. Par sécurité, vous avez été déconnecté de tous vos appareils.","incompletTitre":"Ce lien est incomplet","incompletTexte":"Ouvrez-le directement depuis l'e-mail que vous avez reçu.","refuseTitre":"Ce lien ne marche plus","refuseTexte":"Il a expiré, ou il a déjà servi. Si vous avez déjà changé votre mot de passe, connectez-vous. Sinon, demandez un nouveau lien.","nouveauLien":"Demander un nouveau lien","incertain":"Nous n'avons pas reçu la réponse du service : votre mot de passe est peut-être déjà changé. Essayez d'abord de vous connecter avec le nouveau."},"refus":{"IDENTIFIANTS":"Adresse ou mot de passe refusé. Vérifiez les deux, puis réessayez. Si vous êtes sûr de votre mot de passe, votre compte est peut-être suspendu : voyez l'administrateur de votre organisation.","SANS_ACCES":"Votre compte n'ouvre pas cet espace. Voyez l'administrateur de votre organisation.","TROP_D_ESSAIS":"Trop d'essais rapprochés. Attendez {minutes, plural, one {# minute} other {# minutes}}, puis réessayez. Votre mot de passe n'est pas en cause.","SAISIE_REFUSEE":"Le service a refusé cette saisie. Vérifiez-la, puis réessayez.","SERVICE":"Le service ne répond pas pour le moment. Votre mot de passe n'est pas en cause : réessayez dans un instant.","RESEAU":"Connexion impossible. Vérifiez votre réseau, puis réessayez.","CODE_INVALIDE":"Ce n'est pas le bon code. Vérifiez que vous lisez celui de Prospera dans l'application, puis tapez-le de nouveau.","CODE_EXPIRE":"Ce code a expiré. Tapez celui que l'application affiche maintenant.","CODE_DEJA_UTILISE":"Ce code a déjà servi. Attendez que l'application en affiche un nouveau.","CODE_DE_SECOURS_INVALIDE":"Ce code de secours n'est pas sur votre feuille. Vérifiez-le caractère par caractère.","CODE_DE_SECOURS_DEJA_UTILISE":"Ce code de secours a déjà servi. Prenez-en un autre sur votre feuille.","SECOND_FACTEUR_BLOQUE":"Trop de codes refusés. Attendez {minutes, plural, one {# minute} other {# minutes}} avant de réessayer. Si c'est urgent, l'administrateur de votre organisation peut réinitialiser votre double authentification.","DEFI_INVALIDE":"Cette étape a expiré. Tapez de nouveau votre mot de passe.","SECOND_FACTEUR_NON_CONFIGURE":"La double authentification n'est pas disponible pour le moment. Prévenez l'administrateur de votre organisation.","SECOND_FACTEUR_DEJA_ACTIF":"Votre double authentification est déjà active. Connectez-vous avec le code de votre application.","ENROLEMENT_INTROUVABLE":"Cette activation a expiré. Tapez de nouveau votre mot de passe pour la recommencer.","ACTIVATION_INCERTAINE":"Nous n'avons pas reçu la réponse du service : l'activation est peut-être déjà faite. Tapez de nouveau votre mot de passe : si un code vous est demandé, tapez celui de votre application."},"essaisRestants":"Il vous reste {n, plural, one {# essai} other {# essais}}.","code":{"titre":"Votre code","texte":"Ouvrez l'application d'authentification de votre téléphone et tapez le code à 6 chiffres.","champ":"Code à 6 chiffres","forme":"Le code a 6 chiffres : tapez ceux que l'application affiche en ce moment.","bouton":"Se connecter","telephonePerdu":"J'ai perdu mon téléphone","retour":"Retour"},"secours":{"titre":"Un code de secours","texte":"Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu'une fois.","champ":"Code de secours","forme":"Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.","sansFeuille":"Ni téléphone ni feuille ? L'administrateur de votre organisation peut réinitialiser votre double authentification.","retour":"Retour au code de l'application","accepte":"Code de secours accepté","restants":"{n, plural, =0 {Il ne vous reste aucun code de secours. Prévenez l'administrateur de votre organisation avant de changer de téléphone.} one {Il vous reste # code de secours.} other {Il vous reste # codes de secours.}}"},"pause":{"titre":"Connexion en pause"},"activation":{"titre":"Protéger votre compte","texte":"Votre organisation demande la double authentification : un code de votre téléphone, en plus du mot de passe. Activez-la pour entrer.","etapes":"Trois étapes","scanner":"Scanner","taper":"Taper le code","garder":"Garder les codes","geste1":"Ouvrez l'application d'authentification de votre téléphone et scannez ce carré.","carre":"Carré à scanner avec l'application d'authentification","sansCamera":"Pas de caméra ? Recopiez la clé","copierCle":"Copier la clé","cleCopiee":"Clé copiée","ancienneCle":"Une clé Prospera est déjà dans votre application ? Supprimez-la : elle ne marche plus.","geste2":"Tapez le code à 6 chiffres qu'elle affiche.","bouton":"Continuer","plusTard":"Continuer plus tard"},"feuille":{"texte":"\u003cb>Gardez ces {n} codes de secours.\u003c/b> Si vous perdez votre téléphone, chacun vous laisse entrer une fois. Ils ne seront \u003cb>plus jamais affichés\u003c/b>.","titreFichier":"Codes de secours Prospera","conseilFichier":"Chaque code ne sert qu'une fois. Gardez cette feuille en lieu sûr.","telecharger":"Télécharger","telechargee":"Feuille téléchargée. Rangez-la ailleurs que sur ce poste.","imprimer":"Imprimer","imprimee":"Vérifiez que la feuille est bien sortie, puis gardez-la en lieu sûr.","copier":"Copier","copiee":"Codes copiés. Collez-les dans un endroit sûr.","refusee":"Le navigateur a refusé. Essayez un autre bouton, ou recopiez les codes à la main.","pasGardee":"Vous n'avez pas encore gardé cette feuille. Sans elle, un téléphone perdu vous laisse à la porte jusqu'à ce que l'administrateur réinitialise votre double authentification.","terminer":"J'ai gardé mes codes, entrer","terminerQuandMeme":"Entrer quand même"}}</script>
+  <script>
+  (function () {
+    var T = JSON.parse(document.getElementById("cnxData").textContent), forme = document.getElementById("cnxForme");
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    /* Les pluriels et les valeurs des messages, au plus court. */
+    function dire(cle, v) {
+      var s = cle.split(".").reduce(function (o, k) { return o && o[k]; }, T); if (typeof s !== "string") throw new Error("texte absent : " + cle);
+      s = s.replace(/\{(\w+), plural, ((?:[^{}]|\{[^{}]*\})+)\}/g, function (_, n, cas) {
+        var x = v[n], m = {}; cas.replace(/(=\d+|one|other) \{([^{}]*)\}/g, function (_a, k, t) { m[k] = t; });
+        return (m["=" + x] || (x < 2 && m.one) || m.other).replace(/#/g, x);
+      });
+      return esc(s).replace(/\{(\w+)\}/g, function (_, n) { return esc(v[n]); }).replace(/&lt;(\/?b)&gt;/g, "<$1>");
+    }
+    var OEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var ALERTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+    var tete = function (e, v) { return '<div class="cnx-tete"><h1>' + dire(e + ".titre") + '</h1><p class="cnx-gris">' + dire(v || e + ".texte") + "</p></div>"; };
+    var dit = function (cle, v, ton) { return '<div class="cnx-dit ' + (ton || "refus") + '" role="' + (ton ? "status" : "alert") + '">' + ALERTE + "<span>" + (Array.isArray(cle) ? cle.map(function (c) { return dire(c, v); }).join(" ") : dire(cle, v)) + "</span></div>"; };
+    var btn = function (cle) { return '<button class="btn btn-primary" type="button">' + dire(cle) + "</button>"; };
+    var gris = function (cle) { return '<button class="btn btn-ghost" type="button">' + dire(cle) + "</button>"; };
+    var lien = function (cle) { return '<button class="cnx-lien" type="button">' + dire(cle) + "</button>"; };
+    function champ(id, cle, type, val, faute, aide) {
+      return '<div class="field"><label for="cnx-' + id + '">' + dire("champs." + cle) + '</label><div class="control"><input id="cnx-' + id + '" type="' + type + '" value="' + esc(val || "") + '"' + (faute ? ' class="faux" aria-invalid="true"' : "") + "/>" +
+        (type === "password" ? '<button class="oeil" type="button" aria-label="' + dire("voirMotDePasse") + '">' + OEIL + "</button>" : "") + "</div>" +
+        (faute ? '<p class="cnx-faute">' + dire("champs." + faute) + "</p>" : aide ? '<p class="cnx-aide">' + dire("champs." + aide) + "</p>" : "") + "</div>";
+    }
+    var MOI = "afi.mensah@collines.example";
+    function mdp(entete, bouton, mot, fautes, message) {
+      return entete + '<div class="cnx-champs">' + champ("n1", "nouveau", "password", fautes ? "••••••••" : "", null, "aide") + champ("n2", "confirmer", "password", fautes ? "•••••••" : "", fautes, null) + "</div>" + (message || "") + btn(bouton) + (mot || "");
+    }
+    function connexion(message, plein) {
+      return tete("connexion") + (message || "") + '<div class="cnx-champs">' + champ("e", "email", "email", plein ? MOI : "") + champ("p", "motDePasse", "password", "") + "</div>" + btn("connexion.bouton") + lien("connexion.oublie");
+    }
+    function code(quoi, message) {
+      return tete(quoi) + '<div class="field"><label for="cnx-c">' + dire(quoi + ".champ") + '</label><input class="cnx-code' + (message ? " faux" : "") + '" id="cnx-c" inputmode="' + (quoi === "code" ? "numeric" : "text") + '" placeholder="' + (quoi === "code" ? "000 000" : "XXXX-XXXX") + '"/></div>' +
+        (message || "") + (quoi === "secours" ? '<p class="cnx-aide">' + dire("secours.sansFeuille") + "</p>" : "") + btn("code.bouton") + (quoi === "code" ? lien("code.telephonePerdu") + lien("code.retour") : lien("secours.retour"));
+    }
+    function etapes(ici) {
+      return '<ol class="cnx-etapes" aria-label="' + dire("activation.etapes") + '">' + ["scanner", "taper", "garder"].map(function (c, i) { return "<li" + (i + 1 === ici ? ' class="ici" aria-current="step"' : "") + "><b>" + (i + 1) + "</b> " + dire("activation." + c) + "</li>"; }).join("") + "</ol>";
+    }
+    /* Un dessin, pas un code : rien à scanner dans une maquette. */
+    function carre() {
+      var n = 29, d = "", x, y, r = 7, coin = function (x, y) { return (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); };
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) { r = (r * 73 + x * 31 + y * 17 + 11) % 997; if (!coin(x, y) && r % 2) d += "M" + (x + 2) + " " + (y + 2) + "h1v1h-1z"; }
+      [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (c) { d += "M" + (c[0] + 2) + " " + (c[1] + 2) + "h7v7h-7zM" + (c[0] + 3) + " " + (c[1] + 3) + "v5h5v-5zM" + (c[0] + 4) + " " + (c[1] + 4) + "h3v3h-3z"; });
+      return '<svg class="cnx-carre" viewBox="0 0 33 33" role="img" aria-label="' + dire("activation.carre") + '" shape-rendering="crispEdges"><path fill="#111" fill-rule="evenodd" d="' + d + '"/></svg>';
+    }
+    function scanner(message) {
+      return tete("activation") + etapes(1) + "<p><b>1.</b> " + dire("activation.geste1") + "</p>" + carre() + '<details open><summary class="cnx-lien">' + dire("activation.sansCamera") + '</summary><p style="margin-top:0.4rem"><span class="cnx-cle">DEMO 2345 DEMO 2345 DEMO 2345 DEMO 2345</span></p>' + lien("activation.copierCle") + "</details>" +
+        '<p class="cnx-aide">' + dire("activation.ancienneCle") + "</p><p><b>2.</b> " + dire("activation.geste2") + '</p><div class="field"><label for="cnx-c">' + dire("code.champ") + '</label><input class="cnx-code" id="cnx-c" inputmode="numeric" placeholder="000 000"/></div>' + (message || "") + btn("activation.bouton") + lien("activation.plusTard");
+    }
+    function feuille(prevenu) {
+      var codes = ["DEMO-0001", "DEMO-0002", "DEMO-0003", "DEMO-0004", "DEMO-0005", "DEMO-0006", "DEMO-0007", "DEMO-0008", "DEMO-0009", "DEMO-0010"];
+      return '<div class="cnx-tete"><h1>' + dire("activation.titre") + "</h1></div>" + etapes(3) + "<p>" + dire("feuille.texte", { n: codes.length }) + '</p><ol class="cnx-feuille">' + codes.map(function (c) { return "<li>" + c + "</li>"; }).join("") + '</ol><div class="cnx-rang">' + ["telecharger", "imprimer", "copier"].map(function (c) { return gris("feuille." + c); }).join("") + "</div>" +
+        (prevenu ? dit("feuille.pasGardee") : "") + btn(prevenu ? "feuille.terminerQuandMeme" : "feuille.terminer");
+    }
+    var fin = function (e, t, boutons) { return '<div class="cnx-tete"><h1>' + dire(e + "." + t + "Titre") + '</h1><p class="cnx-gris">' + dire(e + "." + t + "Texte", { email: MOI }) + "</p></div>" + (boutons || ""); };
+    var attente = function (cle) { return '<p class="cnx-attente" role="status"><span class="cnx-rond"></span>' + dire(cle) + "</p>"; };
+    var ETATS = [
+      ["connexion", "Connexion", function () { return connexion(); }],
+      ["connexion-retour", "Connexion · une page était demandée", function () { return connexion(dit("connexion.retour", {}, "info")); }],
+      ["connexion-refus", "Connexion · refusée", function () { return connexion(dit("refus.IDENTIFIANTS"), 1); }],
+      ["connexion-trop", "Connexion · trop d'essais", function () { return connexion(dit("refus.TROP_D_ESSAIS", { minutes: 1 }), 1); }],
+      ["connexion-service", "Connexion · le service ne répond pas", function () { return connexion(dit("refus.SERVICE"), 1); }],
+      ["connexion-reprise", "Connexion · activation à finir", function () { return connexion(dit("connexion.reprise", {}, "info")); }],
+      ["attente", "Avant de savoir si la session est ouverte", function () { return attente("attente"); }],
+      ["indisponible", "Session impossible à vérifier", function () { return tete("indisponible") + btn("reessayer"); }],
+      ["code", "Second facteur · code", function () { return code("code"); }],
+      ["code-refus", "Second facteur · code refusé", function () { return code("code", dit(["refus.CODE_INVALIDE", "essaisRestants"], { n: 3 })); }],
+      ["secours", "Second facteur · code de secours", function () { return code("secours"); }],
+      ["pause", "Second facteur · pause", function () { return '<div class="cnx-tete"><h1>' + dire("pause.titre") + "</h1></div>" + dit("refus.SECOND_FACTEUR_BLOQUE", { minutes: 15 }) + gris("code.retour"); }],
+      ["activation", "Activation · scanner et taper", function () { return scanner(); }],
+      ["activation-codes", "Activation · codes de secours", function () { return feuille(false); }],
+      ["activation-pas-gardee", "Activation · feuille pas gardée", function () { return feuille(true); }],
+      ["invitation", "Invitation", function () { return mdp(tete("invitation"), "invitation.bouton"); }],
+      ["invitation-differents", "Invitation · mots de passe différents", function () { return mdp(tete("invitation"), "invitation.bouton", "", "differents"); }],
+      ["invitation-refuse", "Invitation · lien refusé", function () { return fin("invitation", "refuse", btn("versConnexion") + gris("invitation.nouveauLien")); }],
+      ["invitation-incomplet", "Invitation · lien incomplet", function () { return fin("invitation", "incomplet", btn("versConnexion")); }],
+      ["invitation-incertain", "Invitation · réponse perdue", function () { return mdp(tete("invitation"), "invitation.bouton", lien("versConnexion"), null, dit("invitation.incertain")); }],
+      ["oubli", "Mot de passe oublié", function () { return tete("oubli") + champ("e", "email", "email", "") + btn("oubli.bouton") + lien("retourConnexion"); }],
+      ["oubli-trop", "Mot de passe oublié · trop de demandes", function () { return tete("oubli") + champ("e", "email", "email", MOI) + dit("oubli.tropPourAdresse") + btn("oubli.bouton") + lien("retourConnexion"); }],
+      ["oubli-fait", "Mot de passe oublié · demande reçue", function () { return fin("oubli", "fait", '<p class="cnx-gris">' + dire("oubli.faitConseil") + "</p>" + btn("retourConnexion") + lien("oubli.autreAdresse")); }],
+      ["nouveau", "Nouveau mot de passe", function () { return mdp(tete("reinitialisation"), "reinitialisation.bouton"); }],
+      ["nouveau-refuse", "Nouveau mot de passe · lien refusé", function () { return fin("reinitialisation", "refuse", btn("reinitialisation.nouveauLien") + lien("versConnexion")); }],
+      ["nouveau-fait", "Nouveau mot de passe · changé", function () { return fin("reinitialisation", "fait", btn("versConnexion")); }]
+    ];
+    var choix = document.getElementById("cnxEtat"), espace = document.getElementById("cnxEspace"), largeur = document.getElementById("cnxLargeur");
+    choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
+    function rendre() {
+      forme.innerHTML = ETATS.filter(function (e) { return e[0] === choix.value; })[0][2]();
+      document.getElementById("cnxRuban").hidden = espace.value !== "ESSAI";
+      document.getElementById("cnxCadre").dataset.w = largeur.value;
+      document.getElementById("cnxPitch").textContent = T.panneauTitre; document.getElementById("cnxPitchTexte").textContent = T.panneauTexte;
+    }
+    [choix, espace, largeur].forEach(function (s) { s.addEventListener("change", rendre); });
+    forme.addEventListener("click", function (e) {
+      var o = e.target.closest(".oeil"); if (!o) return;
+      var i = o.parentNode.querySelector("input"), v = i.type === "password"; i.type = v ? "text" : "password"; o.setAttribute("aria-label", dire(v ? "cacherMotDePasse" : "voirMotDePasse"));
+    });
+    rendre();
+    window.__cnx = {
+      etats: ETATS.map(function (e) { return e[0]; }),
+      montrer: function (id, esp) { choix.value = id; if (esp) espace.value = esp; rendre(); },
+      verifier: function () {
+        var bad = [], avant = choix.value;
+        ETATS.forEach(function (e) {
+          choix.value = e[0]; rendre(); var t = forme.innerText || forme.textContent;
+          if (/undefined|NaN|\{|\}|plural|\b[A-Z]{3,}_/.test(t)) bad.push(e[0] + " : texte fautif");
+          if (!/^(attente)$/.test(e[0]) && !forme.querySelector("h1")) bad.push(e[0] + " : pas de titre");
+          forme.querySelectorAll("input").forEach(function (i) { if (!i.id || !forme.querySelector('label[for="' + i.id + '"]')) bad.push(e[0] + " : champ sans nom"); });
+        });
+        espace.value = "REEL"; rendre(); if (!document.getElementById("cnxRuban").hidden) bad.push("ruban montré en réel");
+        espace.value = "ESSAI"; rendre(); if (document.getElementById("cnxRuban").hidden) bad.push("ruban absent en essai");
+        choix.value = avant; rendre(); return bad;
+      }
+    };
+  })();
+  </script>
 
   <section class="view" id="view-public">
     <div class="public">

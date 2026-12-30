@@ -28,12 +28,28 @@ La coque a les routes de serveur qui ouvrent, prolongent et ferment une session 
 | AC-9 | Les refus se lisent en français simple, sans code : mot de passe refusé, trop d'essais (et combien de temps attendre), compte suspendu, service qui ne répond pas |
 | AC-10 | Lisible et utilisable à 1280 et à 360, au clavier et avec un lecteur d'écran |
 
-## Les pages à servir
+## Les pages à servir (relevé dans `auth-service` `origin/dev`, 30/12)
 
-Relever d'abord, dans `auth-service` `origin/dev` (`src/modules/mail/liens-de-compte.ts` et la configuration de la réinitialisation), toute adresse
-qu'un courriel ouvre chez un client, et la comparer à ce que la coque sert. Déjà vus : `/accept-invitation`, `/verify-email` (inscription d'un cabinet :
-sans objet dans une installation, à confirmer), `/espace/invitation` (client d'un cabinet : écran du cabinet, à confirmer), et le chemin de
-réinitialisation, qui se lit dans la configuration (B a relevé `/reinitialiser-mot-de-passe`).
+Le jeton s'appelle `token` dans tous les liens.
+
+| Page | Qui reçoit le lien | La coque |
+|---|---|---|
+| `/connexion` | personne : c'est la page de la coque | servie |
+| `/accept-invitation` | le membre invité, et l'administrateur d'une nouvelle installation | servie |
+| `/mot-de-passe-oublie` | personne : on y vient de la connexion | servie |
+| `/reinitialiser-mot-de-passe` | qui a demandé un nouveau mot de passe (réglage `PASSWORD_RESET_URL_TENANT`) | servie |
+| `/verify-email` | l'inscription d'un cabinet | non : on ne s'inscrit pas dans une installation |
+| `/espace/invitation` | le client d'un cabinet | non : écran du cabinet |
+| changement d'adresse e-mail | le lien va droit à l'API d'`auth` | aucune page |
+
+## Ce que le relevé change
+
+- **AC-9, compte suspendu** : `auth` répond exprès comme pour un mot de passe faux. L'écran dit les deux causes possibles et vers qui aller.
+- **AC-5** : le journal d'accès du bord de développement (`infra/compose.coque.yml`) écrivait l'adresse entière. Il n'écrit plus l'adresse.
+- **Une panne n'est pas une déconnexion** : « Le service ne répond pas », la session est gardée, un bouton réessaie.
+- **Le défi est lié à l'onglet** qui a donné le mot de passe (règle de FE-166) : la page garde une preuve en mémoire, le cookie n'en a que l'empreinte.
+- **Limites d'essais** : `auth` compte 5 connexions par minute et par adresse réseau. Il voit celle du serveur de la coque : la limite est donc commune à toute l'organisation.
+  La régler demande l'en-tête `X-Forwarded-For` et la confiance d'`auth` dans la coque, ensemble (règle de FE-072). Pas dans cette story.
 
 ## Hors de cette story
 
