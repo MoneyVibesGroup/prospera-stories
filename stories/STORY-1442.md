@@ -1,6 +1,7 @@
 # STORY-1442 : Remplacer le NIF d'une personne redevable
 
-Status: proposed — écrite le 2026-12-29 par A, d'après l'arbitrage du même jour sur le NIF d'une personne physique.
+Status: in-progress (groupe A) — service écrit le 2026-12-29, avec STORY-1450 et dans la même PR ; écran ensuite. Fiche écrite le même
+jour, d'après l'arbitrage sur le NIF d'une personne physique.
 
 **Dépôts :** `fiscal-service` (route), `prospera-frontend-expert-comptable` (bouton dans FE-113). **Complexité :** petite.
 **Suite de :** STORY-563 (redevables), AD-21 (règle du 29/12/2026).
@@ -38,6 +39,17 @@ Status: proposed — écrite le 2026-12-29 par A, d'après l'arbitrage du même 
 
 - Ce que garde un règlement déjà rapproché : l'imputation lue sur la quittance porte un NIF. Le contrôle ne doit pas être rejoué contre le nouveau.
 - L'unicité du NIF dans le dossier tient par un index : le refus doit venir aussi de la base, sur une vraie base (passage MongoDB).
+
+## Tranché en écrivant le service (29/12/2026)
+
+- **Une lecture avant le geste** : `GET /redevables/{id}/effets-identifiant-fiscal` rend le nombre de déclarations déposées, celles dont
+  aucun paiement n'est noté, et si un dépôt par le portail est en cours. Rien n'est écrit.
+- **À régler (AC-7)** : une déclaration déposée avant Prospera, ou d'un montant nul, n'y compte pas : aucun ordre de règlement n'en est sorti.
+- **AC-6, un dépôt en cours** : un parcours qui tourne encore, ou demandé depuis moins de dix minutes. Un parcours interrompu ne bloque plus.
+  Le contrôle se refait dans la transaction du changement.
+- **AC-8** : le motif est refusé même si le numéro y est coupé par des espaces, des points ou des tirets.
+- **AC-9** : la demande porte `revisionAttendue`, la révision lue à l'écran.
+- **Un NIF qui ne diffère que par des espaces ou des majuscules est le même** : refusé comme identique.
 
 ## Ordre
 
