@@ -76,27 +76,28 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 
 ## Contrat (A, le 2026-12-30)
 
-⚠ Proposé, à relire par B. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) sans rien y ajouter : ni champ, ni valeur déduite. Aucune ligne n'est jouée.
+Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) sans rien y ajouter : ni champ, ni valeur déduite. Aucune ligne n'est jouée.
 
 ### Ce que le raccordement `prospera-cabinet` dit
 
 | Champ | Valeur | Pourquoi |
 |---|---|---|
 | `genre`, `socle` | `ECRAN`, `false` | un écran de métier : adresse fixe `.4`, page de panne `/cabinet/{status}` |
-| `modules` | `["missions"]` | AC-17 : le seul module propre au cabinet. La paie, la comptabilité ou le bilan se vendent aussi à une entreprise. **La licence d'un cabinet nomme donc toujours `missions`** ; sans lui, c'est la coque qui répond |
+| `modules` | `["missions"]`, **provisoire** | ⚠ AC-17 **pas fixé** : `missions` est le seul module propre au cabinet, mais rien ne garantit que sa licence le nomme (le pack « cabinet » a balance, bilan, conseil, declarations et notification). Sans lui, c'est la coque qui répond. B l'a envoyé à l'arbitrage. Le choix n'est écrit qu'à cette ligne du raccordement |
 | `port`, `sante` | `3100`, `/coque/sante` | libre au manifeste ; forme exigée d'un écran |
 | `memoireMio` | `512` | comme la coque, à mesurer en L5 |
 | `espaceDans` | `INSTANCE_ESPACE` | `ESSAI` ou `REEL` : le ruban |
 | `reglages` | `INSTANCE_HEBERGEMENT=SITE` | AC-8 ; `prospera-cabinet` entre dans `HEBERGEMENT.lecteurs` : absent, `HEBERGEMENT_ABSENT` |
 | `deduites` | `PROSPERA_PROXY_URL_INTERNE` (`PROXY`), requise | auth, joint par l'entrée interne |
 | `installation` | `SUPPORT_TELEPHONE`, `SUPPORT_HORAIRES`, non requises | AC-18 |
-| `services` | `PROSPERA_<SERVICE>_URL` : auth, catalogue et dossier requis ; document, balance, bilan, comptabilite, fiscal, cabinet, paie, ventes non requis | dit seulement **quels services sont là**. L'adresse interne ne quitte jamais le serveur |
-| `omises` | `PROSPERA_EC_URL`, `PROSPERA_KYC_URL`, `PROSPERA_ESPACE_CLIENT_URL`, `PROSPERA_IA_URL` | les trois premiers ne sont pas livrés sur site ; le dernier, voir plus bas |
+| `services` | `PROSPERA_<SERVICE>_URL` : auth, catalogue et dossier requis ; document, balance, bilan, comptabilite, fiscal, cabinet, paie, ventes, ia non requis | dit seulement **quels services sont là**. L'adresse interne ne quitte jamais le serveur |
+| `omises` | `PROSPERA_EC_URL`, `PROSPERA_KYC_URL`, `PROSPERA_ESPACE_CLIENT_URL`, `PROSPERA_VERTICAL` | les trois premiers ne sont pas livrés sur site ; le métier absent, c'est le cabinet |
 | `pages` | `/accept-invitation`, `/reinitialiser-mot-de-passe`, `/verify-email`, `/confirmer-adresse`, `/acceptation` | chaque lien d'un courrier ouvre une page (AC-10) |
 
 ### Ce qui se règle au démarrage, et plus à la compilation
 
-- Un réglage par service, **`PROSPERA_<SERVICE>_URL`** à la place de `NEXT_PUBLIC_<SERVICE>_URL`. La valeur ne change pas : sur l'hébergé et les postes, on renomme. Une ancienne variable posée seule ne fait rien démarrer, et le journal donne le nouveau nom.
+- Un réglage par service, **`PROSPERA_<SERVICE>_URL`** à la place de `NEXT_PUBLIC_<SERVICE>_URL`. La valeur ne change pas : sur l'hébergé et les postes, on renomme.
+- **Transition** : hors installation, l'ancien nom est encore lu quand le nouveau manque, à l'exécution seulement, par un seul fichier (`src/lib/reglages/anciens-noms.ts`), et le journal le dit. L'image livrée ne contient ni ne lit aucun ancien nom : un essai de son contenu le vérifie. **L'ancien nom sera retiré quand la file du front sera vide** ; c'est alors que l'AC-2 (« une ancienne variable posée seule ne fait rien démarrer ») sera tenu partout, et pas seulement dans l'image.
 - **Une seule adresse** dès que `PROSPERA_PROXY_URL_INTERNE` est posée : le navigateur appelle `/api/<code>/v1/…` sur l'adresse de la page, le serveur appelle auth à `<entrée interne>/api/auth/v1/…`. Non posée (développement, hébergé d'aujourd'hui) : chaque service à son adresse, comme avant.
 - `INSTANCE_HEBERGEMENT=SITE` sans entrée interne, ou sans `INSTANCE_ESPACE` : le serveur ne démarre pas.
 - AC-11 suit l'AC-13 de 1374, amendé le 2026-12-30 : le ruban « Mode démo » sur toutes les pages de l'essai ; la phrase « Mode démo : rien de ce que vous saisissez ici n'est réel. » à la connexion et à l'accueil seulement.
@@ -108,12 +109,13 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 - **Rien de neuf** : la route d'un écran de métier, son adresse `.4`, l'entrée interne et le refus de deux écrans de métier sont ceux de 1374.
 - ⚠ **La session change de chemin** : `/api/auth/{login,refresh,logout,accept-invitation}` devient `/coque/session/…`, cookie compris. L'écran ne reçoit rien sous `/api/` : sans cela, personne ne se connecterait. Effet sur l'hébergé : chacun se reconnecte une fois.
 - L'écran transmet à auth l'adresse reçue de Traefik, renouvellement compris (1374, AC-17) : l'AC-6 ne demande rien de plus à auth.
+- ⚠ **Limite de l'AC-6**, la même que celle de l'AC-17 de 1374 : un autre conteneur de l'espace qui appelle l'écran **directement**, avec un `X-Forwarded-For` forgé, est cru. L'écran ne sait pas qui l'appelle ; il transmet la chaîne reçue. Le navigateur, lui, passe toujours par Traefik, qui efface la sienne.
 
 ### ⛔ Une route fermée que l'écran appelle
 
-« Agents et automatisations » (FE-192) appelle `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374. La fiche de 1374 disait qu'aucun écran n'appelait une route fermée ; FE-192 est venue après.
+« Agents et automatisations » (FE-192) appelle `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374, et il le reste.
 
-Choix par défaut : `ia` n'est pas donné à l'écran. La page dit que ces réglages ne sont pas ouverts, au lieu d'échouer. **À trancher par B** : `ia` sert les mêmes routes sous un autre préfixe (`/automatisations/…`), ou elles restent fermées sur site. Le préfixe `instance` ne s'ouvre pas.
+Tranché avec B le 2026-12-30 : **D sert ces routes sous `/api/v1/automatisations/{organisation}/…` (STORY-1282) et FE-192 suit**. `ia` est donc un service non requis du raccordement ; sans son module, la page dit que ce n'est pas ouvert. ⚠ Tant que ces deux changements ne sont pas en service, une licence qui ouvre `ia` donnerait une page en erreur sur site : ils passent **avant** la première version publiée avec cet écran.
 
 ## Tranché (Fable, le 2026-12-26, par délégation de l'utilisateur ; `arbitrage-1408.md`)
 
