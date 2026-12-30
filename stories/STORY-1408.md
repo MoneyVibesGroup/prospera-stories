@@ -61,7 +61,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 | AC-14 | L'image tourne sans être racine, en lecture seule, sans secret dedans ni dans sa composition | garde de publication, `docker inspect` |
 | AC-15 | ⛔ **Un cabinet neuf peut vraiment travailler** : du premier administrateur (1379) à un bilan ouvert, dans l'essai **et dans le réel**. ⛔ **Bloqué par STORY-1410** | parcours entier, vrai Docker |
 | AC-16 | **Rien ne change sur l'hébergé** pour qui s'en sert ; seuls les noms des réglages changent (AC-2) | les mêmes parcours en `PLATEFORME`, suite entière du front |
-| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). Le choix entre elle et la coque se lit dans ce qui est **signé**, jamais dans un réglage posé chez le client ; une installation n'a qu'une des deux. ⚠ Le manifeste de version est le même pour tous les clients : il dit **quels modules** chaque écran sert (`raccordement.modules`), et la licence signée nomme ceux du client, quel que soit leur état du jour. Cette liste ne porte que des modules **propres au cabinet**, à fixer ici | essai : la licence d'un cabinet, celle d'un autre métier ; l'application du cabinet lancée, la coque ne l'est pas |
+| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). **Tranché le 2026-12-30** : le choix entre elle et la coque se lit dans le **métier signé par la licence** (STORY-1460) ; aucun module n'y entre, ni aucun réglage posé chez le client. Une installation n'a qu'une des deux | essai : un cabinet **sans** `missions` ouvre bien l'application du cabinet ; la licence d'un autre métier ouvre la coque ; jamais les deux. ⛔ **Ne peut pas passer avant STORY-1460** : non coché |
 | AC-18 | **Ajouté le 2026-12-29.** Un cabinet n'a pas la coque : son application montre **le même numéro de Money Vibes**, avec la même règle. `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` réglés : le numéro, cliquable, et les heures ; vide ou mal formé : « aux coordonnées de votre contrat ». Aucun numéro écrit dans une phrase | essai : réglage changé, toutes les phrases changent ; réglage vide, aucun trou |
 
 ## Comment (proposé)
@@ -76,14 +76,14 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 
 ## Contrat (A, le 2026-12-30)
 
-Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) sans rien y ajouter : ni champ, ni valeur déduite. Aucune ligne n'est jouée.
+Approuvé par B le 2026-12-30, avec trois réponses portées ici. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) ; le champ `metiers` y viendra avec STORY-1460, qu'écrit B. Aucune ligne n'est jouée.
 
 ### Ce que le raccordement `prospera-cabinet` dit
 
 | Champ | Valeur | Pourquoi |
 |---|---|---|
 | `genre`, `socle` | `ECRAN`, `false` | un écran de métier : adresse fixe `.4`, page de panne `/cabinet/{status}` |
-| `modules` | `["missions"]`, **provisoire** | ⚠ AC-17 **pas fixé** : `missions` est le seul module propre au cabinet, mais rien ne garantit que sa licence le nomme (le pack « cabinet » a balance, bilan, conseil, declarations et notification). Sans lui, c'est la coque qui répond. B l'a envoyé à l'arbitrage. Le choix n'est écrit qu'à cette ligne du raccordement |
+| `modules` | `["missions"]`, **provisoire** | devient `metiers: ["cabinet"]` avec STORY-1460 (AC-17). D'ici là, un cabinet dont la licence ne nomme pas `missions` ouvre la coque. Le choix n'est écrit qu'à cette ligne du raccordement |
 | `port`, `sante` | `3100`, `/coque/sante` | libre au manifeste ; forme exigée d'un écran |
 | `memoireMio` | `512` | comme la coque, à mesurer en L5 |
 | `espaceDans` | `INSTANCE_ESPACE` | `ESSAI` ou `REEL` : le ruban |
