@@ -46,21 +46,21 @@ auth, vérifié en lisant le code et son contrat.
 | Part | Où | État |
 |---|---|---|
 | notification | prospera-notification-service#123, `420e079` | brouillon |
-| auth | branche `STORY-1462-auth`, `1a88055` | poussée, sans PR |
+| auth | `1ef82c4`, dans la branche `MNV-auth-1451-1456` (prospera-auth-service#113) | pas de PR à part |
 | Coque | prospera-app#37 | brouillon |
 | Cabinet | prospera-frontend-expert-comptable#239, posée sur #181 (FE-166) | brouillon |
 | Maquette | prospera-stories#2211 | brouillon |
 
-Joué pour les écrans : les règles pures seulement (13 essais pour la coque, 47 pour le cabinet). Restent à jouer : essais des composants,
+Joué pour les écrans : les règles pures seulement (14 essais pour la coque, 47 pour le cabinet). Restent à jouer : essais des composants,
 types, eslint, images, build, navigateur, et le geste sur une pile avec le nouvel auth.
 
 | # | auth | Coque (#37) | Cabinet (#239) |
 |:--:|---|---|---|
 | AC-1 | Écrit : administrateur seulement, soi-même refusé | Écrit | Écrit |
 | AC-2 | Écrit : le code est vérifié avant de lire le membre visé ; cinq demandes par minute | Écrit | Écrit : champ du code, effacé après chaque essai |
-| AC-3 | Écrit : motif, auteur et date, dans la même transaction que l'effacement | Écrit, trois raisons | Écrit, trois raisons, sans « Départ » |
+| AC-3 | Écrit : motif, auteur et date, dans la même transaction que l'effacement (prouvé par D sur MongoDB, 3 essais sur 3) | Écrit, trois raisons | Écrit, trois raisons, sans « Départ » |
 | AC-4 | Écrit : redemandée à la connexion suivante, même facultative | Écrit | Écrit : dit avant de confirmer |
-| AC-5 | Écrit : la réponse dit si la personne et les autres administrateurs sont prévenus | Écrit | Écrit |
+| AC-5 | Écrit : la réponse dit si la personne et les autres administrateurs sont prévenus ; la vue des membres dit combien de personnes administrent | Écrit | Écrit |
 | AC-6 | Sans objet | Écrit : bas de la liste, et écran « Un code de secours » | Écrit, sans le numéro : il viendra avec prospera-frontend-expert-comptable#238 |
 | AC-7 | Sans objet | Écrit | Écrit |
 | AC-8 | Sans objet | Écrit | Sans objet |
@@ -81,8 +81,13 @@ pas. Le nouvel enrôlement forcé et le courriel au membre limitent le risque.
 ### Choix du cabinet
 
 - Les mêmes mots que la coque, sauf « piste » (là-bas « journal ») et « cabinet » (là-bas « organisation »), les mots de cet écran.
-- « Vous êtes la seule personne à administrer » : la vue d'auth marque aussi l'associé par son métier, qui n'administre pas. L'écran complète
-  avec la liste des utilisateurs ; si elle est coupée, il ne le dit pas. Un champ dédié dans auth serait plus sûr.
+
+### Qui d'autre administre (les deux écrans)
+
+- Le compte vient d'auth (`administrateursActifs`, sur toute l'organisation) : ni la liste des utilisateurs, ni une liste coupée n'y changent rien.
+- Une seule personne administre : « Vous êtes la seule personne à administrer : personne d'autre ne sera prévenu. »
+- Deux personnes, et l'on réinitialise l'autre : « Vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu. »
+- La lecture échoue, ou le compte manque : l'écran n'affirme rien.
 
 ### Choix de la coque
 
