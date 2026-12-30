@@ -46,7 +46,7 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 |:--:|---|
 | AC-4 | Le bandeau du dossier montre l'exercice de travail (libellé et dates) et permet d'en changer. Le choix est dans l'adresse de la page : un lien partagé ou une page rechargée garde la même année |
 | AC-5 | Sans choix dans l'adresse : le dernier exercice utilisé par cette personne sur ce dossier ; la première fois, **le plus ancien ouvert**, celui qui a l'échéance la plus proche. Jamais d'après la date du jour |
-| AC-6 | Tous les écrans du dossier suivent ce choix. Chaque confirmation (valider, clore, déposer) redit l'exercice |
+| AC-6 | Tous les écrans du dossier suivent ce choix. Chaque confirmation (valider, clore, déposer) redit l'exercice. **Précisé par l'arbitre le 30/12** : même avec un seul exercice ouvert pour valider une balance, figer une liasse, déposer, clore ou rouvrir un mois, la comptabilité ou un exercice ; seulement avec deux ouverts pour le reste |
 | AC-7 | Une pièce datée de l'autre exercice ouvert ne passe pas en silence : l'écran le dit et propose de changer d'exercice. Même règle pour un import à cheval sur deux années (relevé, fichier d'écritures) : chaque ligne va à son exercice, ou est refusée en le disant ; jamais toutes sur l'exercice affiché |
 | AC-8 | Aucun service ne prend plus « le premier ouvert ». Là où un exercice est nécessaire et n'est pas donné, avec deux ouverts : refus clair qui les nomme. Avec un seul ouvert, rien ne change pour les appelants actuels |
 | AC-9 | Le portefeuille montre l'avancement du plus ancien exercice ouvert, et indique que le suivant l'est aussi. Ouvrir 2027 ne fait jamais repasser un dossier à « à configurer » |
@@ -92,6 +92,30 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 - **Provisoires calculés, pas écrits.** Des écritures provisoires seraient à annuler et à refaire à chaque correction de 2026, avec un numéro et une trace dans un journal légal pour rien.
 - **Deux exercices, pas plus.** C'est le besoin exprimé ; un retard plus long se règle en clôturant l'exercice le plus ancien.
 - **Le plus ancien par défaut**, parce qu'une saisie dans 2026 est signalée par la date de la pièce (AC-7), alors qu'un dépôt oublié ne l'est pas.
+
+## Pas 1, les écrans (A, 30/12)
+
+Front #245, en brouillon, empilé sur `a-chf-200-textes-fiscaux`. Maquette : prototype cumulatif, page Atelier, « Banc d'essai (STORY-1439) ». Rien n'est livré.
+
+| AC | Où en est l'écran |
+|:--:|---|
+| AC-4, AC-5 | Écrit. L'adresse porte l'exercice seulement quand deux sont ouverts |
+| AC-6 | Écrit pour les écrans déjà sur la base : valider une balance, figer ou rouvrir une liasse, clore ou rouvrir un mois redisent toujours l'exercice. Restent, après les fusions : dépôt, export et classeur (#211, #213), caisse, comptabilité et clôture de l'exercice (STORY-1468), échéances (#240), à valider (#215) |
+| AC-7 | Écrit pour les factures, les photos de cahier, la recette et la dépense saisies à la main, le relevé bancaire, l'import Sage et la saisie directe. Restent l'import d'écritures (FE-169) et le relevé d'opérateur : leurs écrans sont dans d'autres piles |
+| AC-8, AC-9 | Affichage écrit : l'exercice accompagne les axes et les règles d'affectation, les refus sont dits en clair, le portefeuille nomme le second exercice |
+
+**Choix confirmés par l'arbitre le 30/12**
+1. Exercice clos dans l'adresse : refusé en comptabilité, consultable dans le Bilan, signalé au-dessus de la fiche du dossier.
+2. Chaque onglet garde son exercice, même si un autre onglet en change.
+3. Changer d'exercice ou de dossier remet l'écran à neuf. Si une saisie n'est pas enregistrée, une fenêtre le demande d'abord ; rester est le premier bouton.
+4. Une règle du cabinet essayée sur un dossier qui a deux exercices ouverts l'est sur le plus ancien, et le résultat le dit.
+5. Choisir au Bilan la balance de l'autre exercice change l'exercice de travail, et l'écran le dit.
+6. Si les exercices ne se lisent pas, l'écran s'arrête et propose de réessayer.
+7. Import Sage et saisie directe proposent les dates de l'exercice de travail, plus l'année civile, même avec un seul exercice ouvert.
+
+**Défaut trouvé et corrigé au passage** : la suggestion de régime de la balance attend les dates d'un exercice. L'écran ne les envoyait pas, le service refusait toujours, et l'écran n'en disait rien. Elle est maintenant demandée pour l'exercice de travail ; un échec se dit, et le régime réel appliqué faute de balance n'est plus montré comme un avis.
+
+**Limites connues** : le bouton « Précédent » du navigateur et les liens du menu qui changent de page ne posent pas la question de la saisie perdue.
 
 ## À vérifier avant le code
 
