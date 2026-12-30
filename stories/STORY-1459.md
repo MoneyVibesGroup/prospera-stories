@@ -36,6 +36,7 @@ Maquette : `prototypes/prospera-prototype.html`, Atelier, « Impôts et taxes »
 - Indisponibles : ni formulaire ni bouton de rappel. Une phrase dit pourquoi, au-dessus de la liste. Une personne sans le droit
   d'inviter lit la même phrase : demander ce droit ne servirait à rien.
 - Pas encore de réponse, ou lecture en échec : l'écran n'affirme ni l'un ni l'autre, rien ne part, et « Réessayer » repose la question.
+  En échec, « Inviter » et « Envoyer un rappel » ne sont pas proposés avant « Réessayer ».
 - Refus à l'envoi alors que la lecture disait oui : « Rien n'est parti et rien n'a été enregistré », puis les deux gestes disparaissent.
   Un rappel ainsi refusé n'est pas compté comme fait.
 

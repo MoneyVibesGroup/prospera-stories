@@ -51447,8 +51447,8 @@
     etats: "Une invitation n’a que trois états. « Non aboutie » ne dit jamais pourquoi : un refus, une absence de réponse et un message non reçu se lisent de la même façon.",
     attente: "Prospera vérifie que les invitations peuvent partir…",
     echec: "Prospera n’a pas pu vérifier que les invitations peuvent partir. Réessayez avant d’inviter ou d’envoyer un rappel.",
-    non: "Vous ne pouvez pas inviter ni envoyer de rappel pour le moment : l’espace que la personne doit ouvrir n’est pas en service dans votre installation de Prospera. La liste reste lisible.",
-    refus: "Rien n’est parti et rien n’a été enregistré : les invitations ne sont pas disponibles.",
+    non: "Les invitations et les rappels ne peuvent pas partir : l’espace que la personne invitée doit ouvrir n’est pas en service dans votre installation. La liste reste lisible.",
+    refus: "Rien n’est parti et rien n’a été enregistré : les invitations ne peuvent pas partir dans votre installation.",
     droit: "Votre rôle ne permet pas d’inviter ni de rappeler. Demandez ce droit à l’administrateur de votre cabinet."
   };
   var ETAT = { INVITE: ["Invitée", "A_VALIDER"], COMPTE_OUVERT: ["Compte ouvert", "VALIDE"], NON_ABOUTIE: ["Non aboutie", "INCONNU"] };
@@ -51474,7 +51474,7 @@
     else if (S.d === "echec" && S.droit) h += note("warn", "alerte", P.echec, "alert", '<div style="margin-top:0.5rem">' + bouton("Réessayer", "relire") + "</div>");
     else if (S.d === "attente" && S.droit) h += '<p class="f188-mute" role="status" style="margin:0">' + lie(P.attente) + "</p>";
     h += S.liste.length ? '<ul class="ob-list">' + S.liste.map(function (l) {
-      var g = l[1] !== "INVITE" ? "" : S.rappel[l[0]] ? '<span class="f188-mute">Un seul rappel par invitation</span>' : S.d === "non" ? "" : bouton("Envoyer un rappel", "rappel", 0, S.d !== "oui" || !S.droit, l[0]);
+      var g = l[1] !== "INVITE" ? "" : S.rappel[l[0]] ? '<span class="f188-mute">Un seul rappel par invitation</span>' : S.d === "non" || S.d === "echec" ? "" : bouton("Envoyer un rappel", "rappel", 0, S.d !== "oui" || !S.droit, l[0]);
       return '<li class="ob-row" data-i59-ligne><div class="ob-top"><div class="ob-t"><b>' + esc(l[0]) + '</b></div><span class="a9-st ' + ETAT[l[1]][1] + '">' + ETAT[l[1]][0] + "</span>" + g + "</div></li>";
     }).join("") + "</ul>" : '<p class="f188-mute" style="margin:0">Aucune invitation pour ce dossier.</p>';
     if (S.d === "non") return h;
@@ -51508,7 +51508,8 @@
     function a(t) { return rendu().indexOf(lie(t)) >= 0; }
     function gestes() { return rendu().indexOf('data-i59-act="rappel"') >= 0 || rendu().indexOf("data-i59-form") >= 0; }
     ["non", "vide", "nondroit"].forEach(function (k) { S = CAS[k][1](); dit(!gestes() && a(P.non) && !a(P.droit), k); });
-    ["attente", "echec"].forEach(function (k) { S = CAS[k][1](); dit(!a(P.non) && rendu().indexOf("data-i59-form") < 0 && /data-i59-act="rappel"[^>]* disabled/.test(rendu()), k); });
+    S = CAS.attente[1](); dit(!a(P.non) && rendu().indexOf("data-i59-form") < 0 && /data-i59-act="rappel"[^>]* disabled/.test(rendu()), "attente");
+    S = CAS.echec[1](); dit(!a(P.non) && !gestes() && rendu().indexOf("Réessayer") >= 0, "echec");
     ["inviter", "rappel"].forEach(function (g) { S = CAS.refus[1](); agir(g, "Afi Kossi", "Ama Koffi"); dit(a(P.refus) && a(P.non) && !gestes() && S.liste.length === 3 && !S.rappel["Afi Kossi"], "refus à l’envoi : " + g); });
     S = garde; return mal;
   }
