@@ -7111,6 +7111,7 @@
     <button role="tab" aria-selected="false" data-view="accueil">Coque · accueil et habillage</button>
     <button role="tab" aria-selected="false" data-view="coque-connexion">Coque · connexion</button>
     <button role="tab" aria-selected="false" data-view="coque-profil">Coque · mon profil</button>
+    <button role="tab" aria-selected="false" data-view="coque-membre">Coque · débloquer un membre</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -23339,6 +23340,234 @@
     </div>
   </section>
 
+  <!-- ═════════ STORY-1462 · Coque · débloquer le téléphone d'un membre, dans « Rôles et droits » ═════════
+       Reprend la coquille (.cq-cadre / .app / .topbar), .card-surface, .tbl, .u-cell, .row-actions, .dialog, .toast.
+       Les phrases (#mrcData) sont celles de src/coque/i18n/messages/fr.json, « modules.instance.roles.secondFacteur » et « connexion ».
+       Personnes et adresses fictives. Préfixe mrc-. window.__mrc.verifier() rend []. -->
+  <style>
+    #view-coque-membre { overflow: auto; background: var(--content-bg); }
+    .mrc-stage { padding: 1.2rem 1.2rem 3rem; }
+    .mrc-banc { max-width: 76rem; margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+    .mrc-banc label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); min-width: 0; max-width: 100%; }
+    .mrc-banc select { min-width: 0; max-width: 100%; height: 2.1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-weight: 500; padding: 0 0.6rem; }
+    #mrcCadre { max-width: 76rem; height: 52rem; }
+    #mrcCadre[data-w="360"] { max-width: 360px; }
+    #mrcCadre .app[hidden], .mrc-porte[hidden], .mrc-voile[hidden], .mrc-avis[hidden] { display: none; }
+    .mrc-corps { width: 100%; padding: 1.4rem 1.5rem 3rem; min-width: 0; }
+    .mrc-corps .panel-head { flex-wrap: wrap; }
+    .mrc-corps .u-cell, .mrc-corps .un { min-width: 0; }
+    .mrc-corps .un span { overflow-wrap: anywhere; }
+    .mrc-petit { display: none; }
+    .mrc-pied { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.75rem 1.15rem; border-top: 1px solid var(--border); font-size: 0.8rem; line-height: 1.5; color: var(--muted-fg); }
+    .mrc-pied > svg { width: 1rem; height: 1rem; flex: none; }
+    .mrc-pied > span { flex: 1 1 15rem; min-width: 0; }
+    .mrc-pied > svg + span { flex-basis: 0; }
+    .mrc-tel { font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; color: inherit; }
+    /* La fenêtre se pose dans le cadre de la maquette, pas sur toute la page du prototype. */
+    .mrc-voile { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgb(7 7 7 / 0.55); }
+    .mrc-voile .dialog { max-width: 30rem; min-width: 0; transform: none; }
+    .mrc-voile .dialog-head > div { min-width: 0; overflow-wrap: anywhere; }
+    .mrc-voile .field select, .mrc-voile .field input { padding-left: 0.85rem; width: 100%; }
+    .mrc-voile .faux { border-color: var(--danger) !important; }
+    .mrc-voile .mrc-code { font-family: var(--font-mono); letter-spacing: 0.14em; }
+    .mrc-note { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted-fg); }
+    .mrc-note.faute { color: var(--danger); font-weight: 500; }
+    .mrc-dit { display: flex; gap: 0.6rem; border-radius: 0.55rem; padding: 0.7rem 0.8rem; font-size: 0.86rem; line-height: 1.5; min-width: 0; }
+    .mrc-dit svg { width: 1.05rem; height: 1.05rem; flex: none; margin-top: 0.12rem; }
+    .mrc-dit.refus { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
+    .mrc-dit.info { background: var(--hover-surface); color: var(--foreground); border: 1px solid var(--border); }
+    .mrc-avis { position: absolute; right: 1.1rem; bottom: 1.1rem; z-index: 41; width: min(22rem, calc(100% - 2.2rem)); }
+    .mrc-porte { min-height: 100%; display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--background); }
+    .mrc-porte > div { width: 100%; max-width: 25rem; display: grid; gap: 1rem; min-width: 0; }
+    .mrc-porte h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .mrc-porte p { margin: 0; line-height: 1.5; }
+    .mrc-porte .field input { height: 3.2rem; padding: 0 0.5rem; text-align: center; font-family: var(--font-mono); font-size: 1.3rem; letter-spacing: 0.14em; width: 100%; }
+    .mrc-lien { color: var(--link); font-size: 0.88rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+    .mrc-notes { max-width: 76rem; margin: 1rem auto 0; }
+    @container cq (max-width: 40rem) {
+      .mrc-corps { padding: 1.1rem 1rem 2rem; }
+      .mrc-large { display: none; }
+      .mrc-petit { display: block; margin: 0.35rem 0 0 2.8rem; }
+      .mrc-corps table.tbl th, .mrc-corps table.tbl td { padding-left: 0.8rem; padding-right: 0.8rem; }
+    }
+    @container cq (max-width: 26rem) { .mrc-voile .dialog-foot { flex-direction: column-reverse; } .mrc-voile .dialog-foot .btn { width: 100%; } }
+  </style>
+  <section class="view" id="view-coque-membre">
+    <div class="mrc-stage">
+      <div class="mrc-banc" role="group" aria-label="Réglages de la maquette">
+        <label>Écran <select id="mrcEtat"></select></label>
+        <label>Largeur <select id="mrcLargeur"><option value="full">Bureau</option><option value="360">360 px</option></select></label>
+      </div>
+      <div class="cq-cadre" id="mrcCadre" data-w="full" data-essai="1">
+        <div class="mrc-porte" id="mrcPorte" hidden></div>
+        <div class="app" id="mrcApp">
+          <aside class="sidebar" aria-label="Navigation principale">
+            <div class="sb-head">
+              <div class="wordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <defs>
+                    <linearGradient id="mrcMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="mrcMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#mrcMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#mrcMkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="cq-ruban"><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
+              <div class="sb-cabinet"><span class="badge">BK</span><span class="meta"><b>Boutique Kossi</b><span>Espace de l'organisation</span></span></div>
+            </div>
+            <nav class="sb-nav">
+              <span class="sb-label">Organisation</span>
+              <button class="nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Accueil</button>
+              <span class="sb-label">Réglages</span>
+              <button class="nav-item" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg> Administration</button>
+            </nav>
+            <div class="sb-foot"><span class="env"><span class="d"></span> Organisation active</span><span>v1.4.0</span></div>
+          </aside>
+          <div class="main">
+            <header class="topbar">
+              <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo · </span><span id="mrcTitre"></span></h1></div>
+              <div class="actions">
+                <div class="usermenu">
+                  <button class="trigger" id="mrcNom" type="button"></button>
+                </div>
+              </div>
+            </header>
+            <div class="mrc-corps" id="mrcCorps"></div>
+          </div>
+        </div>
+        <div class="mrc-voile" id="mrcVoile" hidden></div>
+        <div class="mrc-avis" id="mrcAvis" role="status" hidden></div>
+      </div>
+      <div class="mrc-notes">
+        <div class="dc-note" data-note><b>STORY-1462 · une clé sur la ligne du membre.</b> Dans « Rôles et droits », pour un administrateur, seulement si le second facteur du membre est actif, jamais sur sa propre ligne. La fenêtre dit l'effet, demande une raison et le code de la personne qui fait le geste.</div>
+        <div class="dc-note" data-note><b>Un seul administrateur.</b> Personne ne pourra le débloquer dans l'application : le bas de la liste et l'écran « Un code de secours » disent de prévenir Money Vibes. Le numéro et les heures viennent d'un réglage ; sans réglage, la phrase renvoie au contrat.</div>
+        <div class="dc-note" data-note><b>En attente du service.</b> <code>auth</code> n'accepte pas encore le code de l'administrateur sur cette route : l'écran n'est livrable qu'avec lui.</div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="mrcData">{"titre":"Administration","entrees":{"bilan":"Bilan d'installation","roles":"Rôles et droits","donnees":"Données","essai":"Essai"},"roles":{"membresTitre":"Membres de l'organisation","membresSousTitre":"{n, plural, one {# membre} other {# membres}} · le rôle de chacun donne ses droits","donner":"Donner un droit","colMembre":"Membre","colRole":"Rôle","colDroits":"Droits","colStatut":"Statut","colActions":"Actions","nDroits":"{n, plural, one {# droit} other {# droits}}","statut":{"actif":"Actif","invite":"Invité","suspendu":"Suspendu"},"changerAria":"Changer le rôle de {nom}","changer":"Changer de rôle","annuler":"Annuler"},"sf":{"reinitialiser":"Réinitialiser le second facteur","reinitialiserAria":"Réinitialiser le second facteur de {nom}","titre":"Réinitialiser le second facteur de {nom} ?","effet":"Les sessions de {nom} seront fermées. À sa prochaine connexion, cette personne donnera son mot de passe, puis configurera un nouveau second facteur. Ses anciens codes de secours ne vaudront plus. Elle sera prévenue par courriel.","pourquoi":"Pourquoi ?","journal":"Cette raison reste au journal, avec votre nom et la date.","choisir":"Choisir une raison","motifManquant":"Choisissez une raison.","motif":{"TELEPHONE_PERDU":"Téléphone perdu","TELEPHONE_CHANGE":"Téléphone changé","DEPART_DU_COLLABORATEUR":"Départ de la personne","AUTRE":"Autre raison"},"precision":"En quelques mots","precisionNote":"{nom} lira ces mots dans le courriel.","precisionManquante":"Dites pourquoi en quelques mots.","code":"Votre code","codeNote":"Le code à 6 chiffres que votre propre application affiche en ce moment.","confirmer":"Réinitialiser","fermer":"Fermer","relire":"Relire","fait":"Second facteur réinitialisé","prevenu":"{nom} va recevoir un courriel.","motDePasseSeul":"À sa prochaine connexion, son mot de passe suffira : aucun second facteur n'est exigé pour ce compte.","incertain":"On ne sait pas si le second facteur de {nom} a été réinitialisé : la réponse s'est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","encoreActif":"Le second facteur de {nom} est toujours actif. Vous pouvez recommencer, avec un nouveau code.","plusActif":"L'ancien second facteur de {nom} n'est plus actif.","sansCode":"Ce geste demande un code de votre propre second facteur, qui n'est pas actif. Un autre administrateur peut le faire. Sinon, prévenez Money Vibes{joindre}.","illisible":"Impossible de lire qui a un second facteur. La réinitialisation n'est pas proposée pour le moment.","seul":"Le vôtre est le seul compte administrateur. Si vous perdez votre téléphone et vos codes de secours, personne ne pourra vous débloquer ici : prévenez Money Vibes{joindre}.","refus":{"SECOND_FACTEUR_BLOQUE":"Trop de codes refusés : votre second facteur est en pause. Attendez 15 minutes, puis recommencez.","SECOND_FACTEUR_INACTIF":"{nom} n'a plus de second facteur actif : il n'y a rien à réinitialiser.","SECOND_FACTEUR_NON_CONFIGURE":"Le second facteur n'est pas disponible pour le moment : rien n'a été changé.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","REINITIALISATION_DE_SOI":"Votre propre second facteur ne se réinitialise pas ici.","COMPTE_DE_LA_PLATEFORME":"Ce compte est celui de Money Vibes : son second facteur ne se réinitialise pas ici.","TROP_D_ESSAIS":"Trop d'essais rapprochés. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}},"connexion":{"enCours":"Un instant…","essaisRestants":"Il vous reste {n, plural, one {# essai} other {# essais}}.","forme":"Le code a 6 chiffres : tapez ceux que l'application affiche en ce moment.","bouton":"Se connecter","secours":{"titre":"Un code de secours","texte":"Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu'une fois.","champ":"Code de secours","forme":"Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.","sansFeuille":"Ni téléphone ni feuille ? L'administrateur de votre organisation peut réinitialiser votre double authentification.","sansAdministrateur":"Personne d'autre n'administre votre organisation ? Prévenez Money Vibes{joindre}.","retour":"Retour au code de l'application","accepte":"Code de secours accepté","restants":"{n, plural, =0 {Il ne vous reste aucun code de secours. Prévenez l'administrateur de votre organisation avant de changer de téléphone.} one {Il vous reste # code de secours.} other {Il vous reste # codes de secours.}}"},"refus":{"CODE_INVALIDE":"Ce n'est pas le bon code. Vérifiez que vous lisez celui de Prospera dans l'application, puis tapez-le de nouveau."}},"ou":{"contrat":", aux coordonnées de votre contrat","numero":" au {numero}","horaires":", de {debut} à {fin}"}}</script>
+  <script>
+  (function () {
+    var T = JSON.parse(document.getElementById("mrcData").textContent), NOM = "Mawuli Lawson", TEL = "+228 70 51 77 94";
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var OU = T.ou.numero.replace("{numero}", TEL) + T.ou.horaires.replace("{debut}", "8 h").replace("{fin}", "18 h");
+    function dire(cle, v) {
+      v = Object.assign({ nom: NOM, joindre: OU }, v);
+      var s = cle.split(".").reduce(function (o, k) { return o && o[k]; }, T); if (typeof s !== "string") throw new Error("texte absent : " + cle);
+      s = s.replace(/\{(\w+), plural, ((?:[^{}]|\{[^{}]*\})+)\}/g, function (_, n, cas) {
+        var x = v[n], m = {}; cas.replace(/(=\d+|one|other) \{([^{}]*)\}/g, function (_a, k, t) { m[k] = t; });
+        return (m["=" + x] || (x < 2 && m.one) || m.other).replace(/#/g, x);
+      });
+      return esc(s).replace(/\{(\w+)\}/g, function (_, n) { return esc(v[n]); }).replace(TEL, '<a class="mrc-tel" href="#" onclick="return false">' + TEL + "</a>");
+    }
+    var trait = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var ICO = {
+      cle: trait('<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>'),
+      points: trait('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
+      plus: trait('<path d="M12 5v14M5 12h14"/>'),
+      relire: trait('<path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/>'),
+      alerte: trait('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>'),
+      info: trait('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+      fait: trait('<path d="m5 12 5 5 9-10"/>'),
+      moi: trait('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+      bas: trait('<path d="m6 9 6 6 6-6"/>').replace("<svg ", '<svg class="chev" ')
+    };
+    var MOI = { nom: "Yao Mensah", mail: "yao@exemple.tg", admin: 1, droits: 14 };
+    var EQUIPE = [MOI, { nom: NOM, mail: "mawuli@exemple.tg", droits: 6, second: 1 }, { nom: "Komla Adjei", mail: "komla@exemple.tg", admin: 1, droits: 14, second: 1 }, { nom: "Essi Amouzou", mail: "essi@exemple.tg", droits: 6 }];
+    var SEUL = EQUIPE.filter(function (m) { return m === MOI || !m.admin; });
+    function liste(gens, pied, sansCle) {
+      return '<div class="card-surface"><div class="panel-head"><div><h2>' + dire("roles.membresTitre") + "</h2><p>" + dire("roles.membresSousTitre", { n: gens.length }) + '</p></div><span class="grow"></span><button class="btn btn-primary btn-sm" type="button">' + ICO.plus + " " + dire("roles.donner") + "</button></div>" +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + dire("roles.colMembre") + '</th><th class="mrc-large">' + dire("roles.colRole") + '</th><th class="mrc-large">' + dire("roles.colDroits") + '</th><th class="mrc-large">' + dire("roles.colStatut") + '</th><th style="text-align:right">' + dire("roles.colActions") + "</th></tr></thead><tbody>" +
+        gens.map(function (m) {
+          var role = '<span class="badge ' + (m.admin ? "badge-admin" : "badge-user") + '">' + (m.admin ? "Administrateur" : "Gestionnaire") + "</span>", v = { nom: m.nom };
+          return '<tr><td><div class="u-cell"><span class="avatar">' + m.nom.split(" ").map(function (x) { return x[0]; }).join("") + '</span><span class="un"><b>' + esc(m.nom) + "</b><span>" + m.mail + '</span></span></div><div class="mrc-petit">' + role + '</div></td><td class="mrc-large">' + role + '</td><td class="mrc-large">' + dire("roles.nDroits", { n: m.droits }) + '</td><td class="mrc-large"><span class="badge badge-active"><span class="d"></span>' + dire("roles.statut.actif") + '</span></td><td><div class="row-actions">' +
+            (m.second && !sansCle ? '<button type="button" data-cle aria-label="' + dire("sf.reinitialiserAria", v) + '" title="' + dire("sf.reinitialiser") + '">' + ICO.cle + "</button>" : "") +
+            '<button type="button" aria-label="' + dire("roles.changerAria", v) + '" title="' + dire("roles.changer") + '">' + ICO.points + "</button></div></td></tr>";
+        }).join("") + "</tbody></table></div>" + (pied || "") + "</div>";
+    }
+    var dit = function (html, ton) { return '<div class="mrc-dit ' + (ton || "refus") + '" role="' + (ton ? "status" : "alert") + '">' + (ton ? ICO.info : ICO.alerte) + "<span>" + html + "</span></div>"; };
+    var note = function (cle, faute) { return '<p class="mrc-note' + (faute ? " faute" : "") + '">' + dire(cle) + "</p>"; };
+    var bouton = function (cle, ton, eteint, geste) { return '<button class="btn btn-' + ton + '" type="button"' + (eteint ? " disabled" : "") + (geste ? " data-" + geste : "") + ">" + dire(cle) + "</button>"; };
+    function fenetre(dedans, pied) {
+      return '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mrcDlg"><div class="dialog-head"><span class="dh-ico danger">' + ICO.cle + '</span><div><h3 id="mrcDlg">' + dire("sf.titre") + "</h3><p>" + dire("sf.effet") + '</p></div></div><form class="dialog-body" onsubmit="return false">' + dedans + '</form><div class="dialog-foot">' + pied + "</div></div>";
+    }
+    /* o : motif, mots, code, fautes, avis (avant), refus (après), envoi */
+    function saisie(o) {
+      o = o || {}; var f = o.fautes || {}, no = o.envoi ? " disabled" : "", faux = function (k) { return f[k] ? ' aria-invalid="true"' : ""; };
+      return fenetre((o.avis ? dit(o.avis, "info") : "") +
+        '<div class="field"><label for="mrc-motif">' + dire("sf.pourquoi") + '</label><select id="mrc-motif"' + (f.motif ? ' class="faux"' : "") + faux("motif") + no + '><option value="">' + dire("sf.choisir") + "</option>" + Object.keys(T.sf.motif).map(function (m) { return '<option value="' + m + '"' + (m === o.motif ? " selected" : "") + ">" + dire("sf.motif." + m) + "</option>"; }).join("") + "</select>" + note(f.motif ? "sf.motifManquant" : "sf.journal", f.motif) + "</div>" +
+        (o.motif === "AUTRE" ? '<div class="field"><label for="mrc-mots">' + dire("sf.precision") + '</label><input id="mrc-mots"' + (f.mots ? ' class="faux"' : "") + faux("mots") + no + ' value="' + esc(o.mots || "") + '"/>' + note(f.mots ? "sf.precisionManquante" : "sf.precisionNote", f.mots) + "</div>" : "") +
+        '<div class="field"><label for="mrc-code">' + dire("sf.code") + '</label><input id="mrc-code" class="mrc-code' + (f.code ? " faux" : "") + '"' + faux("code") + no + ' inputmode="numeric" placeholder="000 000" value="' + (o.code || "") + '"/>' + note(f.code ? "connexion.forme" : "sf.codeNote", f.code) + "</div>" + (o.refus ? dit(o.refus) : ""),
+        bouton("roles.annuler", "ghost", o.envoi, "ferme") + bouton(o.envoi ? "connexion.enCours" : "sf.confirmer", "danger", o.envoi));
+    }
+    var fini = function (html, ton) { return fenetre(dit(html, ton), bouton("sf.fermer", "ghost", 0, "ferme")); };
+    var doute = function (suite) { return fenetre(dit(dire("sf.incertain") + (suite ? " " + dire(suite) : "")), bouton("sf.fermer", "ghost", 0, "ferme") + bouton("sf.relire", "primary")); };
+    var toast = function (suite) { return '<div class="toast success"><span class="ti">' + ICO.fait + '</span><div class="tb"><b>' + dire("sf.fait") + "</b><p>" + dire("sf.prevenu") + (suite ? " " + dire(suite) : "") + "</p></div></div>"; };
+    var plein = function (o) { return Object.assign({ motif: "TELEPHONE_PERDU" }, o); };
+    var apres = EQUIPE.map(function (m) { return m.nom === NOM ? Object.assign({}, m, { second: 0 }) : m; });
+    var toute = function () { return liste(EQUIPE); }, faite = function () { return liste(apres); };
+    /* [nom, titre, la page, la fenêtre, l'avis] */
+    var ETATS = [
+      ["liste", "Les membres", toute],
+      ["liste-seul", "Les membres · un seul administrateur", function () { return liste(SEUL, '<div class="mrc-pied">' + ICO.cle + "<span>" + dire("sf.seul") + "</span></div>"); }],
+      ["liste-illisible", "Les membres · seconds facteurs illisibles", function () { return liste(EQUIPE, '<div class="mrc-pied"><span role="status">' + dire("sf.illisible") + '</span><button class="btn btn-sm btn-ghost" type="button">' + ICO.relire + " " + dire("sf.relire") + "</button></div>", 1); }],
+      ["fenetre", "Réinitialiser · à remplir", toute, function () { return saisie(); }],
+      ["fenetre-fautes", "Réinitialiser · rien de rempli", toute, function () { return saisie({ fautes: { motif: 1, code: 1 } }); }],
+      ["fenetre-autre", "Réinitialiser · une autre raison", toute, function () { return saisie({ motif: "AUTRE", mots: "Téléphone resté en réparation" }); }],
+      ["fenetre-autre-vide", "Réinitialiser · une autre raison, sans mots", toute, function () { return saisie({ motif: "AUTRE", code: "123 456", fautes: { mots: 1 } }); }],
+      ["envoi", "Réinitialiser · en cours", toute, function () { return saisie(plein({ code: "123 456", envoi: 1 })); }],
+      ["code-refuse", "Réinitialiser · code refusé", toute, function () { return saisie(plein({ refus: dire("connexion.refus.CODE_INVALIDE") + " " + dire("connexion.essaisRestants", { n: 3 }) })); }],
+      ["code-pause", "Réinitialiser · pause après cinq codes faux", toute, function () { return fini(dire("sf.refus.SECOND_FACTEUR_BLOQUE")); }],
+      ["trop-d-essais", "Réinitialiser · trop d'essais rapprochés", toute, function () { return saisie(plein({ refus: dire("sf.refus.TROP_D_ESSAIS") })); }],
+      ["sans-code", "Réinitialiser · administrateur sans second facteur", toute, function () { return fini(dire("sf.sansCode")); }],
+      ["incertain", "Réinitialiser · réponse perdue", toute, function () { return doute(); }],
+      ["relecture-ratee", "Réinitialiser · relecture en échec", toute, function () { return doute("sf.relectureRatee"); }],
+      ["relu-actif", "Réinitialiser · relu, toujours actif", toute, function () { return saisie(plein({ avis: dire("sf.encoreActif") })); }],
+      ["relu-inactif", "Réinitialiser · relu, plus actif", faite, function () { return fini(dire("sf.plusActif"), "info"); }],
+      ["deja-inactif", "Réinitialiser · il n'y a plus rien à faire", faite, function () { return fini(dire("sf.refus.SECOND_FACTEUR_INACTIF")); }],
+      ["fait", "Réinitialisé", faite, 0, function () { return toast(); }],
+      ["fait-mot-de-passe", "Réinitialisé · le mot de passe suffira", faite, 0, function () { return toast("sf.motDePasseSeul"); }],
+      ["connexion-secours", "Connexion · un code de secours", function () {
+        return "<div><h1>" + dire("connexion.secours.titre") + '</h1><p class="mrc-note" style="font-size:0.86rem">' + dire("connexion.secours.texte") + '</p><div class="field"><label for="mrc-secours">' + dire("connexion.secours.champ") + '</label><input id="mrc-secours" placeholder="XXXX-XXXX"/></div><button class="btn btn-primary" type="button">' + dire("connexion.bouton") + '</button><p class="mrc-note">' + dire("connexion.secours.sansFeuille") + " " + dire("connexion.secours.sansAdministrateur") + '</p><span class="mrc-lien">' + dire("connexion.secours.retour") + "</span></div>";
+      }]
+    ];
+    var choix = $("mrcEtat"), largeur = $("mrcLargeur");
+    choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
+    $("mrcTitre").textContent = T.titre + " · " + T.entrees.roles;
+    $("mrcNom").innerHTML = '<span class="avatar">' + ICO.moi.replace("<svg ", '<svg style="width:1rem;height:1rem" ') + '</span><span class="who"><b>' + MOI.nom + "</b><span>Administrateur</span></span>" + ICO.bas; $("mrcNom").setAttribute("aria-label", MOI.nom);
+    function poser(id, html) { $(id).innerHTML = html || ""; $(id).hidden = !html; }
+    function rendre() {
+      var e = ETATS.filter(function (x) { return x[0] === choix.value; })[0], dehors = e[0] === "connexion-secours", vue = e[2]();
+      $("mrcApp").hidden = dehors; $("mrcCorps").innerHTML = dehors ? "" : vue; poser("mrcPorte", dehors ? vue : "");
+      poser("mrcVoile", e[3] && e[3]()); poser("mrcAvis", e[4] && e[4]()); $("mrcCadre").dataset.w = largeur.value;
+    }
+    [choix, largeur].forEach(function (s) { s.addEventListener("change", rendre); });
+    $("mrcCadre").addEventListener("click", function (e) {
+      if (e.target.closest("[data-cle]")) { choix.value = "fenetre"; rendre(); }
+      if (e.target.closest("[data-ferme]")) { choix.value = "liste"; rendre(); }
+    });
+    $("mrcVoile").addEventListener("change", function (e) { if (e.target.id === "mrc-motif") poser("mrcVoile", saisie({ motif: e.target.value })); });
+    rendre();
+    window.__mrc = {
+      etats: ETATS.map(function (e) { return e[0]; }),
+      montrer: function (id) { choix.value = id; rendre(); },
+      verifier: function () {
+        var bad = [], avant = choix.value;
+        ETATS.forEach(function (e) {
+          choix.value = e[0]; rendre(); var ici = $("mrcCadre"), t = ["mrcCorps", "mrcPorte", "mrcVoile", "mrcAvis"].map(function (x) { return $(x).textContent; }).join(" ");
+          if (/undefined|NaN|\{|\}|plural|\b[A-Z]{3,}_/.test(t)) bad.push(e[0] + " : texte fautif");
+          if (!!e[3] === $("mrcVoile").hidden || !!e[4] === $("mrcAvis").hidden) bad.push(e[0] + " : fenêtre ou avis");
+          ici.querySelectorAll("input, select").forEach(function (i) { if (!i.id || !ici.querySelector('label[for="' + i.id + '"]')) bad.push(e[0] + " : champ sans nom"); });
+          ici.querySelectorAll("button").forEach(function (b) { if (!b.textContent.trim() && !b.getAttribute("aria-label")) bad.push(e[0] + " : bouton sans nom"); });
+        });
+        choix.value = avant; rendre(); return bad;
+      }
+    };
+  })();
+  </script>
   <!-- ═════════ STORY-1455 · Coque · « Mon profil » de l'application installée ═════════
        Reprend la coquille (.cq-cadre / .app / .topbar / .usermenu / .menu), .card-surface, .field, .btn, .badge.
        Les phrases (#mpcData) sont celles de src/coque/i18n/messages/fr.json, espaces « profil » et « connexion ».
