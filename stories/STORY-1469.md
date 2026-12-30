@@ -19,9 +19,10 @@ Hors sujet : un exercice lui-même tenu aux cahiers ne se clôt pas par cette ro
 | AC-4 | En sortie de SMT, l'écran prévient : des créances et des dettes peuvent ne pas être en écritures ; le cabinet les ajoute au premier jour de l'exercice en SN |
 | AC-5 | Suivant aux cahiers : la clôture passe, sans écriture d'à-nouveaux. Les soldes, calculés comme aujourd'hui, sont gardés avec la clôture et marqués « non passés en écritures ». La balance définitive part comme aujourd'hui |
 | AC-6 | Rouvrir puis reclore donne le même résultat, dans les deux cas ; deux clôtures simultanées n'en font qu'une (vrai MongoDB) |
+| AC-7 | Les soldes provisoires suivent la même règle que la clôture : tant que l'exercice en SMT n'est pas clôturé, le suivant en SN montre déjà ses soldes d'ouverture provisoires, au lieu de les dire indisponibles (`REFERENTIELS_DIFFERENTS`). Entre deux familles, ils restent indisponibles |
 
 ## À vérifier avant le code
-- D'où balance-service tire les soldes d'ouverture des cahiers.
+- D'où balance-service tire les soldes d'ouverture des cahiers. Lu par C le 30/12 : d'une balance **validée** de l'exercice précédent (`POST …/balance/a-nouveaux`, comptes 1 à 5), jamais de la comptabilité. Reste à prouver que la balance définitive publiée à la clôture suffit.
 - Comment l'année d'après repart si le dossier revient au journal.
 - L'accord avec les soldes provisoires de STORY-1439 (pas 2), qui touchent les mêmes fichiers.
 
