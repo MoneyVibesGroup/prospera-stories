@@ -52,7 +52,7 @@ Fiche écrite et relue par C le même jour, avant le code.
 | AC-14 | Un motif écrit avant cette story : le service rend « non gardé », jamais un texte vide |
 | AC-15 | Clôturer sur un dossier archivé est refusé. Révoquer un rattachement y reste possible : c'est fermer un accès |
 | AC-16 | Deux corrections en même temps, ou une correction et une clôture : une seule passe, l'autre est refusée et relit |
-| AC-17 | **Date de reprise** : obligatoire si le même dossier a déjà, dans ce pays, une implantation clôturée pour « Activité terminée ». Elle est postérieure à la **dernière** de ces clôtures. Absente ou trop tôt : refus nommé (`DATE_DE_REPRISE_REQUISE`, `DATE_DE_REPRISE_INVALIDE`). Seules les périodes qui finissent après elle se calculent, sauf celles d'une ancienne implantation (AC-21) |
+| AC-17 | **Date de reprise** : obligatoire si le même dossier a déjà, dans ce pays, une implantation clôturée pour « Activité terminée ». Elle est postérieure à la **dernière** de ces clôtures. Absente ou trop tôt : refus nommé (`DATE_DE_REPRISE_REQUISE`, `DATE_DE_REPRISE_INVALIDE`). Seules les périodes qui finissent ce jour-là ou après se calculent, sauf celles d'une ancienne implantation (AC-21) |
 | AC-18 | **Mandat** : proposer un rattachement à une personne sans mandat attesté est refusé, code `MANDAT_ABSENT` (déjà employé pour ses obligations). Rien de rétroactif : les rattachements et les codes en place restent valables |
 | AC-19 | **Clôturer demande un choix** : « Activité terminée dans ce pays » ou « Déclarée par erreur ». Le second suit les règles de la section du même nom |
 | AC-20 | **Avant d'enregistrer** une clôture ou une correction de régime, le service rend le nombre d'obligations qui seront écartées, dont celles déjà visées, et le nombre de déclarations déposées. Rien n'est écrit par cette lecture. L'enregistrement recompte dans sa transaction |
@@ -151,6 +151,8 @@ et s'affichent « Clôturée le … ».
 | Second choix refusé | « Ce pays ne peut pas être marqué « Déclarée par erreur » : 2 déclarations y ont déjà été déposées. Rien n'a été changé. » puis « Si seul le numéro ou le régime est faux, utilisez « Corriger… ». » puis « Sinon, clôturez avec « Activité terminée dans ce pays » et écrivez dans le motif ce qui s'est passé. Les déclarations déposées restent dans le dossier. » |
 | Reprise | « Ce pays a déjà été clôturé le 30 juin 2026. À quelle date l'activité reprend-elle ? » puis « Les obligations sont calculées à partir de cette date. L'ancienne ligne reste dans la liste, clôturée. » |
 | Période où l'activité a repris | « L'activité a repris le 20 juin 2026, dans la même période : une seule déclaration couvre les deux. À confirmer selon les règles de ce pays. » |
+| Période qui finit le jour de la reprise | « L'activité a repris le dernier jour de cette période. À confirmer selon les règles de ce pays. » |
+| Envoi au portail sans issue connue | « Un envoi au portail du 12 mars 2026 n'a pas d'issue connue : la déclaration a peut-être été déposée. Rien n'a été changé. » puis « Vérifiez sur le portail, puis notez le résultat sur cette déclaration. Ce pays pourra ensuite être marqué « Déclarée par erreur » si rien n'a été déposé. » |
 | Reprise refusée | « La date de reprise doit être après le 30 juin 2026, date de la clôture. » |
 
 Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration est déposée, avec la première phrase du refus.
@@ -183,24 +185,37 @@ Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration 
 
 ## Tranché en écrivant le service (29/12/2026)
 
-- **Une période qui finit le jour même de la reprise n'est pas calculée** (AC-17 à la lettre : « qui finissent après elle »).
+- **Une période qui finit le jour même de la reprise est calculée** (arbitrage du 29/12, relecture de C) : ce jour-là, l'entreprise est en
+  activité. Une déclaration affichée en trop se vérifie ; une déclaration absente ne se voit pas. Mention : « L'activité a repris le dernier
+  jour de cette période. À confirmer selon les règles de ce pays. » Les acomptes à dates fixes ne changent pas : calculés si leur échéance
+  tombe après la reprise.
+- **Un envoi au portail resté sans issue connue a une sortie.** Une personne regarde sur le portail, puis note le résultat. La déclaration y
+  est : passage à « Déposée », qui existait déjà. Elle n'y est pas : `POST /connecteurs-depot/depots/{depotId}/resultat`, créé ici (droit
+  « déposer »), daté, signé, au journal du dépôt. Sans lui, le pays restait bloqué pour toujours. Un dépôt accepté par le portail ne se nie
+  pas, et un parcours fini après la vérification la rend sans effet. L'annonce de la clôture nomme les envois en cause.
+- **« Déclarée par erreur » et une obligation rétablie au même instant** : la réactivation touche l'implantation dans la même transaction.
+  L'une des deux recommence et voit l'autre.
 - **AC-27, ce qui compte comme un dépôt en cours** : tout envoi au portail dont l'issue n'est pas connue, même ancien, car il a pu aboutir.
-  Un parcours arrêté avant l'envoi n'en est pas. Un dépôt demandé dont le parcours n'a pas commencé compte dix minutes. « Activité
+  Un parcours arrêté avant l'envoi n'en est pas, ni un envoi vérifié par une personne. Un dépôt demandé dont le parcours n'a pas commencé compte dix minutes. « Activité
   terminée » reste toujours possible.
 - **Une date donnée là où elle n'a pas de sens est refusée** : date de fin pour « Déclarée par erreur », date de reprise dans un pays où
   l'activité n'a jamais cessé, clôture antérieure à la reprise.
 - **Plusieurs reprises dans la même période** : la mention cite la dernière. Elle ne remplace celle de la cessation que si la nouvelle
   implantation doit la même taxe à coup sûr.
 - **Un numéro qui ne diffère que par des espaces ou des majuscules n'est pas un changement.**
-- **Une obligation d'une implantation « Déclarée par erreur » ne se réactive pas à la main** (`IMPLANTATION_DECLAREE_PAR_ERREUR`).
+- **Une obligation d'une implantation « Déclarée par erreur » ne se réactive pas à la main** (`IMPLANTATION_DECLAREE_PAR_ERREUR`) : « Ce
+  pays a été marqué « Déclarée par erreur » : ses obligations ne se rétablissent pas. Si l'entreprise y a bien une activité, déclarez de
+  nouveau ce pays. »
 - **AC-13** : le motif de la personne qui révoque n'est gardé nulle part en clair ; seule son empreinte reste au journal.
+  L'écran de la personne n'existe pas encore : il devra dire « Votre motif n'est pas conservé. Le cabinet ne le lira pas. » Le motif reste
+  obligatoire, car STORY-567 le demande des deux côtés.
 - **AC-18** : `MANDAT_ABSENT` est rendu en 422.
 - **La demande de clôture change** : `choix` et `revisionAttendue` y sont obligatoires. L'écran de FE-113 doit suivre le service, pas le
   précéder.
 
 ## À confirmer
 
-- **Par un fiscaliste** : pour chaque pays et chaque taxe, la dernière période est-elle due en entier, en partie, ou sous un autre délai ?
+- **Par un fiscaliste** : la période qui finit le jour même de la reprise est-elle due ? Pour chaque pays et chaque taxe, la dernière période est-elle due en entier, en partie, ou sous un autre délai ?
   Que faire auprès de l'administration d'un pays où une déclaration a été déposée à tort ? L'écran n'en dit rien.
 
 ## Ordre
