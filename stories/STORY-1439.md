@@ -93,6 +93,28 @@ Status: proposed — numéro réservé le 2026-12-29 par A pour C ; fiche compl�
 - **Deux exercices, pas plus.** C'est le besoin exprimé ; un retard plus long se règle en clôturant l'exercice le plus ancien.
 - **Le plus ancien par défaut**, parce qu'une saisie dans 2026 est signalée par la date de la pièce (AC-7), alors qu'un dépôt oublié ne l'est pas.
 
+## Pas 1, les écrans (A, 30/12)
+
+Front #245, en brouillon, empilé sur `a-chf-200-textes-fiscaux`. Maquette : prototype cumulatif, page Atelier, « Banc d'essai (STORY-1439) ». Rien n'est livré.
+
+| AC | Où en est l'écran |
+|:--:|---|
+| AC-4, AC-5 | Écrit. L'adresse porte l'exercice seulement quand deux sont ouverts |
+| AC-6 | Écrit pour les écrans déjà sur la base. Restent, après les fusions : dépôt, validation, export et classeur (#211, #213), caisse et clôture (STORY-1468), échéances (#240), à valider (#215) |
+| AC-7 | Écrit pour les factures, les photos de cahier, la recette et la dépense saisies à la main, le relevé bancaire. Le fichier d'écritures n'a pas de traitement propre |
+| AC-8, AC-9 | Affichage écrit : l'exercice accompagne les axes et les règles d'affectation, les refus sont dits en clair, le portefeuille nomme le second exercice |
+
+**Choix appliqués, à confirmer par l'arbitre**
+1. Exercice clos dans l'adresse : refusé en comptabilité, consultable dans le Bilan, signalé au-dessus de la fiche du dossier.
+2. Chaque onglet garde son exercice, même si un autre onglet en change.
+3. Changer d'exercice remet l'écran à neuf : une saisie non enregistrée est perdue, comme quand on change de dossier.
+4. Une règle du cabinet essayée sur un dossier qui a deux exercices ouverts l'est sur le plus ancien.
+5. Choisir au Bilan la balance de l'autre exercice change l'exercice de travail, et l'écran le dit.
+6. Si les exercices ne se lisent pas, l'écran s'arrête et propose de réessayer.
+7. Import Sage et saisie directe proposent les dates de l'exercice de travail, plus l'année civile, même avec un seul exercice ouvert.
+
+**Question à C** : la proposition de régime de la balance ne reçoit pas d'exercice. Lequel regarde-t-elle quand deux sont ouverts ?
+
 ## À vérifier avant le code
 
 - Ce que lisent la relance et l'âge des créances pour dire « impayé » (AC-13).

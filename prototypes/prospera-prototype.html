@@ -10573,6 +10573,38 @@
                 <button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Changer de dossier</button>
               </div>
 
+              <!-- ═════ STORY-1439, pas 1 · Deux exercices ouverts : l'exercice de travail, dans le bandeau et partout ═════ -->
+              <div class="dc-note" data-note><b>STORY-1439 · deux exercices ouverts en même temps.</b> En avril 2027, le cabinet dépose le bilan 2026 et saisit déjà les mois de 2027. Le bandeau du dossier dit dans quel exercice on travaille et permet d’en changer ; tous les écrans du dossier suivent. Avec <b>un seul</b> exercice ouvert, rien ne change à l’écran.
+                <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+                  <li><b>Quel exercice</b> : celui de l’adresse de la page ; sinon le dernier utilisé par cette personne sur ce dossier ; sinon le plus ancien ouvert. Jamais d’après la date du jour.</li>
+                  <li><b>Un exercice clos ou d’un autre dossier dans l’adresse</b> se dit, avec un bouton par exercice ouvert. Dans le Bilan, un exercice clos se consulte ; sur la fiche du dossier, l’avis est au-dessus de la fiche.</li>
+                  <li><b>Changer d’exercice</b> remet l’écran à neuf : un geste lancé sur 2026 ne part jamais sur 2027. Une saisie non enregistrée est perdue, comme quand on change de dossier.</li>
+                  <li><b>Une pièce datée de l’autre exercice</b> : l’écran le dit et propose d’y aller ; rien n’est coché d’avance.</li>
+                </ul>
+                <div class="dp-rig" style="margin-top:0.5rem" data-ex39-rig><b>Banc d’essai (STORY-1439).</b>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="deux">Deux exercices ouverts</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="seul">Un seul exercice ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="clos">Adresse sur un exercice clos</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="inconnu">Adresse sur un exercice d’un autre dossier</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="illisible">Les exercices ne se lisent pas</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="lecture">Pendant la lecture</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="bilan">Dans le Bilan : un exercice clos</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="fiche">Sur la fiche du dossier</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="valider">Confirmer : valider en masse</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="mois">Confirmer : clore un mois</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="axes">Axes : la décision vaut pour les deux</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="axesun">Axes : pour un seul</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="axesautre">Axes : une autre décision entre-temps</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="facture">Facture de l’autre exercice</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="photos">Photos de cahier des deux années</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="saisie">Recette datée de l’autre exercice</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="refus">Second exercice ouvert entre-temps</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="portefeuille">Au portefeuille</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="fin">Revenir au bandeau d’origine</button>
+                </div>
+              </div>
+              <div class="ex39" data-ex39-root hidden></div>
+
               <div class="card-surface">
                 <div class="panel-head">
                   <div>
@@ -53037,5 +53069,82 @@
     reimputer: function (o, i, cpt, q, d0) { majB(o, { cpt: cpt, i: i, cptPar: q, cptLe: quand(d0), phrase: null, etat: null }); dessine("bro"); },
     retirer: function (o, q, d0) { majB(o, { retiree: { par: q, le: quand(d0) }, phrase: null, etat: null }); dessine("bro"); } };
   try { if (window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le brouillard de FE-171 n'est pas là */ }
+})();
+</script>
+<style>
+  /* STORY-1439 : l'exercice de travail */
+  .ex39 { display: grid; gap: 0.9rem; margin-bottom: 1rem; }
+  .ex39[hidden] { display: none; }
+  .ex39 .onboarding { margin: 0; flex-wrap: wrap; }
+  .ex39 .otxt { flex: 1 1 15rem; }
+  .ex39-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin-top: 0.5rem; }
+  .ex39-choix p { margin: 0; font-size: 0.75rem; color: var(--muted-fg); }
+  .ex39-seg { display: inline-flex; overflow: hidden; border: 1px solid var(--border); border-radius: 0.45rem; }
+  .ex39-seg button { border: 0; background: transparent; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 650; padding: 0.4rem 0.8rem; cursor: pointer; }
+  .ex39-seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
+  .ex39-carte { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 1rem; display: grid; gap: 0.65rem; font-size: 0.86rem; min-width: 0; }
+  .ex39-carte p, .ex39-carte h4 { margin: 0; }
+  .ex39-carte h4 { font-size: 0.95rem; }
+  .ex39-exo { font-weight: 600; }
+  .ex39-avis { border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent); background: var(--warning-soft); border-radius: 0.6rem; padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.86rem; }
+  .ex39-avis p { flex: 1 1 15rem; margin: 0; }
+  .ex39-gestes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ex39-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+  .ex39-ligne > span { flex: 1 1 12rem; min-width: 0; }
+  .ex39-puce { display: inline-block; border: 1px solid var(--border); border-radius: 99px; padding: 0.1rem 0.6rem; font-size: 0.75rem; }
+</style>
+<script>
+/* STORY-1439, pas 1 : l'exercice de travail. Le bandeau d'origine de l'Atelier s'efface pendant la démonstration. */
+(function () {
+  var root = document.querySelector('[data-ex39-root]'), rig = document.querySelector('[data-ex39-rig]');
+  if (!root || !rig) return;
+  var N = '\u00a0', origine = root.closest('.page').querySelector('.onboarding');
+  var BORNES = { 2025: 'du 1er janvier au 31 décembre 2025', 2026: 'du 1er janvier au 31 décembre 2026', 2027: 'du 1er janvier au 31 décembre 2027' };
+  var cas = null, an = 2026;
+  function choix(quoi) {
+    return '<div class="ex39-choix"><div class="ex39-seg" role="group" aria-label="Exercice de travail">' + [2026, 2027].map(function (a) {
+      return '<button type="button" data-ex39-an="' + a + '" aria-pressed="' + (a === quoi) + '" aria-label="Exercice ' + a + ', ' + BORNES[a] + '">' + a + '</button>';
+    }).join('') + '</div><p>Deux exercices sont ouverts. ' + (quoi === 2026 || quoi === 2027 ? 'Vous travaillez dans ' + quoi + '.' : 'Choisissez-en un.') + '</p></div>';
+  }
+  /* exercice : 2026, 2027, « 2025 clos », ou rien quand on ne sait pas. */
+  function bandeau(o) {
+    var exo = o.an ? ' · exercice ' + o.an + (o.clos ? ' (clos)' : '') + (o.deux ? '<span style="font-weight:400;color:var(--muted-fg)">, ' + BORNES[o.an] + '</span>' : '') : '';
+    return '<div class="onboarding" style="background:var(--card);border-color:var(--border)"><div class="otxt"><b>Dossier : Ets Kossi Distribution' + exo + '</b>' + (o.deux ? choix(o.clos ? null : o.an) : '') +
+      '<p>Système Normal · régime réel (IS) · référentiel SYSCOHADA révisé — les données produites ici appartiennent à ce dossier.</p></div><button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Changer de dossier</button></div>';
+  }
+  var deux = function () { return bandeau({ an: an, deux: true }); };
+  var aller = '<button class="btn btn-primary btn-sm" type="button" data-ex39-an="2026">Travailler dans 2026</button><button class="btn btn-primary btn-sm" type="button" data-ex39-an="2027">Travailler dans 2027</button>';
+  var exoDuGeste = function () { return '<p class="ex39-exo">Exercice ' + an + ', ' + BORNES[an] + '</p>'; };
+  var carte = function (h) { return '<div class="ex39-carte">' + h + '</div>'; };
+  var autre = function (phrase) { var b = an === 2026 ? 2027 : 2026; return '<span class="ex39-gestes" style="align-items:center">' + (phrase ? '<span>' + phrase + ' ' + b + ', l’autre exercice ouvert.</span>' : '') + '<button class="btn btn-ghost btn-sm" type="button" data-ex39-an="' + b + '">Passer à ' + b + '</button></span>'; };
+  var panneau = function (titre, texte, boutons) { return '<div class="card-surface"><div class="gate"><h3>' + titre + '</h3><p>' + texte + '</p><div class="ex39-gestes" style="justify-content:center">' + boutons + '</div></div></div>'; };
+  var fiche = '<button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Voir les exercices du dossier</button>';
+  var VUES = {
+    deux: function () { return deux(); },
+    seul: function () { return bandeau({ an: 2026 }); },
+    clos: function () { return bandeau({ deux: true }) + panneau('L’exercice 2025 est clos', 'On n’y écrit plus. Choisissez l’exercice dans lequel continuer.', aller + fiche); },
+    inconnu: function () { return bandeau({ deux: true }) + panneau('Cet exercice n’est pas dans ce dossier', 'L’adresse de la page désigne un exercice que ce dossier n’a pas. Choisissez celui dans lequel travailler.', aller + fiche); },
+    illisible: function () { return bandeau({}) + panneau('Les exercices n’ont pas pu être lus', 'Cet écran a besoin de savoir dans quel exercice vous travaillez. Réessayez dans un instant.', '<button class="btn btn-ghost btn-sm" type="button" data-ex39="deux">Réessayer</button>'); },
+    lecture: function () { return bandeau({}) + panneau('Ouverture du dossier…', '', ''); },
+    bilan: function () { return bandeau({ an: 2025, clos: true, deux: true }) + carte('<h4>Liasse de l’exercice 2025</h4><p>Déposée. Elle se consulte ; elle ne se modifie plus.</p>'); },
+    fiche: function () { return carte('<h4>Ets Kossi Distribution</h4>' + choix(an)) + '<div class="ex39-avis" role="status"><p><b>L’exercice 2025 est clos.</b> Vous voyez l’exercice ' + an + '.</p>' + aller + '</div>'; },
+    valider: function () { return deux() + carte('<h4>Valider les 12 écritures ?</h4><p>Elles reçoivent leur numéro définitif.</p>' + exoDuGeste() + '<div class="ex39-gestes"><button class="btn btn-primary btn-sm" type="button">Oui, valider les 12</button><button class="btn btn-ghost btn-sm" type="button">Annuler</button></div>'); },
+    mois: function () { return deux() + carte('<h4>Janvier est prêt à être clos</h4><p>Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</p>' + exoDuGeste() + '<div class="ex39-gestes"><button class="btn btn-primary btn-sm" type="button">Clore le mois de janvier</button></div>'); },
+    axes: function () { return deux() + carte('<h4>Décider les 2 axes</h4><p>Cette décision vaudra pour 2026 et pour 2027 : 2027 n’a pas encore la sienne.</p>' + exoDuGeste() + '<div class="ex39-gestes"><button class="btn btn-ghost btn-sm" type="button">Annuler</button><button class="btn btn-primary btn-sm" type="button">Enregistrer la décision</button></div>'); },
+    axesun: function () { return deux() + carte('<h4>Décider les 2 axes</h4><p>Cette décision vaudra pour l’exercice ' + an + ' seulement.</p>' + exoDuGeste() + '<div class="ex39-gestes"><button class="btn btn-ghost btn-sm" type="button">Annuler</button><button class="btn btn-primary btn-sm" type="button">Enregistrer la décision</button></div>'); },
+    axesautre: function () { return deux() + '<div class="ex39-avis" role="status"><p><b>La décision est enregistrée.</b> Elle vaut finalement pour 2026 : une autre décision est passée entre-temps.</p></div>'; },
+    facture: function () { return deux() + '<div class="ex39-avis" role="alert"><p>La date de cette facture désigne un autre exercice ouvert : déposez-la là.</p>' + autre() + '</div>'; },
+    photos: function () { return deux() + carte('<h4>2 photos lues</h4><div class="ex39-ligne"><input type="checkbox" checked aria-label="Retenir"><span>20/12/2026 · Vente au comptant · 50' + N + '000' + N + 'F' + N + 'CFA</span></div><div class="ex39-ligne"><input type="checkbox" aria-label="Retenir"><span>15/01/2027 · Vente au comptant · 35' + N + '000' + N + 'F' + N + 'CFA</span>' + (an === 2026 ? autre('Cette pièce est de') : '') + '</div>'); },
+    saisie: function () { return deux() + carte('<h4>Saisir une recette à la main</h4><label>Date <input type="date" value="' + (an === 2026 ? '2027-01-15' : '2026-12-20') + '"></label>' + autre('Cette date est de') + '<div class="ex39-gestes"><button class="btn btn-primary btn-sm" type="button" disabled>Ajouter la recette</button></div>'); },
+    refus: function () { return bandeau({ an: 2026 }) + '<div class="ex39-avis" role="alert"><p>Deux exercices sont ouverts dans ce dossier : 2026 et 2027. Rien n’a été enregistré : rechargez la page, puis choisissez l’exercice en haut de l’écran.</p></div>'; },
+    portefeuille: function () { return carte('<h4>Ets Kossi Distribution</h4><div class="ex39-gestes"><span class="ex39-puce">Balance attendue</span><span class="ex39-puce">Exercice 2026 · 2027 ouvert aussi</span></div>'); }
+  };
+  function dessine() { root.hidden = !cas; origine.hidden = Boolean(cas); origine.style.display = cas ? 'none' : ''; root.innerHTML = cas ? VUES[cas]() : ''; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ex39]'), a = e.target.closest('[data-ex39-an]');
+    if (b) { cas = b.getAttribute('data-ex39'); if (cas === 'fin') cas = null; an = 2026; dessine(); }
+    else if (a) { an = Number(a.getAttribute('data-ex39-an')); if (/^(clos|inconnu|bilan|fiche|facture|photos|saisie)$/.test(cas) && !/^(photos)$/.test(cas)) cas = 'deux'; dessine(); }
+  });
+  window.__s1439 = { cas: Object.keys(VUES), verifier: function () { return [].slice.call(rig.querySelectorAll('[data-ex39]')).map(function (x) { return x.getAttribute('data-ex39'); }).filter(function (c) { return c !== 'fin' && !VUES[c]; }); } };
 })();
 </script>
