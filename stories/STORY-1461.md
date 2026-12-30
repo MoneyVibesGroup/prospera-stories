@@ -15,21 +15,95 @@ dépôt rejeté se redépose aujourd'hui.
 
 ## Ce qui doit être vrai à la fin
 
+Une **version de la déclaration** (1, 2…) n'est pas une version de la liasse : une rectificative peut corriger une annexe ou un montant
+déclaré seul, sur la même liasse. C'est la version de la déclaration qui compte.
+
 | # | Critère d'acceptation |
 |:--:|---|
-| AC-1 | Une rectificative ouverte, et une version plus récente que l'acceptée : le nouveau dépôt est admis. Il cite le dépôt accepté qu'il corrige |
-| AC-2 | Sans rectificative ouverte, ou avec la même version, les refus d'aujourd'hui ne changent pas |
-| AC-3 | La réponse au premier dépôt se note avant le second dépôt : sans elle, `DEPOT_EN_COURS` reste, avec une phrase claire |
-| AC-4 | Pendant la rectificative, le premier dépôt reste « accepté » : la suite, l'accusé et les pièces ne bougent pas |
-| AC-5 | Le second dépôt a sa propre suite : accepté, il devient le dépôt en vigueur ; rejeté, le premier reste en vigueur, et le motif et l'auteur de la rectificative sont gardés |
-| AC-6 | Le retard et le risque de pénalités ne se recalculent pas sur la rectificative : ni le calendrier, ni les anomalies ne la disent « en retard » |
-| AC-7 | `GET /depots` rend `depotRectificatif: true` quand le service sait le faire : l'écran de STORY-1454 montre alors son bouton |
-| AC-8 | Deux dépôts rectificatifs en même temps : un seul est enregistré, l'autre reçoit un refus nommé |
-| AC-9 | Dépôt manuel, dépôt par connecteur et dépôt assisté suivent la même règle, écrite une seule fois |
+| AC-1 | Une rectificative ouverte et visée : le nouveau dépôt est admis, **même sur la même version de la liasse**. Il cite le dernier dépôt de la suite |
+| AC-2 | Sans rectificative ouverte et visée, ou si elle a déjà son dépôt, les refus d'aujourd'hui restent : ils arrêtent une double saisie |
+| AC-3 | La réponse au premier dépôt se note avant le second : acceptée, rejetée, ou « Aucune réponse à ce jour ». Sans elle, `DEPOT_EN_COURS`, avec la version et la date |
+| AC-4 | « Aucune réponse à ce jour » garde qui et quand. Le dépôt n'est jamais dit « accepté ». Une vraie réponse se note encore après, même après le second dépôt |
+| AC-5 | Une réponse tardive au premier dépôt se note sur le premier : l'état de la rectificative ne change pas, même si c'est un rejet |
+| AC-6 | Le second dépôt a sa propre suite. Rejeté, le motif et l'auteur de la rectificative sont gardés, et le premier reste le dernier accepté. Le service rend des faits (dernier dépôt accepté, sa date), jamais « en vigueur » |
+| AC-7 | Une rectificative n'est jamais « en retard » : ni calendrier, ni alertes, ni dépôt, ni risque de pénalités |
+| AC-8 | `GET /v1/depots` rend `depotRectificatif: true` |
+| AC-9 | Deux seconds dépôts au même instant : un seul est enregistré, l'autre reçoit un refus nommé (essai MongoDB) |
+| AC-10 | Dépôt manuel, connecteur et assisté suivent la même règle, écrite une seule fois |
+| AC-11 | Une déclaration déjà « Déposée » sans dépôt noté : son dépôt se note, pour tout plan comptable, avec une trace. Avant, `CLASSEUR_REQUIS` le refusait en système normal |
+
+## Contrat pour l'écran (STORY-1454)
+
+### Lire : `GET /v1/depots?dossierId&jeuEtatsId&pays&etat`
+
+Les champs d'aujourd'hui ne changent pas. En plus :
+
+| Champ | Valeur |
+|---|---|
+| `depotRectificatif` | `true`, toujours |
+| `depotDejaFait` | `true` : la déclaration est « Déposée » (ou au-delà), et aucun dépôt n'est noté. Proposer « Noter ce dépôt » par `POST /v1/depots/hors-prospera`, texte d de l'arbitrage |
+| `dernierAccepte` | `{ depotId, version, declaration, accepteLe }` ou `null` : le dernier dépôt accepté de la suite. `version` : celle de la liasse ; `declaration` : le numéro de la version de la déclaration, ou `null` |
+| `depots[].declaration` | `{ obligationId, numero }` ou `null` (dépôt noté avant cette story, ou déclaration non trouvée) |
+| `depots[].sansReponse` | `{ le, enregistreLe, par }` ou `null`. `le` : `AAAA-MM-JJ`. **Reste rempli après une vraie réponse** : pour afficher « aucune réponse », lire aussi `statut === 'TRANSMISE'` |
+
+`depots[].statut` garde ses trois valeurs. « Aucune réponse à ce jour » est `TRANSMISE` avec `sansReponse`.
+
+### Noter « Aucune réponse à ce jour » : `POST /v1/depots/:id/sans-reponse`
+
+Sans corps. Droit de déposer, comme l'accusé. Rend le dépôt (200). L'accusé (`/accuse`) et le rejet (`/rejet`) restent ouverts après.
+
+| Refus | Quand |
+|---|---|
+| 409 `SANS_REPONSE_DEJA_NOTEE` | déjà noté ; `details : { le }` |
+| 409 `DEPOT_DEJA_ACCEPTE`, `DEPOT_DEJA_REJETE` | la réponse est déjà là |
+| 404 `DEPOT_INTROUVABLE` | dépôt inconnu ou hors de la portée |
+
+### Noter le dépôt de la rectificative : `POST /v1/depots` ou `POST /v1/depots/hors-prospera`
+
+Corps inchangé. **`precedentId` = le dernier de `depots[]`**, accepté, rejeté ou sans réponse à ce jour.
+
+| Refus (409) | Quand | `details` |
+|---|---|---|
+| `DEPOT_EN_COURS` | la réponse au dernier dépôt n'est pas notée. Rectificative : « La réponse de l'administration au dépôt du 20 mars 2026 (version 2) n'est pas notée. Rien n'a été changé. Notez-la d'abord : acceptée, rejetée, ou aucune réponse à ce jour. » | `depotId, version, transmisLe` |
+| `DEPOT_EN_COURS` | « aucune réponse à ce jour » est noté, mais aucune rectificative visée n'attend son dépôt | `depotId, version, transmisLe, sansReponse: true` |
+| `DEPOT_DEJA_ACCEPTE` | le dernier dépôt est accepté, et aucune rectificative visée n'attend son dépôt | `depotId` |
+| `RECTIFICATIVE_NON_LIEE` | la rectificative est prête, mais `precedentId` manque | `precedentId` à citer |
+| `PRECEDENT_NON_TETE` | un autre dépôt que le dernier est cité | `precedentId` à citer |
+| `DEPOT_DEJA_RETRANSMIS` | un second dépôt vient d'être noté par quelqu'un d'autre : relire la suite | |
+| `DEPOT_D_ORIGINE_NON_NOTE` | une rectificative est ouverte, et le dépôt d'origine n'est noté nulle part : texte d. Un dépôt daté au plus tard du jour d'ouverture est noté comme celui d'origine | `ouverteLe` |
+
+422 `DATE_HORS_BORNES` : la date ne peut pas être avant le dépôt cité (avant le jour du rejet, s'il est rejeté).
+`RETRANSMISSION_NON_LIEE`, `PRECEDENT_HORS_CHAINE` et les autres refus ne changent pas.
+
+### Déclaration
+
+`versionCourante.rectificative` (motif, auteur, date) reste après le rejet de la rectificative et sa reprise ; `nature` reste
+`RECTIFICATIVE`. Au calendrier, une rectificative garde la date limite d'origine, mais `joursRestants` est `null` et son état n'est
+jamais `ECHEANCE_DEPASSEE` ni `EN_RETARD_DE_PREPARATION`.
+
+## Les quatre cas de C, prouvés par des essais
+
+1. Rectifier sans changer la version de la liasse : le second dépôt est admis, et la déclaration prend son jour, pas celui du premier.
+2. « Aucune réponse à ce jour », second dépôt, puis réponse au premier : elle se note sur le premier. Un rejet ne change ni l'étape, ni
+   « à redéposer » de la rectificative ; il laisse une ligne au numéro de la première version.
+3. Sans rectificative visée, ou si elle a déjà son dépôt : refusé.
+4. Deux seconds dépôts au même instant : un seul passe.
+
+## Limites dites
+
+- Rectificative ouverte sur une déclaration **rejetée** jamais redéposée : rien n'a été reçu, le retard d'origine reste dit.
+- Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
+- Un dépôt fait hors de Prospera ne peut pas être daté avant le jour où la version de la liasse a été figée (règle d'avant).
+- Le jour gardé avec la première version ne se récrit pas quand son dépôt est noté après coup.
 
 ## Questions au fiscaliste
 
-Quand une rectificative est due, ses délais et ses pénalités, par pays. En attendant, Prospera n'en dit rien.
+1. Quand une rectificative est due, ses délais et ses pénalités, par pays.
+2. Une rectificative rejetée : quelle déclaration vaut, celle d'origine ou aucune ?
+3. Un premier dépôt resté sans réponse : peut-on déposer une rectificative, et que vaut le premier ?
+4. Un premier dépôt rejeté après le second : lequel compte pour la date et les pénalités ?
+
+En attendant, Prospera n'en dit rien : il rend des faits et des dates.
 
 ## Hors périmètre
 
