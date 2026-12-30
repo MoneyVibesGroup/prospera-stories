@@ -355,14 +355,14 @@ reserved_ranges:
     note: >-
       Contrat écrit avant le code : fiscal-service garde le contrôle (avis, chefs, pièces, réponse), ia-service dit les mentions de l'avis et la prorogation. Écran : FE-193.
   - range: "STORY-1447"
-    status: "in-progress"
+    status: "code"
     owner: "groupe A"
     source_doc: "prospera-stories/stories/STORY-1447.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : prise le 2026-12-30, codée sans Docker, une PR
-      par service, rendues en `code` (non fusionnées). Aucune session du poste 1 ne la prend. Hors du poste 2 : prospera-paiement-service
-      (règle de l'utilisateur) ; dossier-service vient après STORY-1289.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Codée le 2026-12-30, branche `MNV-1447`, non fusionnées :
+      admin-panel PR #81, auth PR #115, balance PR #240, bilan PR #275, document PR #76, dossier PR #91, expert-comptable PR #15, kyc PR #44, catalogue PR #183, assurance PR #38, liaison-assureur PR #13, microfinance PR #21, notification PR #125, paie PR #16, sinistres PR #74, ventes PR #36.
+      Reste au poste 1 : suites avec dépendances à jour, e2e, `docker compose up`, et `paiement`.
       tous les services sauf cabinet et fiscal, déjà corrigés ; modèle 022ca13
   - range: "STORY-1448"
     status: "ready-for-dev"

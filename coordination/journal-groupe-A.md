@@ -5,10 +5,10 @@
 
 ## État
 
-- 🖥 **poste 2** : STORY-1447 en cours (30/12, accord de l'utilisateur) : un envoi trop volumineux répond 413. Une PR par service,
-  sans Docker, non fusionnées : admin-panel, auth, balance, bilan, document, dossier (après 1289), expert-comptable, kyc, catalogue,
-  assurance, liaison-assureur, microfinance, notification, paie, sinistres, ventes ; comptabilité et ia à vérifier d'abord.
-  **Aucune session du poste 1 ne la prend.** Reste à vous : `paiement` (le poste 2 n'y touche pas). Suivi : `journal-poste-2.md`.
+- 🖥 STORY-1447 — **code** : 16 PR `MNV-1447` non fusionnées, à intégrer par le poste 1, dans n'importe quel ordre :
+  admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36.
+  Reste à vous : `paiement`. ⚠ **Une balance d'environ 580 comptes ne passe pas** par `POST …/balances` (100 Ko) : limite à relever,
+  liste des routes dans la fiche (AC-5).
 
 ### Lot 9 du groupe A (depuis le 2026-12-21) — `_passation-groupe-A/brief-commun-groupe-A-lot9.md`
 
@@ -1079,6 +1079,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
     front de FE-168 ; D est prévenu à sa fusion.
 
 ## ⚠ Contrats
+
+- **2026-12-30, STORY-1447 (poste 2), 16 services :** un corps au-delà de la limite répond **413** `CORPS_TROP_VOLUMINEUX` au lieu de 500.
 
 - ✅ **FE-159 (21/12, fusionné le 22/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
   l'écran.** Ajouts **facultatifs** aux réponses `EcritureDto` de `GET …/ecritures`, `GET …/ecritures/{id}` et de

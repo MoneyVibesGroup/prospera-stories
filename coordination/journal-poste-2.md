@@ -167,7 +167,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | Story | Groupe | Dépôts | État | PR |
 |---|:-:|---|---|---|
 | STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | **code** (30/12) | #90 |
-| STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` à vérifier | en cours (30/12) | — |
+| STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` répondent déjà 413 | **code** (30/12) | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
@@ -185,6 +185,12 @@ les prennent pas sans un accord de l'utilisateur**. Quand le code est lancé, ch
 
 Le groupe titulaire prend **la première ligne de sa file dont les préalables sont remplis**, et la coche ici
 (« ✅ fusionnée le …, dev `<sha>` ») dans sa PR de docs.
+
+**Groupe A**
+
+| Ordre | Story | PR de code | Préalable | Intégrée |
+|:-:|---|---|---|---|
+| 1 | STORY-1447 un envoi trop volumineux répond 413 | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 | aucun ; PR indépendantes, dans n'importe quel ordre | — |
 
 **Groupe C**
 
@@ -659,3 +665,8 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **Écran (A) :** garder le `lectureId` de chaque lecture dans l'assistant « nouveau dossier » et le poster dans `lectures`.
 - **`document-service` (D) :** traiter `SARLU` et `SUARL` comme la même forme en comparant lu et retenu.
 - **`dossier-service` (C ou B) :** ajouter `smt-togo@1.2` au miroir du registre ; `registre-pays.coherence.spec.ts` est rouge face au `dev` de `bilan-service`.
+
+## Demandes de STORY-1447 (poste 2, 30/12)
+
+- **`paiement` (poste 1) :** appliquer la même traduction, le poste 2 n'y touche pas.
+- **`balance`, puis `bilan` (A, C) :** relever la limite de `POST …/balances` et des états du bilan. Une balance d'environ 580 comptes est refusée aujourd'hui. Liste complète : AC-5 de la fiche.
