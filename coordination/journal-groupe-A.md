@@ -5,6 +5,11 @@
 
 ## État
 
+- 🖥 **poste 2** : STORY-1447 en cours (30/12, accord de l'utilisateur) : un envoi trop volumineux répond 413. Une PR par service,
+  sans Docker, non fusionnées : admin-panel, auth, balance, bilan, document, dossier (après 1289), expert-comptable, kyc, catalogue,
+  assurance, liaison-assureur, microfinance, notification, paie, sinistres, ventes ; comptabilité et ia à vérifier d'abord.
+  **Aucune session du poste 1 ne la prend.** Reste à vous : `paiement` (le poste 2 n'y touche pas). Suivi : `journal-poste-2.md`.
+
 ### Lot 9 du groupe A (depuis le 2026-12-21) — `_passation-groupe-A/brief-commun-groupe-A-lot9.md`
 
 - **Ordre (décision de l'utilisateur, 22/12)** : FE-159 → FE-160 → **FE-167 → FE-168** → 161 → 162 → 163 → 164 → 166 → 169 → 183 → 102 → 143 → 151 → 165 → 178 → AP-50 → AP-52 → AP-53 → AP-63 → FE-094 → FE-078, puis FE-181, FE-182, FE-157 (serveur incomplet). FE-167 et FE-168 avancent pour débloquer FE-176 et FE-177 de **D** (bandeau cabinet dans « Avec le client », « Mes ventes » du dirigeant) ; D ne reprend pas FE-168. À la fusion de FE-167 puis de FE-168, A écrit à D le dépôt et le chemin de l'app de la PME et l'endroit de l'onglet « Avec le client ».

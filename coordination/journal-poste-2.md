@@ -162,6 +162,14 @@ ni à Docker »).** STORY-1322 → 1326 (EPIC-213), une sous-session par story, 
 **20/12 : lot 6 arrêté après STORY-1295 (décision de l'utilisateur).** STORY-1296 → 1299 (ordre de règlement,
 quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiement : rendues au groupe C, sans fiche.
 
+### Lot 11 du poste 2 (30/12, accord de l'utilisateur)
+
+| Story | Groupe | Dépôts | État | PR |
+|---|:-:|---|---|---|
+| STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | en cours (30/12) | — |
+| STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` à vérifier | en cours (30/12) | — |
+| STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
+
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
 
 L'utilisateur a attribué ces stories au poste 2 le 17/12, **sans lancer leur code pour l'instant**. Elles ne sont pas
