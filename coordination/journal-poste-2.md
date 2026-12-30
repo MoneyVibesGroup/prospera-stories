@@ -168,6 +168,13 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 |---|:-:|---|---|---|
 | STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | **code** (30/12) | #90 |
 | STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` répondent déjà 413 | **code** (30/12) | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 |
+| STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | en cours (30/12) | — |
+| STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | en cours (30/12) | — |
+| STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | réservée (30/12) | — |
+| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite` (sur 1439) | réservée (30/12) | — |
+| STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1439), puis `ventes` | réservée (30/12) | — |
+| STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | réservée (30/12) | — |
+| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | réservée (30/12) | — |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)

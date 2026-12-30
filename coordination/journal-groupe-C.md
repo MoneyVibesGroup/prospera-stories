@@ -4,6 +4,10 @@
 
 ## État
 
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : **STORY-1475 en cours** (balances et états du bilan jusqu'à 2 Mo).
+  **STORY-1437, 1440, 1452, 1469 et 1470 réservées**, partie serveur, après 1475 et 1418.
+  Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
+  Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1289 — **code** : dossier-service PR #90 (`MNV-1289`, base `dev`), non fusionnée, à intégrer par le poste 1 : `docker compose up`,
   topic `document.lecture.validee`, `test/mongo`. → A : poster `lectures` depuis l'assistant ; → D : `SARLU` = `SUARL`.
 - 🖥 STORY-1428 — **code** : sinistres PR #72 (`MNV-1428`, tête `53f607a`, base `MNV-1424`) et auth PR #110 (base `MNV-1412`), non fusionnées, à intégrer par le poste 1 (après #71, et #107 pour auth). Module `expertises` : mission avec dossier et visite, mission médicale, avis du médecin-conseil. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_TROUSSEAU`), e2e sur la pile, suites Kafka, `/moi/droits` réel. Fiche : `stories/STORY-1428.md`.
