@@ -14,6 +14,10 @@
 // 1.4.0 (2026-12-07, D, demande de C — STORY-1211 ; origin/dev f983527) : `consomme` gagne
 // `paiement.abonnement.prolonge@1` (le parrain et le filleul d'un parrainage validé sont prévenus, cloche et e-mail).
 // Aucun droit, aucune route, aucune publication.
+// 1.5.0 (2026-12-25, D, STORY-1355) : `consomme` gagne les quatre faits dits aux associés dans leur cloche (arrêté de caisse
+// signé, clôture de paie demandée, taux sociaux publiés ou retirés) et rattrape trois faits que le code lit déjà : le reporting du
+// mois (STORY-1164), les mandats d'agents suspendus (STORY-1281), la facture non remise (STORY-1352). Aucun droit, aucune
+// route, aucune publication.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -53,7 +57,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.4.0',
+  version: '1.5.0',
 
   depends: [],
 
@@ -112,6 +116,14 @@ export const MANIFESTE_NOTIFICATION = {
     'document.commentaire.mentionne@1',
     // Demande de C (STORY-1211) : l'abonnement prolongé par un parrainage, prévenu au parrain et au filleul.
     'paiement.abonnement.prolonge@1',
+    'comptabilite.reporting.envoye@1', // STORY-1164 : le reporting du mois, au dirigeant du dossier
+    'automatisations.mandat.suspendu@1', // STORY-1281 : les mandats d'agents suspendus, à l'associé
+    'facturation.facture.non-remise@1', // STORY-1352 : la facture qui n'est pas arrivée, au dirigeant de la PME
+    // STORY-1355 : quatre cloches aux associés actifs du cabinet, jamais à l'auteur du geste.
+    'comptabilite.arrete-de-caisse.signe@1', // la signature du caissier seulement
+    'paie.periode.cloture-demandee@1',
+    'paie.referentiel-social.publie@1', // fait de la plateforme : toutes les organisations qui ont la Paie
+    'paie.referentiel-social.retire@1', // la version annoncée ne s'appliquera pas : ceux qui ont reçu l'annonce
   ],
 
   profilCompose: 'notification',
