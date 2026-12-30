@@ -117,6 +117,26 @@ Front #245, en brouillon, empilé sur `a-chf-200-textes-fiscaux`. Maquette : pro
 
 **Limites connues** : le bouton « Précédent » du navigateur et les liens du menu qui changent de page ne posent pas la question de la saisie perdue.
 
+## Pas 2, les écrans (A, 30/12)
+
+Front #246 (au-dessus de #245) et #247 (caisse, au-dessus de #246 et de #232), en brouillon. Contrats : comptabilité #98, balance #239. Maquette : même banc d'essai, boutons « Pas 2 ». Rien n'est livré, et les essais d'écran restent à jouer.
+
+| AC | Où en est l'écran |
+|:--:|---|
+| AC-11 | Écrit pour la clôture du mois (#246), la caisse et le mobile money (#247). La part reprise se montre à part ; des soldes impossibles à calculer ne sont jamais montrés comme nuls. Le grand livre général, les auxiliaires et la balance âgée n'ont pas encore d'écran |
+| AC-12 | Rien à faire à l'écran : l'avis disparaît quand le service rend des soldes définitifs |
+| AC-13 | Les lettrages proposés disent que les factures de 2026 se lettreront après sa clôture. Reste le reporting du dirigeant (#150) |
+| AC-14 | Écrit : « Balances » et « À-nouveaux » signalent que 2026 a changé ; « À-nouveaux » montre les comptes et refait la reprise, aperçu d'abord |
+| AC-15 | Un mois clos redit les soldes qu'il montrait. Reste le mois clos du reporting (#150) |
+
+**Choix de A, à confirmer par l'arbitre**
+1. L'écran « À-nouveaux » surveille tous les exercices ouverts, pas seulement celui où l'on travaille : la personne qui corrige 2026 voit que 2027 est à reprendre.
+2. « Refaire la reprise » lance l'aperçu ; l'enregistrement reste un second geste.
+3. Une lecture en échec se dit à la clôture du mois, au lettrage et dans « À-nouveaux ». Le rappel de la liste des balances, lui, se tait.
+4. Le tableau montre huit comptes, puis les autres à la demande.
+
+**Défaut évité dans la caisse** : l'aperçu « jamais négatif » partait du seul solde d'ouverture. Avec une reprise provisoire, il aurait refusé à tort les sorties d'une caisse pleine.
+
 ## À vérifier avant le code
 
 - Ce que lisent la relance et l'âge des créances pour dire « impayé » (AC-13).

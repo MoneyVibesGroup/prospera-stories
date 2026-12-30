@@ -10609,6 +10609,17 @@
                   <button class="btn btn-ghost btn-sm" type="button" data-ex39="suggvide">Axes : pas encore de suggestion</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-ex39="suggpanne">Axes : suggestion illisible</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-ex39="portefeuille">Au portefeuille</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="provi">Pas 2 : clore un mois, soldes provisoires</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="proviclos">Pas 2 : mois clos avec des soldes provisoires</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="sanssoldes">Pas 2 : soldes impossibles à calculer</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="soldespanne">Pas 2 : soldes illisibles</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="lettrage">Pas 2 : lettrages proposés</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="caisse">Pas 2 : caisse et journal</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="refaire">Pas 2 : reprise à refaire</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="refairebloque">Pas 2 : charges à solder d’abord</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="refaireautres">Pas 2 : balances à reprendre</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="refaireapercu">Pas 2 : aperçu de la nouvelle reprise</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-ex39="rappel">Pas 2 : rappel dans les balances</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-ex39="fin">Revenir au bandeau d’origine</button>
                 </div>
               </div>
@@ -53103,7 +53114,7 @@
   .ex39-puce { display: inline-block; border: 1px solid var(--border); border-radius: 99px; padding: 0.1rem 0.6rem; font-size: 0.75rem; }
 </style>
 <script>
-/* STORY-1439, pas 1 : l'exercice de travail. Le bandeau d'origine de l'Atelier s'efface pendant la démonstration. */
+/* STORY-1439, pas 1 et 2 : l'exercice de travail, puis les soldes d'ouverture. Le bandeau d'origine de l'Atelier s'efface pendant la démonstration. */
 (function () {
   var root = document.querySelector('[data-ex39-root]'), rig = document.querySelector('[data-ex39-rig]');
   if (!root || !rig) return;
@@ -53157,6 +53168,28 @@
     suggpanne: function () { return deux() + '<div class="ex39-avis" role="alert"><p>La suggestion du système n’a pas pu être lue. Vous pouvez décider les axes sans elle.</p><button class="btn btn-ghost btn-sm" type="button">Réessayer</button></div>'; },
     portefeuille: function () { return carte('<h4>Ets Kossi Distribution</h4><div class="ex39-gestes"><span class="ex39-puce">Balance attendue</span><span class="ex39-puce">Exercice 2026 · 2027 ouvert aussi</span></div>'); }
   };
+  /* STORY-1439, pas 2 : on travaille sur 2027, l'exercice 2026 n'est pas clôturé. */
+  var F = N + 'F' + N + 'CFA', m = function (s) { return s.replace(/ /g, N); };
+  var en2027 = function () { return bandeau({ an: 2027, deux: true }); };
+  var note = function (h, alerte) { return '<div class="ex39-avis" role="' + (alerte ? 'alert' : 'status') + '">' + h + '</div>'; };
+  var PROVI = '<b>Soldes d’ouverture provisoires : l’exercice 2026 n’est pas clôturé.</b> ';
+  var geste = function (t, plein) { return '<button class="btn ' + (plein ? 'btn-primary' : 'btn-ghost') + ' btn-sm" type="button">' + t + '</button>'; };
+  var ligne = function (a, b) { return '<div class="ex39-ligne" style="justify-content:space-between;flex-wrap:wrap"><span>' + a + '</span><span>' + b + '</span></div>'; };
+  var ECARTS = ligne('<b>411</b> Clients', 'repris ' + m('96 300 000 débiteur') + ' · aujourd’hui <b>' + m('95 000 000 débiteur') + '</b>') + ligne('<b>401</b> Fournisseurs', 'repris ' + m('12 400 000 créditeur') + ' · aujourd’hui <b>' + m('11 100 000 créditeur') + '</b>');
+  var CHANGE = '<b>2026 a changé depuis la reprise.</b> Les soldes de départ de 2027 sont encore ceux d’avant.';
+  Object.assign(VUES, {
+    provi: function () { return en2027() + carte('<h4>Janvier est prêt à être clos</h4><p class="ex39-exo">Exercice 2027, ' + BORNES[2027] + '.</p>' + note('<p>' + PROVI + '3 écritures de 2026 sont encore au brouillard : elles n’y sont pas comptées. Le mois clos gardera les soldes du jour de sa clôture.</p>') + '<div class="ex39-gestes">' + geste('Clore le mois de janvier', true) + '</div>'); },
+    proviclos: function () { return en2027() + carte('<h4>Janvier est clos</h4><p>Clos avec des soldes d’ouverture provisoires, calculés le 5 février 2027.</p><div class="ex39-gestes">' + geste('Rouvrir janvier') + '</div>'); },
+    sanssoldes: function () { return en2027() + note('<p><b>Les soldes d’ouverture ne peuvent pas être calculés.</b> L’exercice précédent est tenu aux cahiers : ses soldes sont dans sa balance, pas dans des écritures. Les montants affichés ne les comptent pas.</p>') + carte('<h4>Journal de caisse</h4>' + ligne('Solde de départ', '<b>Non calculé</b>')); },
+    soldespanne: function () { return en2027() + note('<p>Les soldes d’ouverture n’ont pas pu être lus : ils sont peut-être provisoires.</p>' + geste('Réessayer'), true); },
+    lettrage: function () { return en2027() + note('<p>Les factures de 2026 se lettreront après sa clôture.</p>') + carte('<h4>Lettrages proposés</h4>' + ligne('Bar Le Palmier, facture et règlement de janvier 2027', '<b>' + m('250 000') + F + '</b>') + '<div class="ex39-gestes">' + geste('Accepter', true) + '</div>'); },
+    caisse: function () { return en2027() + note('<p>' + PROVI + '</p>') + carte('<h4>Caisse</h4><p>Solde attendu au 15/01/27 : <b>' + m('740 000') + F + '</b><br>dont ' + m('500 000') + F + ' repris de l’exercice précédent, provisoires</p>' + ligne('Solde de départ<br><small>dont ' + m('500 000') + F + ' repris de l’exercice précédent, provisoires</small>', m('500 000')) + ligne('06/01 · Ventes encaissées en espèces', m('740 000'))); },
+    refaire: function () { return en2027() + note('<div style="flex:1 1 100%;min-width:0"><p>' + CHANGE + '</p>' + ECARTS + '<div class="ex39-gestes" style="align-items:center">' + geste('Refaire la reprise', true) + '<small>Une affectation du résultat déjà faite sera à refaire : l’aperçu vous le dira.</small></div></div>'); },
+    refairebloque: function () { return en2027() + note('<div style="flex:1 1 100%;min-width:0"><p>' + CHANGE + '</p>' + ECARTS + '<p>Soldez d’abord les charges et les produits de 2026.</p></div>'); },
+    refaireautres: function () { return en2027() + note('<div style="flex:1 1 100%;min-width:0"><p>Une balance 2026 plus récente attend d’être validée. ' + geste('Ouvrir cette balance') + '</p><p>La balance 2027 porte encore les anciens soldes de départ : produisez-la à nouveau.</p></div>'); },
+    refaireapercu: function () { return en2027() + carte('<h4>Continuité</h4><p>Aperçu : rien n’est encore enregistré.</p>' + ligne('Comptes reportés', '12') + ligne('Résultat à affecter', m('24 500 000') + F) + '<p>L’affectation du résultat est à refaire.</p><p>La reprise précédente reste consultable parmi les balances.</p><div class="ex39-gestes">' + geste('Enregistrer la nouvelle reprise', true) + '</div>'); },
+    rappel: function () { return en2027() + carte('<h4>Balances du dossier</h4>' + note('<p>' + CHANGE + '</p>' + geste('Voir la reprise')) + ligne('2027 · version 1', 'Validée')); }
+  });
   function dessine() { root.hidden = !cas; origine.hidden = Boolean(cas); origine.style.display = cas ? 'none' : ''; root.innerHTML = cas ? VUES[cas]() : ''; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-ex39]'), a = e.target.closest('[data-ex39-an]');
