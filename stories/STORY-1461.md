@@ -44,7 +44,7 @@ Les champs d'aujourd'hui ne changent pas. En plus :
 |---|---|
 | `depotRectificatif` | `true`, toujours |
 | `depotDejaFait` | `true` : la déclaration est « Déposée » (ou au-delà), et aucun dépôt n'est noté. Proposer « Noter ce dépôt », texte d de l'arbitrage |
-| `depotANoter` | `null`, ou ce qu'il faut envoyer : `{ jeuEtatsId, version, declaration, auPlusTot, auPlusTard }`. Voir ci-dessous |
+| `depotANoter` | `null`, ou ce qu'il faut envoyer : `{ jeuEtatsId, version, declaration, partieSansAccuse, auPlusTot, auPlusTard }`. Voir ci-dessous |
 | `dernierAccepte` | `{ depotId, version, declaration, accepteLe }` ou `null` : le dernier dépôt accepté de la suite. `version` : celle de la liasse ; `declaration` : le numéro de la version de la déclaration, ou `null` |
 | `depots[].declaration` | `{ obligationId, numero }` ou `null` (dépôt noté avant cette story, ou déclaration non trouvée) |
 | `depots[].sansReponse` | `{ le, enregistreLe, par }` ou `null`. `le` : `AAAA-MM-JJ`. **Reste rempli après une vraie réponse** : pour afficher « aucune réponse », lire aussi `statut === 'TRANSMISE'` |
@@ -59,7 +59,8 @@ autre liasse. `precedentId` absent. La suite de la liasse d'origine et celle de 
 | Champ | Valeur |
 |---|---|
 | `declaration` | le numéro de la version de la déclaration à noter |
-| `auPlusTot` | la date la plus ancienne permise : la fin de l'exercice. `null` : exercice non connu ; ne pas mettre de minimum, le service juge |
+| `partieSansAccuse` | `true` : la déclaration est partie par le connecteur ou le dépôt assisté, et son accusé n'est pas revenu. Dire « La déclaration d'origine est partie, mais son accusé n'est pas revenu. Notez son dépôt, avec sa date et sa preuve. », jamais « n'est pas noté » |
+| `auPlusTot` | la date la plus ancienne permise : la fin de l'exercice ; partie de Prospera, le jour où la version a été figée. `null` : date non connue ; ne pas mettre de minimum, le service juge |
 | `auPlusTard` | la date la plus récente permise : le jour d'ouverture de la rectificative, sinon le jour du service |
 
 Hors de ces dates : 422 `DATE_HORS_BORNES` (`auPlusTot`, `auPlusTard`), ou `DEPOT_D_ORIGINE_NON_NOTE` après l'ouverture de la
@@ -87,7 +88,8 @@ Corps inchangé. **`precedentId` = le dernier de `depots[]`**, accepté, rejeté
 | `RECTIFICATIVE_NON_LIEE` | la rectificative est prête, mais `precedentId` manque | `precedentId` à citer |
 | `PRECEDENT_NON_TETE` | un autre dépôt que le dernier est cité | `precedentId` à citer |
 | `DEPOT_DEJA_RETRANSMIS` | un second dépôt vient d'être noté par quelqu'un d'autre : relire la suite | |
-| `DEPOT_D_ORIGINE_NON_NOTE` | une rectificative est ouverte, et le dépôt d'origine n'est noté nulle part : texte d. Un dépôt daté au plus tard du jour d'ouverture est noté comme celui d'origine | `ouverteLe, jeuEtatsId, version` : la liasse à noter |
+| `DEPOT_D_ORIGINE_NON_NOTE` | une rectificative est ouverte, et le dépôt d'origine n'est noté nulle part : texte d. Le dépôt d'origine se reconnaît à sa liasse et à sa version, et il date au plus tard du jour d'ouverture | `ouverteLe, jeuEtatsId, version` : la liasse à noter |
+| `ACCUSE_D_ORIGINE_NON_REVENU` | même cas, mais l'origine est partie par le connecteur ou le dépôt assisté, sans accusé ni rejet : même geste, autre phrase | les mêmes |
 
 422 `DATE_HORS_BORNES` : la date ne peut pas être avant le dépôt cité (avant le jour du rejet, s'il est rejeté).
 `RETRANSMISSION_NON_LIEE`, `PRECEDENT_HORS_CHAINE` et les autres refus ne changent pas.
@@ -114,6 +116,8 @@ Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_R
 `precedentId`, déjà unique, ne laisse passer qu'un second dépôt.
 
 ## Limites dites
+
+- Origine non notée, rectificative sur la **même** version de la liasse et partie le jour de l'ouverture : le dépôt est noté comme celui d'origine.
 
 - Rectificative ouverte sur une déclaration **rejetée** jamais redéposée : rien n'a été reçu, le retard d'origine reste dit.
 - Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
