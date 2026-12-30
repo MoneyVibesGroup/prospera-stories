@@ -11089,7 +11089,7 @@
                     </div>
                     <div class="fac-wrap" data-fxe-root data-fx43-root></div>
                     <!-- ═════ STORY-1468 · Clore la comptabilité de l'exercice : ce qui manque, confirmer, clos, rouvrir ═════ -->
-                    <div class="dc-note" data-note><b>STORY-1468 · clore la comptabilité de l’exercice.</b> Ce bloc vient sous la liste des huit travaux et porte le geste « Clore la comptabilité de 2026 » (arbitrage du 30/12 : le mot d’avant a disparu de tous les écrans). Le service (STORY-970) ne rend qu’un refus à la fois et n’a pas de route « ce qui manque » : la liste se compose avec les lectures qui existent (mois, travaux, risques, brouillard, exercice suivant). <b>Deux clôtures restent deux gestes</b> : la comptabilité d’abord, puis la liasse et le dépôt, puis l’exercice au dossier ; un exercice clos au dossier refuse de figer la liasse. Une lecture en échec ne se lit jamais « rien ne manque ». Rouvrir ne rouvre ni les mois ni l’exercice au dossier. Après la clôture, la ligne des soldes dit où lire l’écriture ; elle ne l’ouvre pas : le service ne rend pas encore son lien. Les écrans de l’Atelier grisent ce qui ouvre une saisie. Deux refus disparaîtront : systèmes différents et suivant tenu aux cahiers (STORY-1469), tenue qui ne se corrige pas (STORY-1470). Les montants sont des exemples. <b>À livrer avec le pas 3 de STORY-1439 (deux exercices ouverts) ou après, jamais avant.</b>
+                    <div class="dc-note" data-note><b>STORY-1468 · clore la comptabilité de l’exercice.</b> Ce bloc vient sous la liste des huit travaux et porte le geste « Clore la comptabilité de 2026 » (arbitrage du 30/12 : le mot d’avant a disparu de tous les écrans). Le service (STORY-970) ne rend qu’un refus à la fois et n’a pas de route « ce qui manque » : la liste se compose avec les lectures qui existent (mois, travaux, risques, brouillard, exercice suivant). <b>Deux clôtures restent deux gestes</b> : la comptabilité d’abord, puis la liasse et le dépôt, puis l’exercice au dossier ; un exercice clos au dossier refuse de figer la liasse. Une lecture en échec ne se lit jamais « rien ne manque ». Rouvrir ne rouvre ni les mois ni l’exercice au dossier. Après la clôture, la ligne des soldes dit où lire l’écriture ; elle ne l’ouvre pas : le service ne rend pas encore son lien. Les écrans de l’Atelier grisent ce qui ouvre une saisie ; sur les cahiers, le rapprochement, les immobilisations et l’inventaire on écrit encore, et le bandeau dit que cela n’entre plus dans les comptes. Un exercice tenu aux cahiers n’a pas de comptabilité à clore : ni bouton, ni bandeau. Deux refus disparaîtront : systèmes différents et suivant tenu aux cahiers (STORY-1469), tenue qui ne se corrige pas (STORY-1470). Les montants sont des exemples. <b>À livrer avec le pas 3 de STORY-1439 (deux exercices ouverts) ou après, jamais avant.</b>
                       <div class="dp-rig" style="margin-top:0.5rem" data-cex-rig><b>Banc d’essai (STORY-1468).</b>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="manque">Il manque cinq choses</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="suivant">2027 n’est pas ouvert</button>
@@ -11139,6 +11139,8 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="dossierrouvert">Rouvert au dossier</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="liasserefus">La liasse refusée : exercice clos</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-cex="saisiefermee">Les saisies des autres écrans</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="bandeaux">Les bandeaux de l’Atelier</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cex="auxcahiers">2026 est tenu aux cahiers</button>
                       </div>
                     </div>
                     <div class="fac-wrap" data-fxe-root data-cex-root></div>
@@ -39935,7 +39937,9 @@
         dossierrepris: function () { S.ailleurs = 'repris'; },
         dossierrouvert: function () { S.ailleurs = 'rouvert'; },
         liasserefus: function () { S.ailleurs = 'liasse'; },
-        saisiefermee: function () { S.ailleurs = 'saisie'; }
+        saisiefermee: function () { S.ailleurs = 'saisie'; },
+        bandeaux: function () { S.ailleurs = 'bandeaux'; },
+        auxcahiers: function () { S.auxCahiers = true; }
       };
 
       /* Ce qu'il faut avant de clore. ok : true, false, ou null quand la lecture a échoué. */
@@ -39971,8 +39975,10 @@
         else h += hero(pasLu || S.erreur ? '' : 'ok', titre, S.erreur ? 'Lisez la raison au-dessus avant de recommencer.' : pasLu ? PAS_LU : S.etat === 'ROUVERT' ? 'Faites d’abord vos corrections.' : 'Vous lirez ce qui va s’écrire avant de confirmer.', bt('ouvrir', libelle, 'btn-primary'));
         return h + '<ol class="fxe-ol">' + c.map(ligneCondition).join('') + '</ol>';
       }
+      /* L'exercice du geste (STORY-1439) : redit sous le titre, toujours, même avec un seul exercice ouvert. */
+      function leGeste() { return '<span data-cex-geste style="font-size:0.86rem;font-weight:600">' + p('Exercice ' + EX + ', du 1er janvier au 31 décembre ' + EX) + '</span>'; }
       function confirmation() {
-        var h = '<div class="fxe-form" role="group" aria-labelledby="cex-titre" data-cex-form style="color:var(--foreground)"><b id="cex-titre" style="font-size:1rem">' + p('Clore la comptabilité de l’exercice ' + EX + ' ?') + '</b><span style="font-size:0.86rem;color:var(--muted-fg)">' + DOSSIER + ', ' + p('du 1er janvier au 31 décembre ' + EX + '. Résultat net : un bénéfice de ' + fcfa(4672000) + '.') + '</span>';
+        var h = '<div class="fxe-form" role="group" aria-labelledby="cex-titre" data-cex-form style="color:var(--foreground)"><b id="cex-titre" style="font-size:1rem">' + p('Clore la comptabilité de l’exercice ' + EX + ' ?') + '</b>' + leGeste() + '<span style="font-size:0.86rem;color:var(--muted-fg)">' + DOSSIER + p('. Résultat net : un bénéfice de ' + fcfa(4672000) + '.') + '</span>';
         if (S.malgre) h += '<div class="fxe-note warn" data-cex-malgre>' + WARN + '<div><b>' + p('À lire avant de clore : 2 étapes sont déclarées malgré un élément connu de Prospera.') + '</b><ul style="margin:0;padding:0;list-style:none">' + MALGRE.map(function (l) { return '<li>' + p(l) + '</li>'; }).join('') + '</ul></div></div>';
         h += '<b>Ce qui va s’écrire</b>' + liste(['Les totaux de chaque journal, mois par mois, sont arrêtés.', 'Les soldes passent dans ' + SUIV + ' : une écriture d’à-nouveaux, datée du 1er janvier ' + SUIV + '. Les factures non réglées y sont reportées une par une.', 'La balance définitive part vers les états financiers, où elle attendra d’être validée.']);
         h += '<b>' + p('Ce qui ne sera plus possible dans ' + EX) + '</b>' + liste(['Saisir, corriger, valider ou annuler une écriture.', 'Lettrer ou délettrer.', 'Publier une balance.', 'Clore ou rouvrir un mois, déclarer un travail.']);
@@ -40000,7 +40006,7 @@
         return '<h4 class="fxe-h">Ensuite, dans cet ordre</h4><ol style="margin:0;padding-left:1.3rem;font-size:0.88rem;line-height:1.6" data-cex-suite><li>' + p('Faire valider la balance, puis figer la liasse.') + '</li><li>' + p('Déposer la liasse.') + '</li><li>' + p('Clore l’exercice au dossier, en dernier : une fois qu’il y est clos, la liasse ne peut plus être figée.') + '</li></ol><div class="fxe-acts">' + lien('Aller aux états financiers') + lien('Voir l’exercice au dossier') + '</div>';
       }
       function reouverture() {
-        return '<div class="fxe-form" role="group" aria-labelledby="cex-titre-r" data-cex-form style="color:var(--foreground)"><b id="cex-titre-r" style="font-size:1rem">' + p('Rouvrir la comptabilité de l’exercice ' + EX + ' ?') + '</b>' + liste(['Les à-nouveaux passés dans ' + SUIV + ' sont annulés par l’écriture contraire, à la même date.', 'Les ' + MOIS + ' mois restent clos : vous rouvrirez ensuite le mois à corriger.', 'La balance déjà envoyée reste. La prochaine clôture en enverra une neuve si les chiffres changent.', 'Rien ne s’efface : cette clôture, votre nom et votre motif restent.'])
+        return '<div class="fxe-form" role="group" aria-labelledby="cex-titre-r" data-cex-form style="color:var(--foreground)"><b id="cex-titre-r" style="font-size:1rem">' + p('Rouvrir la comptabilité de l’exercice ' + EX + ' ?') + '</b>' + leGeste() + liste(['Les à-nouveaux passés dans ' + SUIV + ' sont annulés par l’écriture contraire, à la même date.', 'Les ' + MOIS + ' mois restent clos : vous rouvrirez ensuite le mois à corriger.', 'La balance déjà envoyée reste. La prochaine clôture en enverra une neuve si les chiffres changent.', 'Rien ne s’efface : cette clôture, votre nom et votre motif restent.'])
           + '<label>Votre motif<textarea data-cex-motif maxlength="500" rows="3" style="padding:0.4rem 0.5rem;width:100%;max-width:42rem;box-sizing:border-box" placeholder="Écrivez pourquoi, en une phrase">' + esc(S.motif) + '</textarea></label>'
           + '<div class="fxe-acts"><button type="button" class="btn btn-primary" data-cex-act="rouvrir" style="white-space:normal;height:auto;min-height:2.1rem"' + (S.motif.trim() ? '' : ' disabled') + '>' + p('Rouvrir la comptabilité de ' + EX) + '</button>' + bt('annuler', 'Annuler') + '</div></div>';
       }
@@ -40015,7 +40021,7 @@
       }
       /* La fenêtre de la fiche du dossier : elle avertit, elle n'interdit pas. */
       function fenetreDossier() {
-        return '<div class="fxe-form" role="group" aria-labelledby="cex-titre-d" data-cex-form style="color:var(--foreground)"><b id="cex-titre-d" style="font-size:1rem">' + p('Clore l’exercice ' + EX + ' au dossier ?') + '</b><div class="fxe-note warn">' + WARN + '<div><b>' + p('À lire avant de clore.') + '</b><ul style="margin:0;padding-left:1.1rem"><li>' + p('La comptabilité de ' + EX + (S.nonLu ? ' n’a pas pu être lue. Vérifiez avant de clore.' : ' n’est pas close.')) + '</li><li>' + p('La liasse de ' + EX + ' n’est pas figée. Une fois l’exercice clos au dossier, elle ne pourra plus l’être.') + '</li></ul></div></div><span style="font-size:0.86rem">' + p('Plus personne n’écrira dans ' + EX + ' : ni cahiers, ni relevés, ni immobilisations, ni balance. Seul un administrateur du cabinet peut rouvrir l’exercice, avec un motif.') + '</span><div class="fxe-acts">' + bt('rien', 'Aller à « Fin d’exercice »', 'btn-primary') + bt('rien', 'Clore quand même l’exercice ' + EX + ' au dossier') + bt('rien', 'Annuler') + '</div></div>';
+        return '<div class="fxe-form" role="group" aria-labelledby="cex-titre-d" data-cex-form style="color:var(--foreground)"><b id="cex-titre-d" style="font-size:1rem">' + p('Clore l’exercice ' + EX + ' au dossier ?') + '</b>' + leGeste() + '<div class="fxe-note warn">' + WARN + '<div><b>' + p('À lire avant de clore.') + '</b><ul style="margin:0;padding-left:1.1rem"><li>' + p('La comptabilité de ' + EX + (S.nonLu ? ' n’a pas pu être lue. Vérifiez avant de clore.' : ' n’est pas close.')) + '</li><li>' + p('La liasse de ' + EX + ' n’est pas figée. Une fois l’exercice clos au dossier, elle ne pourra plus l’être.') + '</li></ul></div></div><span style="font-size:0.86rem">' + p('Plus personne n’écrira dans ' + EX + ' : ni cahiers, ni relevés, ni immobilisations, ni balance. Seul un administrateur du cabinet peut rouvrir l’exercice, avec un motif.') + '</span><div class="fxe-acts">' + bt('rien', 'Aller à « Fin d’exercice »', 'btn-primary') + bt('rien', 'Clore quand même l’exercice ' + EX + ' au dossier') + bt('rien', 'Annuler') + '</div></div>';
       }
       /* Ce que la clôture change ailleurs : la fiche du dossier, la liasse, les saisies de l'Atelier. */
       function ailleurs() {
@@ -40026,13 +40032,18 @@
           h = '<ol class="fxe-ol">' + saisies('Les sources', ['Importer un export Sage', 'Saisir une balance'], []) + saisies('Les factures', ['Choisir des factures'], []) + saisies('La caisse', ['Compter la caisse', 'Ajouter un mouvement'], ['Voir le journal']) + saisies('Le mobile money', ['Importer le relevé', 'Ajouter un mouvement'], ['Voir le journal']) + saisies('Les lettrages proposés', ['Accepter le lettrage', 'Rejeter'], []) + '</ol>';
           return ['Les saisies de l’Atelier', 'Ce qui ouvre une saisie dans ' + EX + ' est gris. Tout se lit encore.', h + '<h4 class="fxe-h">Close pendant une saisie</h4>' + refus(CLOSE + ' Rien n’a été enregistré.')];
         }
+        if (a === 'bandeaux') {
+          h = [['Brouillard, factures, caisse et les autres écrans de la comptabilité', ' Tout se lit encore ; plus rien ne s’y écrit.'], ['Cahiers, rapprochement, immobilisations et inventaire', ' Ce que vous changez ici n’entre plus dans les comptes de ' + EX + '.']].map(function (x) { return '<h4 class="fxe-h">' + p(x[0]) + '</h4><div class="fxe-note" role="status" data-cex-bandeau><div>' + p(CLOSE + x[1]) + '<div class="fxe-acts" style="margin-top:0.35rem">' + lien('Voir la clôture') + '</div></div></div>'; }).join('');
+          return ['Le bandeau de l’Atelier', 'Il se lit en haut de l’écran, une fois la comptabilité de ' + EX + ' close. Un exercice tenu aux cahiers ne l’a pas.', h];
+        }
         if (a === 'liasse') return ['Dans les états financiers', DOSSIER + ', figer la liasse de ' + EX + '.', refus('Cet exercice est clos au dossier. Demandez à un administrateur du cabinet de le rouvrir. S’il vient d’être rouvert, attendez un instant, puis réessayez.', lien('Aller à la fiche du dossier') + lien('Réessayer'))];
         if (a === 'rouvert') h = note('', 'L’exercice ' + EX + ' est rouvert au dossier. La comptabilité de ' + EX + ', si elle est close, le reste.', 'role="status"');
         else if (a === 'repris') h = refus('Cet exercice a été repris d’avant Prospera : il ne se rouvre pas et reste en lecture seule. Rien n’a été changé.');
         else h = refus('Ce dossier a déjà deux exercices ouverts : il ne peut pas en avoir un troisième. L’exercice ' + EX + ' n’a pas été rouvert. Closez d’abord l’un des deux au dossier.', lien('Clore 2027') + lien('Clore 2028'));
-        return ['Dans la fiche du dossier', DOSSIER + ', exercices : rouvrir un exercice au dossier.', h];
+        return ['Dans la fiche du dossier', DOSSIER + ', exercices : rouvrir un exercice au dossier.', (a === 'rouvert' ? '' : '<div>' + leGeste() + '</div>') + h];
       }
       function rend() {
+        if (S.auxCahiers) { root.innerHTML = '<div class="fxe-head"><div><h3>' + p('Clore la comptabilité de l’exercice ' + EX) + '</h3></div></div><div class="fxe-note" data-cex-aux-cahiers><div>' + p('L’exercice ' + EX + ' est tenu aux cahiers : il n’a pas de comptabilité à clore.') + '</div></div>'; return; }
         if (S.ailleurs) { var x = ailleurs(); root.innerHTML = '<div class="fxe-head"><div><h3>' + p(x[0]) + '</h3><p>' + p(x[1]) + '</p></div></div>' + x[2]; return; }
         var h = '<div class="fxe-head"><div><h3>' + (S.dossier ? 'Dans la fiche du dossier' : p((S.etat === 'CLOTURE' ? 'Comptabilité' : 'Clore la comptabilité') + ' de l’exercice ' + EX)) + '</h3>' + (S.etat === 'CLOTURE' ? '' : '<p>' + p(S.dossier ? DOSSIER + ', exercices : la fenêtre « Clore l’exercice » qui existe déjà.' : 'La clôture arrête les comptes de ' + EX + ' et passe les soldes dans ' + SUIV + '.') + '</p>') + '</div></div>';
         if (S.message) h += note('', S.message, 'role="status" data-cex-message');
@@ -40074,6 +40085,8 @@
           if (S.erreur && !/[Rr]ien n’a été écrit/.test(t)) bad.push(c + ' : un refus dit que rien n’a été écrit');
           if (!S.droit && root.querySelectorAll('[data-cex-act]').length) bad.push(c + ' : un geste offert sans le droit');
           if (!rig.querySelector('[data-cex="' + c + '"]')) bad.push(c + ' : absent du banc');
+          if (S.form && root.querySelectorAll('[data-cex-geste]').length !== 1) bad.push(c + ' : la fenêtre ne redit pas l’exercice');
+          if (S.auxCahiers && root.querySelector('button')) bad.push(c + ' : un geste offert à un exercice tenu aux cahiers');
           if (/Voir l’écriture|Les soldes reportés dans|réglage du dossier|STORY|changez de système/i.test(t)) bad.push(c + ' : une promesse retirée est restée');
         });
         poser(garde); return bad;

@@ -43,7 +43,7 @@ Le bon ordre n'existe qu'après le pas 3 de STORY-1439. **Cet écran s'écrit av
 | AC-1 | Le bouton « Clore la comptabilité de {exercice} » remplace l'ancien mot, qui disparaît de tous les écrans. Il est gris tant qu'il manque quelque chose, et tout ce qui manque se lit d'un coup, chaque ligne avec le lien qui y mène. Une lecture en échec ne donne ni vert, ni « rien ne manque », ni « prête » |
 | AC-2 | Avant de clore, on lit : l'exercice et ses dates, ce qui va s'écrire, ce qui ne sera plus possible, et que la réouverture laisse une trace. Les étapes déclarées malgré un élément connu (STORY-1443) y sont redites |
 | AC-3 | Après : le résultat et son compte, l'écriture d'à-nouveaux (date, lignes, total, pièces reportées une par une, et son numéro si le service le rend) avec l'endroit où la lire : « à lire dans le journal des à-nouveaux de 2027 » ; la balance définitive et ce qu'elle attend, les totaux par journal, qui et quand. Aucune phrase sur l'affectation du résultat. Ni « Voir l'écriture », ni tableau des soldes reportés dans la V1 : le service ne rend pas de quoi ouvrir l'écriture (demandé à D, non bloquant) |
-| AC-4 | Un exercice clos le dit sur tous les écrans de l'Atelier. Les boutons qui **ouvrent une saisie** (facture, écriture, caisse, import, lettrage) y sont gris, avec « La comptabilité de l'exercice 2026 est close. » dessous. Un geste resté vif et refusé dit « La comptabilité de l'exercice 2026 est close. Rien n'a été enregistré. » et laisse la saisie à l'écran. La lecture reste ouverte |
+| AC-4 | Un exercice clos le dit sur tous les écrans de l'Atelier. Les boutons qui **ouvrent une saisie** (facture, écriture, caisse, import, lettrage) y sont gris, avec « La comptabilité de l'exercice 2026 est close. » dessous. Un geste resté vif et refusé dit « La comptabilité de l'exercice 2026 est close. Rien n'a été enregistré. » et laisse la saisie à l'écran. La lecture reste ouverte. Sur les cahiers, le rapprochement, les immobilisations et l'inventaire, dont le service accepte encore d'écrire, le bandeau dit : « La comptabilité de l'exercice 2026 est close. Ce que vous changez ici n'entre plus dans les comptes de 2026. » |
 | AC-5 | Rouvrir demande un motif (500 caractères au plus, pas que des espaces). La fenêtre dit : les à-nouveaux sont annulés par l'écriture contraire, rien ne s'efface, **les mois restent clos**, l'exercice clos au dossier le reste |
 | AC-6 | Un exercice rouvert dit qui, quand et pourquoi, et propose de rouvrir le dernier mois |
 | AC-7 | L'historique garde chaque clôture et chaque réouverture |
@@ -51,7 +51,8 @@ Le bon ordre n'existe qu'après le pas 3 de STORY-1439. **Cet écran s'écrit av
 | AC-9 | Chaque refus du tableau a sa phrase et son geste. Aucun code à l'écran |
 | AC-10 | Sans le droit : tout se lit, le bouton n'est pas offert, une phrase renvoie à un administrateur du cabinet : l'écran ne sait pas qui a le droit |
 | AC-11 | La fenêtre « Clore l'exercice » du dossier avertit quand la comptabilité n'est pas close ou que la liasse n'est pas figée, et le dit quand l'une des deux n'a pas pu être lue. Son bouton principal ramène à « Fin d'exercice ». Elle avertit, elle n'interdit pas |
-| AC-12 | L'exercice est toujours nommé, dans le titre, la fenêtre et le bouton de confirmation (STORY-1439, AC-6) |
+| AC-12 | L'exercice est toujours nommé, dans le titre, la fenêtre et le bouton de confirmation (STORY-1439, AC-6). Sous le titre des fenêtres qui closent ou rouvrent, toujours, même avec un seul exercice ouvert : « Exercice 2026, du 1er janvier au 31 décembre 2026 » (`<ExerciceDuGeste toujours>` de STORY-1439, branché quand elle est fusionnée) |
+| AC-14 | Un exercice tenu aux cahiers n'a pas de comptabilité à clore : « L'exercice 2026 est tenu aux cahiers : il n'a pas de comptabilité à clore. », sans bouton ni bandeau |
 | AC-13 | 1280 et 360, clavier, annonces lues par un lecteur d'écran |
 
 ## Contrat vérifié dans le code (comptabilité `21fb67d`, `src/cloture`)
@@ -72,6 +73,8 @@ Sous `/api/v1/dossiers/{d}/exercices/{e}` ; les types sont déjà dans le front.
 4. Le sceau dans la piste d'audit.
 
 Exercice sans écriture : ni à-nouveaux ni balance.
+
+Exercice **tenu aux cahiers** : `clore` lit d'abord le plan de journaux et refuse (409 `EXERCICE_TENU_AUX_CAHIERS`, `cloture.service.ts`, `plans-de-journaux.service.ts`) avant toute écriture. La tenue ne change plus. Il n'est donc jamais scellé : ses lectures rendent `fige: false` et `NON_CLOTURE`, et le bandeau ne s'y montre pas.
 
 ### Ce qui devient impossible ensuite
 
