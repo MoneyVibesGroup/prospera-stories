@@ -39,7 +39,7 @@ d'engageant ne s'exécute seul.
 
 ## Contrat annoncé avant le code (« ⚠ Contrats » du journal de D, 17/12)
 
-Routes sous `/api/v1/instance/automatisations/{organisationId}/` (jeton RS256, organisation du jeton, `@ModuleDeLaRoute`,
+Routes sous `/api/v1/automatisations/{organisationId}/` (jeton RS256, organisation du jeton, `@ModuleDeLaRoute`,
 OpenAPI typée, `Refus` nommés ; écritures : `auteurNom` « Prénom Nom » dans le corps, D-1281-12) :
 
 | Route | Droit | Rend |
