@@ -81,6 +81,8 @@ Corps inchangé. **`precedentId` = le dernier de `depots[]`**, accepté, rejeté
 `RECTIFICATIVE`. Au calendrier, une rectificative garde la date limite d'origine, mais `joursRestants` est `null` et son état n'est
 jamais `ECHEANCE_DEPASSEE` ni `EN_RETARD_DE_PREPARATION`.
 
+Accusé et rejet d'un dépôt engagé (connecteur, assisté) : `retard.qualification` a une valeur de plus, `RECTIFICATIVE`. Ni jours, ni retard.
+
 ## Les quatre cas de C, prouvés par des essais
 
 1. Rectifier sans changer la version de la liasse : le second dépôt est admis, et la déclaration prend son jour, pas celui du premier.
@@ -88,6 +90,11 @@ jamais `ECHEANCE_DEPASSEE` ni `EN_RETARD_DE_PREPARATION`.
    « à redéposer » de la rectificative ; il laisse une ligne au numéro de la première version.
 3. Sans rectificative visée, ou si elle a déjà son dépôt : refusé.
 4. Deux seconds dépôts au même instant : un seul passe.
+
+## Données
+
+Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_REPONSE`, hors de l'index du dépôt en attente ; l'index
+`precedentId`, déjà unique, ne laisse passer qu'un second dépôt.
 
 ## Limites dites
 
