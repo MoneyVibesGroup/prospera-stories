@@ -32520,7 +32520,7 @@
         if (code === 'CLOTUREE') { S.note.corrigeable = false; f.refus = { k: code }; return; }
         if (f.geste === 'noter') {
           S.note = note({ le: j.jour, par: MOI, origine: S.connu ? S.connu.origine : f.choisi === null ? 'GESTE' : 'PERSONNE', corrigeable: !S.connu });
-          S.st = 'Déposée'; S.det = true; S.message = S.lib + ' est maintenant « Déposée ». Prochaine étape : noter l’accusé reçu.';
+          S.st = 'Déposée'; S.det = true; S.message = S.lib + ' est maintenant « Déposée ». Prochaine étape : noter l’accusé.';
         } else {
           if (j.jour === S.note.le) { f.refus = { k: 'IDENTIQUE' }; return; }
           S.note.corrections.push({ le: AUJ, par: MOI, ancien: S.note.le, nouveau: j.jour, motif: f.motif.trim() });
