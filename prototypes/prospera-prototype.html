@@ -11068,6 +11068,26 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="associe">Rôle associé</button>
                       </div>
                     </div>
+                    <!-- ═════ STORY-1443 · Une étape déclarée se rouvre quand un fait arrive ensuite : les états de la liste ci-dessus ═════ -->
+                    <div class="dc-note" data-note><b>STORY-1443 · une étape déclarée se relit.</b> Une étape dite « sans objet » ou « faite » redevient « À faire » quand Prospera calcule une dépréciation à constater, ou quand un risque est ouvert au registre à la fin de l’exercice. La personne peut déclarer de nouveau malgré ce fait, avec un motif : l’étape tient tant que le fait ne change pas, et la personne qui centralise le lit. Les trois montants (dotation, reprise, clients douteux) se nomment et ne s’additionnent jamais. Un exercice centralisé garde l’état de ce jour-là. L’écran compare toujours le statut rendu à celui demandé : le service ne refuse pas, il rend l’étape à faire. Textes : arbitrage du 29/12, § 5 ; le refus de centraliser attend l’écran de la clôture de l’exercice (STORY-970), sa phrase est montrée ici.
+                      <div class="dp-rig" style="margin-top:0.5rem" data-fx43-rig><b>Banc d’essai (STORY-1443).</b>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="calcul">Créances rouvertes : une dotation</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="trois">Créances rouvertes : trois montants</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="faite">Dite faite sans opération, puis rouverte</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="ecrites">Une dépréciation passée à la main</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="change">Le calcul change pendant l’écriture</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="encore">Redite malgré un calcul, qui a changé depuis</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="risque">Un risque ouvert</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="risques">Trois risques ouverts</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="tient">Deux étapes tiennent malgré un fait</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="passees">Écritures passées, mais il reste un montant</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="refus">Le refus de centraliser</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="centralise">Exercice centralisé</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="mois">Les mois clos ne se lisent pas</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fx43="ancien">Service d’avant : rien de neuf</button>
+                      </div>
+                    </div>
+                    <div class="fac-wrap" data-fxe-root data-fx43-root></div>
                   </div>
 
                   <!-- ═════ LOT 8 · FE-162 · La caisse et le mobile money de l'entreprise (EPIC-273) ═════
@@ -39621,6 +39641,152 @@
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-fxe-bench]'); if (b && S) banc(b.dataset.fxeBench); });
       window.__lot8c161 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, travaux: function (c) { return ORDRE.map(function (id) { return [id, etat(c, id).s]; }); }, calc: calc, pack: pack };
       remettre();
+    })();
+
+    /* ═════ STORY-1443 · Une étape déclarée se rouvre : les états, avec les phrases de l'écran (features/fin-d-exercice/faits.ts) ═════
+       window.__s1443.verifier() rend [] si tout tient. */
+    (function () {
+      var root = document.querySelector('[data-fx43-root]'), rig = document.querySelector('[data-fx43-rig]');
+      if (!root || !rig) return;
+      var AFI = 'Afi Mensah', LE12 = '12 janvier 2027', LE14 = '14 janvier 2027', S = null;
+      var TITRES = ['Rattacher à chaque mois ses charges et ses produits', 'Constater ce que le matériel a perdu de sa valeur', 'Compter le stock à la fin de l’année', 'Tenir compte des clients qui ne paient pas', 'Mettre de côté ce que les risques connus peuvent coûter', 'Lire le résultat avant impôt', 'Passer l’impôt de l’année', 'Lire le résultat net'];
+      var COURTS = ['les régularisations', 'les amortissements', 'le stock final', 'les créances douteuses', 'les risques et charges', 'le résultat avant impôt', 'l’impôt de l’exercice', 'le résultat net'];
+      var UN = { dot: 300000, rep: 0, cla: 0 }, TROIS = { dot: 300000, rep: 80000, cla: 1180000 }, NEUF = { dot: 450000, rep: 0, cla: 0 };
+      var KOSSI = ['Litige Kossi'], TROISR = ['Litige Kossi', 'Garantie donnée à un grossiste de Lomé-Nord', 'Redressement notifié par l’administration, contesté'];
+      function ico(p) { return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:0.15rem">' + p + '</svg>'; }
+      var OK = ico('<path d="M20 6 9 17l-5-5"/>'), WARN = ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>');
+      function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function lie(t) { return t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ (?=[:;!?](?:\s|$))/g, '\u00a0'); }
+      function fcfa(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0FCFA'; }
+      function enumerer(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || ''; }
+      function montants(m) { return enumerer([m.dot ? fcfa(m.dot) + ' de dotation' : '', m.rep ? fcfa(m.rep) + ' de reprise' : '', m.cla ? fcfa(m.cla) + ' toutes taxes à classer en clients douteux' : ''].filter(Boolean)); }
+      function fini(m) { return '« ' + m + ' »' + (/[.!?…]$/.test(m) ? '' : '.'); }
+      function phraseRisques(r) { return r.length > 1 ? r.length + ' risques sont ouverts au registre à la fin de l’exercice.' : 'Un risque est ouvert au registre à la fin de l’exercice : « ' + r[0] + ' ».'; }
+      function faitEtGeste(e) {
+        if (e.calcul) return 'Prospera calcule aujourd’hui qu’il reste à constater ' + montants(e.calcul) + '. Passez la dépréciation, ou déclarez de nouveau l’étape en disant pourquoi.';
+        return phraseRisques(e.risques) + ' Revoyez-' + (e.risques.length > 1 ? 'les' : 'le') + ', puis déclarez l’étape.';
+      }
+      function rouverte(e) { return 'Cette étape avait été déclarée ' + e.dite + ' le ' + LE12 + ' par ' + AFI + (e.calcul && e.motif ? ' : ' + fini(e.motif) : '.') + (e.avant ? ' Le calcul a changé depuis : il laissait alors ' + montants(e.avant) + '.' : '') + ' ' + faitEtGeste(e); }
+      function malgre(e) { return e.calcul ? 'un calcul de ' + montants(e.calcul) : e.risques.length > 1 ? e.risques.length + ' risques ouverts au registre' : 'un risque ouvert au registre' + (S.fige ? '' : ' : « ' + e.risques[0] + ' »'); }
+      function tenue(e) { return (e.st === 'FAIT' ? 'Fait' : 'Sans objet') + ', malgré ' + malgre(e) + '. Déclaré par ' + AFI + ' le ' + LE14 + ' : ' + fini(e.motif); }
+
+      /* L'état de départ : les trois premiers travaux faits, les créances et les risques selon le cas. */
+      function neuf() {
+        var faits = 'Dit par ' + AFI + ' le 12/01/2027.';
+        return { etapes: [
+          { st: 'FAIT', t: '2 régularisations passées dans la clôture du mois. ' + faits, liens: ['Voir la clôture du mois'] },
+          { st: 'FAIT', t: '4 écritures passées (amortissements et cession). ' + faits, liens: ['Voir les écritures', 'Immobilisations'] },
+          { st: 'SANS_OBJET', t: faits + ' (motif : Une entreprise de services n’a pas de stock)', liens: ['Voir l’inventaire'] },
+          { st: 'FAIT', t: '3 écritures passées. ' + faits, panneau: true },
+          { st: 'FAIT', t: 'Revue faite par ' + AFI + ' le 12/01/2027 : 1\u00a0750\u00a0000\u00a0FCFA mis de côté.', panneau: true },
+          { calculee: true }, { impot: true }, { calculee: true }
+        ], form: null, message: '', erreur: '', fige: false, mois: 9, servi: true };
+      }
+      function rouvrir(i, x) { S.etapes[i] = Object.assign({ st: 'A_FAIRE', panneau: true, rouverte: true, dite: 'sans objet' }, x); }
+      var CAS = {
+        calcul: function () { rouvrir(3, { motif: 'Aucune créance client n’est ouverte', calcul: UN }); },
+        trois: function () { rouvrir(3, { motif: 'Aucune créance client n’est ouverte', calcul: TROIS }); },
+        faite: function () { rouvrir(3, { dite: 'faite sans opération', motif: 'Aucune créance à déprécier à la clôture', calcul: UN }); },
+        ecrites: function () { rouvrir(3, { dite: 'faite', calcul: UN, ecritures: true }); },
+        change: function () { rouvrir(3, { motif: 'Aucune créance client n’est ouverte', calcul: UN, ensuite: NEUF }); },
+        encore: function () { rouvrir(3, { motif: 'Le client a réglé le 5 janvier.', calcul: NEUF, avant: UN }); },
+        risque: function () { rouvrir(4, { risques: KOSSI }); },
+        risques: function () { rouvrir(4, { risques: TROISR }); },
+        tient: function () {
+          S.etapes[3] = { st: 'SANS_OBJET', panneau: true, malgre: true, calcul: UN, motif: 'Le client a réglé le 5 janvier.' };
+          S.etapes[4] = { st: 'SANS_OBJET', panneau: true, malgre: true, risques: KOSSI, motif: 'L’assurance du client couvre ce litige' };
+        },
+        passees: function () { rouvrir(3, { dite: 'faite', calcul: UN, ecritures: true }); S.erreur = '2 écritures sont passées, mais l’étape reste à faire. ' + faitEtGeste(S.etapes[3]); },
+        refus: function () { rouvrir(3, { motif: 'Aucune créance client n’est ouverte', calcul: UN }); S.erreur = 'L’exercice n’a pas été centralisé : il reste 1 étape à faire. « ' + TITRES[3] + ' » : Prospera calcule qu’il reste à constater ' + montants(UN) + '.'; },
+        centralise: function () { CAS.tient(); S.fige = true; S.etapes[2] = { st: 'A_FAIRE', t: 'Ce travail n’était pas déclaré le jour de la centralisation.', liens: ['Voir l’inventaire'] }; S.etapes[6].passe = true; },
+        mois: function () { S.etapes[6].passe = true; S.mois = null; },
+        ancien: function () { S.etapes[3] = { st: 'SANS_OBJET', panneau: true, t: 'Dit par ' + AFI + ' le 12/01/2027. (motif : Aucune créance client n’est ouverte)' }; }
+      };
+
+      function manquants() { var m = []; S.etapes.forEach(function (e, i) { if (statut(i) === 'A_FAIRE') m.push(i); }); return m; }
+      function statut(i) {
+        var e = S.etapes[i], avant = S.etapes.slice(0, 5).some(function (x) { return x.st === 'A_FAIRE'; });
+        if (S.fige) return e.st || 'FAIT';
+        if (e.impot) return e.passe && !avant ? 'FAIT' : 'A_FAIRE';
+        if (e.calculee) return avant || (i === 7 && statut(6) === 'A_FAIRE') ? 'A_FAIRE' : 'FAIT';
+        return e.st;
+      }
+      function texte(e, i, st) {
+        if (e.rouverte && st === 'A_FAIRE') return rouverte(e);
+        if (e.malgre) return tenue(e);
+        if (e.t) return e.t;
+        if (e.impot) return st === 'FAIT' ? 'Écriture d’impôt passée avec le montant liquidé.' : 'L’écriture reprend le montant que le calcul de l’impôt a trouvé, jamais un taux appliqué au résultat.';
+        return st === 'FAIT' ? 'Arrêté : un bénéfice de ' + fcfa(i === 5 ? 6400000 : 4672000) + '.' : i === 5 ? 'Se lit dans la balance quand les cinq premiers travaux sont faits.' : 'Se lit une fois l’impôt passé.';
+      }
+      function formulaire(e) {
+        var dit = S.form.dit, plusieurs = e.risques && e.risques.length > 1, ce = e.calcul ? 'ce calcul' : plusieurs ? 'ces risques' : 'ce risque';
+        var montre = S.form.calcul, garde = e.calcul ? ([montre.dot, montre.rep, montre.cla].filter(Boolean).length > 1 ? 'ces montants' : 'ce montant') : ce, bouton = 'Déclarer ' + dit + ' malgré ' + ce;
+        return '<div class="fxe-form" data-fx43-form style="grid-column:1/-1;color:var(--foreground)"><b>' + bouton + '</b>'
+          + (S.form.change ? '<div class="fxe-note warn" role="alert">' + WARN + '<span>' + lie('Le calcul a changé pendant que vous écriviez : l’étape reste à faire. Relisez-le, puis déclarez de nouveau.') + '</span></div>' : '')
+          + '<span style="font-size:0.88rem" data-fx43-fait>' + esc(lie(e.calcul ? 'Prospera calcule qu’il reste à constater ' + montants(montre) + '.' : phraseRisques(e.risques))) + '</span>'
+          + (plusieurs ? '<ul style="margin:0;padding-left:1.2rem;font-size:0.88rem">' + e.risques.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '')
+          + '<span style="font-size:0.82rem;color:var(--muted-fg)">Vous déclarez l’étape ' + dit + ' malgré ' + ce + '. Votre motif, votre nom et ' + garde + ' restent au journal, et seront montrés à la personne qui centralise.' + (e.risques ? ' La centralisation demandera quand même la revue de ' + ce + '.' : '') + '</span>'
+          + '<label>Votre motif<textarea data-fx43-motif maxlength="500" rows="3" style="padding:0.4rem 0.5rem;width:100%;max-width:42rem;box-sizing:border-box" placeholder="Écrivez pourquoi, en une phrase">' + esc(S.form.motif) + '</textarea></label>'
+          + '<div class="fxe-acts"><button type="button" class="btn btn-primary btn-sm" data-fx43-act="valider" style="white-space:normal;height:auto;min-height:2rem"' + (S.form.motif.trim() ? '' : ' disabled') + '>' + bouton + '</button><button type="button" class="btn btn-ghost btn-sm" data-fx43-act="annuler">Annuler</button></div></div>';
+      }
+      var PILL = { A_FAIRE: ['warn', 'À faire'], FAIT: ['ok', 'Fait'], SANS_OBJET: ['mute', 'Sans objet'] };
+      function carte(e, i) {
+        var st = statut(i), p = S.fige && st === 'A_FAIRE' ? ['mute', 'Non déclaré'] : PILL[st], btn = '', geste = '';
+        (e.liens || []).forEach(function (l) { btn += '<button type="button" class="btn btn-ghost btn-sm">' + l + '</button>'; });
+        if (e.panneau && !S.fige) btn += '<button type="button" class="btn ' + (st === 'A_FAIRE' ? 'btn-primary' : 'btn-ghost') + ' btn-sm">' + (st === 'A_FAIRE' ? (i === 3 ? 'Calculer et passer' : 'Faire la revue') : 'Revoir') + '</button>';
+        if (e.impot) btn += '<button type="button" class="btn btn-ghost btn-sm">Voir Impôts et taxes</button>';
+        if (e.rouverte && st === 'A_FAIRE') geste = '<button type="button" class="fxe-lien" data-fx43-act="ouvrir" data-i="' + i + '">' + (i === 3 ? 'Déclarer malgré ce calcul' : 'Redire sans objet') + '</button>';
+        return '<li class="fxe-et ' + (S.fige && st === 'A_FAIRE' ? 'sans_objet' : st.toLowerCase()) + '" data-fx43-etape="' + i + '" data-etat="' + st + '"><span class="fxe-n" aria-hidden="true">' + (i + 1) + '</span><div><div class="t" style="color:var(--foreground)">' + TITRES[i] + '</div><small>' + esc(lie(texte(e, i, st))) + '</small></div><div class="fxe-et-r"><span class="fxe-pill ' + p[0] + '">' + p[1] + '</span><div class="acts">' + btn + '</div>' + geste + '</div>' + (S.form && S.form.i === i ? formulaire(e) : '') + '</li>';
+      }
+      function lignesMalgre() { return S.etapes.map(function (e, i) { return e.malgre ? '« ' + TITRES[i] + ' » : ' + (e.st === 'FAIT' ? 'faite' : 'sans objet') + ', malgré ' + malgre(e) + ', par ' + AFI + '.' : ''; }).filter(Boolean); }
+      function entete(m) {
+        var bC = '<button type="button" class="btn btn-ghost" disabled>Centraliser l’exercice</button>', i, e;
+        if (S.fige) return '<div class="fxe-hero ok"><div><b>' + OK + ' L’exercice est centralisé</b><span class="sub">Ces travaux sont ceux du jour de la centralisation. Ils ne changent plus tant que l’exercice n’est pas rouvert.</span></div></div>';
+        if (!m.length) return '<div class="fxe-hero ok"><div><b>' + OK + ' Tous les travaux sont faits</b><span class="sub">' + (S.mois === null ? 'Les mois clos de l’exercice ne sont pas lus pour le moment : la centralisation les attend tous.' : 'Il reste à clore les mois : ' + S.mois + ' mois clos sur 12. La centralisation de l’exercice attend les 12.') + '</span></div><div class="fxe-acts">' + bC + '</div></div>';
+        i = m.filter(function (x) { return !S.etapes[x].calculee; })[0]; e = S.etapes[i];
+        return '<div class="fxe-hero"><div><b>' + m.length + (m.length > 1 ? ' travaux restent' : ' travail reste') + ' avant de centraliser l’exercice</b><span class="sub">Le prochain : <b style="display:inline;font-size:inherit">' + TITRES[i].charAt(0).toLowerCase() + TITRES[i].slice(1) + '</b>. ' + esc(lie(texte(e, i, 'A_FAIRE'))) + '</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary">' + (i === 3 ? 'Calculer les créances douteuses' : i === 4 ? 'Faire la revue des risques' : 'Voir Impôts et taxes') + '</button>' + bC + '</div></div>';
+      }
+      function rend() {
+        var m = manquants(), L = lignesMalgre(), n = L.length, h = '<div class="fxe-head"><div><h3>Travaux de fin d’exercice</h3><p>Avant de centraliser l’exercice de Ets Kossi Distribution, les travaux se font dans cet ordre. Chacun dit où il en est et mène à l’endroit où le faire.</p></div></div>';
+        if (S.message) h += '<div class="fxe-note" role="status" data-fx43-message>' + OK + '<span>' + esc(lie(S.message)) + '</span></div>';
+        if (S.erreur) h += '<div class="fxe-note bad" role="alert" data-fx43-erreur>' + WARN + '<span>' + esc(lie(S.erreur)) + '</span></div>';
+        h += entete(m) + '<ol class="fxe-ol">' + S.etapes.map(carte).join('') + '</ol>';
+        if (n) h += '<div class="fxe-note warn" data-fx43-liste>' + WARN + '<div><b>' + (S.fige ? 'Le jour de la centralisation' : 'À lire avant de centraliser') + '\u00a0: ' + (n > 1 ? n + ' étapes ' + (S.fige ? 'étaient' : 'sont') + ' déclarées' : '1 étape ' + (S.fige ? 'était' : 'est') + ' déclarée') + ' malgré un fait connu de Prospera.</b><ul style="margin:0;padding:0;list-style:none">' + L.map(function (l) { return '<li>' + esc(lie(l)) + '</li>'; }).join('') + '</ul></div></div>';
+        if (!S.fige) h += '<div class="fxe-note warn">' + WARN + '<span>La centralisation reste grisée\u00a0: ' + (m.length ? 'il manque ' + m.map(function (i) { return COURTS[i]; }).join(', ') : S.mois === null ? 'les mois clos de l’exercice ne sont pas lus pour le moment' : 12 - S.mois + ' mois restent à clore (' + S.mois + ' sur 12 sont clos)') + '.</span></div>';
+        root.innerHTML = h;
+      }
+      function poser(cas) { S = neuf(); CAS[cas](); S.cas = cas; [].forEach.call(rig.querySelectorAll('[data-fx43]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.fx43 === cas)); }); rend(); }
+
+      rig.addEventListener('click', function (ev) { var b = ev.target.closest('[data-fx43]'); if (b) poser(b.dataset.fx43); });
+      root.addEventListener('input', function (ev) {
+        if (!ev.target.matches('[data-fx43-motif]')) return;
+        S.form.motif = ev.target.value; root.querySelector('[data-fx43-act="valider"]').disabled = !S.form.motif.trim();
+      });
+      root.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-fx43-act]'), e; if (!b || b.disabled) return;
+        if (b.dataset.fx43Act === 'annuler') S.form = null;
+        if (b.dataset.fx43Act === 'ouvrir') { e = S.etapes[+b.dataset.i]; S.message = S.erreur = ''; S.form = { i: +b.dataset.i, motif: '', calcul: e.calcul, dit: e.ecritures ? 'faite' : 'sans objet' }; }
+        if (b.dataset.fx43Act === 'valider') {
+          e = S.etapes[S.form.i];
+          if (e.ensuite) { e.avant = e.calcul; e.calcul = S.form.calcul = e.ensuite; e.motif = S.form.motif.trim(); e.ensuite = null; S.form.change = true; }
+          else {
+            S.etapes[S.form.i] = { st: e.ecritures ? 'FAIT' : 'SANS_OBJET', panneau: true, malgre: true, calcul: e.calcul, risques: e.risques, motif: S.form.motif.trim() };
+            S.message = 'C’est écrit : ' + COURTS[S.form.i] + ', ' + (e.ecritures ? 'fait' : 'sans objet') + ', avec votre motif.'; S.form = null;
+          }
+        }
+        rend();
+      });
+      window.__s1443 = { poser: poser, verifier: function () {
+        var bad = [], garde = S.cas;
+        Object.keys(CAS).forEach(function (c) {
+          poser(c); var t = root.textContent;
+          if (/undefined|NaN|\bnull\b|[A-Z]{4,}_[A-Z]/.test(t)) bad.push(c + ' : texte fautif');
+          if (root.querySelectorAll('[data-fx43-etape]').length !== 8) bad.push(c + ' : huit travaux attendus');
+          if (/1.560.000/.test(t)) bad.push(c + ' : les trois montants sont additionnés');
+        });
+        poser(garde); return bad;
+      } };
+      poser('calcul');
     })();
     /* ═════ LOT 8 · FE-162 · La caisse et le mobile money de l'entreprise ═════
        Onglet « Caisse et mobile money » de l'Atelier, après « Fin d'exercice » (FE-161). Quatre choses, un geste chacune :
