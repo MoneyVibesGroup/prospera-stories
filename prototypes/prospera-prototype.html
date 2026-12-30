@@ -51046,7 +51046,7 @@
   /* Ce que le service annonce avant d'enregistrer : écartées, dont visées, déposées. */
   var EFFETS113 = { "Bénin": [6, 1, 3], "Côte d'Ivoire": [4, 1, 0], "Burkina Faso": [0, 0, 0], "Sénégal": [0, 0, 0] };
   var SIT113 = {
-    impl: [["", "Liste"], ["corriger", "Corriger"], ["cloturer", "Activité terminée"], ["erreur", "Déclarée par erreur"], ["refusee", "Erreur refusée"], ["reprise", "Reprise"], ["compte", "Compte illisible"], ["doute", "Réponse perdue"], ["modifiee", "Modifiée entre-temps"]],
+    impl: [["", "Liste"], ["corriger", "Corriger"], ["cloturer", "Activité terminée"], ["erreur", "Déclarée par erreur"], ["refusee", "Erreur refusée"], ["envoi", "Envoi sans issue"], ["reprise", "Reprise"], ["compte", "Compte illisible"], ["doute", "Réponse perdue"], ["modifiee", "Modifiée entre-temps"]],
     red: [["", "Liste"], ["nif", "Remplacer le NIF"], ["nifDeposees", "Déclarations déposées"], ["nifEnCours", "Dépôt en cours"], ["nifDifferents", "Saisies différentes"]]
   };
   function pays113(s) { return IM.implantations.concat(s.ajouts || []); }
@@ -51073,14 +51073,20 @@
       '<p style="margin:0">' + (e[2] ? pl(e[2], "déclaration déjà déposée pour ce pays : rien n'y change.", "déclarations déjà déposées pour ce pays : rien n'y change.") : "Aucune déclaration n'a été déposée pour ce pays.") + '</p></div>' +
       doute113(s) + pied113("Corriger", 0, !change || !(g.motif || "").trim() || !!doute113(s)) + '</div>';
   }
+  function envoi113(s) {
+    return '<div class="a9-why"><p style="margin:0"><b>TVA, février 2026</b></p><p style="margin:0">Un envoi au portail du 12 mars 2026 n\'a pas d\'issue connue : la déclaration a peut-être été déposée. Vérifiez sur le portail, puis notez le résultat ici.</p><p style="margin:0">Si la déclaration est sur le portail, notez-la « Déposée » dans « Obligations ».</p>' +
+      (s.conf ? '<p style="margin:0"><b>J\'ai vérifié sur le portail : cette déclaration n\'y est pas.</b> Votre nom et la date seront gardés.</p><div class="a9-act">' + btn("Noter ce résultat", 'data-a9-a="noterRien"', 1) + btn("Annuler", 'data-a9-a="rienDepose"') + '</div>' : '<div class="a9-act">' + btn("Rien n'a été déposé", 'data-a9-a="rienDepose"') + '</div>') +
+      '<p style="margin:0">Ce pays pourra ensuite être marqué « Déclarée par erreur » si rien n\'a été déposé.</p></div>';
+  }
   function fenetreCloturer(s, r) {
-    var e = EFFETS113[r.pays] || [0, 0, 0], g = s.g, err = g.choix === "ERREUR", refuse = s.sit === "refusee";
+    var e = EFFETS113[r.pays] || [0, 0, 0], g = s.g, err = g.choix === "ERREUR", envoi = s.sit === "envoi", refuse = s.sit === "refusee" || envoi;
     var opt = function (k, t, x, off) { return '<label' + (off ? ' style="opacity:0.6"' : '') + '><input type="radio" name="a9-clot" value="' + k + '" data-a9-c="g-choix"' + (g.choix === k ? " checked" : "") + (off ? " disabled" : "") + '><span><b>' + t + '</b><br>' + x + '</span></label>'; };
     var pret = (g.motif || "").trim() && (err || g.choix === "TERMINEE" && g.date);
     return '<div class="a9-edit" role="group" aria-label="Clôturer l\'implantation"><b>Clôturer l\'implantation : ' + esc(r.pays) + '</b>' +
       opt("TERMINEE", "Activité terminée dans ce pays", "L'entreprise a bien eu une activité ici, et elle s'arrête. Vous indiquez la date de fin. Les déclarations des périodes déjà commencées restent à faire.") +
       opt("ERREUR", "Déclarée par erreur", "L'entreprise n'aurait pas dû être déclarée ici : mauvais pays ou mauvais type. Tout ce qui n'est pas déposé est écarté.", refuse) +
-      (refuse ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » : 2 déclarations y ont déjà été déposées.", "Si seul le numéro ou le régime est faux, utilisez « Corriger… ». Sinon, clôturez avec « Activité terminée dans ce pays » et écrivez dans le motif ce qui s'est passé. Les déclarations déposées restent dans le dossier.") : "") +
+      (envoi ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » tant qu'un envoi au portail n'est pas éclairci.", "") + envoi113(s) : "") +
+      (refuse && !envoi ? notice("", "ferme", "Ce pays ne peut pas être marqué « Déclarée par erreur » : 2 déclarations y ont déjà été déposées.", "Si seul le numéro ou le régime est faux, utilisez « Corriger… ». Sinon, clôturez avec « Activité terminée dans ce pays » et écrivez dans le motif ce qui s'est passé. Les déclarations déposées restent dans le dossier.") : "") +
       (g.choix === "TERMINEE" ? champ113("Date de fin d'activité dans ce pays", txt113("g-date", g.date, "date")) : "") +
       (g.choix ? champ113(err ? "Expliquez l'erreur" : "Motif", '<textarea data-a9-c="g-motif">' + esc(g.motif || "") + '</textarea>', "Entre 3 et 500 caractères. Votre cabinet pourra le relire.") : "") +
       (err || g.choix && g.date ? '<div class="a9-why"><p style="margin:0">' + ecartees113(err ? e : [Math.max(0, e[0] - 2), 0]) + ' ' + (e[2] ? pl(e[2], "déclaration déjà déposée : rien n'y change.", "déclarations déjà déposées : rien n'y change.") : "Aucune déclaration n'a été déposée pour ce pays.") + '</p><p style="margin:0">' + (err ? "Ce choix ne se défait pas. Si l'entreprise s'installe un jour dans ce pays, vous la déclarerez à nouveau." : "Cette clôture ne se défait pas. Si l'activité reprend, vous déclarerez à nouveau ce pays, avec sa date de reprise.") + '</p></div>' : "") +
@@ -51160,11 +51166,11 @@
     return h;
   }
   function situation113(s, id) {
-    s.sit = id; s.g = null; s.diff = false; s.reprise = "";
+    s.sit = id; s.g = null; s.diff = false; s.conf = false; s.reprise = "";
     var ci = 2;
     if (id === "corriger") s.g = { quoi: "corriger", i: ci, ident: "CI-1903882-K", ident2: "CI-1903882-K", regime: "SYNTHETIQUE", motif: "Numéro mal recopié" };
     if (id === "compte") s.g = { quoi: "corriger", i: ci, regime: "SYNTHETIQUE", motif: "Régime mal lu" };
-    if (id === "cloturer" || id === "doute" || id === "refusee") s.g = { quoi: "cloturer", i: ci, choix: "TERMINEE", date: "2026-10-31", motif: "Dépôt fermé" };
+    if (id === "cloturer" || id === "doute" || id === "refusee" || id === "envoi") s.g = { quoi: "cloturer", i: ci, choix: "TERMINEE", date: "2026-10-31", motif: "Dépôt fermé" };
     if (id === "erreur") s.g = { quoi: "cloturer", i: ci, choix: "ERREUR", motif: "Mauvais pays choisi" };
     if (id === "reprise") { s.pays = "Bénin"; s.reprise = "2025-06-20"; }
     if (id === "modifiee") s.msg = ["ko", "Cette implantation vient d'être modifiée par une autre personne.", "Rien n'a été enregistré : relisez-la avant de recommencer."];
@@ -51179,6 +51185,7 @@
     var r = pays113(s)[g.i];
     if (g.quoi === "corriger") {
       if ((g.ident || "").trim() && g.ident.replace(/\s/g, "") !== (g.ident2 || "").replace(/\s/g, "")) { s.msg = ["ko", "Les deux saisies ne sont pas identiques.", "Rien n'a été enregistré."]; return; }
+      if ((g.ident || "").trim() && g.ident.replace(/\s/g, "") === String(r.identifiant).replace(/\s/g, "")) { s.msg = ["ko", "C'est le même numéro.", "Rien n'a été changé."]; return; }
       if ((g.ident || "").trim()) r.identifiant = g.ident.trim(); if (g.regime) r.regime = g.regime;
       r.corrige = [D.auj, moi(), g.motif]; s.msg = ["ok", "Implantation corrigée : " + r.pays + ".", g.regime ? "Prospera refait le calcul : ses obligations seront à jour dans quelques minutes." : ""];
     } else {
@@ -51194,6 +51201,8 @@
     if (a === "nif") { s.sit = ""; s.g = { quoi: "nif", id: id }; return; }
     if (a === "fermer") { s.g = null; s.sit = ""; return; }
     if (a === "recompter") { s.sit = "corriger"; return; }
+    if (a === "rienDepose") { s.conf = !s.conf; return; }
+    if (a === "noterRien") { s.conf = false; s.sit = ""; if (s.g) s.g.choix = ""; s.msg = ["ok", "Résultat noté : rien n'a été déposé pour TVA, février 2026.", "« Déclarée par erreur » est maintenant possible."]; return; }
     if (a === "enregistrer") { enregistrer113(s); return; }
     if (a.slice(0, 2) === "g-") { if (s.g) s.g[a.slice(2)] = id; return; }
     if (a === "reprise") { s.reprise = id; return; }

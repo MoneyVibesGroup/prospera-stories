@@ -1,6 +1,6 @@
 # STORY-1450 : Corriger une implantation, et relire les motifs de clôture et de révocation
 
-Status: in-progress (groupe A) — service écrit le 2026-12-29, avec STORY-1442, dans une PR empilée sur fiscal-service #140 ; écran ensuite.
+Status: in-progress (groupe A) — service écrit le 2026-12-29, avec STORY-1442, dans une PR empilée sur fiscal-service #140 ; écran écrit le 2026-12-30, dans une PR empilée sur FE-113 (#221). Service et écran se fusionnent d'affilée.
 Fiche écrite et relue par C le même jour, avant le code.
 
 **Nature :** défaut (une faute de frappe est définitive), trouvé en validant l'écran de FE-113. **Complexité :** forte (moyenne avant la relecture : clôture, reprise et migration s'ajoutent).
@@ -156,6 +156,16 @@ et s'affichent « Clôturée le … ».
 | Reprise refusée | « La date de reprise doit être après le 30 juin 2026, date de la clôture. » |
 
 Le second choix est inactif dès l'ouverture de la fenêtre si une déclaration est déposée, avec la première phrase du refus.
+
+**Règles de l'écran, posées en l'écrivant :**
+
+- Aucun des deux choix n'est coché d'avance. Le compte de ce choix, à cette date, doit être arrivé avant que le bouton s'ouvre ; sinon l'écran le dit et propose « Réessayer ».
+- « Déclarée par erreur » se vérifie dès l'ouverture : refusé, il est grisé avec sa raison et quoi faire à la place.
+- Un envoi sans issue connue se note depuis cette fenêtre : « Rien n'a été déposé », puis une confirmation (« J'ai vérifié sur le portail… »). Droit `deposer`. Si la déclaration est sur le portail, elle se note « Déposée » dans « Obligations ».
+- Si la ligne change pendant la saisie (un collègue l'a corrigée ou clôturée), la fenêtre se ferme et le dit.
+- Le nouvel identifiant se saisit deux fois, comme le NIF d'une personne.
+- Sur un dossier archivé, seule la révocation d'un rattachement reste ouverte (AC-15).
+- Rétablir une obligation d'un pays « Déclarée par erreur » est refusé, et l'écran des obligations le dit.
 
 ## Choix faits par A
 
