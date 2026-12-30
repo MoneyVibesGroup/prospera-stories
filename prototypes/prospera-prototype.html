@@ -2909,6 +2909,10 @@
     background: var(--warning-soft); color: #7c5300; font-size: 0.76rem; line-height: 1.5; }
   :root[data-theme="dark"] .dc-notice-inline { color: #f5c877; }
   .dc-notice-inline svg { width: 1rem; height: 1rem; flex: none; margin-top: 0.15rem; }
+  [data-arc-texte] { min-width: 0; }
+  [data-arc-texte] p { margin: 0; }
+  [data-arc-texte] p + p { margin-top: 0.45rem; }
+  .dc-panel-edit .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* Recherche réelle */
   .dc-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 0.82rem; outline: none; }
@@ -9121,6 +9125,23 @@
                 </div>
 
                 <div class="dc-panel-edit dc-panel-solo" data-dc-panel-edit="archivage" hidden>
+                  <!-- STORY-1449 : ce qui reste ouvert, dit AVANT de confirmer. Un avertissement, jamais un blocage : seule la première
+                       lecture (8 s au plus) retient le bouton. Une panne ou une vue partielle se dit, un silence se lirait « rien ». Seul autre
+                       silence : un cabinet qui n'a jamais eu les missions. -->
+                  <div class="atelier-demo" role="tablist" aria-label="Ce qui reste ouvert (démo)" data-note style="margin-bottom:.7rem">
+                    <span class="lbl">Reste ouvert</span>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="true" data-arc-cas="reste">Tout</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="pluriel">Pluriel</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="rien">Rien</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="cours">Lecture en cours</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="panne">Panne</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="partielle">Vue partielle</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="partielleVide">Partielle, rien de visible</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="sansDroit">Sans droit</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="ferme">Module fermé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" role="tab" aria-selected="false" data-arc-cas="jamaisEu">Module jamais eu</button>
+                  </div>
+                  <div role="status" data-arc-reste></div>
                   <div class="dc-notice-inline">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1zM10 12h4"/></svg>
                     <span><b>Archiver, jamais supprimer.</b> Le dossier sort du portefeuille actif et de l'affectation de son responsable. Identité, exercices, balances validées, liasses figées, déclarations, accusés, attestation de mandat et journal <b>restent consultables et opposables</b>. Aucun exercice ne peut plus être ouvert tant qu'il n'est pas réactivé.</span>
@@ -9130,7 +9151,7 @@
                     <span class="dc-edit-note">Il n'existe aucun bouton « Supprimer », et c'est délibéré.</span>
                     <span class="grow"></span>
                     <button class="btn btn-ghost btn-sm" type="button" data-dc-edit-cancel>Annuler</button>
-                    <button class="btn btn-primary btn-sm" type="button" data-dc-edit-save>Archiver le dossier</button>
+                    <button class="btn btn-primary btn-sm" type="button" data-dc-edit-save data-arc-confirmer>Archiver le dossier</button>
                   </div>
                 </div>
 
@@ -24900,6 +24921,44 @@
         }
       });
     });
+
+    /* ═══ STORY-1449 : ce qui reste ouvert avant d'archiver. Les textes sont ceux de l'écran, au mot près. ═══ */
+    (function () {
+      var zone = document.querySelector('[data-arc-reste]'), confirmer = document.querySelector('[data-arc-confirmer]');
+      if (!zone) { return; }
+      var TROIS = 'Il reste sur ce dossier\u00a0: 1 chrono en marche (Afi Mensah), 1 lettre de mission envoyée et non signée, 2 factures non réglées.</p><p>'
+        + 'Après l’archivage\u00a0: le chrono pourra être arrêté, mais plus relancé\u00a0; la lettre ne pourra plus être signée\u00a0; vous ne pourrez plus saisir de paiement sur ces factures\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Vous pourrez rouvrir le dossier pour les saisir.';
+      var PARTIELLE = 'Vous ne voyez que votre propre chrono. D’autres personnes du cabinet ont peut-être un chrono en marche sur ce dossier.';
+      var CAS = {
+        reste: { alerte: TROIS },
+        pluriel: { alerte: 'Il reste sur ce dossier\u00a0: 3 chronos en marche (Afi Mensah, Kofi Santos, un ancien membre du cabinet), 2 lettres de mission envoyées et non signées, 1 facture non réglée.</p><p>'
+          + 'Après l’archivage\u00a0: les chronos pourront être arrêtés, mais plus relancés\u00a0; les lettres ne pourront plus être signées\u00a0; vous ne pourrez plus saisir de paiement sur cette facture\u00a0; seul un paiement fait par le lien de paiement envoyé au client s’inscrira. Vous pourrez rouvrir le dossier pour les saisir.' },
+        rien: {},
+        cours: { note: 'Lecture de ce qui reste ouvert sur ce dossier…', attend: true },
+        panne: { alerte: 'Prospera n’a pas pu lire ce qui reste ouvert sur ce dossier. Il reste peut-être un chrono en marche, une lettre de mission non signée ou une facture non réglée. '
+          + 'Réessayez, ou archivez quand même.', reessayer: true },
+        partielle: { alerte: TROIS, note: PARTIELLE },
+        partielleVide: { note: PARTIELLE },
+        sansDroit: { alerte: 'Vous ne voyez ni les chronos, ni les lettres de mission, ni les factures de ce dossier. Il en reste peut-être.' },
+        ferme: { alerte: 'Votre cabinet n’a pas le module des missions. Prospera ne peut pas dire s’il reste un chrono, une lettre de mission ou une facture sur ce dossier.' },
+        jamaisEu: {}
+      };
+      function montrer(cle) {
+        var c = CAS[cle], h = '';
+        document.querySelectorAll('[data-arc-cas]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.arcCas === cle)); });
+        if (c.alerte) {
+          h += '<div class="dc-notice-inline" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><div data-arc-texte><p>' + c.alerte + '</p>'
+            + (c.reessayer ? '<button class="btn btn-ghost btn-sm" type="button" data-arc-reessayer style="margin-top:.45rem">Réessayer</button>' : '') + '</div></div>';
+        }
+        if (c.note) { h += '<p class="dc-edit-note" style="margin:' + (c.alerte ? '.6rem' : '0') + ' 0 0">' + c.note + '</p>'; }
+        zone.innerHTML = h;
+        confirmer.disabled = !!c.attend;
+        var r = zone.querySelector('[data-arc-reessayer]');
+        if (r) { r.addEventListener('click', function () { montrer('cours'); setTimeout(function () { montrer('reste'); }, 700); }); }
+      }
+      document.querySelectorAll('[data-arc-cas]').forEach(function (b) { b.addEventListener('click', function () { montrer(b.dataset.arcCas); }); });
+      montrer('reste');
+    })();
 
     /* ═══ Exercices : celui qu'on sélectionne devient le contexte de travail ═══ */
     document.querySelectorAll('.dc-exo-row').forEach(function (ligne) {
