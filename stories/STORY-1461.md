@@ -130,8 +130,7 @@ Aucune migration. « Aucune réponse à ce jour » se range en base sous `SANS_R
 - Rejet tardif du premier dépôt : le risque de pénalités se dit « non calculable », il n'est pas chiffré.
 - Une retransmission ou une rectificative faite hors de Prospera ne peut pas être datée avant le jour où sa version de la liasse a été figée.
 - `bilan-service` ne connaît pas l'exercice du jeu : la limite du jour figé reste, l'accusé est refusé (`DEPOT_DATE_INVALIDE`).
-- Liasse **rouverte** : l'accusé est gardé par `bilan-service`, mais `GET /v1/depots` montre `ACCUSE_NON_REPORTE_SUR_LA_LIASSE` jusqu'à la version suivante,
-  car il ne lit que l'état de la liasse. Il n'y a rien à noter à la main.
+- Liasse **rouverte** : l'accusé est gardé par `bilan-service`, et `GET /v1/depots` ne montre plus `ACCUSE_NON_REPORTE_SUR_LA_LIASSE` (fiscal 6a8072e, repris dans #145).
 - `POST …/deposer` de `bilan-service` ne change pas : une version ancienne nommée à la main y dit encore la liasse « déposée ».
   L'écran envoie toujours la dernière version : seul un appel direct de l'API y arrive.
 - Accusé déjà saisi à la main dans `bilan-service` : reconnu s'il porte la même version et le même numéro ; sinon il s'ajoute, et `depots[]` a deux
