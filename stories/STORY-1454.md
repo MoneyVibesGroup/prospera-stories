@@ -27,6 +27,18 @@ Le service ouvrait la rectificative (STORY-325), mais refusait son dépôt : `DE
 | `depots[].sansReponse`, `POST depots/:id/sans-reponse` | « Aucune réponse à ce jour » |
 | `precedentId` | toujours le **dernier** dépôt de la suite |
 
+Le contrat suivi est celui de fiscal-service #146 à `56882a65` (fiche docs #2207 à `01fedab`) :
+
+| Champ, route ou refus | Ce que l'écran en fait |
+|---|---|
+| `depotANoter` `{ jeuEtatsId, version, declaration, partieSansAccuse, auPlusTot, auPlusTard }` | la rectificative est ouverte et le dépôt d'origine n'est pas noté : « Noter le dépôt d'origine » |
+| `depotANoter.jeuEtatsId`, `version` | envoyés tels quels, jamais ceux de l'écran, et sans `precedentId` |
+| `depotANoter.auPlusTot`, `auPlusTard` | les deux bornes du champ de date ; `auPlusTot` à `null` : pas de minimum |
+| `depotANoter.partieSansAccuse` | à `true` : partie de Prospera, accusé non revenu. Jamais « n'est pas noté dans Prospera » |
+| `depotANoter` à `null`, déclaration d'avant STORY-1435 | « Prévenez Money Vibes. » |
+| `DEPOT_D_ORIGINE_NON_NOTE`, `ACCUSE_D_ORIGINE_NON_REVENU` | leur phrase, et ce qu'il faut noter ; sans `jeuEtatsId` ni `version` dans `details` : « Prévenez Money Vibes. » |
+| `DATE_HORS_BORNES`, `details` | la borne passée, avec sa date |
+
 ## Ce qui doit être vrai à la fin
 
 | # | Critère d'acceptation |
@@ -46,6 +58,9 @@ Le service ouvrait la rectificative (STORY-325), mais refusait son dépôt : `DE
 | AC-13 | Une réponse qui arrive après le dépôt de la rectificative se note encore sur le premier dépôt. La rectificative ne bouge pas |
 | AC-14 | « Déposée » sans dépôt noté : l'écran propose de noter le dépôt d'origine, avec la version visée, sa date et sa preuve, puis la rectificative peut s'ouvrir. Si le service ne le permet pas : « Prévenez Money Vibes. » |
 | AC-15 | Rectificative rejetée : « La déclaration rectificative a été rejetée le {date}. La déclaration d'origine, acceptée le {date}, reste la dernière acceptée. » puis « Corrigez la liasse, figez-la, puis déposez de nouveau. » Jamais « en vigueur » |
+| AC-16 | Rectificative ouverte et dépôt d'origine non noté : « Une déclaration rectificative est ouverte, mais le dépôt de la déclaration d'origine n'est pas noté dans Prospera. Notez-le d'abord, avec sa date et sa preuve. » Bouton : « Noter le dépôt d'origine ». Réussite : « Le dépôt d'origine est noté. Vous pouvez déposer la déclaration rectificative. » La rectificative, elle, n'avance pas |
+| AC-17 | Déclaration d'origine partie de Prospera, accusé non revenu : « La déclaration d'origine est partie, mais son accusé n'est pas revenu. Notez son dépôt, avec sa date et sa preuve. » Même bouton, même envoi |
+| AC-18 | Pour le dépôt d'origine, aucune date n'est proposée : la personne la lit sur sa preuve. Avant la fin de l'exercice, dans le futur, ou après l'ouverture de la rectificative : trois refus différents, et rien n'est noté |
 
 ## Choix de produit (arbitrés par Fable le 30/12/2026)
 
@@ -54,11 +69,26 @@ Le service ouvrait la rectificative (STORY-325), mais refusait son dépôt : `DE
 - **D-1454-3.** Dès qu'une version est déposée, l'écran ne compte plus de jours, de retard ni de pénalité : « Date limite de la déclaration d'origine : {date}. Prospera ne calcule pas de délai pour une déclaration rectificative. »
 - **D-1454-4.** Après une réponse perdue, une rectificative de même motif et de même auteur est tenue pour la mienne ; sinon, elle vient d'une autre personne.
 - **D-1454-5.** Un dépôt « remplace » le précédent s'il a été noté après son rejet ; sinon il le « rectifie », même si le premier est rejeté plus tard.
+- **D-1454-6.** « Rien n'a été changé. » répond à un geste refusé ; un encadré permanent ne le dit pas.
+- **D-1454-7.** Un refus de date nomme la borne passée. Il renvoie à la preuve de dépôt quand la borne est celle du dépôt d'origine.
 
 ## Limites
 
-- Rectificative déjà ouverte et dépôt d'origine non noté : le service dit qu'il manque, pas quelle version de la liasse était partie. L'écran ne devine pas : « Prévenez Money Vibes. »
-- Un dépôt d'origine fait avant que la liasse soit figée dans Prospera est refusé par le service (`DATE_HORS_BORNES`). C'est le cas d'un dossier repris d'un autre outil. L'écran dit pourquoi et renvoie vers Money Vibes.
+- Déclaration d'avant STORY-1435 : le service ne sait pas quelle liasse était partie. L'écran ne devine pas : « Prévenez Money Vibes. »
+- Rectificative sur la même version, partie le jour de son ouverture : le service la note comme le dépôt d'origine.
+- Dépôt d'origine fait avec une autre liasse : la réponse de l'administration se note sur l'écran de cette liasse.
+- Déclaration partie de Prospera sans accusé, puis notée à la main : l'écran dit « Dépôt fait hors de Prospera ». Le service ne distingue pas les deux cas.
+
+## Textes à faire relire
+
+Posés sans arbitrage :
+
+- les refus de date après un rejet, avant le jour où la liasse a été figée, avant le jour du dépôt, après l'ouverture de la rectificative ;
+- le refus de date sans borne connue ;
+- le refus `ACCUSE_D_ORIGINE_NON_REVENU` (phrase du service) ;
+- les deux refus sans liasse nommée.
+
+À revoir : « Vous pouvez déposer la déclaration rectificative. » s'affiche alors que la réponse au dépôt d'origine reste à noter avant ; l'encadré qui suit le dit.
 
 ## Peut attendre
 
@@ -68,6 +98,12 @@ La rectificative des autres déclarations, depuis la page des déclarations ; la
 
 Quand une rectificative est due, ses délais et ses pénalités, par pays ; ce que vaut un dépôt resté sans réponse et si l'on peut le rectifier ; quelle déclaration vaut après un rejet. L'écran n'en dit rien.
 
+Trois questions de plus :
+
+1. Une déclaration peut-elle être déposée avant la fin de l'exercice (cessation, exercice court) ? Le service le refuse.
+2. « Rectifie » est-il le bon mot quand le premier dépôt est resté sans réponse ?
+3. Un dépôt fait à temps puis rejeté est-il en retard, et depuis quand ?
+
 ## Preuves attendues
 
-Maquette courte, essais des composants, fautes volontaires, captures ouvertes une par une, trois parcours : déposer, corriger, rectifier, viser, déposer ; la même chose sans changer la liasse ni attendre de réponse, puis la réponse tardive ; noter le dépôt d'origine.
+Maquette courte, essais des composants, fautes volontaires, captures ouvertes une par une, trois parcours : déposer, corriger, rectifier, viser, déposer ; la même chose sans changer la liasse ni attendre de réponse, puis la réponse tardive ; noter le dépôt d'origine, avant ou après l'ouverture de la rectificative, y compris parti sans accusé.
