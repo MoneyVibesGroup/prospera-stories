@@ -166,7 +166,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 
 | Story | Groupe | Dépôts | État | PR |
 |---|:-:|---|---|---|
-| STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | en cours (30/12) | — |
+| STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | **code** (30/12) | #90 |
 | STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` à vérifier | en cours (30/12) | — |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
@@ -233,6 +233,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 37 | STORY-1366 le registre des sinistres | sinistres #59 (base `MNV-1365`, codée sans Docker sur le poste 2) | #58 d'abord ; rebase ; `docker compose up` (collection et index neufs, rattrapage des dossiers existants), suites Kafka et de câblage, e2e sur la pile ; droits `sinistres:livre:*` dans auth-service ; manifeste `sinistres` au SHA `7ad46e02` | |
 | 38 | STORY-1426 `ged` par les droits `ged:*` | document-service #68 (base `dev`, codée sans Docker sur le poste 2) | `auth-service` attribue les droits `ged:*` AVANT | |
 | 39 | STORY-1427 `ged` : expert, numéro, listes | document-service #69 (base `MNV-1426`, codée sans Docker sur le poste 2) | #68 fusionnée ; `SINISTRES_SERVICE_URL` au compose | |
+| 40 | STORY-1289 les valeurs retenues des pièces lues | dossier #90 | aucun ; topic `document.lecture.validee` à créer s'il manque | — |
 
 **Groupe B**
 
@@ -652,3 +653,9 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **`prospera-app` (PRA-114, « Experts et barèmes ») :** brancher les barèmes (marques « à confirmer »), les notes et leurs signaux ; règlement « non installé · module Paiement ».
 - **Plateforme :** `expertises.honoraires.vises@1` reste à créer avec le visa (FR-182), à coder.
 - **PO :** Q-PO-1429-1 (tarifs des experts de la compagnie ; défaut : valeurs de la démo marquées « à confirmer »).
+
+## Demandes de STORY-1289 (poste 2, 30/12)
+
+- **Écran (A) :** garder le `lectureId` de chaque lecture dans l'assistant « nouveau dossier » et le poster dans `lectures`.
+- **`document-service` (D) :** traiter `SARLU` et `SUARL` comme la même forme en comparant lu et retenu.
+- **`dossier-service` (C ou B) :** ajouter `smt-togo@1.2` au miroir du registre ; `registre-pays.coherence.spec.ts` est rouge face au `dev` de `bilan-service`.

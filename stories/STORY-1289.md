@@ -1,6 +1,6 @@
 # STORY-1289 : La jumelle de 1288 dans `dossier-service` : le dossier créé par l'assistant envoie la validation des lectures
 
-Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (docs seulement ; lot 10, pas lancé) ; jumelle de STORY-1288 (D) côté C
+Status: code (poste 2, 2026-12-30) — `prospera-dossier-service` #90, à intégrer par le poste 1. Jumelle de STORY-1288 (D) côté C.
 
 **Demande :** STORY-1288 (D, 17/12), section « Consommateurs » : « **C — `dossier-service`** : à la création du dossier
 (assistant « nouveau dossier », `ocr-profil`, `lecture-statuts`) et le panneau `dossier-lecture-statuts` : un envoi par
@@ -90,3 +90,43 @@ extractions de `document-service`) ; l'outbox de `dossier-service` existe déjà
 
 - Jumelle de **STORY-1288** (D, `document-service`) ; sœur côté A : la jumelle de `balance-service` (profil de société,
   pièces OCR des cahiers).
+
+## Livraison (poste 2, 2026-12-30)
+
+**PR** : `prospera-dossier-service` #90 (`MNV-1289`, base `dev`), non fusionnée.
+
+**Contrat (ajout facultatif)** : `POST /dossiers` et `PATCH /dossiers/{id}` acceptent
+`lectures: [{ lectureId, typeDocument: STATUTS | CARTE_CFE }]`, 10 au plus, sans doublon. Aucune valeur à poster : le service lit celles du
+dossier enregistré.
+
+### Choix faits en codant (contestables)
+
+- **Seuls les champs posés dans la demande comptent comme retenus.** Une ancienne valeur que personne n'a reprise n'est pas une réponse.
+- **La forme `AUTRE` ne part pas** : le dossier ne sait pas dire SNC ou GIE, et l'envoyer ferait passer une lecture juste pour une erreur.
+- **Une mise à jour sans changement** envoie quand même la réponse : reprendre une valeur identique confirme la lecture.
+- **`lectures` seul dans un `PATCH`** reste un 400 `IDENTITE_VIDE`.
+- **`eventId` = `lecture-validee:<organisation>:<lectureId>`** : l'index unique de l'outbox suffit, sans second index.
+- **Effacement d'une organisation** : le message dit `organisationId`, alors que le filtre ne visait que `payload.orgId`. Il vise les deux.
+
+### Prouvé ici
+
+Types, lint, build, cliché OpenAPI, unitaires et e2e ; 10 fautes volontaires détectées. Sur un vrai MongoDB (replica set) : le dossier et ses
+messages partent ensemble ou pas du tout, une lecture rejouée ne repart pas, deux créations simultanées avec la même lecture aboutissent
+avec un seul message, l'effacement emporte ces messages et laisse ceux des voisins.
+
+### Reste à prouver au poste 1
+
+- `docker compose up` : ici, le câblage est vérifié avec un faux client Kafka (pas de liaison native sous Windows).
+- Le topic `document.lecture.validee` existe, et `document-service` consomme le message.
+- `MONGO_URI=… npx jest --rootDir . --testRegex 'test/mongo/.*\.mongo-spec\.ts$'`.
+
+### Rouge connu, hors story
+
+`registre-pays.coherence.spec.ts` : `bilan-service` (`dev`) embarque `smt-togo@1.2`, absent du miroir de `dossier-service`.
+
+### Demandes
+
+- **→ A (écran)** : l'assistant « nouveau dossier » doit garder le `lectureId` de chaque lecture et le poster dans `lectures`. Sans cela, rien
+  ne part. Le panneau des statuts d'un dossier existant écrit dans `balance-service` : il relève de la jumelle de A.
+- **→ D (`document-service`)** : comparer les formes juridiques par équivalence. Lu `SARLU`, retenu `SUARL` compte aujourd'hui comme une
+  correction.

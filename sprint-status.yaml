@@ -906,13 +906,13 @@ reserved_ranges:
       liens 1274 et 1275 (B). D-1288-1 → 11 ; Q-D-63 → 66 tranchées par Fable (PO délégué) le 17/12. Consommateurs : C (dossier-service), A
       (balance-service), D plus tard (brouillard, lot de factures).
   - range: "STORY-1289"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 10 (EPIC-281, 3 pts) — la jumelle de 1288 dans dossier-service : le dossier créé par l'assistant (ocr-profil, lecture-statuts, dossier-lecture-statuts) envoie, côté serveur et par l'outbox, document.lecture.validee@1 { lectureId, champs[{ champ, valeurRetenue }] }, un par pièce lue, idempotent sur lectureId, jamais bloquant (dossier-service)"
     source_doc: "prospera-stories/stories/STORY-1289.md"
     reserved_on: "2026-12-17"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : prise le 2026-12-30, codée sans Docker,
-      rendue en `code` (PR non fusionnée) pour intégration par le groupe C. Aucune session du poste 1 ne la prend.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Codée le 2026-12-30 : dossier-service PR #90, branche `MNV-1289`,
+      base `dev`, non fusionnée. Reste au poste 1 : `docker compose up`, le topic `document.lecture.validee`, `test/mongo`.
       Fiche écrite avant le code le 2026-12-17 (docs seulement, lot 10 pas lancé). Dépend de 1288 (D). D-1289-1 → 4.
       Sœur côté A : jumelle de balance-service. Aucun contrat publié par C.
   - range: "STORY-1169"
