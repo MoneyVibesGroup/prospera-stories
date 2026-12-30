@@ -58,8 +58,8 @@ Le contrat suivi est celui de fiscal-service #146 à `56882a65` (fiche docs #220
 | AC-13 | Une réponse qui arrive après le dépôt de la rectificative se note encore sur le premier dépôt. La rectificative ne bouge pas |
 | AC-14 | « Déposée » sans dépôt noté : l'écran propose de noter le dépôt d'origine, avec la version visée, sa date et sa preuve, puis la rectificative peut s'ouvrir. Si le service ne le permet pas : « Prévenez Money Vibes. » |
 | AC-15 | Rectificative rejetée : « La déclaration rectificative a été rejetée le {date}. La déclaration d'origine, acceptée le {date}, reste la dernière acceptée. » puis « Corrigez la liasse, figez-la, puis déposez de nouveau. » Jamais « en vigueur » |
-| AC-16 | Rectificative ouverte et dépôt d'origine non noté : « Une déclaration rectificative est ouverte, mais le dépôt de la déclaration d'origine n'est pas noté dans Prospera. Notez-le d'abord, avec sa date et sa preuve. » Bouton : « Noter le dépôt d'origine ». Réussite : « Le dépôt d'origine est noté. Vous pouvez déposer la déclaration rectificative. » La rectificative, elle, n'avance pas |
-| AC-17 | Déclaration d'origine partie de Prospera, accusé non revenu : « La déclaration d'origine est partie, mais son accusé n'est pas revenu. Notez son dépôt, avec sa date et sa preuve. » Même bouton, même envoi |
+| AC-16 | Rectificative ouverte et dépôt d'origine non noté : « Une déclaration rectificative est ouverte, mais le dépôt de la déclaration d'origine n'est pas noté dans Prospera. Notez-le d'abord, avec sa date et sa preuve. » Bouton : « Noter le dépôt d'origine ». Réussite : « Le dépôt d'origine est noté. Notez maintenant la réponse de l'administration à ce dépôt. Vous pourrez ensuite déposer la déclaration rectificative. » La rectificative, elle, n'avance pas |
+| AC-17 | Déclaration d'origine partie de Prospera, accusé non revenu : « La déclaration d'origine a été envoyée depuis Prospera, mais aucun accusé n'est revenu. Notez son dépôt, avec sa date et sa preuve. » Même bouton, même envoi |
 | AC-18 | Pour le dépôt d'origine, aucune date n'est proposée : la personne la lit sur sa preuve. Avant la fin de l'exercice, dans le futur, ou après l'ouverture de la rectificative : trois refus différents, et rien n'est noté |
 
 ## Choix de produit (arbitrés par Fable le 30/12/2026)
@@ -88,7 +88,7 @@ Posés sans arbitrage :
 - le refus `ACCUSE_D_ORIGINE_NON_REVENU` (phrase du service) ;
 - les deux refus sans liasse nommée.
 
-À revoir : « Vous pouvez déposer la déclaration rectificative. » s'affiche alors que la réponse au dépôt d'origine reste à noter avant ; l'encadré qui suit le dit.
+Les derniers textes sont arbitrés par Fable le 30/12/2026, par délégation de l'utilisateur (`arbitrage-1454.md`).
 
 ## Peut attendre
 
