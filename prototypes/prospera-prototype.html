@@ -7111,6 +7111,7 @@
     <button role="tab" aria-selected="false" data-view="accueil">Coque · accueil et habillage</button>
     <button role="tab" aria-selected="false" data-view="coque-connexion">Coque · connexion</button>
     <button role="tab" aria-selected="false" data-view="coque-profil">Coque · mon profil</button>
+    <button role="tab" aria-selected="false" data-view="coque-membre">Coque · débloquer un membre</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -7735,7 +7736,8 @@
               <div class="card-surface" data-a9="roles"></div>
               <div class="dc-note" data-note><b>FE-115 · rôles du cabinet (R7).</b> <code>auth-service</code>, toutes <code>TENANT_ADMIN</code> : <code>GET|POST /organizations/me/tenant-roles</code>, <code>PATCH|DELETE …/{roleId}</code> (<code>TENANT_ROLE_PORTE</code> → « porté par … »), <code>GET …/permissions</code> (module non souscrit : inactif avec son motif), <code>PUT|DELETE …/{roleName}/surcharge</code> (en delta), <code>PUT /organizations/me/members/{userId}/tenant-role</code>. Le rôle effectif de chaque membre vient de STORY-1278 (B) : sans lui, la colonne reste vide. Les droits suivent au renouvellement du jeton (15 minutes).</div>
               <div data-tf-host="cab"></div>
-              <script type="application/json" id="tfData">{"auj":"2026-11-30","pas":30,"regle":"associes","essaisMax":5,"blocageMinutes":15,"membres":[{"id":"awa","nom":"Awa Diallo","courriel":"awa.diallo@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#1d4ed8","ini":"AD","actif":true,"depuis":"2026-11-02","secret":"MJCVOF2NIUNUVOMI","secretNouveau":"XDKE5IQSQ477IGRM","secours":[{"emp":"153f475b65427b6ef6b1cc64fe7e850667e0f3cfa64c1c1751de7709eff91b8a","utilise":true},{"emp":"2d53348a648a5b070c866251d089c4564296ce7c9784c43ebe82269c9482499f","utilise":true},{"emp":"82c81a32c601aaaafa35e5dfc535dfcef1d78f2e44e12857921ca5f4be933b08","utilise":false},{"emp":"509cd9f63e5ec52f98dfa9630456025fddaa6a200cc31af9e42dd286d3bc0d8c","utilise":false},{"emp":"5d96da9c5cd8a228328f5ec77e653eaa1a4ac2d96e1d893ba72e62a9362d6e4b","utilise":false},{"emp":"e64243c8caf3f8dd96f9b4e7f2338e3cf5ac8326ec7a35e3e4eadaf542a11870","utilise":false},{"emp":"4f07a95a17e380cac50bedce5f4d0dac1879b490d41652419d12960381e6ffab","utilise":false},{"emp":"20a1252dcd2e091f6170f5624ffecec44582559d2471f921da5f084c46a824bb","utilise":false},{"emp":"b5fa4b119679300faaa89dc1f8ad3d27c7ce4edfeab9fbeca549a0fd88b59782","utilise":false},{"emp":"9199f6f9dd39799c58e8d84af56fd13891d6dfab050a0ea0be704102a85815b7","utilise":false}]},{"id":"kofi","nom":"Kofi Santos","courriel":"kofi.santos@cabinet-diallo.tg","role":"user","statut":"active","couleur":"#3f6212","ini":"KS","actif":false,"depuis":null,"secret":null,"secretNouveau":"WJDYQWXEITNCHNZT","secours":[]},{"id":"mariam","nom":"Mariam Bello","courriel":"mariam.bello@cabinet-diallo.tg","role":"user","statut":"invited","couleur":"#7c2d12","ini":"MB","actif":false,"depuis":null,"secret":null,"secretNouveau":"SCZT7LC4ZKQTM4MV","secours":[]},{"id":"emmanuel","nom":"Emmanuel Koffi","courriel":"e.koffi@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#155e75","ini":"EK","actif":true,"depuis":"2026-11-05","secret":"6M7KT2OBQLCNX5ZW","secretNouveau":"JRQE5QEBAR5NTOOE","secours":[{"emp":"bde9d96051e0f7fbf472e2028f0a2959d4507ddfa8880af0b2cebeea514a1c16","utilise":false},{"emp":"ebe55c0dbffdf6732124aad46a286aae1a216cfacdb17a762346d7d5eb56d181","utilise":false},{"emp":"fba0f9ea359b765e7be431c8ffcfb528334b20f048c765fcf46977811f45ffa1","utilise":false},{"emp":"ba7f7b267340137e19189f7f5ec219feeee5d3d5aea274efb0dce6ab2ec86321","utilise":false},{"emp":"35ef9da1eefa3f76854cc5935f02f9f1c4eda95755ea8ffb2a99a51cafe68dad","utilise":false},{"emp":"5531940e86732b943e353a9dca4299a3d010a21f49b590b71984d7f17676ccaf","utilise":false},{"emp":"d8770d0f830213f76fe71b731acb94bb6f0869cbf99fa32329738b69151bdf3e","utilise":false},{"emp":"ee2fa65d6b84832ea1e033cc2b481b62f61e50bf402f87c08b3a18fa0d9c17ae","utilise":false},{"emp":"3cc6f39ebc57b31d01c1247f7862c2ad402ca522f427cc979b38af51698fd208","utilise":false},{"emp":"5bee9b5b9baaabaaaf673d6870c45ec72bc6f821ffa538a2d42c50fb6578c506","utilise":false}]},{"id":"fatou","nom":"Fatou Adjovi","courriel":"fatou.adjovi@cabinet-diallo.tg","role":"user","statut":"suspended","couleur":"#6b21a8","ini":"FA","actif":false,"depuis":null,"secret":null,"secretNouveau":"7RR2RHWSVVM4TXYA","secours":[]}],"piste":[{"id":"p1","le":"2026-11-02T09:14","par":"awa","action":"ACTIVEE","cible":"awa","motif":null},{"id":"p2","le":"2026-11-05T16:40","par":"emmanuel","action":"ACTIVEE","cible":"emmanuel","motif":null},{"id":"p3","le":"2026-11-12T11:02","par":"awa","action":"REGLE","cible":null,"motif":null,"regle":"associes"}],"qr":["1111111010101000101111111","1000001001110001101000001","1011101001101101001011101","1011101010011100101011101","1011101010110100001011101","1000001010110101001000001","1111111010001110001111111","0000000011001101100000000","1100010110100110100110110","1000010101100010011100000","1111011111010110101000111","1111010100010001110001111","0000100011111001101101001","1101111010101110111111101","1010100101011010110111000","1011010101111010110101000","1111111010100010001110001","0000000000011111001101101","1111111010101001010101010","1000001011100111011001001","1011101001111111010110101","1011101011010100010001110","1011101000100011111001101","1000001001001101010100000","1111111000110000110011111"],"vecteurs":[{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789012,"code":"160148"},{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789013,"code":"261340"},{"secret":"6M7KT2OBQLCNX5ZW","fenetre":56789012,"code":"618475"}],"feuillesDemo":{"awa":["ZW99-8SMN","KUF4-FJ2P","NDMX-NUJ2","6RPG-VR5V","V4CH-XVXR","RTL7-4RW9","4YZ8-JEYK","3RHR-JX6V","9E3U-LL7L","QCJZ-3GT4"],"emmanuel":["8WQM-P7WA","Y9XQ-FK9W","6LH5-ZAJP","2WPF-PFRV","7XHC-LCR5","YWMM-G8BN","3GBX-74LZ","Z4J8-YEUE","E8NC-MCLL","HTWL-XJF7"]},"motifs":["Téléphone perdu","Téléphone changé","Départ du collaborateur","Autre"]}</script>
+              <script type="application/json" id="tfTextes">{"titre":"Réinitialiser la double authentification de {nom} ?","effet":"Les sessions de cette personne seront fermées. À sa prochaine connexion, elle donnera son mot de passe, puis configurera de nouveau la double authentification. Ses anciens codes de secours ne vaudront plus. Elle sera prévenue par courriel.","pourquoi":"Pourquoi ?","trace":"Cette raison reste dans la piste, avec votre nom et la date.","motifManquant":"Choisissez une raison.","precision":"En quelques mots","precisionNote":"{nom} lira ces mots dans le courriel.","precisionManquante":"Dites pourquoi en quelques mots.","code":"Le code de votre application d’authentification","codeNote":"Les 6 chiffres que votre propre application affiche en ce moment.","sansTemoin":"Vous êtes la seule personne à administrer : personne d’autre ne sera prévenu.","sansTiers":"Vous êtes les deux seules personnes à administrer : personne d’autre ne sera prévenu.","fermer":"Fermer","relire":"Relire","fait":"Double authentification réinitialisée.","prevenu":"{nom} va recevoir un courriel.","pasPrevenu":"Le courriel à {nom} n’est pas parti : prévenez cette personne vous-même.","administrateursPasPrevenus":"Le courriel aux autres administrateurs n’est pas parti pour tous : prévenez-les vous-même.","incertain":"On ne sait pas si la double authentification de {nom} a été réinitialisée : la réponse s’est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n’a pas abouti. Réessayez dans un instant.","encoreActive":"La double authentification de {nom} est toujours active. Vous pouvez recommencer, avec un nouveau code.","plusActive":"L’ancienne double authentification de {nom} n’est plus active.","sansCode":"Pour ce geste, activez d’abord votre propre double authentification, dans « Mon profil ». Rien n’a été changé.","seul":"Le vôtre est le seul compte administrateur. Si vous perdez votre téléphone et vos codes de secours, personne ne pourra vous débloquer ici : prévenez Money Vibes.","refus":{"SECOND_FACTEUR_BLOQUE":"Trop de codes refusés : votre double authentification est en pause. Attendez {minutes, plural, one {# minute} other {# minutes}}, puis recommencez.","SECOND_FACTEUR_INACTIF":"La double authentification de {nom} n’est plus active : il n’y a rien à réinitialiser.","SECOND_FACTEUR_NON_CONFIGURE":"La double authentification n’est pas disponible pour le moment : rien n’a été changé.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre cabinet.","REINITIALISATION_DE_SOI":"Votre propre double authentification ne se réinitialise pas ici.","COMPTE_DE_LA_PLATEFORME":"Ce compte est celui de Money Vibes : sa double authentification ne se réinitialise pas ici.","TROP_VITE":"Trop d’essais rapprochés. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre cabinet peut faire ce geste.","CONNEXION_EN_PANNE":"Prospera n’arrive pas à vérifier votre connexion pour le moment. Rien n’a été changé. Vous restez connecté. Réessayez dans un instant.","REFUSE":"Le service a refusé cette demande : rien n’a été changé."},"forme":"Le code a 6 chiffres : tapez ceux que l’application affiche en ce moment.","profil":"Ouvrir Mon profil","bouton":"Réinitialiser","annuler":"Annuler"}</script>
+              <script type="application/json" id="tfData">{"auj":"2026-11-30","pas":30,"regle":"associes","essaisMax":5,"blocageMinutes":15,"membres":[{"id":"awa","nom":"Awa Diallo","courriel":"awa.diallo@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#1d4ed8","ini":"AD","actif":true,"depuis":"2026-11-02","secret":"MJCVOF2NIUNUVOMI","secretNouveau":"XDKE5IQSQ477IGRM","secours":[{"emp":"153f475b65427b6ef6b1cc64fe7e850667e0f3cfa64c1c1751de7709eff91b8a","utilise":true},{"emp":"2d53348a648a5b070c866251d089c4564296ce7c9784c43ebe82269c9482499f","utilise":true},{"emp":"82c81a32c601aaaafa35e5dfc535dfcef1d78f2e44e12857921ca5f4be933b08","utilise":false},{"emp":"509cd9f63e5ec52f98dfa9630456025fddaa6a200cc31af9e42dd286d3bc0d8c","utilise":false},{"emp":"5d96da9c5cd8a228328f5ec77e653eaa1a4ac2d96e1d893ba72e62a9362d6e4b","utilise":false},{"emp":"e64243c8caf3f8dd96f9b4e7f2338e3cf5ac8326ec7a35e3e4eadaf542a11870","utilise":false},{"emp":"4f07a95a17e380cac50bedce5f4d0dac1879b490d41652419d12960381e6ffab","utilise":false},{"emp":"20a1252dcd2e091f6170f5624ffecec44582559d2471f921da5f084c46a824bb","utilise":false},{"emp":"b5fa4b119679300faaa89dc1f8ad3d27c7ce4edfeab9fbeca549a0fd88b59782","utilise":false},{"emp":"9199f6f9dd39799c58e8d84af56fd13891d6dfab050a0ea0be704102a85815b7","utilise":false}]},{"id":"kofi","nom":"Kofi Santos","courriel":"kofi.santos@cabinet-diallo.tg","role":"user","statut":"active","couleur":"#3f6212","ini":"KS","actif":false,"depuis":null,"secret":null,"secretNouveau":"WJDYQWXEITNCHNZT","secours":[]},{"id":"mariam","nom":"Mariam Bello","courriel":"mariam.bello@cabinet-diallo.tg","role":"user","statut":"invited","couleur":"#7c2d12","ini":"MB","actif":false,"depuis":null,"secret":null,"secretNouveau":"SCZT7LC4ZKQTM4MV","secours":[]},{"id":"emmanuel","nom":"Emmanuel Koffi","courriel":"e.koffi@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#155e75","ini":"EK","actif":true,"depuis":"2026-11-05","secret":"6M7KT2OBQLCNX5ZW","secretNouveau":"JRQE5QEBAR5NTOOE","secours":[{"emp":"bde9d96051e0f7fbf472e2028f0a2959d4507ddfa8880af0b2cebeea514a1c16","utilise":false},{"emp":"ebe55c0dbffdf6732124aad46a286aae1a216cfacdb17a762346d7d5eb56d181","utilise":false},{"emp":"fba0f9ea359b765e7be431c8ffcfb528334b20f048c765fcf46977811f45ffa1","utilise":false},{"emp":"ba7f7b267340137e19189f7f5ec219feeee5d3d5aea274efb0dce6ab2ec86321","utilise":false},{"emp":"35ef9da1eefa3f76854cc5935f02f9f1c4eda95755ea8ffb2a99a51cafe68dad","utilise":false},{"emp":"5531940e86732b943e353a9dca4299a3d010a21f49b590b71984d7f17676ccaf","utilise":false},{"emp":"d8770d0f830213f76fe71b731acb94bb6f0869cbf99fa32329738b69151bdf3e","utilise":false},{"emp":"ee2fa65d6b84832ea1e033cc2b481b62f61e50bf402f87c08b3a18fa0d9c17ae","utilise":false},{"emp":"3cc6f39ebc57b31d01c1247f7862c2ad402ca522f427cc979b38af51698fd208","utilise":false},{"emp":"5bee9b5b9baaabaaaf673d6870c45ec72bc6f821ffa538a2d42c50fb6578c506","utilise":false}]},{"id":"fatou","nom":"Fatou Adjovi","courriel":"fatou.adjovi@cabinet-diallo.tg","role":"user","statut":"suspended","couleur":"#6b21a8","ini":"FA","actif":false,"depuis":null,"secret":null,"secretNouveau":"7RR2RHWSVVM4TXYA","secours":[]}],"piste":[{"id":"p1","le":"2026-11-02T09:14","par":"awa","action":"ACTIVEE","cible":"awa","motif":null},{"id":"p2","le":"2026-11-05T16:40","par":"emmanuel","action":"ACTIVEE","cible":"emmanuel","motif":null},{"id":"p3","le":"2026-11-12T11:02","par":"awa","action":"REGLE","cible":null,"motif":null,"regle":"associes"}],"qr":["1111111010101000101111111","1000001001110001101000001","1011101001101101001011101","1011101010011100101011101","1011101010110100001011101","1000001010110101001000001","1111111010001110001111111","0000000011001101100000000","1100010110100110100110110","1000010101100010011100000","1111011111010110101000111","1111010100010001110001111","0000100011111001101101001","1101111010101110111111101","1010100101011010110111000","1011010101111010110101000","1111111010100010001110001","0000000000011111001101101","1111111010101001010101010","1000001011100111011001001","1011101001111111010110101","1011101011010100010001110","1011101000100011111001101","1000001001001101010100000","1111111000110000110011111"],"vecteurs":[{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789012,"code":"160148"},{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789013,"code":"261340"},{"secret":"6M7KT2OBQLCNX5ZW","fenetre":56789012,"code":"618475"}],"feuillesDemo":{"awa":["ZW99-8SMN","KUF4-FJ2P","NDMX-NUJ2","6RPG-VR5V","V4CH-XVXR","RTL7-4RW9","4YZ8-JEYK","3RHR-JX6V","9E3U-LL7L","QCJZ-3GT4"],"emmanuel":["8WQM-P7WA","Y9XQ-FK9W","6LH5-ZAJP","2WPF-PFRV","7XHC-LCR5","YWMM-G8BN","3GBX-74LZ","Z4J8-YEUE","E8NC-MCLL","HTWL-XJF7"]},"motifs":["Téléphone perdu ou volé","Téléphone changé","Autre raison"]}</script>
               <div class="dc-note" data-note><b>FE-166 · Règle du cabinet et réinitialisation.</b> Page réservée à l’associé (le menu l’est déjà). La règle est un réglage par organisation ; les jetons de service ne sont pas concernés. Le banc d’essai est dans <b>Mon profil › Sécurité</b>.</div>
               <p class="helper">Démo des états réutilisables <code>LoadingState</code> · <code>EmptyState</code> · <code>ErrorState</code> — bascule ci-dessus.</p>
             </section>
@@ -8464,8 +8466,9 @@
                       <button class="btn btn-ghost btn-sm" type="button">Se déconnecter</button>
                     </div>
                   <div class="tf-zone" data-tf-host="me"></div>
-                  <div class="dc-note" data-note><b>FE-166 · la double authentification (STORY-1171, STORY-1172).</b> Trois endroits, une logique : <b>Mon profil › Sécurité</b> (« Activer en 2 minutes » : scanner, taper le code, garder les 10 codes de secours, fini), <b>la connexion</b> (un seul champ de 6 chiffres, collage accepté, « J’ai perdu mon téléphone » mène au code de secours ; le cabinet qui l’impose conduit le membre à l’activation avant d’entrer) et <b>Utilisateurs du cabinet</b> (l’associé choisit Facultative, Associés ou Tous, réinitialise un membre avec un motif, la piste trace tout). Le QR code et les secrets sont factices ; le second code de la maquette est tiré du SHA-256 de « secret:fenêtre » (pas le vrai TOTP de la RFC 6238, que fournit STORY-1171). Les refus s’écrivent en phrases ; les codes de refus du serveur restent ici : essais ratés (5) puis blocage 15 minutes, code expiré, code de secours déjà utilisé, droit manquant, motif absent.</div>
-                  <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-166).</b> (1) <b>Le cabinet peut-il imposer la double authentification, aux associés ou à tous ?</b> Oui par défaut ; facultative tant que personne ne l’impose. (2) <b>Un membre qui ne l’a pas est-il conduit à l’activer à sa prochaine connexion, sans pouvoir passer ?</b> Oui par défaut (pas de « Plus tard » quand le cabinet l’impose). (3) <b>Dix codes de secours, affichés une seule fois, rangés par empreinte ?</b> Oui par défaut, avec « Refaire mes codes » (code actuel exigé). (4) <b>La réinitialisation par un associé exige-t-elle un motif ?</b> Oui par défaut, trace dans la piste et déblocage du compte. (5) <b>Le collaborateur est-il prévenu par e-mail quand on réinitialise la sienne ?</b> Oui par défaut (à confirmer avec la notification).</div>
+                  <div class="dc-note" data-note><b>FE-166 · la double authentification (STORY-1171, STORY-1172).</b> Trois endroits, une logique : <b>Mon profil › Sécurité</b> (« Activer en 2 minutes » : scanner, taper le code, garder les 10 codes de secours, fini), <b>la connexion</b> (un seul champ de 6 chiffres, collage accepté, « J’ai perdu mon téléphone » mène au code de secours ; le cabinet qui l’impose conduit le membre à l’activation avant d’entrer) et <b>Utilisateurs du cabinet</b> (l’associé choisit Facultative, Associés ou Tous, réinitialise un membre avec une raison et son propre code, la piste trace tout). Le QR code et les secrets sont factices ; le second code de la maquette est tiré du SHA-256 de « secret:fenêtre » (pas le vrai TOTP de la RFC 6238, que fournit STORY-1171). Les refus s’écrivent en phrases ; les codes de refus du serveur restent ici : essais ratés (5) puis blocage 15 minutes, code expiré, code de secours déjà utilisé, droit manquant, motif absent.</div>
+                  <div class="dc-note" data-note><b>STORY-1462 · débloquer un membre.</b> Mêmes règles et mêmes mots que la coque : l’effet dit avant, trois raisons, le code de la personne qui fait le geste, jamais la sienne. Sans la sienne, l’écran mène à Mon profil. Une seule personne administre : dit avant de confirmer, et sous la liste ; le numéro de Money Vibes viendra du réglage. Réponse perdue : ni fait ni refusé, on relit. Elle est redemandée à la prochaine connexion, même si elle est facultative. Livré en même temps que <code>notification</code>, <code>auth</code> et la coque.</div>
+                  <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-166).</b> (1) <b>Le cabinet peut-il imposer la double authentification, aux associés ou à tous ?</b> Oui par défaut ; facultative tant que personne ne l’impose. (2) <b>Un membre qui ne l’a pas est-il conduit à l’activer à sa prochaine connexion, sans pouvoir passer ?</b> Oui par défaut (pas de « Plus tard » quand le cabinet l’impose). (3) <b>Dix codes de secours, affichés une seule fois, rangés par empreinte ?</b> Oui par défaut, avec « Refaire mes codes » (code actuel exigé). (4) <b>La réinitialisation par un associé exige-t-elle un motif ?</b> Oui : une raison parmi trois et le code de l’associé (STORY-1462, arbitrée le 30/12), trace dans la piste et déblocage du compte. (5) <b>Le collaborateur est-il prévenu par e-mail quand on réinitialise la sienne ?</b> Oui par défaut (à confirmer avec la notification).</div>
                   <div class="dc-note" data-note><b>Pour la démonstration (FE-166).</b> Le chemin en trois gestes : (1) en <b>Collaborateur</b>, Mon profil › Sécurité › « Activer en 2 minutes » ; (2) « Remplir pour moi » (le code du téléphone de démonstration) ; (3) « J’ai gardé mes codes, terminer ». La connexion se joue avec « Connexion » en haut : le bouton « Se connecter » marche sans rien saisir.
                     <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-166).</b>
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="neuf">Remettre à neuf</button>
@@ -8480,6 +8483,13 @@
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="tous">Imposée à tous</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="facultative">Facultative</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset">Réinitialiser Kofi</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-seul">Réinitialiser · une seule personne administre</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-deux">Réinitialiser · l’autre associé, à deux</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-sans">Réinitialiser · Awa sans la sienne</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-refus">Réinitialiser · code refusé</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-pause">Réinitialiser · cinq codes faux</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-perdu">Réinitialiser · réponse perdue</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset-courriel">Réinitialiser · administrateurs pas prévenus</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="sansdroit">Sans le droit</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="ferme">Module non ouvert</button>
                     </div>
@@ -23339,6 +23349,240 @@
     </div>
   </section>
 
+  <!-- ═════════ STORY-1462 · Coque · débloquer le téléphone d'un membre, dans « Rôles et droits » ═════════
+       Reprend la coquille (.cq-cadre / .app / .topbar), .card-surface, .tbl, .u-cell, .row-actions, .dialog, .toast.
+       Les phrases (#mrcData) sont celles de src/coque/i18n/messages/fr.json, « modules.instance.roles.secondFacteur » et « connexion ».
+       Personnes et adresses fictives. Préfixe mrc-. window.__mrc.verifier() rend []. -->
+  <style>
+    #view-coque-membre { overflow: auto; background: var(--content-bg); }
+    .mrc-stage { padding: 1.2rem 1.2rem 3rem; }
+    .mrc-banc { max-width: 76rem; margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+    .mrc-banc label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); min-width: 0; max-width: 100%; }
+    .mrc-banc select { min-width: 0; max-width: 100%; height: 2.1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-weight: 500; padding: 0 0.6rem; }
+    #mrcCadre { max-width: 76rem; height: 52rem; }
+    #mrcCadre[data-w="360"] { max-width: 360px; }
+    #mrcCadre .app[hidden], .mrc-porte[hidden], .mrc-voile[hidden], .mrc-avis[hidden] { display: none; }
+    .mrc-corps { width: 100%; padding: 1.4rem 1.5rem 3rem; min-width: 0; }
+    .mrc-corps .panel-head { flex-wrap: wrap; }
+    .mrc-corps .u-cell, .mrc-corps .un { min-width: 0; }
+    .mrc-corps .un span { overflow-wrap: anywhere; }
+    .mrc-petit { display: none; }
+    .mrc-pied { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.75rem 1.15rem; border-top: 1px solid var(--border); font-size: 0.8rem; line-height: 1.5; color: var(--muted-fg); }
+    .mrc-pied > svg { width: 1rem; height: 1rem; flex: none; }
+    .mrc-pied > span { flex: 1 1 15rem; min-width: 0; }
+    .mrc-pied > svg + span { flex-basis: 0; }
+    .mrc-tel { font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; color: inherit; }
+    /* La fenêtre se pose dans le cadre de la maquette, pas sur toute la page du prototype. */
+    .mrc-voile { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgb(7 7 7 / 0.55); }
+    .mrc-voile .dialog { max-width: 30rem; min-width: 0; transform: none; }
+    .mrc-voile .dialog-head > div { min-width: 0; overflow-wrap: anywhere; }
+    .mrc-voile .field select, .mrc-voile .field input { padding-left: 0.85rem; width: 100%; }
+    .mrc-voile .faux { border-color: var(--danger) !important; }
+    .mrc-voile .mrc-code { font-family: var(--font-mono); letter-spacing: 0.14em; }
+    .mrc-note { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted-fg); }
+    .mrc-note.faute { color: var(--danger); font-weight: 500; }
+    .mrc-dit { display: flex; gap: 0.6rem; border-radius: 0.55rem; padding: 0.7rem 0.8rem; font-size: 0.86rem; line-height: 1.5; min-width: 0; }
+    .mrc-dit svg { width: 1.05rem; height: 1.05rem; flex: none; margin-top: 0.12rem; }
+    .mrc-dit.refus { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
+    .mrc-dit.info { background: var(--hover-surface); color: var(--foreground); border: 1px solid var(--border); }
+    .mrc-avis { position: absolute; right: 1.1rem; bottom: 1.1rem; z-index: 41; width: min(22rem, calc(100% - 2.2rem)); }
+    .mrc-porte { min-height: 100%; display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--background); }
+    .mrc-porte > div { width: 100%; max-width: 25rem; display: grid; gap: 1rem; min-width: 0; }
+    .mrc-porte h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .mrc-porte p { margin: 0; line-height: 1.5; }
+    .mrc-porte .field input { height: 3.2rem; padding: 0 0.5rem; text-align: center; font-family: var(--font-mono); font-size: 1.3rem; letter-spacing: 0.14em; width: 100%; }
+    .mrc-lien { color: var(--link); font-size: 0.88rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+    .mrc-notes { max-width: 76rem; margin: 1rem auto 0; }
+    @container cq (max-width: 40rem) {
+      .mrc-corps { padding: 1.1rem 1rem 2rem; }
+      .mrc-large { display: none; }
+      .mrc-petit { display: block; margin: 0.35rem 0 0 2.8rem; }
+      .mrc-corps table.tbl th, .mrc-corps table.tbl td { padding-left: 0.8rem; padding-right: 0.8rem; }
+    }
+    @container cq (max-width: 26rem) { .mrc-voile .dialog-foot { flex-direction: column-reverse; } .mrc-voile .dialog-foot .btn { width: 100%; } }
+  </style>
+  <section class="view" id="view-coque-membre">
+    <div class="mrc-stage">
+      <div class="mrc-banc" role="group" aria-label="Réglages de la maquette">
+        <label>Écran <select id="mrcEtat"></select></label>
+        <label>Largeur <select id="mrcLargeur"><option value="full">Bureau</option><option value="360">360 px</option></select></label>
+      </div>
+      <div class="cq-cadre" id="mrcCadre" data-w="full" data-essai="1">
+        <div class="mrc-porte" id="mrcPorte" hidden></div>
+        <div class="app" id="mrcApp">
+          <aside class="sidebar" aria-label="Navigation principale">
+            <div class="sb-head">
+              <div class="wordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <defs>
+                    <linearGradient id="mrcMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="mrcMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#mrcMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#mrcMkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="cq-ruban"><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
+              <div class="sb-cabinet"><span class="badge">BK</span><span class="meta"><b>Boutique Kossi</b><span>Espace de l'organisation</span></span></div>
+            </div>
+            <nav class="sb-nav">
+              <span class="sb-label">Organisation</span>
+              <button class="nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Accueil</button>
+              <span class="sb-label">Réglages</span>
+              <button class="nav-item" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg> Administration</button>
+            </nav>
+            <div class="sb-foot"><span class="env"><span class="d"></span> Organisation active</span><span>v1.4.0</span></div>
+          </aside>
+          <div class="main">
+            <header class="topbar">
+              <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo · </span><span id="mrcTitre"></span></h1></div>
+              <div class="actions">
+                <div class="usermenu">
+                  <button class="trigger" id="mrcNom" type="button"></button>
+                </div>
+              </div>
+            </header>
+            <div class="mrc-corps" id="mrcCorps"></div>
+          </div>
+        </div>
+        <div class="mrc-voile" id="mrcVoile" hidden></div>
+        <div class="mrc-avis" id="mrcAvis" role="status" hidden></div>
+      </div>
+      <div class="mrc-notes">
+        <div class="dc-note" data-note><b>STORY-1462 · une clé sur la ligne du membre.</b> Dans « Rôles et droits », pour un administrateur, seulement si la double authentification du membre est active, jamais sur sa propre ligne. Un secours sur un accès : la clé reste là quand le module Administration est en lecture seule. La fenêtre dit l'effet, demande une raison et le code de la personne qui fait le geste.</div>
+        <div class="dc-note" data-note><b>Un seul administrateur.</b> Personne ne pourra le débloquer dans l'application : le bas de la liste et l'écran « Un code de secours » disent de prévenir Money Vibes. La fenêtre dit aussi que personne d'autre ne sera prévenu ; à deux, elle le dit quand on réinitialise l'autre. Le compte vient d'<code>auth</code> ; sans lui, l'écran n'affirme rien. Le numéro et les heures viennent d'un réglage ; sans réglage, la phrase renvoie au contrat.</div>
+        <div class="dc-note" data-note><b>Une seule livraison.</b> <code>notification</code>, <code>auth</code>, l'écran du cabinet et la coque partent ensemble : l'ancien <code>auth</code> refuse le code de l'administrateur. Un administrateur sans double authentification est renvoyé à Money Vibes tant que « Mon profil » ne permet pas de l'activer.</div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="mrcData">{"titre":"Administration","entrees":{"bilan":"Bilan d'installation","roles":"Rôles et droits","donnees":"Données","essai":"Essai"},"roles":{"membresTitre":"Membres de l'organisation","membresSousTitre":"{n, plural, one {# membre} other {# membres}} · le rôle de chacun donne ses droits","donner":"Donner un droit","colMembre":"Membre","colRole":"Rôle","colDroits":"Droits","colStatut":"Statut","colActions":"Actions","nDroits":"{n, plural, one {# droit} other {# droits}}","statut":{"actif":"Actif","invite":"Invité","suspendu":"Suspendu"},"changerAria":"Changer le rôle de {nom}","changer":"Changer de rôle","annuler":"Annuler"},"sf":{"reinitialiser":"Réinitialiser la double authentification","reinitialiserAria":"Réinitialiser la double authentification de {nom}","titre":"Réinitialiser la double authentification de {nom} ?","effet":"Les sessions de cette personne seront fermées. À sa prochaine connexion, elle donnera son mot de passe, puis configurera de nouveau la double authentification. Ses anciens codes de secours ne vaudront plus. Elle sera prévenue par courriel.","pourquoi":"Pourquoi ?","journal":"Cette raison reste au journal, avec votre nom et la date.","choisir":"Choisir une raison","motifManquant":"Choisissez une raison.","motif":{"TELEPHONE_PERDU":"Téléphone perdu ou volé","TELEPHONE_CHANGE":"Téléphone changé","AUTRE":"Autre raison"},"precision":"En quelques mots","precisionNote":"{nom} lira ces mots dans le courriel.","precisionManquante":"Dites pourquoi en quelques mots.","code":"Le code de votre application d'authentification","codeNote":"Les 6 chiffres que votre propre application affiche en ce moment.","sansTemoin":"Vous êtes la seule personne à administrer : personne d'autre ne sera prévenu.","sansTiers":"Vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu.","confirmer":"Réinitialiser","fermer":"Fermer","relire":"Relire","fait":"Double authentification réinitialisée","prevenu":"{nom} va recevoir un courriel.","pasPrevenu":"Le courriel à {nom} n'est pas parti : prévenez cette personne vous-même.","administrateursPasPrevenus":"Le courriel aux autres administrateurs n'est pas parti pour tous : prévenez-les vous-même.","incertain":"On ne sait pas si la double authentification de {nom} a été réinitialisée : la réponse s'est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","encoreActif":"La double authentification de {nom} est toujours active. Vous pouvez recommencer, avec un nouveau code.","plusActif":"L'ancienne double authentification de {nom} n'est plus active.","sansCode":"Pour ce geste, il faut votre propre double authentification, et elle n'est pas active. Rien n'a été changé. Prévenez Money Vibes{joindre}.","illisible":"Impossible de lire qui a activé la double authentification. La réinitialisation n'est pas proposée pour le moment.","seul":"Le vôtre est le seul compte administrateur. Si vous perdez votre téléphone et vos codes de secours, personne ne pourra vous débloquer ici : prévenez Money Vibes{joindre}.","refus":{"SECOND_FACTEUR_BLOQUE":"Trop de codes refusés : votre double authentification est en pause. Attendez {minutes, plural, one {# minute} other {# minutes}}, puis recommencez.","SECOND_FACTEUR_INACTIF":"La double authentification de {nom} n'est plus active : il n'y a rien à réinitialiser.","SECOND_FACTEUR_NON_CONFIGURE":"La double authentification n'est pas disponible pour le moment : rien n'a été changé.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","REINITIALISATION_DE_SOI":"Votre propre double authentification ne se réinitialise pas ici.","COMPTE_DE_LA_PLATEFORME":"Ce compte est celui de Money Vibes : sa double authentification ne se réinitialise pas ici.","TROP_D_ESSAIS":"Trop d'essais rapprochés. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}},"connexion":{"enCours":"Un instant…","essaisRestants":"Il vous reste {n, plural, one {# essai} other {# essais}}.","forme":"Le code a 6 chiffres : tapez ceux que l'application affiche en ce moment.","bouton":"Se connecter","secours":{"titre":"Un code de secours","texte":"Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu'une fois.","champ":"Code de secours","forme":"Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.","sansFeuille":"Ni téléphone ni feuille ? L'administrateur de votre organisation peut réinitialiser votre double authentification.","sansAdministrateur":"Personne d'autre n'administre votre organisation ? Prévenez Money Vibes{joindre}.","retour":"Retour au code de l'application","accepte":"Code de secours accepté","restants":"{n, plural, =0 {Il ne vous reste aucun code de secours. Prévenez l'administrateur de votre organisation avant de changer de téléphone.} one {Il vous reste # code de secours.} other {Il vous reste # codes de secours.}}"},"refus":{"CODE_INVALIDE":"Ce n'est pas le bon code. Vérifiez que vous lisez celui de Prospera dans l'application, puis tapez-le de nouveau."}},"ou":{"contrat":", aux coordonnées de votre contrat","numero":" au {numero}","horaires":", de {debut} à {fin}"}}</script>
+  <script>
+  (function () {
+    var T = JSON.parse(document.getElementById("mrcData").textContent), NOM = "Mawuli Lawson", TEL = "+228 70 51 77 94";
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var OU = T.ou.numero.replace("{numero}", TEL) + T.ou.horaires.replace("{debut}", "8 h").replace("{fin}", "18 h");
+    var CIBLE = NOM; // le membre dont la fenêtre parle
+    function dire(cle, v) {
+      v = Object.assign({ nom: CIBLE, joindre: OU }, v);
+      var s = cle.split(".").reduce(function (o, k) { return o && o[k]; }, T); if (typeof s !== "string") throw new Error("texte absent : " + cle);
+      s = s.replace(/\{(\w+), plural, ((?:[^{}]|\{[^{}]*\})+)\}/g, function (_, n, cas) {
+        var x = v[n], m = {}; cas.replace(/(=\d+|one|other) \{([^{}]*)\}/g, function (_a, k, t) { m[k] = t; });
+        return (m["=" + x] || (x < 2 && m.one) || m.other).replace(/#/g, x);
+      });
+      return esc(s).replace(/\{(\w+)\}/g, function (_, n) { return esc(v[n]); }).replace(TEL, '<a class="mrc-tel" href="#" onclick="return false">' + TEL + "</a>");
+    }
+    var trait = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var ICO = {
+      cle: trait('<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>'),
+      points: trait('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'),
+      plus: trait('<path d="M12 5v14M5 12h14"/>'),
+      relire: trait('<path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/>'),
+      alerte: trait('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>'),
+      info: trait('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+      fait: trait('<path d="m5 12 5 5 9-10"/>'),
+      moi: trait('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+      bas: trait('<path d="m6 9 6 6 6-6"/>').replace("<svg ", '<svg class="chev" ')
+    };
+    var MOI = { nom: "Yao Mensah", mail: "yao@exemple.tg", admin: 1, droits: 14 };
+    var EQUIPE = [MOI, { nom: NOM, mail: "mawuli@exemple.tg", droits: 6, second: 1 }, { nom: "Komla Adjei", mail: "komla@exemple.tg", admin: 1, droits: 14, second: 1 }, { nom: "Essi Amouzou", mail: "essi@exemple.tg", droits: 6 }];
+    var SEUL = EQUIPE.filter(function (m) { return m === MOI || !m.admin; });
+    function liste(gens, pied, sansCle, lecture) {
+      return '<div class="card-surface"><div class="panel-head"><div><h2>' + dire("roles.membresTitre") + "</h2><p>" + dire("roles.membresSousTitre", { n: gens.length }) + '</p></div><span class="grow"></span>' + (lecture ? "" : '<button class="btn btn-primary btn-sm" type="button">' + ICO.plus + " " + dire("roles.donner") + "</button>") + "</div>" +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + dire("roles.colMembre") + '</th><th class="mrc-large">' + dire("roles.colRole") + '</th><th class="mrc-large">' + dire("roles.colDroits") + '</th><th class="mrc-large">' + dire("roles.colStatut") + '</th><th style="text-align:right">' + dire("roles.colActions") + "</th></tr></thead><tbody>" +
+        gens.map(function (m) {
+          var role = '<span class="badge ' + (m.admin ? "badge-admin" : "badge-user") + '">' + (m.admin ? "Administrateur" : "Gestionnaire") + "</span>", v = { nom: m.nom };
+          return '<tr><td><div class="u-cell"><span class="avatar">' + m.nom.split(" ").map(function (x) { return x[0]; }).join("") + '</span><span class="un"><b>' + esc(m.nom) + "</b><span>" + m.mail + '</span></span></div><div class="mrc-petit">' + role + '</div></td><td class="mrc-large">' + role + '</td><td class="mrc-large">' + dire("roles.nDroits", { n: m.droits }) + '</td><td class="mrc-large"><span class="badge badge-active"><span class="d"></span>' + dire("roles.statut.actif") + '</span></td><td><div class="row-actions">' +
+            (m.second && !sansCle ? '<button type="button" data-cle aria-label="' + dire("sf.reinitialiserAria", v) + '" title="' + dire("sf.reinitialiser") + '">' + ICO.cle + "</button>" : "") +
+            (lecture ? "" : '<button type="button" aria-label="' + dire("roles.changerAria", v) + '" title="' + dire("roles.changer") + '">' + ICO.points + "</button>") + "</div></td></tr>";
+        }).join("") + "</tbody></table></div>" + (pied || "") + "</div>";
+    }
+    var dit = function (html, ton) { return '<div class="mrc-dit ' + (ton || "refus") + '" role="' + (ton ? "status" : "alert") + '">' + (ton ? ICO.info : ICO.alerte) + "<span>" + html + "</span></div>"; };
+    var note = function (cle, faute) { return '<p class="mrc-note' + (faute ? " faute" : "") + '">' + dire(cle) + "</p>"; };
+    var bouton = function (cle, ton, eteint, geste) { return '<button class="btn btn-' + ton + '" type="button"' + (eteint ? " disabled" : "") + (geste ? " data-" + geste : "") + ">" + dire(cle) + "</button>"; };
+    function fenetre(dedans, pied) {
+      return '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mrcDlg"><div class="dialog-head"><span class="dh-ico danger">' + ICO.cle + '</span><div><h3 id="mrcDlg">' + dire("sf.titre") + "</h3><p>" + dire("sf.effet") + '</p></div></div><form class="dialog-body" onsubmit="return false">' + dedans + '</form><div class="dialog-foot">' + pied + "</div></div>";
+    }
+    /* o : motif, mots, code, fautes, avis (avant), temoin, refus (après), envoi */
+    function saisie(o) {
+      o = o || {}; var f = o.fautes || {}, no = o.envoi ? " disabled" : "", faux = function (k) { return f[k] ? ' aria-invalid="true"' : ""; };
+      return fenetre((o.avis ? dit(o.avis, "info") : "") +
+        '<div class="field"><label for="mrc-motif">' + dire("sf.pourquoi") + '</label><select id="mrc-motif"' + (f.motif ? ' class="faux"' : "") + faux("motif") + no + '><option value="">' + dire("sf.choisir") + "</option>" + Object.keys(T.sf.motif).map(function (m) { return '<option value="' + m + '"' + (m === o.motif ? " selected" : "") + ">" + dire("sf.motif." + m) + "</option>"; }).join("") + "</select>" + note(f.motif ? "sf.motifManquant" : "sf.journal", f.motif) + "</div>" +
+        (o.motif === "AUTRE" ? '<div class="field"><label for="mrc-mots">' + dire("sf.precision") + '</label><input id="mrc-mots"' + (f.mots ? ' class="faux"' : "") + faux("mots") + no + ' value="' + esc(o.mots || "") + '"/>' + note(f.mots ? "sf.precisionManquante" : "sf.precisionNote", f.mots) + "</div>" : "") +
+        '<div class="field"><label for="mrc-code">' + dire("sf.code") + '</label><input id="mrc-code" class="mrc-code' + (f.code ? " faux" : "") + '"' + faux("code") + no + ' inputmode="numeric" placeholder="000 000" value="' + (o.code || "") + '"/>' + note(f.code ? "connexion.forme" : "sf.codeNote", f.code) + "</div>" + (o.temoin ? dit(dire("sf." + o.temoin), "info") : "") + (o.refus ? dit(o.refus) : ""),
+        bouton("roles.annuler", "ghost", o.envoi, "ferme") + bouton(o.envoi ? "connexion.enCours" : "sf.confirmer", "danger", o.envoi));
+    }
+    var fini = function (html, ton) { return fenetre(dit(html, ton), bouton("sf.fermer", "ghost", 0, "ferme")); };
+    var doute = function (suite) { return fenetre(dit(dire("sf.incertain") + (suite ? " " + dire(suite) : "")), bouton("sf.fermer", "ghost", 0, "ferme") + bouton("sf.relire", "primary")); };
+    var toast = function (courriel, suite) { return '<div class="toast success"><span class="ti">' + ICO.fait + '</span><div class="tb"><b>' + dire("sf.fait") + "</b><p>" + dire(courriel || "sf.prevenu") + (suite ? " " + dire(suite) : "") + "</p></div></div>"; };
+    var plein = function (o) { return Object.assign({ motif: "TELEPHONE_PERDU" }, o); };
+    var apres = EQUIPE.map(function (m) { return m.nom === NOM ? Object.assign({}, m, { second: 0 }) : m; });
+    var toute = function () { return liste(EQUIPE); }, faite = function () { return liste(apres); };
+    var seule = function () { return liste(SEUL, '<div class="mrc-pied">' + ICO.cle + "<span>" + dire("sf.seul") + "</span></div>"); };
+    /* [nom, titre, la page, la fenêtre, l'avis] */
+    var ETATS = [
+      ["liste", "Les membres", toute],
+      ["liste-seul", "Les membres · un seul administrateur", function () { return seule(); }],
+      ["liste-lecture-seule", "Les membres · Administration en lecture seule", function () { return liste(EQUIPE, "", 0, 1); }],
+      ["liste-illisible", "Les membres · double authentification illisible", function () { return liste(EQUIPE, '<div class="mrc-pied"><span role="status">' + dire("sf.illisible") + '</span><button class="btn btn-sm btn-ghost" type="button">' + ICO.relire + " " + dire("sf.relire") + "</button></div>", 1); }],
+      ["fenetre", "Réinitialiser · à remplir", toute, function () { return saisie(); }],
+      ["fenetre-seul", "Réinitialiser · un seul administrateur", seule, function () { return saisie({ temoin: "sansTemoin" }); }],
+      ["fenetre-a-deux", "Réinitialiser · l'autre administrateur, quand il n'y en a que deux", toute, function () { CIBLE = "Komla Adjei"; try { return saisie({ temoin: "sansTiers" }); } finally { CIBLE = NOM; } }],
+      ["fenetre-fautes", "Réinitialiser · rien de rempli", toute, function () { return saisie({ fautes: { motif: 1, code: 1 } }); }],
+      ["fenetre-autre", "Réinitialiser · une autre raison", toute, function () { return saisie({ motif: "AUTRE", mots: "Téléphone resté en réparation" }); }],
+      ["fenetre-autre-vide", "Réinitialiser · une autre raison, sans mots", toute, function () { return saisie({ motif: "AUTRE", code: "123 456", fautes: { mots: 1 } }); }],
+      ["envoi", "Réinitialiser · en cours", toute, function () { return saisie(plein({ code: "123 456", envoi: 1 })); }],
+      ["code-refuse", "Réinitialiser · code refusé", toute, function () { return saisie(plein({ refus: dire("connexion.refus.CODE_INVALIDE") + " " + dire("connexion.essaisRestants", { n: 3 }) })); }],
+      ["code-pause", "Réinitialiser · pause après cinq codes faux", toute, function () { return fini(dire("sf.refus.SECOND_FACTEUR_BLOQUE", { minutes: 12 })); }],
+      ["trop-d-essais", "Réinitialiser · trop d'essais rapprochés", toute, function () { return saisie(plein({ refus: dire("sf.refus.TROP_D_ESSAIS") })); }],
+      ["sans-code", "Réinitialiser · administrateur sans la sienne", toute, function () { return fini(dire("sf.sansCode")); }],
+      ["incertain", "Réinitialiser · réponse perdue", toute, function () { return doute(); }],
+      ["relecture-ratee", "Réinitialiser · relecture en échec", toute, function () { return doute("sf.relectureRatee"); }],
+      ["relu-actif", "Réinitialiser · relu, toujours active", toute, function () { return saisie(plein({ avis: dire("sf.encoreActif") })); }],
+      ["relu-inactif", "Réinitialiser · relu, plus active", faite, function () { return fini(dire("sf.plusActif"), "info"); }],
+      ["deja-inactif", "Réinitialiser · il n'y a plus rien à faire", faite, function () { return fini(dire("sf.refus.SECOND_FACTEUR_INACTIF")); }],
+      ["fait", "Réinitialisée", faite, 0, function () { return toast(); }],
+      ["fait-administrateurs", "Réinitialisée · les autres administrateurs ne sont pas tous prévenus", faite, 0, function () { return toast(0, "sf.administrateursPasPrevenus"); }],
+      ["fait-sans-courriel", "Réinitialisée · le courriel n'est pas parti", faite, 0, function () { return toast("sf.pasPrevenu"); }],
+      ["connexion-secours", "Connexion · un code de secours", function () {
+        return "<div><h1>" + dire("connexion.secours.titre") + '</h1><p class="mrc-note" style="font-size:0.86rem">' + dire("connexion.secours.texte") + '</p><div class="field"><label for="mrc-secours">' + dire("connexion.secours.champ") + '</label><input id="mrc-secours" placeholder="XXXX-XXXX"/></div><button class="btn btn-primary" type="button">' + dire("connexion.bouton") + '</button><p class="mrc-note">' + dire("connexion.secours.sansFeuille") + " " + dire("connexion.secours.sansAdministrateur") + '</p><span class="mrc-lien">' + dire("connexion.secours.retour") + "</span></div>";
+      }]
+    ];
+    var choix = $("mrcEtat"), largeur = $("mrcLargeur");
+    choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
+    $("mrcTitre").textContent = T.titre + " · " + T.entrees.roles;
+    $("mrcNom").innerHTML = '<span class="avatar">' + ICO.moi.replace("<svg ", '<svg style="width:1rem;height:1rem" ') + '</span><span class="who"><b>' + MOI.nom + "</b><span>Administrateur</span></span>" + ICO.bas; $("mrcNom").setAttribute("aria-label", MOI.nom);
+    function poser(id, html) { $(id).innerHTML = html || ""; $(id).hidden = !html; }
+    function rendre() {
+      var e = ETATS.filter(function (x) { return x[0] === choix.value; })[0], dehors = e[0] === "connexion-secours", vue = e[2]();
+      $("mrcApp").hidden = dehors; $("mrcCorps").innerHTML = dehors ? "" : vue; poser("mrcPorte", dehors ? vue : "");
+      poser("mrcVoile", e[3] && e[3]()); poser("mrcAvis", e[4] && e[4]()); $("mrcCadre").dataset.w = largeur.value;
+    }
+    [choix, largeur].forEach(function (s) { s.addEventListener("change", rendre); });
+    $("mrcCadre").addEventListener("click", function (e) {
+      if (e.target.closest("[data-cle]")) { choix.value = "fenetre"; rendre(); }
+      if (e.target.closest("[data-ferme]")) { choix.value = "liste"; rendre(); }
+    });
+    $("mrcVoile").addEventListener("change", function (e) { if (e.target.id === "mrc-motif") poser("mrcVoile", saisie({ motif: e.target.value })); });
+    rendre();
+    window.__mrc = {
+      etats: ETATS.map(function (e) { return e[0]; }),
+      montrer: function (id) { choix.value = id; rendre(); },
+      verifier: function () {
+        var bad = [], avant = choix.value;
+        ETATS.forEach(function (e) {
+          choix.value = e[0]; rendre(); var ici = $("mrcCadre"), t = ["mrcCorps", "mrcPorte", "mrcVoile", "mrcAvis"].map(function (x) { return $(x).textContent; }).join(" ");
+          if (/undefined|NaN|\{|\}|plural|\b[A-Z]{3,}_/.test(t)) bad.push(e[0] + " : texte fautif");
+          if (!!e[3] === $("mrcVoile").hidden || !!e[4] === $("mrcAvis").hidden) bad.push(e[0] + " : fenêtre ou avis");
+          ici.querySelectorAll("input, select").forEach(function (i) { if (!i.id || !ici.querySelector('label[for="' + i.id + '"]')) bad.push(e[0] + " : champ sans nom"); });
+          ici.querySelectorAll("button").forEach(function (b) { if (!b.textContent.trim() && !b.getAttribute("aria-label")) bad.push(e[0] + " : bouton sans nom"); });
+        });
+        choix.value = avant; rendre(); return bad;
+      }
+    };
+  })();
+  </script>
   <!-- ═════════ STORY-1455 · Coque · « Mon profil » de l'application installée ═════════
        Reprend la coquille (.cq-cadre / .app / .topbar / .usermenu / .menu), .card-surface, .field, .btn, .badge.
        Les phrases (#mpcData) sont celles de src/coque/i18n/messages/fr.json, espaces « profil » et « connexion ».
@@ -42457,7 +42701,7 @@
       function fenetre(t) { return Math.floor(t / 1000 / D0.pas); }
       function membre(st, id) { var r = null; st.membres.forEach(function (m) { if (m.id === id) r = m; }); return r; }
       function concerne(st, m) { return st.regle === 'tous' || (st.regle === 'associes' && m.role === 'admin'); }
-      function doitActiver(st, m) { return m.statut !== 'suspended' && !m.actif && concerne(st, m); }
+      function doitActiver(st, m) { return m.statut !== 'suspended' && !m.actif && (concerne(st, m) || m.reconduire); }
       function secretNouveau(m) { return m.secretNouveau + new Array((m.gen || 0) + 1).join('A'); }
       function restants(m) { return m.secours.filter(function (s) { return !s.utilise; }).length; }
       function nomCourt(m) { return m.nom.split(' ')[0]; }
@@ -42521,7 +42765,7 @@
       function empreintes(codes) { return codes.map(function (c) { return { emp: sha256(normSecours(c)), utilise: false }; }); }
       function activer(st, id, codes, now) {
         var m = membre(st, id);
-        m.actif = true; m.depuis = D0.auj; m.secret = secretNouveau(m); m.secours = empreintes(codes);
+        m.actif = true; m.reconduire = false; m.depuis = D0.auj; m.secret = secretNouveau(m); m.secours = empreintes(codes);
         st.essais[id] = 0; st.essais[id + ':enrol'] = 0;
         pisteAjoute(st, { par: id, action: 'ACTIVEE', cible: id, motif: null }, now);
       }
@@ -42546,17 +42790,33 @@
         noms = n.map(function (m) { return m.nom + (m.statut === 'invited' ? ' (invité)' : ''); });
         return { ok: true, change: true, msg: pl(n.length, 'membre sera conduit', 'membres seront conduits') + ' à l’activer dès sa prochaine connexion : ' + noms.join(', ') + '.' };
       }
-      function reinitialiser(st, parId, cibleId, motif, texte, now) {
-        var p = membre(st, parId), c = membre(st, cibleId), mm = String(motif || ''), tx = String(texte || '').trim(), phrase;
-        if (!p || p.role !== 'admin') return { ok: false, msg: 'Seul un associé peut réinitialiser la double authentification d’un collègue.' };
-        if (!c || p.id === c.id) return { ok: false, msg: 'Pour la vôtre, passez par Mon profil.' };
-        if (!c.actif) return { ok: false, msg: c.nom + ' n’a pas activé la double authentification : il n’y a rien à réinitialiser.' };
-        if (!mm || (mm === 'Autre' && !tx)) return { ok: false, msg: 'Dites en quelques mots pourquoi : le motif est gardé dans la piste du cabinet.' };
-        c.actif = false; c.secret = null; c.secours = []; c.depuis = null; c.gen = (c.gen || 0) + 1;
+      /* STORY-1462 : les textes de l’écran du cabinet, tels quels */
+      var RT = JSON.parse(document.getElementById('tfTextes').textContent);
+      function dire(cle, v) {
+        var s = cle.split('.').reduce(function (o, k) { return o && o[k]; }, RT); v = v || {};
+        if (typeof s !== 'string') throw new Error('texte absent : ' + cle);
+        return s.replace(/\{minutes, plural, one \{# minute\} other \{# minutes\}\}/, function () { return pl(v.minutes, 'minute', 'minutes'); }).replace(/\{nom\}/g, function () { return v.nom; });
+      }
+      function administre(m) { return m.role === 'admin' && m.statut === 'active'; }
+      function seulAdmin(st) { return st.membres.filter(administre).length === 1; }
+      /* Qui d’autre sera prévenu ? Le membre réinitialisé a son propre courriel : il ne compte pas. */
+      function sansTemoin(st, m) { return st.membres.filter(administre).length - 1 - (administre(m) ? 1 : 0) ? null : seulAdmin(st) ? 'sansTemoin' : 'sansTiers'; }
+      /* code : celui de la personne qui fait le geste. ferme : recommencer ici ne changerait rien, le cadre se ferme. */
+      function reinitialiser(st, parId, cibleId, motif, texte, code, now) {
+        var p = membre(st, parId), c = membre(st, cibleId), tx = String(texte || '').trim(), autre = motif === D0.motifs[2], f, r;
+        if (!p || p.role !== 'admin') return { ok: false, msg: dire('refus.SANS_LE_DROIT') };
+        if (!c || p.id === c.id) return { ok: false, ferme: true, msg: dire('refus.REINITIALISATION_DE_SOI') };
+        if (!p.actif) return { ok: false, ferme: true, profil: true, msg: dire('sansCode') };
+        f = { motif: D0.motifs.indexOf(motif) < 0, mots: autre && !tx, code: String(code || '').replace(/\D/g, '').length !== 6 };
+        if (f.motif || f.mots || f.code) return { ok: false, fautes: f, msg: '' };
+        r = testerCode(st, p.id, p.secret, code, now);
+        if (r.kind === 'bloque') return { ok: false, ferme: true, msg: dire('refus.SECOND_FACTEUR_BLOQUE', { minutes: Math.max(1, Math.ceil((st.bloque[p.id] - now) / 60000)) }) };
+        if (!r.ok) return { ok: false, msg: r.msg };
+        if (!c.actif) return { ok: false, ferme: true, msg: dire('refus.SECOND_FACTEUR_INACTIF', { nom: c.nom }) };
+        c.actif = false; c.secret = null; c.secours = []; c.depuis = null; c.gen = (c.gen || 0) + 1; c.reconduire = true;
         st.essais[c.id] = 0; delete st.bloque[c.id];
-        pisteAjoute(st, { par: parId, action: 'REINIT', cible: cibleId, motif: mm === 'Autre' ? tx : mm }, now);
-        phrase = concerne(st, c) ? nomCourt(c) + ' devra l’activer de nouveau à sa prochaine connexion.' : nomCourt(c) + ' pourra la réactiver depuis Mon profil.';
-        return { ok: true, msg: 'La double authentification de ' + c.nom + ' est réinitialisée. ' + phrase };
+        pisteAjoute(st, { par: parId, action: 'REINIT', cible: cibleId, motif: autre ? tx : motif }, now);
+        return { ok: true, msg: dire('fait') + ' ' + dire('prevenu', { nom: c.nom }) };
       }
       function lignePiste(st, p) {
         var par = membre(st, p.par), c = p.cible ? membre(st, p.cible) : null, pn = par ? par.nom : 'Un membre', cn = c ? c.nom : '';
@@ -42659,6 +42919,23 @@
       }
 
       /* ═════ Utilisateurs du cabinet ═════ */
+      function lienProfil() { return ' <a href="#" data-tf-act="vers-profil" style="font-weight:600">' + esc(RT.profil) + '</a>'; }
+      function cadreReset(m) {
+        var f = U.fautes || {}, autre = U.motif === D0.motifs[2], sans = !membre(S, 'awa').actif, v = { nom: m.nom };
+        var bt = function (act, t, k) { return '<button type="button" class="btn btn-' + k + ' btn-sm" data-tf-act="' + act + '" data-id="' + m.id + '">' + esc(t) + '</button>'; };
+        var note = function (id, faute, sinon) { return '<small id="tf-n-' + id + '"' + (f[id] ? ' style="color:var(--danger);font-weight:600"' : '') + '>' + esc(f[id] ? faute : sinon) + '</small>'; };
+        var decrit = function (id) { return ' aria-describedby="tf-n-' + id + '"' + (f[id] ? ' aria-invalid="true"' : ''); };
+        var h = '<div class="tf-form" role="group" aria-labelledby="tf-reset-titre"><p><b id="tf-reset-titre">' + esc(dire('titre', v)) + '</b></p>';
+        if (sans) return h + '<p class="tf-msg bad" role="alert">' + IC.warn + '<span>' + esc(RT.sansCode) + lienProfil() + '</span></p><div class="tf-acts">' + bt('reset-annuler', RT.fermer, 'ghost') + '</div></div>';
+        h += '<p>' + esc(RT.effet) + '</p>';
+        if (U.doute) return h + '<p class="tf-msg warn" role="alert">' + IC.warn + '<span>' + esc(dire('incertain', v)) + '</span></p><div class="tf-acts">' + bt('reset-relire', RT.relire, 'primary') + bt('reset-annuler', RT.fermer, 'ghost') + '</div></div>';
+        if (U.info) h += '<p class="tf-msg info" role="status">' + IC.warn + '<span>' + esc(U.info) + '</span></p>';
+        h += '<p style="margin:0.6rem 0 0.3rem"><b>' + esc(RT.pourquoi) + '</b></p><div class="tf-chips" role="radiogroup" aria-label="' + esc(RT.pourquoi) + '"' + decrit('motif') + '>' + D0.motifs.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (U.motif === x) + '" class="tf-chip" data-tf-act="motif" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' + note('motif', RT.motifManquant, RT.trace);
+        if (autre) h += '<label class="tf-champ"><span>' + esc(RT.precision) + '</span><input type="text" data-tf-in="texte" maxlength="200" value="' + esc(U.texte) + '"' + decrit('mots') + '/></label>' + note('mots', RT.precisionManquante, dire('precisionNote', v));
+        h += '<label class="tf-champ"><span>' + esc(RT.code) + '</span><input class="tf-code-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000 000" data-tf-in="code" data-id="' + m.id + '" value="' + esc(U.code || '') + '"' + decrit('code') + '/></label>' + note('code', RT.forme, RT.codeNote) + telBox(membre(S, 'awa').secret);
+        if (sansTemoin(S, m)) h += '<p class="tf-msg info" role="status">' + IC.warn + '<span>' + esc(RT[sansTemoin(S, m)]) + '</span></p>';
+        return h + erreurBloc(U.erreur) + '<div class="tf-acts">' + bt('reset-ok', RT.bouton, 'primary') + bt('reset-annuler', RT.annuler, 'ghost') + '</div></div>';
+      }
       function rendCab() {
         var host = document.querySelector('[data-tf-host="cab"]'), c, h = '', regles, droit;
         if (!host || !S) return;
@@ -42674,14 +42951,13 @@
         h += '<ul class="tf-membres">' + S.membres.map(function (m) {
           var s = statutMembre(S, m), form = '';
           if (U.reset === m.id) {
-            form = '<div class="tf-form"><p><b>Pourquoi réinitialiser ?</b> Ce motif est gardé dans la piste.</p><div class="tf-chips" role="radiogroup" aria-label="Motif">' + D0.motifs.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (U.motif === x) + '" class="tf-chip" data-tf-act="motif" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
-              (U.motif === 'Autre' ? '<label class="tf-champ"><span>En quelques mots</span><input type="text" data-tf-in="texte" maxlength="120" value="' + esc(U.texte) + '" placeholder="Ex. : appareil volé"/></label>' : '') + (U.erreur ? erreurBloc(U.erreur) : '') +
-              '<div class="tf-acts"><button type="button" class="btn btn-primary btn-sm" data-tf-act="reset-ok" data-id="' + m.id + '">Réinitialiser</button><button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-annuler">Annuler</button></div></div>';
+            form = cadreReset(m);
           }
           return '<li class="tf-m"><span class="tf-av" style="background:' + m.couleur + '">' + esc(m.ini) + '</span><span class="tf-mn"><b>' + esc(m.nom) + '</b><small>' + (m.role === 'admin' ? 'Associé' : 'Collaborateur') + '</small></span>' + pastille(s.k, s.t) +
-            (m.actif && m.id !== 'awa' ? '<button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-open" data-id="' + m.id + '"' + (droit ? '' : ' disabled') + '>Réinitialiser</button>' : '<span></span>') + form + '</li>';
+            (m.actif && m.id !== 'awa' ? '<button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-open" data-id="' + m.id + '" aria-label="Réinitialiser la double authentification de ' + esc(m.nom) + '"' + (droit ? '' : ' disabled') + '>Réinitialiser</button>' : '<span></span>') + form + '</li>';
         }).join('') + '</ul>';
-        if (U.msg) h += '<p class="tf-msg ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></p>';
+        if (U.msg) h += '<p class="tf-msg ' + (U.ton || 'ok') + '" role="' + (U.ton === 'bad' ? 'alert' : 'status') + '">' + (U.ton ? IC.warn : IC.ok) + '<span>' + esc(U.msg) + (U.profil ? lienProfil() : '') + '</span></p>';
+        if (seulAdmin(S) && admin()) h += '<p style="margin:0.6rem 0 0;font-size:0.84rem;color:var(--muted-fg)">' + esc(RT.seul) + '</p>';
         h += '<details class="tf-det"><summary>La piste (' + pl(S.piste.length, 'ligne', 'lignes') + ')</summary><ol class="tf-piste">' + S.piste.slice().reverse().map(function (p) { return '<li><time>' + jjmmaaaa(p.le) + ' à ' + hhmm(p.le) + '</time> ' + esc(lignePiste(S, p)) + '</li>'; }).join('') + '</ol></details></div>';
         host.innerHTML = h;
       }
@@ -42758,6 +43034,7 @@
         e.msg = 'C’est fait : votre compte est protégé par un second code. Vos 10 codes de secours ne seront plus affichés.'; rend();
         notify('success', 'Double authentification activée', 'Un second code vous sera demandé à chaque connexion.');
       }
+      function ouvrirReset(id) { U.reset = id; U.motif = ''; U.texte = ''; U.code = ''; U.erreur = ''; U.info = ''; U.fautes = null; U.doute = false; U.msg = null; U.ton = ''; U.profil = false; }
       function geste(act, el) {
         var h = hoteDe(el), hostEl = el.closest('[data-tf-host]'), e = h ? E[h] : null, m, r, now = maintenant();
         if (act === 'enrol-start') { E.me = { etape: 'scan', erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
@@ -42785,14 +43062,23 @@
         if (act === 'desact-start') { E.me = { etape: 'desact', erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
         if (act === 'desact-oui') { r = desactiver(S, moi().id, now); E.me = { etape: null, erreur: '', codes: null, garde: false, confirmer: false, msg: r.msg }; return rend(); }
         if (act === 'regle') { if (!admin() || U.sansDroit) return; r = changerRegle(S, 'awa', el.dataset.v, now); U.msgRegle = r.ok && r.change ? r.msg : null; return rend(); }
-        if (act === 'reset-open') { U.reset = el.dataset.id; U.motif = ''; U.texte = ''; U.erreur = ''; U.msg = null; return rend(); }
-        if (act === 'reset-annuler') { U.reset = null; U.erreur = ''; return rend(); }
-        if (act === 'motif') { U.motif = el.dataset.v; U.erreur = ''; return rend(); }
+        if (act === 'reset-open') { ouvrirReset(el.dataset.id); return rend(); }
+        if (act === 'vers-profil') return aller('me');
+        if (act === 'reset-annuler') { ouvrirReset(null); return rend(); }
+        if (act === 'reset-relire') {
+          m = membre(S, el.dataset.id); U.doute = false;
+          if (m.actif) U.info = dire('encoreActive', { nom: m.nom }); else { ouvrirReset(null); U.ton = 'info'; U.msg = dire('plusActive', { nom: m.nom }); }
+          return rend();
+        }
+        if (act === 'motif') { U.motif = el.dataset.v; U.erreur = ''; U.fautes = null; return rend(); }
         if (act === 'reset-ok') {
           if (U.sansDroit) return;
-          r = reinitialiser(S, admin() ? 'awa' : 'kofi', el.dataset.id, U.motif, U.texte, now);
-          if (!r.ok) { U.erreur = r.msg; return rend(); }
-          U.reset = null; U.erreur = ''; U.msg = r.msg; return rend();
+          r = reinitialiser(S, admin() ? 'awa' : 'kofi', el.dataset.id, U.motif, U.texte, U.code, now);
+          U.fautes = r.fautes || null; U.erreur = ''; U.info = '';
+          if (r.fautes) return rend();
+          U.code = ''; /* un code ne sert qu’une fois */
+          if (!r.ok && !r.ferme) { U.erreur = r.msg; rend(); m = hostEl.querySelector('input[data-tf-in="code"]'); if (m) m.focus(); return; }
+          ouvrirReset(null); U.msg = r.msg; U.ton = r.ok ? '' : 'bad'; U.profil = !!r.profil; return rend();
         }
         if (act === 'login') return connecter();
         if (act === 'login-perdu') { L.etape = 'secours'; L.erreur = ''; return rend(); }
@@ -42831,12 +43117,13 @@
         var i = ev.target, hostEl = i.closest && i.closest('[data-tf-host]'), h, v;
         if (!hostEl || !i.dataset || !S) return;
         if (i.dataset.tfIn === 'texte') { U.texte = i.value; return; }
+        if (hostEl.dataset.tfHost === 'cab') { v = i.value.replace(/\D/g, '').slice(0, 6); i.value = U.code = v.length > 3 ? groupe6(v) : v; return; } /* ici, rien ne part tout seul */
         if (i.dataset.tfIn === 'code') { v = i.value.replace(/\D/g, '').slice(0, 6); i.value = v.length > 3 ? groupe6(v) : v; if (v.length === 6) { h = hostEl.dataset.tfHost; geste(h === 'login' ? (L.etape === 'enrol' ? 'enrol-ok' : 'login-code') : (E.me.etape === 'regen' ? 'regen-ok' : 'enrol-ok'), i); } return; }
         if (i.dataset.tfIn === 'secours') { v = normSecours(i.value).slice(0, 8); i.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; if (v.length === 8) geste('login-secours', i); }
       });
       document.addEventListener('keydown', function (ev) {
         if (ev.key !== 'Enter' || !S) return; var i = ev.target, hostEl = i.closest && i.closest('[data-tf-host]'); if (!hostEl || !i.dataset || !i.dataset.tfIn || i.dataset.tfIn === 'texte') return;
-        var h = hostEl.dataset.tfHost; ev.preventDefault();
+        var h = hostEl.dataset.tfHost; ev.preventDefault(); if (h === 'cab') return geste('reset-ok', i);
         geste(i.dataset.tfIn === 'secours' ? 'login-secours' : h === 'login' ? (L.etape === 'enrol' ? 'enrol-ok' : 'login-code') : (E.me.etape === 'regen' ? 'regen-ok' : 'enrol-ok'), i);
       });
       var roleSeg = document.getElementById('roleSeg'); if (roleSeg) roleSeg.addEventListener('click', function () { setTimeout(function () { if (S) { E.me = { etape: null, erreur: '', codes: null, garde: false, confirmer: false }; U.reset = null; rend(); } }, 0); });
@@ -42864,7 +43151,17 @@
           var r0 = testerCode(S, 'awa', membre(S, 'awa').secret, inp ? inp.value : '', maintenant()); L.erreur = r0.msg; rend();
         }
         else if (k === 'bloque') { S.bloque.awa = maintenant() + D0.blocageMinutes * 60000; vue('login'); role('admin'); document.getElementById('l-email').value = 'awa.diallo@cabinet-diallo.tg'; connecter(); }
-        else if (k === 'reset') { membre(S, 'kofi').actif = true; membre(S, 'kofi').depuis = '2026-11-20'; membre(S, 'kofi').secret = secretNouveau(membre(S, 'kofi')); membre(S, 'kofi').secours = empreintes(nouveauxCodes()); vue('app'); role('admin'); aller('users'); U.reset = 'kofi'; rend(); }
+        else if (k.indexOf('reset') === 0) { membre(S, 'kofi').actif = true; membre(S, 'kofi').depuis = '2026-11-20'; membre(S, 'kofi').secret = secretNouveau(membre(S, 'kofi')); membre(S, 'kofi').secours = empreintes(nouveauxCodes()); vue('app'); role('admin'); aller('users'); ouvrirReset('kofi'); i = k.slice(6); r0 = maintenant();
+          var essai = function (code) { return reinitialiser(S, 'awa', 'kofi', U.motif, '', code, r0); }, bon = codeSecond(membre(S, 'awa').secret, fenetre(r0)), faux = bon === '111111' ? '222222' : '111111';
+          if (i) U.motif = D0.motifs[0];
+          if (i === 'seul') membre(S, 'emmanuel').role = 'user';
+          if (i === 'deux') { ouvrirReset('emmanuel'); }
+          if (i === 'sans') { fe = membre(S, 'awa'); fe.actif = false; fe.secret = null; fe.secours = []; }
+          if (i === 'refus') U.erreur = essai(faux).msg;
+          if (i === 'pause') { for (inp = 0; inp < 4; inp++) essai(faux); fe = essai(faux); ouvrirReset(null); U.msg = fe.msg; U.ton = 'bad'; }
+          if (i === 'perdu') U.doute = true;
+          if (i === 'courriel') { fe = essai(bon); ouvrirReset(null); U.msg = fe.msg + ' ' + RT.administrateursPasPrevenus; U.ton = 'warn'; }
+          rend(); }
         else if (k === 'ferme') { S.ouvert = false; vue('app'); role('admin'); aller('users'); }
         else if (k === 'sansdroit') { U.sansDroit = true; vue('app'); role('admin'); aller('users'); }
         else if (k === 'collab') { vue('app'); role('user'); aller('me'); }
@@ -42922,15 +43219,21 @@
         cp0 = compteurs(st); if (cp0.actifs !== 3 || cp0.actives !== 2) ko('compteurs de départ : 2 sur 3');
         /* la réinitialisation */
         st = etatNeuf(); st.regle = 'tous';
-        r = reinitialiser(st, 'kofi', 'awa', 'Téléphone perdu', '', T0); if (r.ok) ko('un collaborateur ne doit pas réinitialiser');
-        r = reinitialiser(st, 'awa', 'emmanuel', '', '', T0); if (r.ok || !/pourquoi/.test(r.msg)) ko('la réinitialisation exige un motif');
-        r = reinitialiser(st, 'awa', 'emmanuel', 'Autre', '  ', T0); if (r.ok) ko('« Autre » exige quelques mots');
-        r = reinitialiser(st, 'awa', 'kofi', 'Téléphone perdu', '', T0); if (r.ok) ko('on ne réinitialise pas qui n’a rien activé');
-        r = reinitialiser(st, 'awa', 'awa', 'Téléphone perdu', '', T0); if (r.ok) ko('un associé ne se réinitialise pas lui-même ici');
-        r = reinitialiser(st, 'awa', 'emmanuel', 'Téléphone perdu', '', T0);
+        var PERDU = D0.motifs[0], bon = codeSecond(membre(st, 'awa').secret, fenetre(T0)), faux = bon === '111111' ? '222222' : '111111';
+        if (D0.motifs.length !== 3 || /Départ/.test(D0.motifs.join())) ko('trois raisons, sans le départ');
+        r = reinitialiser(st, 'kofi', 'awa', PERDU, '', bon, T0); if (r.ok) ko('un collaborateur ne doit pas réinitialiser');
+        r = reinitialiser(st, 'awa', 'emmanuel', '', '', '', T0); if (r.ok || !r.fautes || !r.fautes.motif || !r.fautes.code) ko('la réinitialisation exige une raison et un code');
+        r = reinitialiser(st, 'awa', 'emmanuel', D0.motifs[2], '  ', bon, T0); if (r.ok || !r.fautes || !r.fautes.mots) ko('« Autre raison » exige quelques mots');
+        r = reinitialiser(st, 'awa', 'kofi', PERDU, '', bon, T0); if (r.ok) ko('on ne réinitialise pas qui n’a rien activé');
+        r = reinitialiser(st, 'awa', 'awa', PERDU, '', bon, T0); if (r.ok) ko('un associé ne se réinitialise pas lui-même ici');
+        r = reinitialiser(st, 'awa', 'emmanuel', PERDU, '', faux, T0); if (r.ok || !membre(st, 'emmanuel').actif || !/4 essais/.test(r.msg)) ko('un code faux ne change rien et dit les essais qui restent');
+        for (i = 0; i < 4; i++) r = reinitialiser(st, 'awa', 'emmanuel', PERDU, '', faux, T0); if (!r.ferme || !/15 minutes/.test(r.msg)) ko('cinq codes faux : la pause, en minutes');
+        st = etatNeuf(); membre(st, 'awa').actif = false; r = reinitialiser(st, 'awa', 'emmanuel', PERDU, '', bon, T0); if (r.ok || !r.profil) ko('sans la sienne, le geste est refusé');
+        st = etatNeuf(); if (seulAdmin(st)) ko('deux associés administrent'); if (sansTemoin(st, membre(st, 'emmanuel')) !== 'sansTiers' || sansTemoin(st, membre(st, 'kofi'))) ko('à deux, réinitialiser l’autre ne prévient personne d’autre'); st.regle = 'aucune';
+        r = reinitialiser(st, 'awa', 'emmanuel', PERDU, '', bon, T0);
         if (!r.ok || membre(st, 'emmanuel').actif || membre(st, 'emmanuel').secours.length || membre(st, 'emmanuel').secret) ko('la réinitialisation doit effacer secret et codes');
-        if (!doitActiver(st, membre(st, 'emmanuel'))) ko('après réinitialisation, la règle doit reconduire le membre à l’activation');
-        i = st.piste[st.piste.length - 1]; if (i.action !== 'REINIT' || i.motif !== 'Téléphone perdu' || i.par !== 'awa' || i.cible !== 'emmanuel') ko('la réinitialisation doit être tracée avec son motif');
+        if (!doitActiver(st, membre(st, 'emmanuel'))) ko('après réinitialisation, elle est redemandée, même facultative');
+        i = st.piste[st.piste.length - 1]; if (i.action !== 'REINIT' || i.motif !== PERDU || i.par !== 'awa' || i.cible !== 'emmanuel') ko('la réinitialisation doit être tracée avec son motif');
         if (!/Emmanuel Koffi/.test(lignePiste(st, i)) || !/Téléphone perdu/.test(lignePiste(st, i))) ko('la piste doit nommer le membre et le motif');
         if (secretNouveau(membre(st, 'emmanuel')) === D0.membres[3].secretNouveau) ko('un secret réinitialisé doit changer');
         for (i = 1; i < st.piste.length; i++) if (st.piste[i].le < st.piste[i - 1].le) ko('la piste doit rester dans l’ordre du temps');
