@@ -23165,7 +23165,7 @@
     var h = '<article class="con-alerte' + (rouvert(a) ? ' rouvert' : '') + '" data-con-alerte64="' + a.nature + '"><h3>' + t(x[0], v) + '</h3><p>' + t(x[1], v) + (c.nom ? '' : ' ' + esc(P.nomNonLu)) + '</p>';
     if (rouvert(a)) h += a.dsi === "ENVOYE" ? '' : msg("alerte", esc(K.jamaisSu));
     else if (a.dsi === "ENVOYE" || a.dsi === "A_ENVOYER") h += '<p class="con-gris">' + (a.dsi === "ENVOYE" ? t(K.parti, { le: a.partiLe }) : esc(K.enCours)) + '</p>' + (pasParti(a) ? msg("alerte", t(K.interneSeul, { raison: K.raisons[a.mv] })) : '');
-    else h += msg("refus", '<p>' + (K.raisons[a.dsi] ? t(K.clientPasParti, { raison: K.raisons[a.dsi] }) : esc(K.onNeSait)) + '</p>' + (a.mv !== "ENVOYE" && a.mv !== "A_ENVOYER" ? '<p>' + esc(K.interne) + '</p>' : ''));
+    else h += msg("refus", '<p>' + (K.raisons[a.dsi] && a.dsi !== "EN_ECHEC" ? t(K.clientPasParti, { raison: K.raisons[a.dsi] }) : esc(K.onNeSait)) + '</p>' + (a.mv !== "ENVOYE" && a.mv !== "A_ENVOYER" ? '<p>' + esc(K.interne) + '</p>' : ''));
     return h + (dansLaFiche ? '' : '<div class="con-actes">' + btn(P.liste.voir, "parc-ouvrir:" + a.c, "contour petit") + '</div>') + '</article>';
   }
   var ALERTES = {
