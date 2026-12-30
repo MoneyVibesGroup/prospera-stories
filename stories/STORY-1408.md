@@ -74,6 +74,47 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 - **Où joindre Money Vibes** (AC-18). La règle est écrite dans la coque, `src/coque/espace/money-vibes.ts` (`prospera-app` #30, STORY-1402) : mêmes noms, mêmes formes, mêmes mots. Les deux réglages sont à son raccordement, `installation`, non requis ; la valeur livrée est au gabarit de l'agent.
 - **L'image.** `standalone`, Node 24, comme la coque ; les mesures d'usage de Next coupées. Les polices se prennent à la fabrication, chez Money Vibes, qui a internet.
 
+## Contrat (A, le 2026-12-30)
+
+⚠ Proposé, à relire par B. Il s'appuie sur le raccordement d'un écran de STORY-1374 (`contrats-agent-v1.27`) sans rien y ajouter : ni champ, ni valeur déduite. Aucune ligne n'est jouée.
+
+### Ce que le raccordement `prospera-cabinet` dit
+
+| Champ | Valeur | Pourquoi |
+|---|---|---|
+| `genre`, `socle` | `ECRAN`, `false` | un écran de métier : adresse fixe `.4`, page de panne `/cabinet/{status}` |
+| `modules` | `["missions"]` | AC-17 : le seul module propre au cabinet. La paie, la comptabilité ou le bilan se vendent aussi à une entreprise. **La licence d'un cabinet nomme donc toujours `missions`** ; sans lui, c'est la coque qui répond |
+| `port`, `sante` | `3100`, `/coque/sante` | libre au manifeste ; forme exigée d'un écran |
+| `memoireMio` | `512` | comme la coque, à mesurer en L5 |
+| `espaceDans` | `INSTANCE_ESPACE` | `ESSAI` ou `REEL` : le ruban |
+| `reglages` | `INSTANCE_HEBERGEMENT=SITE` | AC-8 ; `prospera-cabinet` entre dans `HEBERGEMENT.lecteurs` : absent, `HEBERGEMENT_ABSENT` |
+| `deduites` | `PROSPERA_PROXY_URL_INTERNE` (`PROXY`), requise | auth, joint par l'entrée interne |
+| `installation` | `SUPPORT_TELEPHONE`, `SUPPORT_HORAIRES`, non requises | AC-18 |
+| `services` | `PROSPERA_<SERVICE>_URL` : auth, catalogue et dossier requis ; document, balance, bilan, comptabilite, fiscal, cabinet, paie, ventes non requis | dit seulement **quels services sont là**. L'adresse interne ne quitte jamais le serveur |
+| `omises` | `PROSPERA_EC_URL`, `PROSPERA_KYC_URL`, `PROSPERA_ESPACE_CLIENT_URL`, `PROSPERA_IA_URL` | les trois premiers ne sont pas livrés sur site ; le dernier, voir plus bas |
+| `pages` | `/accept-invitation`, `/reinitialiser-mot-de-passe`, `/verify-email`, `/confirmer-adresse`, `/acceptation` | chaque lien d'un courrier ouvre une page (AC-10) |
+
+### Ce qui se règle au démarrage, et plus à la compilation
+
+- Un réglage par service, **`PROSPERA_<SERVICE>_URL`** à la place de `NEXT_PUBLIC_<SERVICE>_URL`. La valeur ne change pas : sur l'hébergé et les postes, on renomme. Une ancienne variable posée seule ne fait rien démarrer, et le journal donne le nouveau nom.
+- **Une seule adresse** dès que `PROSPERA_PROXY_URL_INTERNE` est posée : le navigateur appelle `/api/<code>/v1/…` sur l'adresse de la page, le serveur appelle auth à `<entrée interne>/api/auth/v1/…`. Non posée (développement, hébergé d'aujourd'hui) : chaque service à son adresse, comme avant.
+- `INSTANCE_HEBERGEMENT=SITE` sans entrée interne, ou sans `INSTANCE_ESPACE` : le serveur ne démarre pas.
+- AC-11 suit l'AC-13 de 1374, amendé le 2026-12-30 : le ruban « Mode démo » sur toutes les pages de l'essai ; la phrase « Mode démo : rien de ce que vous saisissez ici n'est réel. » à la connexion et à l'accueil seulement.
+- Le serveur écrit dans la page une petite configuration (hébergement, espace, chemins des services présents, numéro de Money Vibes). Aucune adresse interne n'y est.
+- `dist/config/env.validation.js` et `dist/config/configuration.js` sont dans l'image, sans dépendance : la garde de publication les joue, comme pour la coque.
+
+### Ce que l'agent doit savoir
+
+- **Rien de neuf** : la route d'un écran de métier, son adresse `.4`, l'entrée interne et le refus de deux écrans de métier sont ceux de 1374.
+- ⚠ **La session change de chemin** : `/api/auth/{login,refresh,logout,accept-invitation}` devient `/coque/session/…`, cookie compris. L'écran ne reçoit rien sous `/api/` : sans cela, personne ne se connecterait. Effet sur l'hébergé : chacun se reconnecte une fois.
+- L'écran transmet à auth l'adresse reçue de Traefik, renouvellement compris (1374, AC-17) : l'AC-6 ne demande rien de plus à auth.
+
+### ⛔ Une route fermée que l'écran appelle
+
+« Agents et automatisations » (FE-192) appelle `/api/v1/instance/automatisations/{organisation}/…` du service `ia`. Le préfixe `instance` est **toujours fermé** par 1374. La fiche de 1374 disait qu'aucun écran n'appelait une route fermée ; FE-192 est venue après.
+
+Choix par défaut : `ia` n'est pas donné à l'écran. La page dit que ces réglages ne sont pas ouverts, au lieu d'échouer. **À trancher par B** : `ia` sert les mêmes routes sous un autre préfixe (`/automatisations/…`), ou elles restent fermées sur site. Le préfixe `instance` ne s'ouvre pas.
+
 ## Tranché (Fable, le 2026-12-26, par délégation de l'utilisateur ; `arbitrage-1408.md`)
 
 | # | Question | Décision |
