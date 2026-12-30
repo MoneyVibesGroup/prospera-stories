@@ -1,7 +1,8 @@
 # STORY-1355 : les petites demandes oubliées
 
-Status: in-progress (2026-12-25) — groupe D, hors lot. **Code écrit** partout, sauf le bouton « Prévenir l'associé »
-et le lien de la cloche à l'écran (groupe C). Suites complètes et passes Docker à jouer.
+Status: in-progress (2026-12-30) — groupe D, hors lot. **Cloche fusionnée** : `prospera-notification-service` #123, dev
+`2d8e1ea`. Le reste du code est écrit et attend sa fusion, sauf le bouton « Prévenir l'associé » et le lien de la cloche à
+l'écran (groupe C).
 
 **Origine :** des demandes notées dans les journaux et jamais prises. L'utilisateur a donné son accord le 24/12/2026.
 **Sources lues :** arbitrage du PO par Fable (25/12/2026) ; STORY-1092 (clôture de la paie), STORY-1178 (commentaires),
@@ -110,12 +111,12 @@ Prénom inconnu : « Un membre du cabinet ». Dossier inconnu : « un dossier »
 | Document | `prospera-ocr-service` #64 | #63 |
 | Relais | `prospera-admin-panel-service` #64 | dev |
 | Écran | `prospera-frontend-expert-comptable` #179 | dev, après document et relais |
-| Cloche | `prospera-notification-service` #119 | #118 (STORY-1354) |
-| Annulation des taux | `prospera-notification-service`, branche `MNV-pile-14-faits-anciens` | la pile de notification ; fait de paie #13 |
-| Bouton « Prévenir l'associé », lien de la cloche | front, groupe C | après paie #10 et notification #119 |
+| Cloche | `prospera-notification-service` #123 (remplace #119), **fusionnée** | dev |
+| Annulation des taux | `prospera-notification-service` #123, **fusionnée** | fait de paie #13 |
+| Bouton « Prévenir l'associé », lien de la cloche | front, groupe C | après paie #10 |
 
-À la fusion : manifestes `comptabilite` 0.35.0, `paie` 0.6.0 (après la 0.5.0 de FE-145) et `notification` 1.5.0 recopiés ici à
-l'octet. Puis leur commit remplace `A-POSER-STORY-1355` dans `ORIGINE.json` de la paie et de notification.
+Manifeste `notification` 1.5.0 : recopié ici à l'octet le 30/12/2026. À la fusion : manifestes `comptabilite` 0.35.0 et `paie` 0.6.0
+(après la 0.5.0 de FE-145). Leur commit remplace `A-POSER-STORY-1355` dans `ORIGINE.json` de la paie et de notification.
 
 ## Preuves
 
