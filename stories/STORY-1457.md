@@ -18,7 +18,7 @@ peut-être une pénalité, qui n'existent pas.
 
 | # | Critère d'acceptation |
 |:--:|---|
-| AC-1 | En notant « Déposée », la personne peut donner le jour du dépôt ; sans réponse, c'est aujourd'hui, et l'écran le montre avant de valider |
+| AC-1 | En notant « Déposée », la personne peut donner le jour du dépôt ; sans réponse, c'est le jour prouvé s'il existe, sinon aujourd'hui, et l'écran le montre avant de valider |
 | AC-2 | Un jour futur est refusé, avec une phrase claire |
 | AC-3 | Le retard et le risque de pénalités se jugent sur ce jour, pas sur l'instant du clic |
 | AC-4 | L'instant du clic et la personne restent au journal ; l'écran dit que le jour a été noté par une personne, pas relevé |
@@ -44,6 +44,19 @@ peut-être une pénalité, qui n'existent pas.
 7. Faute de frappe : la version scellée ne se modifie pas. La personne enregistre une correction, comme pour les dépôts antérieurs : le
    nouveau jour, un motif, qui et quand. L'ancien jour reste lisible, et le retard se recalcule sur le jour corrigé. Un jour prouvé ne
    se corrige pas à la main.
+
+8. L'écran n'envoie `deposeLe` que si la personne a choisi une date. Sans elle, le service prend le jour prouvé, sinon aujourd'hui.
+   Pour montrer le bon jour avant de valider, la fiche de la déclaration rend `jourDuDepotConnu` :
+   `{ le, origine: 'SUITE' | 'CONNECTEUR' }`, ou `null`.
+9. La transition accepte `confirmee` (booléen, faux par défaut), pour un jour avant la fin de la période.
+10. La correction a sa propre route : même droit que « Déposée », mêmes bornes, motif obligatoire. Elle est refusée sur une déclaration
+    clôturée, qui ne change plus que par une rectificative (règle de 325).
+
+| Refus | Code | Ce que la réponse porte |
+|---|---|---|
+| Jour futur | `DATE_DE_DEPOT_FUTURE` (existe) | |
+| Jour avant la fin de la période, sans `confirmee` | `DATE_AVANT_FIN_DE_PERIODE` (existe) | `finDePeriode` |
+| Jour différent du jour prouvé | `JOUR_DU_DEPOT_DEJA_CONNU` (neuf) | `le`, `origine` |
 
 ## Hors périmètre
 
