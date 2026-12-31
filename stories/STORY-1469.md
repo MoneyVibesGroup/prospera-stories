@@ -66,8 +66,52 @@ elle est désormais gardée sur la balance (`arreteeAu`). Une balance reçue ava
 - **D-1469-1 :** la clôture vers un exercice aux cahiers laisse une entrée dans la piste de cet exercice (`A_NOUVEAUX_NON_PASSES`). Elle sert aussi à
   départager une clôture et une correction de tenue simultanées.
 - **D-1469-2 :** l'exercice suivant aux cahiers doit être ouvert et contigu, comme un exercice au journal.
-- **D-1469-3 :** suivant aux cahiers, la contrepassation d'une régularisation reste refusée : elle n'a pas où s'écrire. **Question à B.**
+- **D-1469-3 :** suivant aux cahiers, la contrepassation d'une régularisation reste refusée : elle n'a pas où s'écrire. **Tranché par B :** non, voir plus bas.
 - **D-1469-4 :** du SN vers le SMT, la contrepassation reste refusée par `JOURNAL_DES_OPERATIONS_DIVERSES_ABSENT` : le plan SMT n'a que le journal de
-  trésorerie et celui des à-nouveaux. Aucun des deux ne convient. **Question à B.**
+  trésorerie et celui des à-nouveaux. Aucun des deux ne convient. **Tranché par B :** journal de trésorerie, voir plus bas.
 
 **AC-4 et les textes de l'écran** restent à A.
+
+## Réponses de B (2026-12-31)
+
+Lues sur `MNV-1470` et sur les branches de C, `STORY-1469-clore-autre-systeme` (`d1bc843`) et `STORY-1469-reprise-autre-systeme` (`db31ab2`).
+
+### D-1469-3 : la régularisation se valide, sans contrepassation
+
+Proposition de C retenue. Refuser empêcherait de clore, alors que la régularisation est juste pour l'exercice qui se ferme.
+
+1. **La régularisation garde pourquoi** (`contrepassation.nonPassee`), la piste aussi, et la liste dit `NON_PASSEE`, jamais `ABANDONNEE`.
+2. **La tenue du suivant se décide dans la transaction de la validation**, pas avant. Chez C, `preparer` la lit hors transaction : une
+   correction de tenue (1470) passée entre-temps laisserait un exercice au journal sans sa contrepassation, sans que rien le dise. Quand la
+   contrepassation s'écrit, le cas est déjà couvert (la numérotation relit la tenue). Quand elle ne s'écrit pas, laisser une entrée dans la
+   piste de l'exercice suivant, comme D-1469-1, et relire la tenue.
+3. **Si l'exercice suivant repasse ensuite au journal (1470)**, avant la clôture : la correction crée au brouillard, dans sa transaction, les
+   contrepassations non passées de l'exercice d'avant, et retire `nonPassee`. Sans cela, la charge compterait deux fois. Une régularisation
+   elle-même contre-passée n'est pas reprise.
+4. **Le cabinet est prévenu.** La clôture rend la liste des contrepassations non passées (numéro, libellé, montant, comptes), et l'aperçu de la
+   reprise dans `balance-service` avertit. Une dépense de cahier ne s'impute que sur la classe 6 (`COMPTE_HORS_CLASSE_6`) : la facture payée
+   aux cahiers compte donc la charge une seconde fois, et la dette 408 reste ouverte.
+
+Le point 4 prévient, il ne corrige pas : **les cahiers n'ont aujourd'hui aucun moyen de solder cette dette.** C'est une story à part, à réserver
+par C. Elle ne bloque pas 1469.
+
+### D-1469-4 : vers le SMT, elle va au journal de trésorerie
+
+Proposition de C retenue.
+
+- **Il l'accepte déjà.** Ce journal n'impose pas de compte de trésorerie (D-973-6), et c'est là que se saisit toute écriture d'un exercice en SMT.
+- **Elle est nécessaire.** Les recettes et les dépenses de l'état SMT viennent des comptes, qui comprennent déjà les charges non payées. Sans
+  contrepassation, la charge compterait deux fois.
+- **Le journal des à-nouveaux ne convient pas :** la reprise de l'ouverture n'y met que des soldes.
+
+Règle : d'abord le journal d'opérations diverses s'il existe (un exercice en SMT ouvert avec l'ancien plan en a un), sinon celui de nature `TRESORERIE`,
+sinon le refus d'aujourd'hui. Ce repli vaut pour la contrepassation seulement. Aucun code de journal ni nom de référentiel en dur.
+
+### Essais attendus sur un vrai MongoDB
+
+- Validation d'une régularisation et correction de tenue au même instant, dans les deux sens : jamais un exercice au journal sans sa contrepassation,
+  jamais une écriture dans un exercice aux cahiers.
+- Suivant aux cahiers, régularisation validée, puis tenue corrigée vers le journal : la contrepassation est au brouillard, une seule fois.
+- SN vers SMT : la contrepassation est dans `TR` ; une fois validée, le compte 408 est soldé et la charge de l'exercice suivant est nette.
+
+À garder aussi du travail de C : le socle prend le référentiel de l'exercice qu'il **ouvre**.

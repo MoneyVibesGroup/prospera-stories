@@ -10,7 +10,7 @@ La tenue d'un exercice (au journal ou aux cahiers) se choisit une seule fois : `
 ## Ce qui doit être vrai à la fin
 | # | Critère |
 |:--:|---|
-| AC-1 | Tant qu'il n'y a aucune écriture d'un côté et aucun cahier de l'autre, la tenue peut être changée, avec un motif |
+| AC-1 | Tant qu'il n'y a aucune écriture, la tenue peut être changée, avec un motif. **Vers le journal**, il faut aussi qu'aucun cahier ne soit saisi (précisé par B le 31/12, D-1470-1) |
 | AC-2 | La trace garde qui, quand, l'ancienne tenue, la nouvelle et le motif |
 | AC-3 | Dès que quelque chose est saisi : refus clair, qui dit quoi. Rien n'est effacé pour permettre le changement |
 | AC-4 | balance-service dit « rien de saisi » et tient ce refus pendant le changement : une saisie faite au même moment ne peut pas se retrouver du mauvais côté. S'il ne répond pas, rien ne change |
@@ -47,7 +47,7 @@ piste dans sa transaction. La correction aussi : MongoDB fait recommencer la sec
 ### Décisions
 
 - **D-1470-1 :** les deux côtés doivent être vides, dans les deux sens (AC-1 à la lettre). Un exercice au journal par erreur, où des cahiers ont
-  déjà été saisis, est donc refusé vers les cahiers. **Question à B :** faut-il l'accepter ? Rien ne serait du mauvais côté.
+  déjà été saisis, est donc refusé vers les cahiers. **Question à B :** faut-il l'accepter ? Rien ne serait du mauvais côté. **Tranché par B :** oui, voir plus bas.
 - **D-1470-2 :** une écriture abandonnée ne compte pas. Les numéros provisoires déjà pris ne sont pas redonnés.
 - **D-1470-3 :** les ventes, paies et encaissements ignorés parce que l'exercice était aux cahiers se retrouvent : la reprise des flux les
   reprend une fois l'exercice au journal.
@@ -74,4 +74,27 @@ rouge aussi sans ce changement). Sur un vrai MongoDB : la correction (11 essais,
 natif. Toute saisie de cahier passe désormais par une transaction sur un document par dossier.
 
 **Reste au poste 1.** Intégrer après 1439, balance avant comptabilité ; `test:socle` et e2e ; démarrage sous Docker ; un appel réel entre les
-deux services (`BALANCE_SERVICE_URL` posée) ; réponse de B à D-1470-1 ; l'écran (A).
+deux services (`BALANCE_SERVICE_URL` posée) ; réponse de B à D-1470-1 (donnée, **code à adapter**) ; l'écran (A).
+
+## Réponse de B (2026-12-31)
+
+### D-1470-1 : oui, il repasse aux cahiers même si des cahiers sont saisis
+
+C'est le cas le plus probable de l'erreur : les cahiers d'un exercice au journal restent ouverts (D-1470-5), donc le cabinet y saisit avant de voir que
+la tenue est fausse. Refuser l'obligerait à effacer des lignes justes pour pouvoir corriger.
+
+| Vers | Écritures en comptabilité | Cahiers |
+|---|---|---|
+| **les cahiers** | aucune, sinon `EXERCICE_DEJA_SAISI` | vides ou non : acceptés, aucune ligne touchée |
+| **le journal** | aucune, sinon `EXERCICE_DEJA_SAISI` | aucun, sinon `CAHIERS_DEJA_SAISIS` |
+
+À changer dans le code : `PUT …/cahiers/gel` reçoit la tenue visée et ne refuse `CAHIERS_DEJA_SAISIS` que vers le journal. Le reste du déroulé ne bouge pas,
+l'issue `CAHIERS` comprise : elle rouvre des cahiers qu'une première correction avait fermés.
+
+Essais attendus : des cahiers saisis, correction vers les cahiers acceptée et lignes identiques avant et après ; la même vers le journal refusée ; une écriture
+au même instant que la correction vers les cahiers, jamais les deux.
+
+### Lien avec STORY-1469
+
+La correction **vers le journal** crée au brouillard les contrepassations que l'exercice d'avant n'avait pas pu passer (réponse à D-1469-3, point 3). À coder dans
+1469, qui est posée sur celle-ci.

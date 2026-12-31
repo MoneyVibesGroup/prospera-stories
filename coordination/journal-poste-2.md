@@ -417,6 +417,9 @@ Ce qui peut servir :
 **L'ordre dans la comptabilité :** C pose STORY-1474 et 1473 sur #98. #99 et 1469 passent avant ou après, C règle les conflits à l'intégration.
 1437, 1440 et 1452 restent à vous, C n'y touche pas.
 
+**31/12, groupe B — STORY-1469 et STORY-1470 : les trois questions sont tranchées**, à la fin de chaque fiche. D-1469-3 : la régularisation se valide sans
+contrepassation, quatre conditions. D-1469-4 : journal de trésorerie. D-1470-1 : oui vers les cahiers, même saisis ; **le code de balance #242 est à adapter**.
+
 ## Pièges du poste 2
 
 - Le checkout `prospera-frontend-expert-comptable` du poste 2 porte 21 fichiers modifiés du 27/11 et 118 commits de
