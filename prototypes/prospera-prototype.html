@@ -7111,7 +7111,7 @@
     <button role="tab" aria-selected="false" data-view="accueil">Coque · accueil et habillage</button>
     <button role="tab" aria-selected="false" data-view="coque-connexion">Coque · connexion</button>
     <button role="tab" aria-selected="false" data-view="coque-profil">Coque · mon profil</button>
-    <button role="tab" aria-selected="false" data-view="coque-membre">Coque · débloquer ou désactiver un membre</button>
+    <button role="tab" aria-selected="false" data-view="coque-membre">Coque · débloquer, désactiver ou ne plus inviter un membre</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -23351,7 +23351,7 @@
 
   <!-- ═════════ STORY-1462 · Coque · débloquer le téléphone d'un membre, dans « Rôles et droits » ═════════
        Reprend la coquille (.cq-cadre / .app / .topbar), .card-surface, .tbl, .u-cell, .row-actions, .dialog, .toast.
-       Les phrases (#mrcData) sont celles de src/coque/i18n/messages/fr.json, « modules.instance.roles.secondFacteur », « modules.instance.roles.compte » (STORY-1465) et « connexion ».
+       Les phrases (#mrcData) sont celles de src/coque/i18n/messages/fr.json, « modules.instance.roles.secondFacteur », « modules.instance.roles.compte » (STORY-1465), « modules.instance.roles.invitation » (STORY-1472) et « connexion ».
        Personnes et adresses fictives. Préfixe mrc-. window.__mrc.verifier() rend []. -->
   <style>
     #view-coque-membre { overflow: auto; background: var(--content-bg); }
@@ -23454,15 +23454,16 @@
       <div class="mrc-notes">
         <div class="dc-note" data-note><b>STORY-1462 · une clé sur la ligne du membre.</b> Dans « Rôles et droits », pour un administrateur, seulement si la double authentification du membre est active, jamais sur sa propre ligne. Un secours sur un accès : la clé reste là quand le module Administration est en lecture seule. La fenêtre dit l'effet, demande une raison et le code de la personne qui fait le geste.</div>
         <div class="dc-note" data-note><b>STORY-1465 · désactiver le compte d'une personne partie.</b> Sur la ligne d'un autre membre, jamais la sienne, ni celle d'un invité. La fenêtre dit l'effet avant : plus de connexion, sessions fermées, ce qui a été fait reste. Elle dit aussi qu'un appareil déjà connecté peut garder l'accès 15 minutes au plus : les autres services lisent le jeton déjà donné. Le geste se défait (« Réactiver le compte »). La date vient d'<code>auth</code> ; un compte désactivé avant qu'il ne la garde dit « date inconnue ».</div>
+        <div class="dc-note" data-note><b>STORY-1472 · annuler une invitation envoyée par erreur.</b> Sur la ligne d'une personne invitée seulement ; mêmes mots dans la coque et au cabinet. La fenêtre nomme l'adresse, pas le nom : c'est l'adresse qui est peut-être fausse. « Garder l'invitation » à la place d'« Annuler », qui se lirait à l'envers. Acceptée entre-temps, rien n'est supprimé : la fenêtre propose « Désactiver le compte ». Si la réponse se perd, elle ne dit ni « fait », ni « refusé » : on relit la liste.</div>
         <div class="dc-note" data-note><b>Un seul administrateur.</b> Personne ne pourra le débloquer dans l'application : le bas de la liste et l'écran « Un code de secours » disent de prévenir Money Vibes. La fenêtre dit aussi que personne d'autre ne sera prévenu ; à deux, elle le dit quand on réinitialise l'autre. Le compte vient d'<code>auth</code> ; sans lui, l'écran n'affirme rien. Le numéro et les heures viennent d'un réglage ; sans réglage, la phrase renvoie au contrat.</div>
         <div class="dc-note" data-note><b>Une seule livraison.</b> <code>notification</code>, <code>auth</code>, l'écran du cabinet et la coque partent ensemble : l'ancien <code>auth</code> refuse le code de l'administrateur. Un administrateur sans double authentification l'active d'abord dans « Mon profil » (STORY-1464) : le refus y mène par un lien.</div>
       </div>
     </div>
   </section>
-  <script type="application/json" id="mrcData">{"titre":"Administration","entrees":{"bilan":"Bilan d'installation","roles":"Rôles et droits","donnees":"Données","essai":"Essai"},"roles":{"membresTitre":"Membres de l'organisation","membresSousTitre":"{n, plural, one {# membre} other {# membres}} · le rôle de chacun donne ses droits","donner":"Donner un droit","colMembre":"Membre","colRole":"Rôle","colDroits":"Droits","colStatut":"Statut","colActions":"Actions","nDroits":"{n, plural, one {# droit} other {# droits}}","statut":{"actif":"Actif","invite":"Invité","suspendu":"Désactivé","suspenduLe":"Désactivé le {date}","suspenduDateInconnue":"Désactivé, date inconnue"},"changerAria":"Changer le rôle de {nom}","changer":"Changer de rôle","annuler":"Annuler"},"sf":{"reinitialiser":"Réinitialiser la double authentification","reinitialiserAria":"Réinitialiser la double authentification de {nom}","titre":"Réinitialiser la double authentification de {nom} ?","effet":"Les sessions de cette personne seront fermées. À sa prochaine connexion, elle donnera son mot de passe, puis configurera de nouveau la double authentification. Ses anciens codes de secours ne vaudront plus. Elle sera prévenue par courriel.","pourquoi":"Pourquoi ?","journal":"Cette raison reste au journal, avec votre nom et la date.","depart":"Si cette personne a quitté l'entreprise, désactivez plutôt son compte.","choisir":"Choisir une raison","motifManquant":"Choisissez une raison.","motif":{"TELEPHONE_PERDU":"Téléphone perdu ou volé","TELEPHONE_CHANGE":"Téléphone changé","AUTRE":"Autre raison"},"precision":"En quelques mots","precisionNote":"{nom} lira ces mots dans le courriel.","precisionManquante":"Dites pourquoi en quelques mots.","code":"Le code de votre application d'authentification","codeNote":"Les 6 chiffres que votre propre application affiche en ce moment.","sansTemoin":"Vous êtes la seule personne à administrer : personne d'autre ne sera prévenu.","sansTiers":"{nom} et vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu.","confirmer":"Réinitialiser","fermer":"Fermer","relire":"Relire","fait":"Double authentification réinitialisée","prevenu":"{nom} va recevoir un courriel.","pasPrevenu":"Le courriel à {nom} n'est pas parti : prévenez cette personne vous-même.","administrateursPasPrevenus":"Le courriel aux autres administrateurs n'est pas parti pour tous : prévenez-les vous-même.","incertain":"On ne sait pas si la double authentification de {nom} a été réinitialisée : la réponse s'est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","encoreActif":"La double authentification de {nom} est toujours active. Vous pouvez recommencer, avec un nouveau code.","plusActif":"L'ancienne double authentification de {nom} n'est plus active.","sansCode":"Pour ce geste, activez d'abord votre propre double authentification, dans « Mon profil ». Rien n'a été changé.","illisible":"Impossible de lire qui a activé la double authentification. La réinitialisation n'est pas proposée pour le moment.","seul":"Le vôtre est le seul compte administrateur. Si vous perdez votre téléphone et vos codes de secours, personne ne pourra vous débloquer ici : prévenez Money Vibes{joindre}.","refus":{"SECOND_FACTEUR_BLOQUE":"Trop de codes refusés : votre double authentification est en pause. Attendez {minutes, plural, one {# minute} other {# minutes}}, puis recommencez.","SECOND_FACTEUR_INACTIF":"La double authentification de {nom} n'est plus active : il n'y a rien à réinitialiser.","SECOND_FACTEUR_NON_CONFIGURE":"La double authentification n'est pas disponible pour le moment : rien n'a été changé.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","REINITIALISATION_DE_SOI":"Votre propre double authentification ne se réinitialise pas ici.","COMPTE_DE_LA_PLATEFORME":"Ce compte est celui de Money Vibes : sa double authentification ne se réinitialise pas ici.","TROP_D_ESSAIS":"Trop d'essais rapprochés. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}},"connexion":{"enCours":"Un instant…","essaisRestants":"Il vous reste {n, plural, one {# essai} other {# essais}}.","forme":"Le code a 6 chiffres : tapez ceux que l'application affiche en ce moment.","bouton":"Se connecter","secours":{"titre":"Un code de secours","texte":"Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu'une fois.","champ":"Code de secours","forme":"Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.","sansFeuille":"Ni téléphone ni feuille ? L'administrateur de votre organisation peut réinitialiser votre double authentification.","sansAdministrateur":"Personne d'autre n'administre votre organisation ? Prévenez Money Vibes{joindre}.","retour":"Retour au code de l'application","accepte":"Code de secours accepté","restants":"{n, plural, =0 {Il ne vous reste aucun code de secours. Prévenez l'administrateur de votre organisation avant de changer de téléphone.} one {Il vous reste # code de secours.} other {Il vous reste # codes de secours.}}"},"refus":{"CODE_INVALIDE":"Ce n'est pas le bon code. Vérifiez que vous lisez celui de Prospera dans l'application, puis tapez-le de nouveau."}},"ou":{"contrat":", aux coordonnées de votre contrat","numero":" au {numero}","horaires":", de {debut} à {fin}"},"compte":{"desactiver":{"bouton":"Désactiver le compte","aria":"Désactiver le compte de {nom}","titre":"Désactiver le compte de {nom} ?","effet":"Cette personne ne pourra plus se connecter et ses sessions seront fermées. Sur un appareil déjà connecté, l'accès peut durer encore 15 minutes au plus. Ce qu'elle a fait reste, à son nom. Vous pourrez réactiver son compte.","confirmer":"Désactiver","fait":"Compte désactivé","suite":"{nom} ne peut plus se connecter.","incertain":"On ne sait pas si le compte de {nom} a été désactivé : la réponse s'est perdue. Relisez avant de recommencer.","faite":"Le compte de {nom} est désactivé.","pasFaite":"Le compte de {nom} est toujours actif. Vous pouvez recommencer."},"reactiver":{"bouton":"Réactiver le compte","aria":"Réactiver le compte de {nom}","titre":"Réactiver le compte de {nom} ?","effet":"Cette personne pourra de nouveau se connecter, avec le même mot de passe. Elle retrouvera son rôle et ses droits.","confirmer":"Réactiver","fait":"Compte réactivé","suite":"{nom} peut de nouveau se connecter.","incertain":"On ne sait pas si le compte de {nom} a été réactivé : la réponse s'est perdue. Relisez avant de recommencer.","faite":"Le compte de {nom} est réactivé.","pasFaite":"Le compte de {nom} est toujours désactivé. Vous pouvez recommencer."},"annuler":"Annuler","fermer":"Fermer","relire":"Relire","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","seulEnsuite":"Vous serez ensuite la seule personne à administrer votre organisation.","encoreInvite":"{nom} doit encore accepter son invitation.","refus":{"DERNIER_ADMINISTRATEUR":"{nom} est la dernière personne à administrer votre organisation : nommez d'abord quelqu'un d'autre. Rien n'a été changé.","DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION":"{nom} est la dernière personne à administrer cette installation : nommez d'abord quelqu'un d'autre. Rien n'a été changé.","SON_PROPRE_COMPTE":"Votre propre compte ne se désactive pas ici.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","TROP_D_ESSAIS":"Trop de demandes rapprochées. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}}}</script>
+  <script type="application/json" id="mrcData">{"titre":"Administration","entrees":{"bilan":"Bilan d'installation","roles":"Rôles et droits","donnees":"Données","essai":"Essai"},"roles":{"membresTitre":"Membres de l'organisation","membresSousTitre":"{n, plural, one {# membre} other {# membres}} · le rôle de chacun donne ses droits","donner":"Donner un droit","colMembre":"Membre","colRole":"Rôle","colDroits":"Droits","colStatut":"Statut","colActions":"Actions","nDroits":"{n, plural, one {# droit} other {# droits}}","statut":{"actif":"Actif","invite":"Invité","suspendu":"Désactivé","suspenduLe":"Désactivé le {date}","suspenduDateInconnue":"Désactivé, date inconnue"},"changerAria":"Changer le rôle de {nom}","changer":"Changer de rôle","annuler":"Annuler"},"sf":{"reinitialiser":"Réinitialiser la double authentification","reinitialiserAria":"Réinitialiser la double authentification de {nom}","titre":"Réinitialiser la double authentification de {nom} ?","effet":"Les sessions de cette personne seront fermées. À sa prochaine connexion, elle donnera son mot de passe, puis configurera de nouveau la double authentification. Ses anciens codes de secours ne vaudront plus. Elle sera prévenue par courriel.","pourquoi":"Pourquoi ?","journal":"Cette raison reste au journal, avec votre nom et la date.","depart":"Si cette personne a quitté l'entreprise, désactivez plutôt son compte.","choisir":"Choisir une raison","motifManquant":"Choisissez une raison.","motif":{"TELEPHONE_PERDU":"Téléphone perdu ou volé","TELEPHONE_CHANGE":"Téléphone changé","AUTRE":"Autre raison"},"precision":"En quelques mots","precisionNote":"{nom} lira ces mots dans le courriel.","precisionManquante":"Dites pourquoi en quelques mots.","code":"Le code de votre application d'authentification","codeNote":"Les 6 chiffres que votre propre application affiche en ce moment.","sansTemoin":"Vous êtes la seule personne à administrer : personne d'autre ne sera prévenu.","sansTiers":"{nom} et vous êtes les deux seules personnes à administrer : personne d'autre ne sera prévenu.","confirmer":"Réinitialiser","fermer":"Fermer","relire":"Relire","fait":"Double authentification réinitialisée","prevenu":"{nom} va recevoir un courriel.","pasPrevenu":"Le courriel à {nom} n'est pas parti : prévenez cette personne vous-même.","administrateursPasPrevenus":"Le courriel aux autres administrateurs n'est pas parti pour tous : prévenez-les vous-même.","incertain":"On ne sait pas si la double authentification de {nom} a été réinitialisée : la réponse s'est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","encoreActif":"La double authentification de {nom} est toujours active. Vous pouvez recommencer, avec un nouveau code.","plusActif":"L'ancienne double authentification de {nom} n'est plus active.","sansCode":"Pour ce geste, activez d'abord votre propre double authentification, dans « Mon profil ». Rien n'a été changé.","illisible":"Impossible de lire qui a activé la double authentification. La réinitialisation n'est pas proposée pour le moment.","seul":"Le vôtre est le seul compte administrateur. Si vous perdez votre téléphone et vos codes de secours, personne ne pourra vous débloquer ici : prévenez Money Vibes{joindre}.","refus":{"SECOND_FACTEUR_BLOQUE":"Trop de codes refusés : votre double authentification est en pause. Attendez {minutes, plural, one {# minute} other {# minutes}}, puis recommencez.","SECOND_FACTEUR_INACTIF":"La double authentification de {nom} n'est plus active : il n'y a rien à réinitialiser.","SECOND_FACTEUR_NON_CONFIGURE":"La double authentification n'est pas disponible pour le moment : rien n'a été changé.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","REINITIALISATION_DE_SOI":"Votre propre double authentification ne se réinitialise pas ici.","COMPTE_DE_LA_PLATEFORME":"Ce compte est celui de Money Vibes : sa double authentification ne se réinitialise pas ici.","TROP_D_ESSAIS":"Trop d'essais rapprochés. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}},"connexion":{"enCours":"Un instant…","essaisRestants":"Il vous reste {n, plural, one {# essai} other {# essais}}.","forme":"Le code a 6 chiffres : tapez ceux que l'application affiche en ce moment.","bouton":"Se connecter","secours":{"titre":"Un code de secours","texte":"Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu'une fois.","champ":"Code de secours","forme":"Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.","sansFeuille":"Ni téléphone ni feuille ? L'administrateur de votre organisation peut réinitialiser votre double authentification.","sansAdministrateur":"Personne d'autre n'administre votre organisation ? Prévenez Money Vibes{joindre}.","retour":"Retour au code de l'application","accepte":"Code de secours accepté","restants":"{n, plural, =0 {Il ne vous reste aucun code de secours. Prévenez l'administrateur de votre organisation avant de changer de téléphone.} one {Il vous reste # code de secours.} other {Il vous reste # codes de secours.}}"},"refus":{"CODE_INVALIDE":"Ce n'est pas le bon code. Vérifiez que vous lisez celui de Prospera dans l'application, puis tapez-le de nouveau."}},"ou":{"contrat":", aux coordonnées de votre contrat","numero":" au {numero}","horaires":", de {debut} à {fin}"},"compte":{"desactiver":{"bouton":"Désactiver le compte","aria":"Désactiver le compte de {nom}","titre":"Désactiver le compte de {nom} ?","effet":"Cette personne ne pourra plus se connecter et ses sessions seront fermées. Sur un appareil déjà connecté, l'accès peut durer encore 15 minutes au plus. Ce qu'elle a fait reste, à son nom. Vous pourrez réactiver son compte.","confirmer":"Désactiver","fait":"Compte désactivé","suite":"{nom} ne peut plus se connecter.","incertain":"On ne sait pas si le compte de {nom} a été désactivé : la réponse s'est perdue. Relisez avant de recommencer.","faite":"Le compte de {nom} est désactivé.","pasFaite":"Le compte de {nom} est toujours actif. Vous pouvez recommencer."},"reactiver":{"bouton":"Réactiver le compte","aria":"Réactiver le compte de {nom}","titre":"Réactiver le compte de {nom} ?","effet":"Cette personne pourra de nouveau se connecter, avec le même mot de passe. Elle retrouvera son rôle et ses droits.","confirmer":"Réactiver","fait":"Compte réactivé","suite":"{nom} peut de nouveau se connecter.","incertain":"On ne sait pas si le compte de {nom} a été réactivé : la réponse s'est perdue. Relisez avant de recommencer.","faite":"Le compte de {nom} est réactivé.","pasFaite":"Le compte de {nom} est toujours désactivé. Vous pouvez recommencer."},"annuler":"Annuler","fermer":"Fermer","relire":"Relire","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","seulEnsuite":"Vous serez ensuite la seule personne à administrer votre organisation.","encoreInvite":"{nom} doit encore accepter son invitation.","refus":{"DERNIER_ADMINISTRATEUR":"{nom} est la dernière personne à administrer votre organisation : nommez d'abord quelqu'un d'autre. Rien n'a été changé.","DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION":"{nom} est la dernière personne à administrer cette installation : nommez d'abord quelqu'un d'autre. Rien n'a été changé.","SON_PROPRE_COMPTE":"Votre propre compte ne se désactive pas ici.","MEMBRE_INTROUVABLE":"{nom} ne fait plus partie de votre organisation.","TROP_D_ESSAIS":"Trop de demandes rapprochées. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}},"invitation":{"bouton":"Annuler l'invitation","aria":"Annuler l'invitation de {nom}","titre":"Annuler l'invitation de {adresse} ?","effet":"Le lien reçu ne marchera plus. Vous pourrez inviter cette personne de nouveau.","garder":"Garder l'invitation","fermer":"Fermer","relire":"Relire","desactiver":"Désactiver le compte","fait":"Invitation annulée.","incertain":"On ne sait pas si l'invitation de {adresse} a été annulée : la réponse s'est perdue. Relisez avant de recommencer.","relectureRatee":"La relecture n'a pas abouti. Réessayez dans un instant.","faite":"L'invitation de {adresse} est annulée.","pasFaite":"L'invitation de {adresse} n'a pas été annulée. Vous pouvez recommencer.","refus":{"INVITATION_DEJA_ACCEPTEE":"{nom} a déjà accepté l'invitation : rien n'a été changé. Vous pouvez désactiver son compte.","ACCES_CLIENT_A_RETIRER":"{nom} est un client du cabinet : son accès se retire dans le dossier de l'entreprise, onglet « Avec le client ». Rien n'a été changé.","INTROUVABLE":"Cette invitation n'existe plus : elle a peut-être déjà été annulée.","TROP_D_ESSAIS":"Trop de demandes rapprochées. Attendez une minute, puis réessayez.","SANS_LE_DROIT":"Seul un administrateur de votre organisation peut faire ce geste.","REFUSE":"Le service a refusé cette demande : rien n'a été changé."}}}</script>
   <script>
   (function () {
-    var T = JSON.parse(document.getElementById("mrcData").textContent), NOM = "Mawuli Lawson", PARTIE = "Essi Amouzou", TEL = "+228 70 51 77 94";
+    var T = JSON.parse(document.getElementById("mrcData").textContent), NOM = "Mawuli Lawson", PARTIE = "Essi Amouzou", INVITEE = "Afi Dossou", ADRESSE = "afi@exemple.tg", TEL = "+228 70 51 77 94";
     var $ = function (id) { return document.getElementById(id); };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var OU = T.ou.numero.replace("{numero}", TEL) + T.ou.horaires.replace("{debut}", "8 h").replace("{fin}", "18 h");
@@ -23478,6 +23479,7 @@
     }
     var trait = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
     var ICO = {
+      annuler: trait('<path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.060 0L2 7"/><path d="m17 17 4 4"/><path d="m21 17-4 4"/>'),
       desactiver: trait('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
       reactiver: trait('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
       cle: trait('<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>'),
@@ -23491,17 +23493,18 @@
       bas: trait('<path d="m6 9 6 6 6-6"/>').replace("<svg ", '<svg class="chev" ')
     };
     var MOI = { nom: "Yao Mensah", mail: "yao@exemple.tg", admin: 1, droits: 14 };
-    var EQUIPE = [MOI, { nom: NOM, mail: "mawuli@exemple.tg", droits: 6, second: 1 }, { nom: "Komla Adjei", mail: "komla@exemple.tg", admin: 1, droits: 14, second: 1 }, { nom: PARTIE, mail: "essi@exemple.tg", droits: 6, parti: "12/11/2026" }];
+    var EQUIPE = [MOI, { nom: NOM, mail: "mawuli@exemple.tg", droits: 6, second: 1 }, { nom: "Komla Adjei", mail: "komla@exemple.tg", admin: 1, droits: 14, second: 1 }, { nom: PARTIE, mail: "essi@exemple.tg", droits: 6, parti: "12/11/2026" }, { nom: INVITEE, mail: ADRESSE, droits: 6, invite: 1 }];
     var SEUL = EQUIPE.filter(function (m) { return m === MOI || !m.admin; });
     function liste(gens, pied, sansCle, lecture) {
       return '<div class="card-surface"><div class="panel-head"><div><h2>' + dire("roles.membresTitre") + "</h2><p>" + dire("roles.membresSousTitre", { n: gens.length }) + '</p></div><span class="grow"></span>' + (lecture ? "" : '<button class="btn btn-primary btn-sm" type="button">' + ICO.plus + " " + dire("roles.donner") + "</button>") + "</div>" +
         '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + dire("roles.colMembre") + '</th><th class="mrc-large">' + dire("roles.colRole") + '</th><th class="mrc-large">' + dire("roles.colDroits") + '</th><th class="mrc-large">' + dire("roles.colStatut") + '</th><th style="text-align:right">' + dire("roles.colActions") + "</th></tr></thead><tbody>" +
         gens.map(function (m) {
-          var role = '<span class="badge ' + (m.admin ? "badge-admin" : "badge-user") + '">' + (m.admin ? "Administrateur" : "Gestionnaire") + "</span>", v = { nom: m.nom }, geste = m === MOI ? "" : m.parti ? "reactiver" : "desactiver";
-          var statut = m.parti ? '<span class="badge badge-suspended"><span class="d"></span>' + (m.parti === 1 ? dire("roles.statut.suspenduDateInconnue") : dire("roles.statut.suspenduLe", { date: m.parti })) + "</span>" : '<span class="badge badge-active"><span class="d"></span>' + dire("roles.statut.actif") + "</span>";
-          return '<tr><td><div class="u-cell"><span class="avatar">' + m.nom.split(" ").map(function (x) { return x[0]; }).join("") + '</span><span class="un"><b>' + esc(m.nom) + "</b><span>" + m.mail + '</span></span></div><div class="mrc-petit">' + role + (m.parti ? '<div class="mrc-parti">' + statut + "</div>" : "") + '</div></td><td class="mrc-large">' + role + '</td><td class="mrc-large">' + dire("roles.nDroits", { n: m.droits }) + '</td><td class="mrc-large">' + statut + '</td><td><div class="row-actions">' +
+          var role = '<span class="badge ' + (m.admin ? "badge-admin" : "badge-user") + '">' + (m.admin ? "Administrateur" : "Gestionnaire") + "</span>", v = { nom: m.nom }, geste = m === MOI || m.invite ? "" : m.parti ? "reactiver" : "desactiver";
+          var statut = m.parti ? '<span class="badge badge-suspended"><span class="d"></span>' + (m.parti === 1 ? dire("roles.statut.suspenduDateInconnue") : dire("roles.statut.suspenduLe", { date: m.parti })) + "</span>" : m.invite ? '<span class="badge badge-invited"><span class="d"></span>' + dire("roles.statut.invite") + "</span>" : '<span class="badge badge-active"><span class="d"></span>' + dire("roles.statut.actif") + "</span>";
+          return '<tr><td><div class="u-cell"><span class="avatar">' + m.nom.split(" ").map(function (x) { return x[0]; }).join("") + '</span><span class="un"><b>' + esc(m.nom) + "</b><span>" + m.mail + '</span></span></div><div class="mrc-petit">' + role + (m.parti || m.invite ? '<div class="mrc-parti">' + statut + "</div>" : "") + '</div></td><td class="mrc-large">' + role + '</td><td class="mrc-large">' + dire("roles.nDroits", { n: m.droits }) + '</td><td class="mrc-large">' + statut + '</td><td><div class="row-actions">' +
             (m.second && !sansCle ? '<button type="button" data-cle aria-label="' + dire("sf.reinitialiserAria", v) + '" title="' + dire("sf.reinitialiser") + '">' + ICO.cle + "</button>" : "") +
             (geste ? '<button type="button" data-geste="' + geste + '" aria-label="' + dire("compte." + geste + ".aria", v) + '" title="' + dire("compte." + geste + ".bouton") + '">' + ICO[geste] + "</button>" : "") +
+            (m.invite ? '<button type="button" data-geste="annuler" aria-label="' + dire("invitation.aria", v) + '" title="' + dire("invitation.bouton") + '">' + ICO.annuler + "</button>" : "") +
             (lecture ? "" : '<button type="button" aria-label="' + dire("roles.changerAria", v) + '" title="' + dire("roles.changer") + '">' + ICO.points + "</button>") + "</div></td></tr>";
         }).join("") + "</tbody></table></div>" + (pied || "") + "</div>";
     }
@@ -23525,6 +23528,16 @@
     var avisCompte = function (g, suite) { return function () { return '<div class="toast success"><span class="ti">' + ICO.fait + '</span><div class="tb"><b>' + dire("compte." + g + ".fait") + "</b><p>" + dire(suite || "compte." + g + ".suite", { nom: g === "reactiver" ? PARTIE : NOM }) + "</p></div></div>"; }; };
     var avec = function (nom, change) { return function () { return liste(EQUIPE.map(function (m) { return m.nom === nom ? Object.assign({}, m, change) : m; })); }; };
     var question = function (e) { return function () { return compte(e); }; };
+    /* STORY-1472 : annuler une invitation ; e : { info, envoi, doute, fin, ton, acceptee } */
+    function invitation(e) {
+      var v = { nom: INVITEE, adresse: ADRESSE }, question = !e.fin && !e.doute;
+      return '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mrcDlg"><div class="dialog-head"><span class="dh-ico danger">' + ICO.annuler + '</span><div><h3 id="mrcDlg">' + dire("invitation.titre", v) + "</h3><p>" + dire("invitation.effet") + '</p></div></div><div class="dialog-body">' +
+        (e.info ? dit(dire("invitation.pasFaite", v), "info") : "") + (e.doute ? dit(dire("invitation.incertain", v) + (e.doute === 2 ? " " + dire("invitation.relectureRatee") : "")) : "") + (e.fin ? dit(dire("invitation." + e.fin, v), e.ton) : "") +
+        '</div><div class="dialog-foot">' + bouton(question ? "invitation.garder" : "invitation.fermer", "ghost", e.envoi, "ferme") +
+        (question ? bouton(e.envoi ? "connexion.enCours" : "invitation.bouton", "danger", e.envoi) : e.doute ? bouton("invitation.relire", "primary") : e.acceptee ? bouton("invitation.desactiver", "danger") : "") + "</div></div>";
+    }
+    var annuler = function (e) { return function () { return invitation(e || {}); }; };
+    var sansElle = function () { return liste(EQUIPE.filter(function (m) { return !m.invite; })); }, entree = avec(INVITEE, { invite: 0 });
     /* o : motif, mots, code, fautes, avis (avant), temoin, refus (après), envoi */
     function saisie(o) {
       o = o || {}; var f = o.fautes || {}, no = o.envoi ? " disabled" : "", faux = function (k) { return f[k] ? ' aria-invalid="true"' : ""; };
@@ -23581,6 +23594,17 @@
       ["reactiver", "Réactiver · la question", toute, question({ g: "reactiver" })],
       ["reactiver-incertain", "Réactiver · réponse perdue", toute, question({ g: "reactiver", doute: 1 })],
       ["reactive", "Réactivé", avec(PARTIE, { parti: 0 }), 0, avisCompte("reactiver")],
+      ["annuler", "Annuler l'invitation · la question", toute, annuler()],
+      ["annuler-envoi", "Annuler l'invitation · en cours", toute, annuler({ envoi: 1 })],
+      ["annuler-acceptee", "Annuler l'invitation · acceptée entre-temps", entree, annuler({ fin: "refus.INVITATION_DEJA_ACCEPTEE", acceptee: 1 })],
+      ["annuler-client", "Annuler l'invitation · un client du cabinet", toute, annuler({ fin: "refus.ACCES_CLIENT_A_RETIRER" })],
+      ["annuler-introuvable", "Annuler l'invitation · elle n'existe plus", sansElle, annuler({ fin: "refus.INTROUVABLE" })],
+      ["annuler-sans-droit", "Annuler l'invitation · sans le droit", toute, annuler({ fin: "refus.SANS_LE_DROIT" })],
+      ["annuler-incertain", "Annuler l'invitation · réponse perdue", toute, annuler({ doute: 1 })],
+      ["annuler-relecture-ratee", "Annuler l'invitation · relecture en échec", toute, annuler({ doute: 2 })],
+      ["annuler-relu-invitee", "Annuler l'invitation · relu, toujours invitée", toute, annuler({ info: 1 })],
+      ["annuler-relu-fait", "Annuler l'invitation · relu, c'était fait", sansElle, annuler({ fin: "faite", ton: "info" })],
+      ["annulee", "Invitation annulée", sansElle, 0, function () { return '<div class="toast success"><span class="ti">' + ICO.fait + '</span><div class="tb"><b>' + dire("invitation.fait") + "</b></div></div>"; }],
       ["connexion-secours", "Connexion · un code de secours", function () {
         return "<div><h1>" + dire("connexion.secours.titre") + '</h1><p class="mrc-note" style="font-size:0.86rem">' + dire("connexion.secours.texte") + '</p><div class="field"><label for="mrc-secours">' + dire("connexion.secours.champ") + '</label><input id="mrc-secours" placeholder="XXXX-XXXX"/></div><button class="btn btn-primary" type="button">' + dire("connexion.bouton") + '</button><p class="mrc-note">' + dire("connexion.secours.sansFeuille") + " " + dire("connexion.secours.sansAdministrateur") + '</p><span class="mrc-lien">' + dire("connexion.secours.retour") + "</span></div>";
       }]
@@ -25062,7 +25086,7 @@
       </div>
     </div>
     <div class="dialog-foot">
-      <button class="btn btn-ghost" type="button" data-close-confirm>Annuler</button>
+      <button class="btn btn-ghost" type="button" data-close-confirm id="confirmGarder">Annuler</button>
       <button class="btn btn-primary" type="button" id="confirmAction">Confirmer</button>
     </div>
   </div>
@@ -26192,7 +26216,7 @@
     /* ===================== FE-008 · Gestion des utilisateurs ===================== */
     var usersBody = document.getElementById("usersBody");
     var roleLabel = { admin: "Administrateur", user: "Collaborateur" };
-    var statusLabel = { active: "Actif", invited: "Invité", suspended: "Suspendu" };
+    var statusLabel = { active: "Actif", invited: "Invité", suspended: "Désactivé" };
 
     function activeAdminCount() {
       var n = 0;
@@ -26253,6 +26277,7 @@
       document.getElementById("confirmDesc").textContent = opts.desc;
       var act = document.getElementById("confirmAction");
       act.textContent = opts.actionLabel;
+      document.getElementById("confirmGarder").textContent = opts.garder || "Annuler";
       act.className = "btn " + (opts.danger ? "btn-danger" : "btn-primary");
       document.getElementById("confirmIco").className = "dh-ico" + (opts.danger ? " danger" : "");
       confirmCb = opts.onConfirm;
@@ -26286,18 +26311,19 @@
       html += '<button data-act="role" data-to="' + toRole + '"' + roleDisabled + ">" +
         ic('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>') +
         (role === "admin" ? "Passer collaborateur" : "Passer administrateur") + "</button>";
-      // Suspendre / réactiver (pas pour un invité)
-      if (status !== "invited") {
+      // Désactiver / réactiver : pas pour un invité, ni sur sa propre ligne (STORY-1465)
+      var moi = name === window.membreConnecte().name;
+      if (status !== "invited" && !moi) {
         if (status === "suspended") {
-          html += '<button data-act="reactivate">' + ic('<path d="M20 6 9 17l-5-5"/>') + "Réactiver l'accès</button>";
+          html += '<button data-act="reactivate">' + ic('<path d="M20 6 9 17l-5-5"/>') + "Réactiver le compte</button>";
         } else {
-          html += '<button data-act="suspend">' + ic('<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9 19.1 19.1"/>') + "Suspendre l'accès</button>";
+          html += '<button data-act="suspend">' + ic('<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9 19.1 19.1"/>') + "Désactiver le compte</button>";
         }
       }
-      html += '<div class="rm-sep"></div>';
+      if (!moi) html += '<div class="rm-sep"></div>';
       var delDisabled = lastAdmin ? " disabled" : "";
       var delLabel = status === "invited" ? "Annuler l'invitation" : "Supprimer";
-      html += '<button class="danger" data-act="delete"' + delDisabled + ">" +
+      if (!moi) html += '<button class="danger" data-act="delete"' + delDisabled + ">" +
         ic('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>') + delLabel + "</button>";
       if (lastAdmin) {
         html += '<div class="rm-hint">' + ic('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>') +
@@ -26360,24 +26386,24 @@
       }
       if (act === "suspend") {
         openConfirm({
-          title: "Suspendre l'accès", danger: true,
-          desc: "Suspendre l'accès de " + name + " ? Il ne pourra plus se connecter jusqu'à réactivation.",
-          actionLabel: "Suspendre",
-          onConfirm: function () { tr.dataset.status = "suspended"; renderStatus(tr); notify("success", "Accès suspendu", name + " ne peut plus se connecter."); }
+          title: "Désactiver le compte de " + name + " ?", danger: true,
+          desc: "Cette personne ne pourra plus se connecter et ses sessions seront fermées. Sur un appareil déjà connecté, l'accès peut durer encore 15 minutes au plus. Ce qu'elle a fait reste, à son nom. Vous pourrez réactiver son compte.",
+          actionLabel: "Désactiver",
+          onConfirm: function () { tr.dataset.status = "suspended"; renderStatus(tr); notify("success", "Compte désactivé", name + " ne peut plus se connecter."); }
         });
         return;
       }
       if (act === "reactivate") {
         tr.dataset.status = "active"; renderStatus(tr);
-        notify("success", "Accès réactivé", name + " peut de nouveau se connecter.");
+        notify("success", "Compte réactivé", name + " peut de nouveau se connecter.");
         return;
       }
       if (act === "delete") {
         var invited = tr.dataset.status === "invited";
         openConfirm({
-          title: invited ? "Annuler l'invitation" : "Supprimer l'utilisateur", danger: true,
+          title: invited ? "Annuler l'invitation de " + tr.dataset.email + " ?" : "Supprimer l'utilisateur", danger: true, garder: invited && "Garder l'invitation",
           desc: invited
-            ? "Annuler l'invitation de " + name + " ? Le lien envoyé deviendra invalide."
+            ? "Le lien reçu ne marchera plus. Vous pourrez inviter cette personne de nouveau."
             : "Supprimer " + name + " du cabinet ? Cette action est définitive (suppression logique).",
           actionLabel: invited ? "Annuler l'invitation" : "Supprimer",
           onConfirm: function () {
@@ -26386,7 +26412,7 @@
               return;
             }
             tr.remove();
-            notify("success", invited ? "Invitation annulée" : "Utilisateur supprimé", name + (invited ? " ne rejoindra pas le cabinet." : " a été retiré du cabinet."));
+            if (invited) notify("success", "Invitation annulée.", ""); else notify("success", "Utilisateur supprimé", name + " a été retiré du cabinet.");
           }
         });
         return;
@@ -42927,7 +42953,7 @@
         return pn + ' : ' + p.action;
       }
       function statutMembre(st, m) {
-        if (m.statut === 'suspended') return { k: 'mute', t: 'Suspendu' };
+        if (m.statut === 'suspended') return { k: 'mute', t: 'Désactivé' };
         if (m.actif) return { k: 'ok', t: 'Activée depuis le ' + jjmmaaaa(m.depuis) };
         if (m.statut === 'invited') return { k: concerne(st, m) ? 'warn' : 'mute', t: concerne(st, m) ? 'À activer à sa première connexion' : 'Invitation en attente' };
         return doitActiver(st, m) ? { k: 'warn', t: 'À activer à la prochaine connexion' } : { k: 'mute', t: 'Pas activée' };
@@ -43102,7 +43128,7 @@
         var mail = String((document.getElementById('l-email') || {}).value || '').trim().toLowerCase(), m = null, now = maintenant();
         S.membres.forEach(function (x) { if (x.courriel.toLowerCase() === mail) m = x; });
         if (!m) m = membre(S, window.membreConnecte().id);
-        if (m.statut === 'suspended') { L = { etape: 'refus', id: m.id, erreur: 'Ce compte est suspendu. Contactez un associé de votre cabinet.' }; return rend(); }
+        if (m.statut === 'suspended') { L = { etape: 'refus', id: m.id, erreur: 'Ce compte est désactivé. Contactez un associé de votre cabinet.' }; return rend(); }
         if (m.statut === 'invited') { L = { etape: 'refus', id: m.id, erreur: 'Votre invitation n’a pas encore été acceptée. Ouvrez le message d’invitation que vous avez reçu.' }; return rend(); }
         if (S.bloque[m.id] && S.bloque[m.id] > now) { L = { etape: 'bloque', id: m.id, erreur: msgBloque(S, m.id, now) }; return rend(); }
         if (!S.ouvert) return entrer(m.id);
