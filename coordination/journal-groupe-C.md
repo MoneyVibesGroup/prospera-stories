@@ -1267,6 +1267,14 @@ seulement.
 
 ## ⚠ Contrats
 
+**2026-12-31, `balance`, STORY-1477 (PR #245, pas encore sur `dev`) :** aux cahiers, « Ce qui vient de l'année d'avant ». Routes neuves sous
+`/api/v1/dossiers/:dossierId/cahiers` : `GET /ouverture`, `GET`, `POST` et `DELETE /reglements`, `GET`, `POST` et `DELETE /reprises-de-regularisations` ; lecture libre,
+écriture avec `balance:cahier:saisir`. Ajouts ailleurs : `sens` `REGLEMENT` et `REPRISE_REGULARISATION` au détail d'un compte ; `ENCAISSEMENT`, `PAIEMENT` et l'écart
+`REGLEMENT_SANS_MOUVEMENT` au rapprochement ; `details.ouverture` dans `CAHIERS_DEJA_SAISIS`. Rien n'est retiré. Le SHA suivra à la fusion.
+
+**2026-12-31, `balance`, STORY-1451 (PR #244, pas encore sur `dev`) :** chaque geste de balance et du conseil demande son droit ; sans lui, 403 `DROIT_INSUFFISANT`.
+**Ordre de mise en service : auth #114, puis l'écran #235, puis balance #244.** Un autre ordre ferme l'Atelier à tout le monde.
+
 **2026-12-31, `bilan` : exigences des banques et financement (STORY-1356, 1357).** Sur `dev` : #252 `04aa7a5`, #254 `f70684b`, #255 `2160c2a`.
 
 #### #252 : une garantie s'écrit à la révision lue (⚠ casse le contrat)
