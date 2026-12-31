@@ -40,7 +40,9 @@ export const MANIFESTE_BILAN = {
   // jamais opposable). Aucune route, aucun droit, aucun fait neuf.
   // 1.2.0 (2026-12-24, B, constat de A pour FE-189) : la famille `sycebnl` (associations, ordres, projets). Le service la
   // sert depuis STORY-1230 à 1234 ; sans elle, son octroi était refusé (422). Aucun droit, aucune route, aucun fait neuf.
-  version: '1.2.0',
+  // 1.3.0 (2026-12-31, STORY-1437, poste 2) : le service lit `dossier.exercice.dates-corrigees` : la
+  // liasse en brouillon prend les nouvelles dates. Aucun droit neuf.
+  version: '1.3.0',
 
   // C1 : balance est une dépendance DURE. Le bilan n'ingère que des soldes, et les soldes viennent de la
   // balance validée (`balance.created`, D14) : « balance va partout où bilan va » (seed, STORY-366).
@@ -93,6 +95,7 @@ export const MANIFESTE_BILAN = {
     'dossier.exercice.ouvert',
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
+    'dossier.exercice.dates-corrigees', // STORY-1437 : les dates corrigées d'un exercice
   ],
 
   profilCompose: 'bilan',

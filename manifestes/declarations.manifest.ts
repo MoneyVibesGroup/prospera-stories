@@ -59,7 +59,9 @@ export const MANIFESTE_DECLARATIONS = {
   // `dossier.axes.decides` (le régime décidé) pour calculer les échéances sans geste. Aucun droit neuf.
   // 1.4.0 (2026-12-29, STORY-1446, A) : les lectures du contrôle fiscal gardé entrent dans `routesLectureSeule` — un délai de
   // réponse à l'administration court même quand l'abonnement est expiré ou suspendu. Aucun droit, aucun fait neuf.
-  version: '1.4.0',
+  // 1.5.0 (2026-12-31, STORY-1437, poste 2) : le service lit `dossier.exercice.dates-corrigees` et
+  // recalcule les échéances. Aucun droit neuf.
+  version: '1.5.0',
 
   // C1 : bilan est une dépendance DURE. La DSF, livrable principal du dépôt, est produite par bilan-service ;
   // fiscal-service l'obtient (liasse figée, contenu), la met au format du canal et la dépose. « Le service
@@ -111,6 +113,7 @@ export const MANIFESTE_DECLARATIONS = {
     'dossier.exercice.ouvert',
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
+    'dossier.exercice.dates-corrigees', // STORY-1437 : les dates corrigées d'un exercice
     'dossier.axes.decides', // STORY-1414 : le régime fiscal en vigueur, pour le calcul automatique des échéances
     // bilan-service et dossier-service sont lus par endpoint documenté (liasse figée, contenu de liasse,
     // liasse déposée, portefeuille), par le proxy de l'espace (C5).
