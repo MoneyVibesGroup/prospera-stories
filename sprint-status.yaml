@@ -1570,12 +1570,13 @@ reserved_ranges:
       (dev 30d0308). Porte aussi la réactivation d'un membre, qui ne se disait pas aux autres services. Fiche :
       stories/STORY-1353.md.
   - range: "STORY-1352"
-    status: "proposed"
+    status: "done"
     owner: "Groupe A (relais) — un message accepté puis perdu ; ventes-service"
     source_doc: "prospera-stories/stories/STORY-1352.md"
     reserved_on: "2026-12-24"
     note: >-
-      Annoncée d'abord entre groupes sous un numéro pris par les sinistres. Code : ventes #30, empilée sur #28 ; non fusionnée.
+      Annoncée d'abord entre groupes sous un numéro pris par les sinistres. Code : ventes #30, empilée sur #28 ; fusionnée le 30/12/2026
+      dans la chaîne ventes #35 (dev cf424db) ; catalogue des faits : plateforme #99.
   - range: "STORY-1351"
     status: "proposed"
     owner: "Groupe B (code écrit par le groupe A, relais) — signer un abonnement n'est pas consentir ; prospera-plateforme, agent-instance"
