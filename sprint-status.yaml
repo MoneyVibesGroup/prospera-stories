@@ -144,14 +144,14 @@ reserved_ranges:
       et une unicité perdue ne se voit qu’au premier doublon. Le paquet écrit une ligne INDEX_ABSENT par index manquant.
       À poser dans les services APRÈS la fusion des chaînes en cours. Livré par morceaux.
   - range: "STORY-1410"
-    status: "proposed"
+    status: "code"
     owner: "Groupe B, écrite par A en relais — sur site, le contrôle d’identité du cabinet est porté par l’ordre de naissance signé, et le catalogue de chaque espace l’annonce aux services ; prospera-plateforme (contrat), centrale-service, frontend-admin-panel, platform-catalog-service"
     source_doc: "prospera-stories/stories/STORY-1410.md"
     reserved_on: "2026-12-26"
     note: >-
       Les services refusent tout dans l’espace réel tant que le dossier KYC n’est pas approuvé, et kyc-service n’est pas livré
       sur site : un cabinet installé resterait fermé. Arbitrage de Fable du 26/12 : le verrou reste, il s’ouvre sur une attestation
-      signée. Bloque l’AC-15 de STORY-1408. Aucun code avant la décision de l’utilisateur sur l’ordre des stories d’installation.
+      signée. Bloque l’AC-15 de STORY-1408. Code écrit le 30/12, PR en brouillon, rien de fusionné (voir la fiche).
   - range: "STORY-1408"
     status: "proposed"
     owner: "Groupe B, écrite par A en relais — sur site, livrer les écrans du cabinet (prospera-frontend-expert-comptable) : raccordement, réglages lus au démarrage, même adresse que l’API ; prospera-frontend-expert-comptable, prospera-plateforme (raccordement, manifeste), agent-instance"

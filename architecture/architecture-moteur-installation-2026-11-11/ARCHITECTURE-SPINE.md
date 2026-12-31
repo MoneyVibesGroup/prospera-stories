@@ -323,6 +323,7 @@ Une flèche = « peut appeler ou écrire vers ». Aucune flèche ne va du poste 
   | Contrat | Producteur | Consommateurs |
   |---|---|---|
   | `entitlement.changed` (v2, champs additifs `preavisJusquau`, `essai`) | partie A | modules : fait d'octroi et invalidation de cache seulement (AD-24) |
+  | **Amendement (2026-12-30, STORY-1410).** `kyc.status.changed` (v1) : ⛔ un seul producteur par endroit, jamais les deux. Sur l'hébergé, `kyc-service` ; sur site, où il n'est pas livré, le catalogue de chaque espace, d'après le contrôle porté par l'ordre de naissance signé (AD-7, AD-28), et redit avec les mêmes `eventId` et `occurredAt` | hébergé : `kyc-service` ; sur site : partie A de l'espace (`INSTANCE_HEBERGEMENT`) | dossier, balance, bilan, fiscal, paiement, notification |
   | `etat-publie.changed.essai`, `etat-publie.changed.reel` (état absolu, `eventId`, `espace`, `instanceId`) | partie A de l'espace, seule | gardes des modules **du même espace** |
   | `GET /api/instance/v1/etat-publie/{organisationId}` (service : `/api/v1/etat-publie/{organisationId}`) | partie A | coque, app expert-comptable, app mobile |
   | `contrat/etat-publie.openapi.json`, `contrat/matrice-etats.json` | partie A (dépôt `platform-catalog-service`) | coque (doublure, AD-23 de la coque), modules |
