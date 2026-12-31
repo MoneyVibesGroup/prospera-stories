@@ -70,7 +70,7 @@ Tous gardés par l'arbitrage du 31/12/2026 (h), qui a aussi fixé les phrases de
 - Un second administrateur nommé dans l'essai n'est pas reporté au réel : le premier l'invite une fois entré.
 - Auth dit d'un dirigeant qu'il est en place ou non, sans dire pourquoi : l'écran dit seulement qu'il n'a pas de compte actif.
 - À la console, la date d'une attente est celle du dernier changement de cause, pas celle de la réception.
-- Quand les données de la Reprise ne sont pas validées, l'écran du client le dit, mais le geste à faire n'a pas encore sa phrase.
+- Les données de la Reprise se valident avec un droit que le dirigeant seul donne : l'écran du client dit où, pas « validez-les ».
 
 ## Ce qui reste à jouer
 
