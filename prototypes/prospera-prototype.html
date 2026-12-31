@@ -6924,7 +6924,7 @@
     .cq-cadre[data-essai="1"] .cq-titre-demo { display: block; font-size: 0.7rem; line-height: 1.2; }
     .cq-cadre .cq-titre-demo .cq-point { display: none; }
     .cq-cadre .topbar { gap: 0.6rem; }
-    .cq-cadre .topbar .title h1 { font-size: 1.05rem; }
+    .cq-cadre .topbar .title h1 { font-size: 1.05rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
   .cq-zone { display: flex; flex-direction: column; }
   .cq-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.85rem; padding: 0.7rem 1.15rem; border-bottom: 1px solid var(--border); }
@@ -23618,7 +23618,7 @@
     ];
     var choix = $("mrcEtat"), largeur = $("mrcLargeur");
     choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
-    $("mrcTitre").textContent = T.titre + " · " + T.entrees.roles;
+    $("mrcTitre").textContent = T.titre; // comme à l'écran : la barre du haut nomme le module, pas la page
     $("mrcNom").innerHTML = '<span class="avatar">' + ICO.moi.replace("<svg ", '<svg style="width:1rem;height:1rem" ') + '</span><span class="who"><b>' + MOI.nom + "</b><span>Administrateur</span></span>" + ICO.bas; $("mrcNom").setAttribute("aria-label", MOI.nom);
     function poser(id, html) { $(id).innerHTML = html || ""; $(id).hidden = !html; }
     function rendre() {
@@ -43050,7 +43050,7 @@
       }
 
       /* ═════ Utilisateurs du cabinet ═════ */
-      function lienProfil() { return ' <a href="#" data-tf-act="vers-profil" style="font-weight:600">' + esc(RT.profil) + '</a>'; }
+      function lienProfil() { return ' <a href="#" data-tf-act="vers-profil" style="font-weight:600;color:inherit;text-decoration:underline">' + esc(RT.profil) + '</a>'; }
       function cadreReset(m) {
         var f = U.fautes || {}, autre = U.motif === D0.motifs[2], sans = !membre(S, 'awa').actif, v = { nom: m.nom };
         var bt = function (act, t, k) { return '<button type="button" class="btn btn-' + k + ' btn-sm" data-tf-act="' + act + '" data-id="' + m.id + '">' + esc(t) + '</button>'; };
@@ -43088,7 +43088,7 @@
             (m.actif && m.id !== 'awa' ? '<button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-open" data-id="' + m.id + '" aria-label="Réinitialiser la double authentification de ' + esc(m.nom) + '"' + (droit ? '' : ' disabled') + '>Réinitialiser</button>' : '<span></span>') + form + '</li>';
         }).join('') + '</ul>';
         if (U.msg) h += '<p class="tf-msg ' + (U.ton || 'ok') + '" role="' + (U.ton === 'bad' ? 'alert' : 'status') + '">' + (U.ton ? IC.warn : IC.ok) + '<span>' + esc(U.msg) + (U.profil ? lienProfil() : '') + '</span></p>';
-        if (seulAdmin(S) && admin()) h += '<p style="margin:0.6rem 0 0;font-size:0.84rem;color:var(--muted-fg)">' + esc(RT.seul) + '</p>';
+        if (seulAdmin(S) && admin()) h += '<p style="margin:0.6rem 0 0;font-size:0.84rem;color:var(--muted-fg)">' + esc(RT.seul.replace(/Money Vibes\.$/, 'Money Vibes au +228\u00a070\u00a051\u00a077\u00a094, de 8\u00a0h à 18\u00a0h.')) + '</p>' /* le numéro est un réglage de l'installation, comme dans la coque */;
         h += '<details class="tf-det"><summary>La piste (' + pl(S.piste.length, 'ligne', 'lignes') + ')</summary><ol class="tf-piste">' + S.piste.slice().reverse().map(function (p) { return '<li><time>' + jjmmaaaa(p.le) + ' à ' + hhmm(p.le) + '</time> ' + esc(lignePiste(S, p)) + '</li>'; }).join('') + '</ol></details></div>';
         host.innerHTML = h;
       }
