@@ -295,8 +295,9 @@ debut, fin }`). Effet ajouté : `EXERCICES_NON_CONTIGUS`.
 
 ### Décisions
 
-- **D-1437-1.** La liste des services à consulter est une configuration, `SERVICES_DES_EXERCICES=<nom>=<adresse>,…`, ou `AUCUN`. Absente, la correction répond
-  `EXERCICES_NON_VERIFIES` : un service oublié ne se découvre jamais après coup.
+- **D-1437-1.** La liste des services à consulter est une configuration, `SERVICES_DES_EXERCICES=<nom>=<adresse>,…`, ou `<nom>=ABSENT` pour un
+  service qui n'est pas installé. Cinq sont attendus : `balance-service`, `bilan-service`, `comptabilite-service`, `fiscal-service`, `document-service`. Il en
+  manque un : la correction répond `EXERCICES_NON_VERIFIES` et le journal le nomme (révisée par C le 2026-12-31 ; `AUCUN` n'existe plus).
 - **D-1437-2.** Le jeton de service, pas celui du membre : un cabinet dont un module n'est plus au contrat y a encore des données, et un refus de droit ne
   doit pas se lire « rien sur cet exercice ».
 - **D-1437-3.** La correction s'écrit avant la moitié de la durée du plus court accord. Au-delà, elle s'annule.
@@ -324,9 +325,23 @@ muet, lent ou hors contrat, une réponse de la base perdue. Suites unitaire et H
 **Pas prouvé ici.** Docker, Kafka réel, et les vrais services : ils sont remplacés par des serveurs HTTP locaux.
 
 **À savoir.**
-- Sans `SERVICES_DES_EXERCICES`, la correction répond 503. **Ne pas mettre `AUCUN` en attendant les autres services** : une date se corrigerait sans leur accord.
+- Tant que les cinq services ne sont pas nommés, la correction répond 503. **Ne pas écrire `ABSENT` pour un service installé qui ne répond pas encore** : ses dates
+  ne suivraient pas.
 - Topic à créer : `dossier.exercice.dates-corrigees`. `JETON_DES_EXERCICES` : 32 caractères au moins.
 - Si la base ne dit pas si la correction est écrite, l'accord n'est pas rendu : il expire seul.
 - Réunir #86 et #89 faisait perdre ses zones au paquet zone franche 2027 (`paquets-packages.miroir.ts`) : corrigé dans #93, à garder en réglant les conflits.
 - La collection de verrous de STORY-1439 (`verrous_ouverture_exercice`) manquait au plan d'effacement : ajoutée dans #93.
 - `dev` a avancé : #93 a 16 fichiers en conflit avec lui, dont 13 viennent déjà de #86, #87 et #89.
+
+## Reprise par C (2026-12-31)
+
+Branche `c-1437-dossier` (e10ba4b), posée sur la version unique de `dossier-service` (#86 à #91). Elle remplace #93 à l'intégration.
+
+- Les cinq services attendus sont nommés dans le code (D-1437-1).
+- Refus `DECLARATIONS_HORS_DATES` et `DECLARATIONS_APRES_LA_FIN`, effet `DECLARATIONS_GARDEES` (compléments K du contrat).
+- Un conflit passager à l'écriture se rejoue ; un dossier archivé pendant les accords refuse la correction.
+- Un exercice repris prend son tour : une correction faite au même moment le voit.
+- Un fait de balance ou de liasse parti avant la correction ne garde plus l'ancien état au portefeuille.
+- Une date qui n'existe pas (31 juin) est refusée.
+
+Essais légers verts. Contrôles complets et essais sur un vrai MongoDB : en file.
