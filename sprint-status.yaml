@@ -310,12 +310,12 @@ reserved_ranges:
     note: >-
       demande de l'utilisateur du 29/12 ; fiche complète par C
   - range: "STORY-1440"
-    status: "in-progress"
+    status: "code"
     owner: "C"
     source_doc: "prospera-stories/stories/STORY-1440.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : en cours depuis le 2026-12-31 (branche `MNV-1440`), partie serveur (bilan-service). Codée par-dessus la chaîne bilan ; la console reste à A.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : partie serveur codée le 2026-12-31, sans Docker, bilan #277 (`MNV-1440`, sur `STORY-1475-sur-la-chaine`), non fusionnée. La console reste à A, le contrôle à la fabrication d'une version à B.
       Aucune session du poste 1 ne la prend.
       demande de l utilisateur du 29/12 ; serveur C, console A
   - range: "STORY-1441"
