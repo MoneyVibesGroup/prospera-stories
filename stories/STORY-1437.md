@@ -1,6 +1,6 @@
 # STORY-1437 : corriger les dates d'un exercice, puis refuser ceux qui se chevauchent
 
-Status: in-progress — partie serveur, poste 2, 2026-12-31 : contrat commun ci-dessous, puis `dossier-service` (`MNV-1437`), puis les autres services un par un. Fiche écrite le 2026-12-26 par C, relue par A, choix et textes arbitrés le même jour. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
+Status: in-progress — partie serveur, poste 2, 2026-12-31 : contrat commun ci-dessous ; **`dossier-service` codé, PR #93** ; restent `balance`, `bilan`, comptabilité, fiscal et `document`, un par un. Fiche écrite le 2026-12-26 par C, relue par A, choix et textes arbitrés le même jour. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
 
 **Nature :** manque trouvé en écrivant STORY-1436. **Complexité :** grande (plusieurs services lisent ces dates).
 **Dépôts :** `dossier-service`, les services qui gardent les exercices (`balance-service`, `bilan-service`, `document-service`, `prospera-comptabilite-service`, `prospera-fiscal-service`… liste à établir), `prospera-frontend-expert-comptable`.
@@ -261,3 +261,22 @@ debut, fin }`). Effet ajouté : `EXERCICES_NON_CONTIGUS`.
 - **D-1437-8.** Un exercice repris se corrige clos, par l'administrateur, avec les mêmes accords.
 - **D-1437-9.** Le refus des chevauchements **à l'ouverture** (AC-8) et la suppression d'un exercice vide (AC-11) viennent dans une PR à part, à intégrer quand tous les
   services répondent. Avant, ils enfermeraient le cabinet.
+
+## Livraison de `dossier-service` (poste 2, 2026-12-31)
+
+| PR | Base | Rôle |
+|---|---|---|
+| dossier #93 | `STORY-1439-pas3-dossier` (#89), avec #86 et #87 réunies dedans | l'aperçu, la correction, l'accord demandé aux services, le fait publié |
+
+**Prouvé ici.** Sur un vrai MongoDB : tout s'écrit ou rien, deux corrections en même temps (une seule passe), un exercice ouvert pendant les accords, un service
+muet, lent ou hors contrat, une réponse de la base perdue. Suites unitaire et HTTP complètes. Un seul essai rouge, `source-des-droits`, déjà corrigé sur `dev` (`4d8b2a2`).
+
+**Pas prouvé ici.** Docker, Kafka réel, et les vrais services : ils sont remplacés par des serveurs HTTP locaux.
+
+**À savoir.**
+- Sans `SERVICES_DES_EXERCICES`, la correction répond 503. **Ne pas mettre `AUCUN` en attendant les autres services** : une date se corrigerait sans leur accord.
+- Topic à créer : `dossier.exercice.dates-corrigees`. `JETON_DES_EXERCICES` : 32 caractères au moins.
+- Si la base ne dit pas si la correction est écrite, l'accord n'est pas rendu : il expire seul.
+- Réunir #86 et #89 faisait perdre ses zones au paquet zone franche 2027 (`paquets-packages.miroir.ts`) : corrigé dans #93, à garder en réglant les conflits.
+- La collection de verrous de STORY-1439 (`verrous_ouverture_exercice`) manquait au plan d'effacement : ajoutée dans #93.
+- `dev` a avancé : #93 a 16 fichiers en conflit avec lui, dont 13 viennent déjà de #86, #87 et #89.

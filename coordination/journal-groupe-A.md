@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **poste 2** (31/12) : STORY-1437, le serveur de `dossier-service` est codé (PR dossier #93). Le contrat de l'écran (aperçu, puis correction avec `empreinte` et `motif`)
+  est dans la fiche, « Routes pour l'écran ». **Ne pas ouvrir l'écran aux cabinets avant la livraison des autres services** : la correction répond 503 d'ici là.
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1437, 1440, 1452, 1469 et 1470 réservées, **partie serveur seule** ; leurs écrans
   restent à A. **1470 codée le 31/12** (comptabilité #99, balance #242) : routes et refus dans la fiche, l'écran peut se préparer.
   **1469 codée le 31/12** (comptabilité #100, balance #243) : `aNouveaux.journal` peut être `null` ; « Contrat, pour l'écran » dans la fiche.
