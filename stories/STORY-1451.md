@@ -1,6 +1,7 @@
 # STORY-1451 : Droits de la balance et du conseil
 
-Status: ready-for-dev — réservée et relevée par A le 2026-12-29, **rédigée par C** le même jour. Rien n'est codé.
+Status: in-progress — réservée et relevée par A le 2026-12-29, **rédigée par C** le même jour. Codés, non fusionnés : auth (#114), écrans
+(#235), balance (branche `STORY-1451-droits`, sur la branche de STORY-1470). Mise en service dans cet ordre.
 
 **Dépôts :** `auth-service`, `prospera-frontend-expert-comptable`, puis `balance-service`. **Titulaires :** auth, groupe B ; écrans, groupe A ;
 balance et manifestes, groupe C.
@@ -134,6 +135,11 @@ rien : il suit l'AC-5. L'écriture garde le droit de la table.
   serait bloqué.
 - Écarté : un droit par geste sur les immobilisations, et la révision rangée sous `balance:balance:valider`.
 - « Terminer la revue analytique » et « ranger l'état de rapprochement » restent au collaborateur, qui les fait déjà aujourd'hui.
+
+- **31/12/2026, C** : les deux routes du gel des cahiers (STORY-1470, écrites après cette fiche) exigent `balance:cahier:saisir`, que les
+  quatre rôles ont. « Oublier une mémoire du cabinet » garde son rôle `TENANT_ADMIN`, en plus du droit.
+- **31/12/2026, C** : trois calculs qui n'écrivent rien restent libres : analyser un fichier d'import, suggérer un compte, réévaluer les
+  devises. Simuler un scénario n'écrit rien non plus, mais garde son droit.
 
 ## À demander à l'expert-comptable, sans bloquer
 
