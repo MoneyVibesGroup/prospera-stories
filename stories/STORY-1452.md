@@ -1,6 +1,6 @@
 # STORY-1452 : ne pas relancer un client dont le règlement est déjà en comptabilité
 
-Status: in-progress (poste 2, 2026-12-31, partie serveur) — fiche écrite le 2026-12-29 par A à la demande de C ; **relue par C** (comptabilité) le même jour, à relire par D (`ventes-service`).
+Status: code (poste 2, 2026-12-31, partie serveur : comptabilité #101, ventes #37, non fusionnées) — fiche écrite le 2026-12-29 par A à la demande de C ; **relue par C** (comptabilité) le même jour, à relire par D (`ventes-service`).
 
 **Nature :** défaut trouvé en répondant à C sur STORY-1439 (AC-13) ; il existe déjà avec un seul exercice ouvert. **Complexité :** moyenne.
 **Dépôts :** `prospera-ventes-service` (D) et `prospera-comptabilite-service` (le fait à publier). Écran : si la vue change, A.
@@ -112,3 +112,34 @@ S'il reste des règlements non rapprochés **des deux côtés**, le reste dû es
 - **D-1452-3 :** un lettrage de plusieurs factures répartit les règlements dans l'ordre des lignes.
 - **D-1452-4 :** AC-10 tombe (aucun client n'a encore utilisé les services).
 - **D-1452-5 :** pendant le doute, les étapes du calendrier sont sautées avec leur motif et ne se rattrapent pas.
+
+## Livraison (poste 2, 2026-12-31)
+
+| PR | Base | Rôle |
+|---|---|---|
+| comptabilité #101 | `dev`, posée sur #100 (STORY-1469) | publie le règlement de chaque facture émise |
+| ventes #37 | `dev` | le lit, rapproche, fait taire les relances, pose la question |
+
+L'ordre entre les deux est libre : `ventes` ne change rien tant que rien n'est publié.
+
+**Prouvé ici.** Comptabilité : 2 997 essais unitaires, 13 essais de bout en bout sur un vrai MongoDB (Kafka simulé en mémoire), dont un délettrage en 2026
+pendant une validation en 2027, et 202 essais voisins. Ventes : 1 227 unitaires, 5 essais HTTP neufs sur un vrai MongoDB et 76 voisins. Un rouge à
+`relances-pme-http` (« l'index sert chaque page »), le même sur `dev` : le MongoDB de ce poste choisit un autre index.
+
+**À savoir.**
+- **D-1452-6 :** une facture contre-passée puis lettrée compte comme un avoir (`nature: AVOIR`) : elle se tait, sans être dite payée par le client.
+- Une réponse du dirigeant se corrige en répondant de nouveau ; si un règlement change ensuite, la question revient.
+- Un à-nouveau écrit avant cette version ne garde pas sa facture : ses règlements lettrés dans l'exercice suivant ne partent pas vers `ventes`.
+- Pendant le doute, la page publique du client montre le reste dû le plus élevé des deux ; aucun message ne part.
+
+**Contrat, pour l'écran (A).**
+- Facture et ligne d'impayé : `reglementAConfirmer`, `null` ou `{ situation, saisis[], duComptable[], resteDuSiLeMemeMineur, resteDuSiDeuxMineur }` ;
+  chaque règlement : `{ id, montantMineur, le, reference }`.
+- Liste des paiements : en plus de `paiements`, `reglementsDuComptable[]` (`paiementId` rempli : le même règlement, déjà saisi par le dirigeant),
+  `reglementAConfirmer`, `confirmation` (`reponse`, `par`, `le`).
+- Réponse : `POST …/factures/{factureId}/reglements/confirmation`. Refus : `CONFIRMATION_INVALIDE` (400), `REGLEMENTS_CHANGES` (409, avec la question du jour).
+- Relancer à la main : `REGLEMENT_A_CONFIRMER` (409). Une étape sautée peut porter ce même motif.
+
+**Reste au poste 1.** Un essai sous Docker et vrai Kafka entre les deux services : lettrer, voir la relance se taire. Ajouter le fait aux manifestes
+(`publie` de `comptabilite`, `consomme` de `facturation`), dans les services et ici ensemble. Déclarer `KAFKA_REGLEMENTS_DU_COMPTABLE_GROUP_ID` (facultative)
+dans les raccordements de `prospera-plateforme`. **C** relit la comptabilité, **D** relit `ventes`, **A** arbitre les textes et l'écran.

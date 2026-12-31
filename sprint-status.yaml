@@ -399,12 +399,12 @@ reserved_ranges:
     note: >-
       Fiche rédigée par C le 29/12 : seize droits ; auth (B), puis écrans (A), puis garde de balance-service (C).
   - range: "STORY-1452"
-    status: "in-progress"
+    status: "code"
     owner: "groupe D (ventes) ; comptabilité relue par C"
     source_doc: "prospera-stories/stories/STORY-1452.md"
     reserved_on: "2026-12-29"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : réservée : comptabilité par-dessus STORY-1439 (pas 1 et 2), puis ventes. Relectures de C et D gardées.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : partie serveur codée le 2026-12-31, sans Docker, branches `MNV-1452`, non fusionnées : comptabilité #101 (sur STORY-1469) et ventes #37 (sur dev). Écran à A, relectures de C et D gardées.
       Aucune session du poste 1 ne la prend.
       Défaut trouvé par A en répondant à C (1439 AC-13) : ventes-service relance sur ses seuls paiements saisis, sans connaître le lettrage de la comptabilité.
   - range: "STORY-1453"
