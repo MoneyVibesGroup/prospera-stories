@@ -36,6 +36,7 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1480 réservée par A (31/12)** : prévenir les cabinets qui ont envoyé une lettre pendant une relecture annoncée à tort.
 - **STORY-1479 réservée par A (31/12)** : déclarer la TVA des prestations de services au règlement.
 - **STORY-1478 réservée par A (31/12)** : aux cahiers, enregistrer un mouvement d'argent qui n'est ni une charge ni un produit.
 - **STORY-1477 réservée par A (31/12)** : aux cahiers, solder une facture déjà comptée en charge l'année d'avant.
