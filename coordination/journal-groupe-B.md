@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **poste 2** (31/12) : STORY-1437, fait neuf `dossier.exercice.dates-corrigees` v1 (PR dossier #93). Topic à créer ; `SERVICES_DES_EXERCICES` et
+  `JETON_DES_EXERCICES` à prévoir au déploiement ; jamais `AUCUN` là où d'autres services gardent des exercices.
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1418 — **code** : PR plateforme #111, à intégrer par le poste 1, puis
   étiquette `index-absents-v1`. La pose dans les services reste à chaque groupe.
   **STORY-1470 codée le 31/12** (comptabilité #99, balance #242) : à relire par B.

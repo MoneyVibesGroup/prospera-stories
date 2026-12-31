@@ -293,7 +293,7 @@ reserved_ranges:
     reserved_on: "2026-12-26"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : réservée, partie serveur. Codée par-dessus les branches de STORY-1439, 1432, 1436 et 1438 ; l'écran reste à A.
-      Aucune session du poste 1 ne la prend.
+      Aucune session du poste 1 ne la prend. `dossier-service` codé : PR #93, non fusionnée, après #86, #87 et #89. Restent balance, bilan, comptabilité, fiscal, document.
       Avant le premier client, après les chaînes, STORY-1432 et STORY-1436. Une route pour corriger les dates d'abord ; le refus des chevauchements seul enfermerait le cabinet.
   - range: "STORY-1438"
     status: "proposed"
