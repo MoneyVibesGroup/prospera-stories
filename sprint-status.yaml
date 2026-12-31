@@ -1507,7 +1507,7 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-1358.md"
     reserved_on: "2026-12-25"
     note: >-
-      Exigée avant la 1.0. Après AP-52, sur le modèle de STORY-1356. Fiche écrite juste avant le code.
+      Exigée avant la 1.0. Après AP-52, sur le modèle de STORY-1356. Fiche écrite le 31/12/2026, à relire par le groupe B avant le code.
   - range: "STORY-1356"
     status: "proposed"
     owner: "Groupe A — annuler une relecture notée par erreur sur les exigences d'une banque (AP-50, point f) ; prospera-bilan-service, BFF, console"
