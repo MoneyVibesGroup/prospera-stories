@@ -1,7 +1,7 @@
 # STORY-1451 : Droits de la balance et du conseil
 
-Status: in-progress — réservée et relevée par A le 2026-12-29, **rédigée par C** le même jour. Codés, non fusionnés : auth (#114), écrans
-(#235), balance (branche `STORY-1451-droits`, sur la branche de STORY-1470). Mise en service dans cet ordre.
+Status: code — réservée et relevée par A le 2026-12-29, **rédigée par C** le même jour. Codés, non fusionnés : auth (#114), écrans
+(#235), balance (#244, sur la branche de STORY-1469). Mise en service dans cet ordre.
 
 **Dépôts :** `auth-service`, `prospera-frontend-expert-comptable`, puis `balance-service`. **Titulaires :** auth, groupe B ; écrans, groupe A ;
 balance et manifestes, groupe C.

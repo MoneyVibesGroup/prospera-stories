@@ -1,6 +1,6 @@
 # STORY-1477 : aux cahiers, solder ce qui vient de l'année d'avant
 
-Status: draft — réservée par A le 2026-12-31, **rédigée par C** le même jour, **relue par B** le 2026-12-31 : accord, avec les corrections de la fin de la fiche. Rien n'est codé.
+Status: code — réservée par A le 2026-12-31, rédigée par C, relue par B le même jour. Codée : `balance-service` #245 (brouillon, sur #244) ; preuves en cours. Écran : A.
 
 **Dépôts :** `balance-service` (C), puis `prospera-frontend-expert-comptable` (A).
 **Origine :** constat de B en répondant à STORY-1469 (docs #2253, D-1469-3, point 4).
@@ -159,3 +159,19 @@ repris. C'est la même cause, et cela touche chaque mois tout client soumis à l
 - Point 6, **vérifié dans le code** : la balance des cahiers additionne les soldes repris, les recettes (classe 7) et les dépenses (classe 6), avec
   leur TVA. Rien d'autre n'y entre. Aucun geste ne paie donc la TVA ou l'acompte d'impôt de l'année, et aucun n'enregistre un emprunt, un apport,
   un virement de la caisse à la banque ou l'achat d'un bien immobilisé. Une story à part, dans la V1, juste après celle-ci.
+
+## Livraison de C (2026-12-31)
+
+Code : `balance-service` #245, sur #244 (STORY-1451). Essais en cours dans la suite unique de balance ; vrai MongoDB encore à jouer. Contrat pour l'écran :
+journal de C, « ⚠ Contrats ».
+
+Choix faits en écrivant, à relire :
+- **Reprise par compte** : en plusieurs parts et vers plusieurs comptes de charge ou de produit, jusqu'au reste. Elle remplace D-1477-4 quand la comptabilité n'a pas donné la liste.
+- **443 et 445** (TVA due ou à récupérer d'un mois de l'an dernier) se règlent comme une dette ou une créance. **49, 478 et 479** restent ouverts, sans geste.
+- **4098 et 4198** (rabais à obtenir ou à accorder) se règlent.
+- **Hors SYSCOHADA** (microfinance, assurances, entités à but non lucratif) : 422 `OUVERTURE_NON_SOURCEE`, faute d'une liste de comptes sourcée.
+- Un geste se **supprime** et se ressaisit ; il ne se modifie pas.
+- **Comptabilité indisponible** : la page le dit, et la reprise par compte reste possible.
+- Une **avance imputée** reste dans les écarts du rapprochement, jusqu'à ce que le cabinet la rapproche avec sa facture.
+
+Constat hors de la story : supprimer une ligne de cahier déjà rapprochée laisse un rapprochement orphelin. C'était déjà vrai des recettes et des dépenses.

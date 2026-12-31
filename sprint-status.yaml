@@ -392,12 +392,13 @@ reserved_ranges:
     note: >-
       fiscal-service puis front (onglets de FE-113). Corriger l'identifiant fiscal et le régime d'une implantation, avec motif et trace ; ce qui est déposé ne change pas. STORY-1442 garde le NIF d'une personne.
   - range: "STORY-1451"
-    status: "ready-for-dev"
+    status: "code"
     owner: "groupe C"
     source_doc: "prospera-stories/stories/STORY-1451.md"
     reserved_on: "2026-12-26"
     note: >-
       Fiche rédigée par C le 29/12 : seize droits ; auth (B), puis écrans (A), puis garde de balance-service (C).
+      31/12 : auth #114, écrans #235, balance #244 ; mise en service dans cet ordre.
   - range: "STORY-1452"
     status: "code"
     owner: "groupe D (ventes) ; comptabilité relue par C"
@@ -560,12 +561,13 @@ reserved_ranges:
     note: >-
       V1 ; prospera-app seul, au-dessus de 1463 ; contrat d'auth déjà servi
   - range: "STORY-1477"
-    status: "draft"
+    status: "code"
     owner: "C"
     source_doc: "prospera-stories/stories/STORY-1477.md"
     reserved_on: "2026-12-31"
     note: >-
       réservée par A à la demande de C ; constat de B, docs #2253
+      31/12 : codée, balance #245 (sur #244) ; écran à A.
   - range: "STORY-1478"
     status: "ready-for-dev"
     owner: "groupe-C"
