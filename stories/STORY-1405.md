@@ -36,6 +36,7 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | AC-3 | ⛔ `dirigeantId` n'est **jamais vidé** par cette voie : l'ancien y reste, l'attente le masque. Vidé, le fondateur redeviendrait dirigeant partout où le repli joue | essai, mutation |
 | AC-4 | **Première connexion de l'attendu** : il est posé une fois, l'attente s'efface dans la même transaction, il reçoit son avis. Deux connexions en même temps ne le posent qu'une fois | essai, connexions simultanées |
 | AC-5 | Le compte créé est rattaché à la personne **par ce que l'état signé porte d'elle**, jamais par son nom : une invitation à l'adresse dont l'état porte l'empreinte crée le compte sous l'identifiant signé | essai : bonne adresse, autre adresse, même nom |
+| AC-5 bis | **Attendu, invité, supprimé avant d'entrer, puis réinvité** à la même adresse : son compte se rouvre sous le même identifiant (lien, rôle et appartenance neufs), et il devient dirigeant en entrant. Un compte qui a servi ne se rouvre pas : `409 DIRIGEANT_ATTENDU_COMPTE_SUPPRIME`, avec quoi demander à Money Vibes. Une autre adresse ne rouvre rien | essais sur la suppression d'aujourd'hui et sur l'annulation de 1472 ; mutations |
 | AC-6 | **Une révision plus ancienne ne fait rien.** La même, reçue deux fois, ne pose, ne journalise et n'avise qu'une fois. Une plus récente remplace l'attente ; si elle renomme l'ancien, il est remis | un essai par cas ; ordres dans le désordre |
 | AC-7 | auth ne change que sur une charge **signée et revérifiée par le catalogue** : fausse signature, autre instance, clé révoquée, autre organisation ⇒ refus, auth n'est pas appelé | un essai par refus ; mutations |
 | AC-8 | **auth injoignable** : l'agent garde le changement et le représente, sans rien perdre, redémarrage compris | essai de l'agent et du catalogue |
@@ -90,7 +91,9 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 
 ## Ce qui manque encore, hors de cette story
 
-1. ⛔ **À la centrale, aucun geste ne nomme un autre dirigeant après la naissance.** Un nouvel ordre de naissance renomme toujours le premier administrateur, et `PUT …/contrat-client` refuse un second dirigeant (`409 DIRIGEANT_DEJA_ENREGISTRE`). Sans ce geste, préparé par une personne et approuvé par une autre, cette story n'a rien à recevoir. À faire avec 1406 : même écran, mêmes deux personnes.
+1. ⛔ **À la centrale, aucun geste ne nomme un autre dirigeant après la naissance.** Un nouvel ordre de naissance renomme toujours le premier administrateur, et `PUT …/contrat-client` refuse un second dirigeant (`409 DIRIGEANT_DEJA_ENREGISTRE`). Sans ce geste, préparé par une personne et approuvé par une autre, cette story n'a rien à recevoir. À faire avec 1406 : même écran, mêmes deux personnes. La fiche de 1406 devra dire aussi :
+   - quand le successeur a déjà un compte dans l'organisation (un associé), le geste demande **l'identifiant de ce compte** ; un identifiant neuf le laisserait attendu alors qu'il est déjà là ;
+   - avec `ATTENDU`, auth rend un **motif** quand une adresse de l'organisation a l'empreinte signée sous un autre identifiant, et `supervision.dirigeant` le relaie à la centrale. ⛔ Cette personne n'est jamais posée d'office.
 2. **Les écrans** : bandeau des administrateurs, message à l'ancien dirigeant, confirmation une par une.
 3. **Cinq modèles de courrier** (D) : `dirigeant-signe-ancien`, `-ancien-attendu`, `-nouveau`, `-administrateur`, `-administrateur-attendu`.
 
@@ -103,4 +106,6 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | L'ancien est remis pendant l'attente : qui est avisé ? | Lui seul |
 | L'heure des avis | Celle du pays de l'entreprise : UTC+1 pour huit pays, sinon l'heure de Lomé |
 | L'essai suit-il ? | Non, le réel seul |
+| L'attendu a déjà eu un compte qui a servi, puis a été supprimé | Refus dit à l'administrateur : le compte ne se rouvre pas, et son adresse reste prise. Money Vibes désigne la personne de nouveau, avec une autre adresse |
+| « Invitez-le » ne dit pas avec quel rôle. Invité comme « Collaborateur » dans un cabinet, il est posé dirigeant sans ses droits | Texte à arbitrer : nommer le rôle « Administrateur », le mot de la fenêtre « Inviter un membre » |
 | Une désignation survit-elle au dirigeant qui l'a donnée ? | Suspendue par prudence ; **à un juriste** |
