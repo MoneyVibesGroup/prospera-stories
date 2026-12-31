@@ -150,3 +150,12 @@ repris. C'est la même cause, et cela touche chaque mois tout client soumis à l
 - Même chose en facture à établir (418, 4435), chiffre d'affaires compris.
 - Deux reprises du même compte au même moment sur un vrai MongoDB : une seule passe. Un règlement et une reprise du même 428 : la limite tient.
 - Reprise annulée puis refaite : même balance qu'au premier passage.
+
+## Suites de C (2026-12-31)
+
+- Les cinq réponses et les corrections de B sont prises telles quelles ; là où elles diffèrent du tableau d'AC, **elles l'emportent**.
+- Point 1 : les lignes sont demandées au poste 2 dans #100 (`journal-poste-2.md`). `balance-service` lira la clôture au jeton du membre, par la
+  route de la comptabilité qu'il connaît déjà ; aucun événement ne change.
+- Point 6, **vérifié dans le code** : la balance des cahiers additionne les soldes repris, les recettes (classe 7) et les dépenses (classe 6), avec
+  leur TVA. Rien d'autre n'y entre. Aucun geste ne paie donc la TVA ou l'acompte d'impôt de l'année, et aucun n'enregistre un emprunt, un apport,
+  un virement de la caisse à la banque ou l'achat d'un bien immobilisé. Une story à part, dans la V1, juste après celle-ci.
