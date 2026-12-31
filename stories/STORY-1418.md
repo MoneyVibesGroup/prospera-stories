@@ -1,6 +1,6 @@
 # STORY-1418 : un index MongoDB refusé au démarrage se voit
 
-Status: proposed (réservée le 2026-12-26).
+Status: code (poste 2, 2026-12-31), le paquet — plateforme PR #111, non fusionnée. La pose dans les services reste à faire.
 
 **Complexité :** petite, livrée par morceaux. **Dépôts :** `prospera-plateforme` (paquet commun), puis chaque service qui déclare des index.
 **Lot :** lot 10 du groupe B pour le paquet ; chaque groupe l'ajoute à ses services.
@@ -30,3 +30,12 @@ perdue ne se voit qu'au premier doublon. Le cas a été constaté dans plusieurs
 - Après la fusion des chaînes en cours : aucune tête en essai ne bouge pour cette story.
 - `prospera-notification-service` garde la version du groupe D, puis passe au paquet.
 - Chaque groupe ajoute le paquet à ses services, avec une enveloppe NestJS de quelques lignes propre au service.
+
+## Livraison du paquet (poste 2, 2026-12-31)
+
+- `paquets/index-absents/` : `indexAbsents(connexion, journal)`, tiré du code du groupe D, même comportement. Recette de pose dans son `README.md`.
+- **Prouvé ici** : AC-1, AC-2, AC-3, AC-4 (codes 11000, 85 et 86 sur MongoDB 7.0.14), AC-6, AC-7. Suite de la plateforme : 1 253 sur 1 253.
+  Huit mutations, toutes attrapées.
+- **AC-5 en partie** : la fonction n'échoue pas sur un refus, et la base reste utilisable. « Le service démarre et `/health` ne change pas » se
+  prouve dans chaque service, avec son enveloppe.
+- **Reste au poste 1** : relire, fusionner, poser l'étiquette `index-absents-v1`. **À chaque groupe** : la pose dans ses services.

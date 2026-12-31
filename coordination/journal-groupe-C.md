@@ -4,8 +4,8 @@
 
 ## État
 
-- 🖥 **poste 2** (30/12, accord de l'utilisateur) : **STORY-1475 en cours** (balances et états du bilan jusqu'à 2 Mo).
-  **STORY-1437, 1440, 1452, 1469 et 1470 réservées**, partie serveur, après 1475 et 1418.
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1475 — **code** : PR balance #241, bilan #276, à intégrer par le poste 1 après #240 et #275.
+  **STORY-1437, 1440, 1452, 1469 et 1470 réservées**, partie serveur, à venir.
   Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
   Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1289 — **code** : dossier-service PR #90 (`MNV-1289`, base `dev`), non fusionnée, à intégrer par le poste 1 : `docker compose up`,
@@ -1263,6 +1263,9 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+**2026-12-31, STORY-1475 (poste 2), `balance`, `bilan` :** les balances, les lots de cahier, les éléments d'une feuille de justification et les états du bilan
+acceptent un corps JSON jusqu'à **2 Mo**, au lieu de 100 Ko. Au-delà : 413 `CORPS_TROP_VOLUMINEUX`. Aucun champ ne change ; rien à faire côté écran.
 
 **2026-12-30, STORY-1289 (poste 2), `dossier-service` :** champ facultatif neuf `lectures: [{ lectureId, typeDocument: STATUTS | CARTE_CFE }]` (10 au plus) sur `POST /dossiers` et `PATCH /dossiers/{id}` ; `dossier-service` émet `document.lecture.validee@1`, une fois par lecture et par organisation. Schéma de STORY-1288 inchangé.
 

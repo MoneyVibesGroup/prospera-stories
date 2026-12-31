@@ -1,6 +1,6 @@
 # STORY-1475 : accepter les grandes balances et les grands états du bilan
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-30 **avant le code**, demandée par l'utilisateur le même jour.
+Status: code (poste 2, 2026-12-31) — balance PR #241, bilan PR #276, non fusionnées. Fiche écrite le 2026-12-30 **avant le code**.
 
 **Nature :** défaut, trouvé par le relevé AC-5 de STORY-1447. **Complexité :** petite.
 **Dépôts :** `prospera-balance-service` et `prospera-bilan-service`, une PR chacun, posée sur `MNV-1447`.
@@ -40,3 +40,13 @@ aussi. Le corps est lu avant la vérification du jeton : la limite reste donc se
 
 `document-service` (récolement, destructions, saisie de texte) et `notification` (pièces jointes) : voir AC-5 de STORY-1447. Une feuille de
 justification peut en théorie dépasser 2 Mo (200 tableaux de 500 lignes) : elle reçoit alors le 413.
+
+## Livraison (poste 2, 2026-12-31)
+
+- `src/common/http/taille-des-corps.ts` dans les deux services : la liste des routes, la borne, et `configurerTailleDesCorps`, posé dans `main.ts`
+  **après CORS** (sinon le navigateur ne pourrait pas lire le 413).
+- **Prouvé ici** : AC-1 à AC-5, par HTTP à travers le vrai lecteur de corps. Sur chaque route, 2 Mo passent et un octet de plus est refusé.
+  Neuf mutations, toutes attrapées. Suite unitaire de `balance` : 6 929 verts, un rouge qui l'est aussi sans la story. `bilan` : mêmes
+  fichiers rouges avec et sans la story (paquets absents du poste 2).
+- **Reste au poste 1** : intégrer 1447 d'abord ; suite complète de `bilan` avec ses dépendances, e2e, `docker compose up`, et un envoi réel de
+  plus de 100 Ko depuis l'écran, toute passerelle comprise.
