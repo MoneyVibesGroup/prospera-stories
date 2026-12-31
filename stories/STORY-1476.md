@@ -26,5 +26,32 @@ a déjà ce bouton.
 - `POST /api/v1/users/:id/resend-invitation`, sans corps : un lien neuf, l'ancien meurt.
 - `GET /api/v1/users` rend `derniereRemise` d'une personne invitée : en cours, acceptée, échouée.
 
+| Réponse | Ce que dit l'écran |
+|---|---|
+| 201, la personne a un rôle | « Invitation créée. L'e-mail part à {adresse}. » ; la liste est relue |
+| 201, `roleMetier` est `null` | « {nom} n'a encore aucun droit dans vos modules : choisissez son rôle », et le bouton y mène |
+| 409 | La personne est dans la liste : l'écran la nomme. Sinon : « Cette adresse ne peut pas être invitée ». Le service ne dit pas pourquoi, exprès |
+| 422 `CANAL_PAS_PRET` | L'envoi des e-mails n'est pas réglé ; rien n'est créé ; prévenir Money Vibes, avec le numéro réglé |
+| 403 `RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION` | Ce rôle donne des droits sur l'installation : qui peut le donner |
+| 403, 429, 400 | Seul un administrateur ; trop de demandes ; adresse ou nom refusé |
+| 5xx, coupure | On ne sait pas : « Relire », puis ce que la liste a dit. Recommencer après une réponse perdue : une adresse « déjà prise » par une personne invitée est notre premier envoi |
+
+Renvoyer : 200, l'e-mail part ; 409, elle n'attend plus d'invitation ; 422, l'ancien lien marche encore (le service vérifie avant d'écrire).
+
+## Choix faits, pour l'arbitre
+- **D-1476-1** : à l'invitation on choisit « Membre » ou « Administrateur », ce que le service accepte. Le rôle dans les modules se choisit ensuite.
+- **D-1476-2** : inviter et renvoyer sont des écritures : masqués quand l'Administration est en lecture seule. Désactiver et annuler restent ouverts : ce sont des secours sur un accès.
+- **D-1476-3** : pas de renvoi pour un client du cabinet : son invitation se renvoie depuis l'entreprise, avec un autre lien.
+- **D-1476-4** : une personne sans rôle se lit « Sans rôle » dans la liste (« Administrateur » si elle administre), jamais un code.
+
+## Limites
+- Seuls le cabinet, la microfinance et l'assurance ont un rôle d'office : ailleurs, toute personne invitée passe par le choix du rôle.
+- « Accepté » par le service d'envoi ne veut pas dire « reçu » : l'écran ne le dit pas.
+- Le courriel d'invitation dit « votre cabinet » à tous les métiers : `invitation.service.ts` ne reçoit pas le nom de l'organisation. **Demande au groupe D** : la nommer.
+
+## Où c'est
+Coque : prospera-app, branche `STORY-1476-inviter-une-personne`, au-dessus de #42. Maquette : même nom de branche, au-dessus de #2247, onglet
+« Coque · inviter, débloquer ou désactiver un membre » du prototype cumulatif.
+
 ## Dépend de
 STORY-1472 (annuler une invitation) et STORY-1465 (désactiver un compte) : mêmes écrans, même pile de PR.
