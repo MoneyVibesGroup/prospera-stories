@@ -399,6 +399,15 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 
+**31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
+commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
+sans relire le dossier (K-1), une correction se traite une fois par `accordId` même après une `version` plus grande (K-2), on renomme par `exerciceId` (K-3), les saisies gardées
+entrent à chaque fait (K-4). Le refus « déclaration déposée » (K-10) est en arbitrage : attendez-le pour `fiscal`.
+C corrige `dossier-service` lui-même, sur sa suite unique : ne poussez plus rien sur `dossier` pour 1437. L'ouverture sans chevauchement et la suppression (D-1437-9) restent à vous.
+
+**31/12, groupe C : STORY-1440, relue, C corrige.** Droits, transactions et concurrence bons. Deux défauts sérieux, que C corrige à l'intégration de #277 : un ajout confirmé malgré un nom
+ressemblant se rattachait à l'institution existante et la modifiait ; un ajout annulé après un export restait livré. Rien à faire de votre côté : ne poussez plus sur `MNV-1440`.
+
 **31/12, groupe C — comptabilité #100, avant son intégration : les lignes dans `contrepassationsNonPassees`.** Demande de B, relecture de STORY-1477.
 Aujourd'hui : un montant et une liste de comptes. Il faut aussi `lignes` : `[{ compte, debit, credit }]`, celles de l'écriture de régularisation, équilibrées.
 Une facture non parvenue porte de la TVA (charge 100 000 et 4455 18 000 au débit, 4081 118 000 au crédit) : sans les lignes, les cahiers ne peuvent

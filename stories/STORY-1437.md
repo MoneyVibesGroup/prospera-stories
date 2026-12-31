@@ -223,6 +223,40 @@ Topic neuf **`dossier.exercice.dates-corrigees`**, v1, clé `dossierId` : l'éta
 `correction { accordId, avant { libelle, debut, fin }, garderPourLeSuivant, par, le }`. C'est ce fait, jamais une réponse HTTP, qui fait appliquer les nouvelles dates et
 lève l'accord. Il suit la règle de STORY-1432 : une `version` plus ancienne ne change rien.
 
+### Compléments du contrat (C, 31/12, relecture de #93) : à lire avant d'écrire un service
+
+Écrits parce qu'aucun des cinq autres services n'est encore codé. Ils l'emportent sur ce qui précède.
+
+- **K-1. Un accord n'expire pas tout seul.** Sa durée borne l'écriture de `dossier-service`, pas l'arrivée du fait : Kafka arrêté une minute, et la liasse se
+  figerait sur les anciennes dates. À la fin de la durée, le service relit l'exercice (`GET /dossiers/{dossierId}/exercices`, avec le jeton du membre qui agit).
+  Même `version` que dans l'accord : la correction n'a pas eu lieu, l'accord tombe. `version` plus grande : il reste jusqu'au fait. Pas de réponse : il reste.
+- **K-2. Une correction se traite une fois par `accordId`, quelle que soit la `version`.** Les faits du dossier arrivent par plusieurs topics : `clos` (version 3) peut être lu
+  avant `dates-corrigees` (version 2). Seule la **copie des dates** ignore une version plus ancienne. Le nouveau nom, « à revoir », les saisies gardées et la levée de
+  l'accord s'appliquent toujours, une seule fois. Aujourd'hui la projection de balance, de bilan et de fiscal sort tout de suite : à changer.
+- **K-3. Renommer par `exerciceId`, jamais par le nom seul.** « 2026 » peut devenir « 2026 au 30-06 », puis servir de nouveau à l'exercice du 01/07 au 31/12. Ce qui n'est rangé que
+  par nom se reconnaît au nom ET aux dates. Dans `bilan-service`, l'index unique (`tenantId`, `dossierId`, `exercice`) refuserait la nouvelle liasse si `ouvert` arrive
+  avant `dates-corrigees` : essai exigé dans les deux ordres.
+- **K-4. Les saisies gardées entrent dans l'exercice qui couvre leurs dates, à chaque fait** (`ouvert`, `rouvert`, `dates-corrigees`), pas seulement à l'ouverture. Deux
+  exercices ouverts : 2027 existe déjà, et c'est l'avancée de son début au 01/07 qui les couvre. Vaut aussi quand on rallonge l'exercice d'origine.
+- **K-5. La comptabilité garde bien des dates** : `debutExercice` et `finExercice` de la tenue (en ajout seul) et de la clôture ; elles ordonnent les tenues et placent les ventes
+  reçues sans jeton. Elle n'écoute aucun fait du dossier. À abonner aux quatre faits, avec une tenue corrigée ajoutée à la suite, jamais réécrite.
+- **K-6. « Rien sur cet exercice » se prouve.** Copie de l'exercice absente alors que le service en tient une, ou plus vieille que la `version` reçue : `503`, pas deux listes vides.
+- **K-7. Un service sans données pose quand même l'accord** : le `PUT` rend `{ refus: [], effets: [], dureeSecondes: 60 }` au moins, et rien ne se crée sur cet exercice avant
+  la levée. `200` exact aussi pour l'examen (Nest rend `201` par défaut sur un POST), `204` pour le `DELETE`.
+- **K-8. Un `DELETE` peut arriver avant le `PUT` qu'il annule** (`dossier-service` coupe après 5 s). Le service retient l'`accordId` abandonné : le `PUT` en retard ne pose rien.
+- **K-9. L'ordre dans le service** : poser l'accord, puis compter. Et chaque écriture (saisie, figement, dépôt, validation) relit l'accord dans sa propre transaction.
+- **K-10. Déclarations déposées** : en arbitrage, la règle suit ici. Ne codez pas ce refus dans `fiscal` avant.
+- **K-11. Précisions.** Mois clos à cheval sur la nouvelle borne : il en sort, donc refus. Pièce sans date d'opération (`document-service`) : elle ne se compte pas et reste sur son exercice.
+  `document-service` recopie aussi les dates sur ses pièces : à suivre. À-nouveaux déjà repris dans l'exercice suivant : `ELEMENTS_A_REVOIR`. Dans le fait, `debut` et
+  `fin` sont des instants ISO ; dans `correction.avant`, des jours `AAAA-MM-JJ`.
+- **K-12. Assurance et microfinance** gardent une copie : tant qu'elles n'écoutent pas le fait, elles restent sur les anciennes dates. À leur demander avant la mise en ligne.
+
+**Textes manquants, pour l'écran (A).** `CORRECTION_EN_COURS` : « Une autre correction des dates de cet exercice est en cours. Réessayez dans quelques minutes. »
+`EXERCICES_NON_CONTIGUS` : « Entre {fin du premier} et {début du suivant}, aucun exercice ne couvrira ces dates. Corrigez ensuite l'exercice {nom du suivant}. »
+
+C corrige dans #93 ce que la relecture a trouvé dans `dossier-service` : liste des services incomplète acceptée, états du portefeuille recréés sous l'ancien nom, délai et conflit passager
+dits « quelqu'un a modifié », ordre des éléments, tour de l'ouverture d'un exercice repris, dossier archivé pendant la correction, dates inexistantes (31 juin).
+
 ### Routes pour l'écran, `dossiers/{dossierId}/exercices/{exId}`
 
 | Route | Rôle |
