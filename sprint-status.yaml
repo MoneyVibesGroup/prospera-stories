@@ -499,12 +499,12 @@ reserved_ranges:
     note: >-
       Écran seul sur STORY-970 ; deux clôtures distinctes, comptabilité puis dossier ; se livre avec le pas 3 de STORY-1439 ou après ; aucun code avant arbitrage.
   - range: "STORY-1469"
-    status: "in-progress"
+    status: "code"
     owner: "C"
     source_doc: "prospera-stories/stories/STORY-1469.md"
     reserved_on: "2026-12-30"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : réservée, partie serveur (comptabilité). Codée par-dessus STORY-1439 ; textes de l'écran à A, relecture de B gardée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : partie serveur codée le 2026-12-31, sans Docker, branches `MNV-1469` posées sur STORY-1470, non fusionnées : balance #243 puis comptabilité #100. Textes de l'écran à A, relecture de B gardée (D-1469-5).
       Aucune session du poste 1 ne la prend.
       V1 ; ecrite par C si accord, relue par B
   - range: "STORY-1470"
@@ -513,7 +513,7 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-1470.md"
     reserved_on: "2026-12-30"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : partie serveur codée le 2026-12-31, sans Docker, branches `MNV-1470` posées sur STORY-1439, non fusionnées : balance #242 puis comptabilité #99. Écran à A, relecture de B gardée (question D-1470-1).
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : partie serveur codée le 2026-12-31, sans Docker, branches `MNV-1470` posées sur STORY-1439, non fusionnées : balance #242 puis comptabilité #99. Écran à A, relecture de B gardée (D-1470-1 tranchée et codée).
       Aucune session du poste 1 ne la prend.
       V1 ; service par C si accord, ecran par A
   - range: "STORY-1471"

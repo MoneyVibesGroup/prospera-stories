@@ -1,6 +1,6 @@
 # STORY-1469 : Clore l'exercice même si le suivant change de système ou est tenu aux cahiers
 
-Status: in-progress (poste 2, 2026-12-31) — demandée par A et B le 30/12/2026, trouvée par D en relisant l'écran de STORY-1468. **Entre dans la V1.**
+Status: code (poste 2, 2026-12-31) — PR balance #243 puis comptabilité #100, à intégrer par le poste 1 — demandée par A et B le 30/12/2026, trouvée par D en relisant l'écran de STORY-1468. **Entre dans la V1.**
 
 **Dépôts :** comptabilité, et selon la vérification balance-service ; textes de l'écran 1468 (A). **Proposé :** C écrit, B relit.
 
@@ -70,6 +70,10 @@ elle est désormais gardée sur la balance (`arreteeAu`). Une balance reçue ava
 - **D-1469-4 :** du SN vers le SMT, la contrepassation reste refusée par `JOURNAL_DES_OPERATIONS_DIVERSES_ABSENT` : le plan SMT n'a que le journal de
   trésorerie et celui des à-nouveaux. Aucun des deux ne convient. **Tranché par B :** journal de trésorerie, voir plus bas.
 
+- **D-1469-5 (poste 2, à relire par B) :** `nonPassee` n'est **pas retiré** quand l'exercice suivant passe au journal. La régularisation est validée, et
+  une écriture validée ne se réécrit jamais (STORY-964). Le fait reste donc sur elle ; la liste en lit l'effet : la contrepassation si elle
+  existe, `NON_PASSEE` tant que le suivant est aux cahiers, `ABANDONNEE` si elle a été créée puis abandonnée. Même résultat pour le cabinet.
+
 **AC-4 et les textes de l'écran** restent à A.
 
 ## Réponses de B (2026-12-31)
@@ -115,3 +119,35 @@ sinon le refus d'aujourd'hui. Ce repli vaut pour la contrepassation seulement. A
 - SN vers SMT : la contrepassation est dans `TR` ; une fois validée, le compte 408 est soldé et la charge de l'exercice suivant est nette.
 
 À garder aussi du travail de C : le socle prend le référentiel de l'exercice qu'il **ouvre**.
+
+## Livraison (poste 2, 2026-12-31)
+
+| Dépôt | PR | Base réelle |
+|---|---|---|
+| `prospera-balance-service` | #243 | `MNV-1470` (#242), sur 1439 (#239) |
+| `prospera-comptabilite-service` | #100 | `MNV-1470` (#99), sur 1439 (#98) |
+
+Les réponses de B sont codées :
+
+| Réponse | Dans le code |
+|---|---|
+| D-1469-3, point 2 | la validation relit la tenue du suivant dans sa transaction et consigne `CONTREPASSATION_NON_PASSEE` dans la piste de cet exercice. Croisée avec une correction, elle répond au pire `CHANGEMENT_DE_TENUE_EN_COURS` : il suffit de recommencer |
+| D-1469-3, point 3 | la correction vers le journal crée les contrepassations manquantes au brouillard, une seule fois, sauf celles d'une régularisation contre-passée (voir D-1469-5) |
+| D-1469-3, point 4 | `aNouveaux.contrepassationsNonPassees` (écriture, numéro, libellé, montant, comptes) à la clôture ; un avertissement à la reprise si le 408, le 418, le 476 ou le 477 porte un solde |
+| D-1469-4 | journal d'opérations diverses, sinon journal de trésorerie, sinon le refus d'aujourd'hui |
+
+**Prouvé ici.** Les trois essais demandés par B, dont la validation et la correction de tenue au même moment dans les deux ordres, sur un vrai MongoDB
+et un Kafka simulé en mémoire : `test/socle/cloture` 38 sur 38 et `regularisations` 13 sur 13. Suites unitaires et mutations : dans les PR.
+
+**Trouvé et corrigé en passant (balance).** `adaptateur` (STORY-926) et `saisieInventaire` (FE-084) n'étaient **jamais enregistrés** : la liste
+blanche du dépôt les oubliait. Une balance issue des cahiers n'était donc pas reconnue comme telle, et la saisie d'un inventaire ne se relisait pas.
+Les balances déjà en base ne se réparent pas seules.
+
+**Contrat, pour l'écran (A).** `aNouveaux.journal` peut être `null` ; `passesEnEcritures`, `soldes`, `referentiel` et `contrepassationsNonPassees` sont
+neufs. Le refus `EXERCICE_SUIVANT_TENU_AUX_CAHIERS` n'existe plus. `NON_PASSEE` s'ajoute aux statuts de contrepassation. `EXERCICE_PRECEDENT_CLOTURE`
+est neuf à la correction de tenue.
+
+**Reste au poste 1.** Intégrer après 1470, balance avant comptabilité ; `test:socle` sur un vrai Kafka ; e2e ; démarrage sous Docker ; un essai entre les
+deux services : clore, puis reprendre dans les cahiers. Le commentaire du manifeste `comptabilite` (prospera-stories, copié dans le service) dit encore
+« même référentiel » : à mettre à jour des deux côtés ensemble. **B** relit, D-1469-5 d'abord. **C** réserve la story des cahiers qui ne savent pas solder
+une dette de l'année précédente (demande de B).

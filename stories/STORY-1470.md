@@ -74,7 +74,10 @@ rouge aussi sans ce changement). Sur un vrai MongoDB : la correction (11 essais,
 natif. Toute saisie de cahier passe désormais par une transaction sur un document par dossier.
 
 **Reste au poste 1.** Intégrer après 1439, balance avant comptabilité ; `test:socle` et e2e ; démarrage sous Docker ; un appel réel entre les
-deux services (`BALANCE_SERVICE_URL` posée) ; réponse de B à D-1470-1 (donnée, **code à adapter**) ; l'écran (A).
+deux services (`BALANCE_SERVICE_URL` posée) ; l'écran (A).
+
+**D-1470-1 adaptée le 31/12**, dans les mêmes PR : `PUT …/cahiers/gel` reçoit `{ tenue }` et ne refuse `CAHIERS_DEJA_SAISIS` que vers le journal. Prouvé sur un
+vrai MongoDB : 11 essais du gel, 12 de la correction.
 
 ## Réponse de B (2026-12-31)
 

@@ -6,7 +6,8 @@
 
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1475 — **code** : PR balance #241, bilan #276, à intégrer par le poste 1 après #240 et #275.
   STORY-1470 — **code** : PR balance #242 puis comptabilité #99, à intégrer par le poste 1 après STORY-1439 (#239, #98).
-  **STORY-1437, 1440, 1452 et 1469 réservées**, partie serveur, à venir.
+  STORY-1469 — **code** : PR balance #243 puis comptabilité #100, à intégrer par le poste 1 après STORY-1470 (#242, #99).
+  **STORY-1437, 1440 et 1452 réservées**, partie serveur, à venir.
   Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
   Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1289 — **code** : dossier-service PR #90 (`MNV-1289`, base `dev`), non fusionnée, à intégrer par le poste 1 : `docker compose up`,
