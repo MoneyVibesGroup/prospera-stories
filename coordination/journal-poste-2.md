@@ -402,7 +402,8 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 **31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
 commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
 sans relire le dossier (K-1), une correction se traite une fois par `accordId` même après une `version` plus grande (K-2), on renomme par `exerciceId` (K-3), les saisies gardées
-entrent à chaque fait (K-4). Le refus « déclaration déposée » (K-10) est en arbitrage : attendez-le pour `fiscal`.
+entrent à chaque fait (K-4). Pour `fiscal` : une déclaration
+mensuelle déposée ne bloque que si sa période sort des nouvelles dates, avec deux refus et un effet neufs (K-10), que C ajoute à `accords.contrat.ts`.
 C corrige `dossier-service` lui-même, sur sa suite unique : ne poussez plus rien sur `dossier` pour 1437. L'ouverture sans chevauchement et la suppression (D-1437-9) restent à vous.
 
 **31/12, groupe C : STORY-1440, relue, C corrige.** Droits, transactions et concurrence bons. Deux défauts sérieux, que C corrige à l'intégration de #277 : un ajout confirmé malgré un nom

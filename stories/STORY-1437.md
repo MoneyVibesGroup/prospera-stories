@@ -21,7 +21,7 @@ Status: in-progress — partie serveur, poste 2, 2026-12-31 : contrat commun ci-
 | # | Critère d'acceptation |
 |:--:|---|
 | AC-1 | Les dates d'un exercice OUVERT se corrigent, avec un motif écrit ; qui, quand, avant et après restent au journal du dossier. Un exercice clos se rouvre d'abord ; un exercice repris, qui ne se rouvre jamais, se corrige clos, par l'administrateur |
-| AC-2 | Refusé, avec la vraie raison et le geste suivant, si un document s'appuie sur ces dates : liasse figée, mois comptable clôturé hors des nouvelles dates. Une liasse ou une déclaration DÉPOSÉE ne se rouvre pas : les dates ne se corrigent plus, et la phrase renvoie à l'exercice suivant. Une balance validée ne bloque pas : voir AC-12 |
+| AC-2 | Refusé, avec la vraie raison et le geste suivant, si un document s'appuie sur ces dates : liasse figée, mois comptable clôturé hors des nouvelles dates. Une liasse ou une déclaration ANNUELLE DÉPOSÉE ne se rouvre pas : les dates ne se corrigent plus, et la phrase renvoie à l'exercice suivant. Une déclaration mensuelle ou trimestrielle déposée ne bloque que si sa période sort des nouvelles dates (K-10). Une balance validée ne bloque pas : voir AC-12 |
 | AC-3 | Le nom de l'exercice suit ses nouvelles dates (STORY-1436), partout où il sert de clé |
 | AC-4 | `dossier-service` demande l'accord de chaque service concerné AVANT d'écrire ; l'accord tient jusqu'à la correction (le service ne fige rien sur cet exercice entre-temps). Un service muet vaut un refus passager : rien n'est changé nulle part, aucun passage en force |
 | AC-5 | Chaque copie de l'exercice prend les nouvelles dates, même si les messages arrivent dans le désordre (STORY-1432). Dates limites des déclarations, paquet fiscal choisi par l'exercice, amortissements au prorata : recalculés, ou marqués « à revoir » s'ils ont déjà servi |
@@ -147,7 +147,7 @@ Chacun s'affiche dans la fenêtre, rien n'est changé, et la dernière phrase di
 |---|---|
 | Liasse figée | « La liasse de cet exercice est figée sur les dates actuelles. Rouvrez la liasse, puis corrigez les dates. » |
 | Liasse déposée | « La liasse de cet exercice est déposée. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. » |
-| Déclaration déposée | « {n} déclarations de cet exercice sont déposées. La première : {nom de la déclaration}, {période}. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. » |
+| Déclaration annuelle déposée (les autres : K-10) | « {n} déclarations de cet exercice sont déposées. La première : {nom de la déclaration}, {période}. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. » |
 | Mois clôturé, un seul | « Le mois de {mois année} est clôturé et sort des nouvelles dates. Rouvrez ce mois, puis recommencez. » |
 | Mois clôturés, plusieurs | « {n} mois clôturés sortent des nouvelles dates, de {premier mois} à {dernier mois}. Rouvrez ces mois, puis recommencez. » |
 | Saisies avant le nouveau début | « {n} saisies et {p} pièces sont datées avant le {nouveau début}. La première est du {première date}. Corrigez leur date, ou choisissez un début au plus tard le {première date}. » |
@@ -245,7 +245,23 @@ lève l'accord. Il suit la règle de STORY-1432 : une `version` plus ancienne ne
   la levée. `200` exact aussi pour l'examen (Nest rend `201` par défaut sur un POST), `204` pour le `DELETE`.
 - **K-8. Un `DELETE` peut arriver avant le `PUT` qu'il annule** (`dossier-service` coupe après 5 s). Le service retient l'`accordId` abandonné : le `PUT` en retard ne pose rien.
 - **K-9. L'ordre dans le service** : poser l'accord, puis compter. Et chaque écriture (saisie, figement, dépôt, validation) relit l'accord dans sa propre transaction.
-- **K-10. Déclarations déposées** : en arbitrage, la règle suit ici. Ne codez pas ce refus dans `fiscal` avant.
+- **K-10. Déclarations déposées (arbitré le 31/12).** Chaque déclaration se juge sur sa période, pas toutes ensemble : une société dont la TVA de janvier à mai est déposée peut avancer sa
+  clôture au 30/06, c'est le cas de cette fiche. Une rectifiée compte une fois (la dernière déposée), une annulée ne compte pas. Les acomptes suivent la même règle, sur leur période.
+
+  | Déclaration déposée | Réponse du service |
+  |---|---|
+  | Mensuelle ou trimestrielle, toute sa période dans les nouvelles dates | rien : elle ne bloque pas |
+  | Annuelle (résultat, liasse, taxe annuelle) | refus `DECLARATION_DEPOSEE` : `nombre`, `premiere { nom, periode }` |
+  | À cheval sur une nouvelle borne, ou avant le nouveau début | refus neuf `DECLARATIONS_HORS_DATES` : `nombre`, `premiere` |
+  | Après la nouvelle fin | refus neuf `DECLARATIONS_APRES_LA_FIN` : `nombre`, `premiere`, `derniereDate`. Avec `garderPourLeSuivant` : effet neuf `DECLARATIONS_GARDEES` (`nombre`, `premiere`), et elle suit ses saisies sans être modifiée |
+
+  Textes : annuelle, « {nom} de cet exercice est déposée. Ses dates ne se corrigent plus. Si la société change sa date de clôture, donnez les nouvelles dates à l'exercice suivant. »
+  Hors dates, « {n} déclarations déposées sortent des nouvelles dates. La première : {nom}, {période}. Choisissez des dates qui couvrent toute cette période. » Après la fin,
+  administrateur : « {n} déclarations déposées portent sur une période après le {nouvelle fin}. La première : {nom}, {période}. Cochez “Les garder pour l'exercice suivant”, ou choisissez une fin
+  au plus tôt le {dernière date}. » Autre membre : « … Un administrateur du cabinet peut les garder pour l'exercice suivant : demandez-lui de faire cette correction. »
+
+  **À faire confirmer par un fiscaliste, sans attendre** : l'acompte déposé reste-t-il imputable sur l'exercice raccourci ; un changement de date de clôture demande-t-il un accord de
+  l'administration ; une déclaration déposée après la nouvelle fin passe-t-elle à l'exercice suivant sans rectification.
 - **K-11. Précisions.** Mois clos à cheval sur la nouvelle borne : il en sort, donc refus. Pièce sans date d'opération (`document-service`) : elle ne se compte pas et reste sur son exercice.
   `document-service` recopie aussi les dates sur ses pièces : à suivre. À-nouveaux déjà repris dans l'exercice suivant : `ELEMENTS_A_REVOIR`. Dans le fait, `debut` et
   `fin` sont des instants ISO ; dans `correction.avant`, des jours `AAAA-MM-JJ`.
