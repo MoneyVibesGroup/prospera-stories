@@ -52,11 +52,17 @@ vient d'accepter, il la supprime. (La première version de cette fiche disait à
 - « Suspendre l'accès » devient « Désactiver le compte », « Suspendu » devient « Désactivé », avec l'effet dit avant de confirmer.
 - Sur sa propre ligne, ni désactiver, ni supprimer : auth le refuse.
 - Sur un téléphone, les actions d'un membre restent à l'écran.
-- « Supprimer » dit encore « (suppression logique) ». Le texte arbitré le 31/12 n'est pas posé : lu dans le code, un compte supprimé ne se réactive
-  pas (auth répond 404), et ce qu'il a fait reste ; mais **pas à son nom** au cabinet. La liste des membres ne rend plus la personne, et
-  l'écran écrit « par un ancien membre du cabinet ». Texte proposé, à arbitrer : « Supprimer {name} du cabinet ? Cette personne ne pourra plus se
-  connecter, et son compte ne se réactive pas. Ce qu'elle a fait reste, sous « ancien membre du cabinet ». Si elle est seulement partie,
-  désactivez plutôt son compte. »
+- « Supprimer » dit ce qui reste et ce qui se perd (texte arbitré le 31/12) : « Supprimer {name} du cabinet ? Cette personne ne pourra plus se
+  connecter, et son compte ne se réactive pas. Ce qu'elle a fait reste, mais son nom n'y sera plus toujours affiché : des écrans diront « un ancien
+  membre du cabinet ». Si elle est seulement partie, désactivez plutôt son compte. »
+
+## Le nom d'une personne supprimée, écran par écran (lu dans le code, 31/12)
+- **Corrigé ici** : le journal d'un dossier montrait l'identifiant d'un responsable ou d'un contributeur supprimé. Il dit « un membre du cabinet ».
+- **Reste à corriger, dans le front réuni** (ses fichiers y changent déjà) : `surcharges-journal.tsx` montre l'identifiant ;
+  `dossier-detail-view.tsx` se tait sur un responsable, un contributeur ou l'auteur d'un archivage supprimés ; `dossier-exercices-panneau.tsx` se tait
+  sur qui a ouvert ou clos un exercice ; `dossier-affectation-dialog.tsx` montre « Choisir un responsable » alors que l'ancien reste choisi.
+- Les autres écrans disent « un ancien membre du cabinet » ou « un membre du cabinet ». L'auteur d'une ligne du journal reste nommé : le service garde son nom.
+- L'identifiant reste visible, nommé comme tel, dans le « détail technique » replié du journal d'une liasse.
 
 ## Où c'est
 Coque : prospera-app, branche `STORY-1472-annuler-une-invitation`, au-dessus de #40. Cabinet : prospera-frontend-expert-comptable, branche
