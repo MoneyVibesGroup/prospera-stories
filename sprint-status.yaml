@@ -399,7 +399,7 @@ reserved_ranges:
     note: >-
       Fiche rédigée par C le 29/12 : seize droits ; auth (B), puis écrans (A), puis garde de balance-service (C).
   - range: "STORY-1452"
-    status: "proposed"
+    status: "in-progress"
     owner: "groupe D (ventes) ; comptabilité relue par C"
     source_doc: "prospera-stories/stories/STORY-1452.md"
     reserved_on: "2026-12-29"
