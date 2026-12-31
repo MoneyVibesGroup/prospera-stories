@@ -1,6 +1,6 @@
 # STORY-1440 : Money Vibes ajoute les banques, les microfinances et les pièces qu'elles demandent
 
-Status: in-progress — partie serveur, poste 2, 2026-12-31, branche `MNV-1440`. Écrite le 2026-12-29 par C, relue et approuvée par A le même jour. **Demande de l'utilisateur (29/12/2026)** : « une personne de Money Vibes va ajouter les microfinances, les banques ainsi que les dossiers demandés pour faciliter la tâche ».
+Status: code — partie serveur, poste 2, 2026-12-31, bilan #277 (`MNV-1440`), non fusionnée, à intégrer par le poste 1. Écran à A. Écrite le 2026-12-29 par C, relue et approuvée par A le même jour. **Demande de l'utilisateur (29/12/2026)** : « une personne de Money Vibes va ajouter les microfinances, les banques ainsi que les dossiers demandés pour faciliter la tâche ».
 
 **Dépôts :** `bilan-service` (serveur), console de Money Vibes (écran), `prospera-frontend-expert-comptable` (rien, sauf un texte). **Complexité :** moyenne.
 **Remplace** les décisions D1 (contrepartie) et D2 de STORY-1378 : « pas d'écran de console en 1.0 ».
@@ -84,3 +84,36 @@ Refus : `PRETEUR_SANS_SOURCE` 422, `PRETEUR_VALEUR_HORS_LIMITES` 422 (`details.c
 - **D-1440-6.** Un ajout fait par erreur s'annule au lieu de se retirer : dire « n'a plus son agrément » d'un prêteur mal saisi serait faux.
 - **D-1440-7.** L'export refuse d'écrire tant qu'une contradiction n'est pas tranchée. Les versions des exigences publiées par la console sont livrées dans un fichier neuf, `exigences-livrees.json`, sans identifiant d'opérateur ni origine de relecture.
 - **D-1440-8.** Les brouillons ne sont jamais exportés.
+- **D-1440-9.** « Liste vérifiée » est refusé pour un pays sans liste officielle : il n'y a rien à vérifier.
+- **D-1440-10.** Le type (banque ou microfinance) ne se corrige pas : l'ajout s'annule, puis se refait.
+- **D-1440-11.** Un ajout garde le nom saisi au départ. Si une nouvelle version le livre sous un autre identifiant, il reste un seul prêteur, même renommé entre-temps.
+- **D-1440-12.** Une demande de financement qui ne connaît un prêteur que par son nom le retrouve encore après une correction du nom.
+
+## Livraison (poste 2, 2026-12-31)
+
+| PR | Base | Rôle |
+|---|---|---|
+| bilan #277 | `STORY-1475-sur-la-chaine`, pointe de la chaîne | toute la partie serveur, les deux commandes d'export et de contrôle |
+
+**Prouvé ici.**
+- Sur un vrai MongoDB : deux personnes en même temps (AC-10), un prêteur retiré qui reste dans la demande où il est choisi (AC-5), et la mesure d'AC-12 :
+  300 prêteurs de 32 pièces font 249 Ko, écrits en 267 ms et lus en 30 ms.
+- Unitaires et essais HTTP du financement rejoués sur la branche rebasée. La suite complète du service a été jouée avant le rebase.
+- Trois suites sont rouges ici, à l'identique sans ce code : `annee-fermee` (deux PDF), `dossier-scope.invariant` (fins de ligne), `financement.manifest`
+  (copie épinglée).
+
+**Pas prouvé ici.** Docker, et l'export contre une vraie console : les commandes sont essayées contre un serveur HTTP local.
+
+**À savoir.**
+- **AC-14 n'est pas encore actif.** `npm run preteurs:verifier` existe, mais la CI n'a pas été touchée : B l'appelle à la fabrication d'une version, avec
+  `PROSPERA_CONSOLE_URL` (`https://…/api/v1`) et `PROSPERA_CONSOLE_JETON` (droit `catalog:read`).
+- Avant chaque version : `npm run preteurs:exporter`, relire le diff, commiter. Il refuse tant qu'une contradiction attend.
+- AC-8 : le serveur dit quelles listes sont à signaler ; l'accueil de la console reste à faire.
+
+**Contrat, pour l'écran (A).** Les routes et refus sont ceux de « Comment ». En plus :
+- Prêteur : `id, pays, type, nom, sigle, numeroAgrement, reseau, retrait, exclusion, revision, ajouteParLaConsole, aTrancher`.
+- Fiche, en plus : `pieces { etat: PROPRES | COMMUNES, code, programmees, auBrouillon }`, `contradictions[] { champ, console, fichier }`,
+  `historique[] { geste, par, le, avant, apres, motif, source }`. `par` est l'identifiant de l'opérateur : l'écran le traduit en Prénom Nom.
+- Accueil : `aujourdhui`, `listes[]` (`aSignaler`, `verification`, `revision`), `aTrancher[] { id, nom, pays }`.
+- Doublon : `details.existants`. `PRETEUR_RESSEMBLANT` passe en renvoyant la même demande avec `confirme: true` ; `PRETEUR_EXISTE`, jamais.
+- Une banque du brouillon des exigences porte `institutionId` : le renvoyer. Le BFF de la console doit laisser passer 2 Mo sur le `PUT` du brouillon.

@@ -10,6 +10,7 @@
   **STORY-1470 codée le 31/12** (comptabilité #99, balance #242) : à relire par B.
   **STORY-1469 codée le 31/12** (comptabilité #100, balance #243) : à relire par B, dont les réponses sont codées ; D-1469-5 (`nonPassee` reste sur l'écriture validée) à lire d'abord.
   D-1470-1 est adaptée dans #242 et #99.
+  **STORY-1440 codée le 31/12** (bilan #277) : à B, appeler `npm run preteurs:verifier` à la fabrication d'une version (AC-14 ; variables dans la fiche). La CI n'a pas été touchée.
 - ✅ STORY-1272 — **done** (23/12) : intégrée par le poste 1, ia **#44** (remplace #25, dev `7aa2e7b`), après « at » (ia **#37**) ; détail dans « Lot 10 ».
   → A : FE-190 lit `contenu.phrases[]` (type, texte, `sources[]`), `redaction.texte` et `mentions[]` (« Ce que l'écran lit » de la fiche). → C : `missions` reçoit la reformulation comme proposition, jamais appliquée seule.
 - ✅ STORY-1271 — **done** (21/12) : intégrée par le poste 1, ia #36 (dev `98d666e`, remplace #24, fermée), plateforme #67 (dev `0927753`, `contrats-ia-v9`, pack cabinet 2026.4, ligne `piece/lecture@1` BIENTOT, module `comptabilite`) ; détail : `stories/STORY-1271.md`.

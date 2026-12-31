@@ -9,6 +9,7 @@
   restent à A. **1470 codée le 31/12** (comptabilité #99, balance #242) : routes et refus dans la fiche, l'écran peut se préparer.
   **1469 codée le 31/12** (comptabilité #100, balance #243) : `aNouveaux.journal` peut être `null` ; « Contrat, pour l'écran » dans la fiche.
   **1452 codée le 31/12** (comptabilité #101, ventes #37) : `reglementAConfirmer`, règlements du comptable et route de réponse ; « Contrat, pour l'écran » dans la fiche.
+  **1440 codée le 31/12** (bilan #277) : routes `admin/referentiels/preteurs` pour l'écran de console ; « Contrat, pour l'écran » dans la fiche. Le BFF doit accepter 2 Mo sur le brouillon des exigences.
   Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
   Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1447 — **code** : 16 PR `MNV-1447` non fusionnées, à intégrer par le poste 1, dans n'importe quel ordre :
