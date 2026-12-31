@@ -172,7 +172,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
 | STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | **code** (31/12) : à intégrer par le poste 1 | balance #242, comptabilité #99 |
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
-| STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), puis `ventes` (sur `dev`) | en cours (31/12) | — |
+| STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | réservée (30/12) | — |
 | STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | réservée (30/12) | — |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
@@ -250,6 +250,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 41 | STORY-1475 grandes balances et grands états du bilan | balance #241, bilan #276 | STORY-1447 (balance #240, bilan #275) | — |
 | 42 | STORY-1470 corriger une tenue choisie par erreur | balance #242, puis comptabilité #99 | STORY-1439 (balance #239, comptabilité #98) ; `BALANCE_SERVICE_URL` au compose de la comptabilité | — |
 | 43 | STORY-1469 clore même si l'exercice suivant change de système | balance #243, puis comptabilité #100 | STORY-1470 (balance #242, comptabilité #99) | — |
+| 44 | STORY-1452 ne pas relancer un client déjà réglé | comptabilité #101, ventes #37 (ordre libre) | STORY-1469 (comptabilité #100) ; topic `comptabilite.reglement-de-facture.change` à créer s'il manque | — |
 
 **Groupe B**
 

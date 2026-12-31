@@ -5,7 +5,7 @@
 
 ## État
 
-- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1452 **en cours** (31/12, comptabilité puis `ventes`) : contrat et décisions dans la fiche, à relire par D. La relecture de D est
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1452 — **code** : PR ventes #37 (et comptabilité #101), à intégrer par le poste 1 ; contrat et décisions dans la fiche, à relire par D. La relecture de D est
   gardée. STORY-1418 (index refusés, **code**, plateforme #111) part du code de `prospera-notification-service`, que le poste 2 ne modifie pas.
 - 🖥 **poste 2** (30/12) : STORY-1331, travail en cours sauvegardé sur `MNV-1331` de `prospera-terrain-service` (`8404dc1`), non testé,
   sans PR : ne pas l'intégrer. STORY-1331 → 1336 restent réservées au poste 2.
