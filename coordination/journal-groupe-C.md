@@ -1265,6 +1265,10 @@ seulement.
 
 ## ⚠ Contrats
 
+**2026-12-31, STORY-1469 (poste 2), `comptabilite`, `balance`, annonce avant le code :** la clôture passe de SN à SMT, de SMT à SN et vers un exercice aux
+cahiers. Dans la vue d'une clôture, `aNouveaux.journal` devient nullable ; champs neufs `passesEnEcritures`, `soldes`, `referentiel`. La correction de tenue gagne
+`EXERCICE_PRECEDENT_CLOTURE`. `balance-service` détermine le résultat d'une balance de la comptabilité arrêtée au dernier jour. **B relit ; questions D-1469-3 et D-1469-4 pour B.**
+
 **2026-12-31, STORY-1470 (poste 2), `comptabilite`, `balance`, annonce avant le code :** `POST …/exercices/{e}/tenue/correction` corrige une tenue tant
 que rien n'est saisi. `balance` : `PUT …/exercices/{e}/cahiers/gel` et `POST …/cahiers/gel/issue`, et deux refus neufs à la saisie d'un cahier
 (`CHANGEMENT_DE_TENUE_EN_COURS`, `EXERCICE_TENU_AU_JOURNAL`). Détail dans la fiche. **B relit ; question D-1470-1 pour B.**

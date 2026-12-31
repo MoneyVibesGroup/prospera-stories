@@ -171,7 +171,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | **code** (31/12) | balance #241, bilan #276 |
 | STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
 | STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | **code** (31/12) : à intégrer par le poste 1 | balance #242, comptabilité #99 |
-| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite` (sur 1439) | réservée (30/12) | — |
+| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | en cours (31/12) | — |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1439), puis `ventes` | réservée (30/12) | — |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | réservée (30/12) | — |
 | STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | réservée (30/12) | — |
