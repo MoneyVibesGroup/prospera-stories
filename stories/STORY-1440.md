@@ -1,6 +1,6 @@
 # STORY-1440 : Money Vibes ajoute les banques, les microfinances et les pièces qu'elles demandent
 
-Status: proposed — écrite le 2026-12-29 par C, relue et approuvée par A le même jour. **Demande de l'utilisateur (29/12/2026)** : « une personne de Money Vibes va ajouter les microfinances, les banques ainsi que les dossiers demandés pour faciliter la tâche ».
+Status: in-progress — partie serveur, poste 2, 2026-12-31, branche `MNV-1440`. Écrite le 2026-12-29 par C, relue et approuvée par A le même jour. **Demande de l'utilisateur (29/12/2026)** : « une personne de Money Vibes va ajouter les microfinances, les banques ainsi que les dossiers demandés pour faciliter la tâche ».
 
 **Dépôts :** `bilan-service` (serveur), console de Money Vibes (écran), `prospera-frontend-expert-comptable` (rien, sauf un texte). **Complexité :** moyenne.
 **Remplace** les décisions D1 (contrepartie) et D2 de STORY-1378 : « pas d'écran de console en 1.0 ».
@@ -49,3 +49,38 @@ Status: proposed — écrite le 2026-12-29 par C, relue et approuvée par A le m
 ## Ordre
 
 Après la fusion de la chaîne bilan (#257 et #259 portent l'annuaire). Serveur par C, écran de console par A. Avant le premier client si possible ; sinon les listes livrées, à jour en 2026, suffisent au départ.
+
+## Comment (poste 2, 2026-12-31, avant le code)
+
+Partie serveur seule, dans `bilan-service`, sur la pointe de la chaîne (`STORY-1475-sur-la-chaine`). L'écran reste à A.
+
+### Contrat, `admin/referentiels/preteurs`
+
+Lire : `catalog:read` ou `exigences-bancaires:publier`. Écrire : `exigences-bancaires:publier`. Chaque écriture porte la `revision` lue (0 si personne n'y a touché) ; une autre : 409 `CONFLIT_CONCURRENT`.
+
+| Route | Rôle |
+|---|---|
+| `GET /accueil` | Les seize listes (pays, groupe), leur date, leur vérification, `aSignaler` (plus de 13 mois, ou sans date) ; les contradictions à trancher |
+| `GET /?pays&groupe&recherche` | Les prêteurs d'un pays, retirés compris, et leurs listes |
+| `GET /:id` | La fiche : pièces (`PROPRES` ou `COMMUNES`), contradictions, historique |
+| `POST /` | Ajouter : `pays, type, nom, sigle?, numeroAgrement?, reseau?, source {titre, url?, date}, confirme?` |
+| `PUT /:id` | Corriger : `revision, nom, sigle, numeroAgrement, reseau, source?, confirme?` |
+| `POST /:id/retrait`, `POST /:id/retrait/annulation` | Retirer (`cas, le, raison, source`) ; annuler le retrait (`motif`) |
+| `POST /:id/ajout/annulation` | Annuler un ajout fait par erreur (`motif`), tant que le fichier livré ne le porte pas |
+| `POST /:id/contradiction` | Trancher : `champ`, `choix` `CONSOLE` ou `FICHIER` |
+| `POST /:id/pieces` | Ouvrir ses pièces : ajoute le prêteur au brouillon des exigences, avec la liste commune (`revisionBrouillon`) |
+| `POST /listes/:pays/:groupe/verification` | « Liste vérifiée le … » : `revision, le, source` |
+| `GET /export` | Ce que la console tient, pour la commande d'export |
+
+Refus : `PRETEUR_SANS_SOURCE` 422, `PRETEUR_VALEUR_HORS_LIMITES` 422 (`details.chemin`), `PRETEUR_EXISTE` 409 et `PRETEUR_RESSEMBLANT` 409 (`details.existants` ; le second passe avec `confirme: true`), `PRETEUR_GESTE_IMPOSSIBLE` 409 (déjà retiré, pas retiré, rien à trancher…), `PRETEUR_INTROUVABLE` 422.
+
+### Décisions
+
+- **D-1440-1.** Le fichier livré reste le départ. La console range par prêteur les seules valeurs changées, chacune avec la valeur du fichier vue ce jour-là. Il y a contradiction quand le fichier livre une troisième valeur (AC-9). D'ici là, le cabinet voit celle de la console.
+- **D-1440-2.** Un numéro unique avance à chaque écriture, dans la même transaction : les contrôles de doublon tiennent face à deux personnes, et chaque instance du service sait en une petite lecture si son annuaire est à jour (AC-4).
+- **D-1440-3.** Le contrôle du nombre d'une liste porte sur le fichier seul : un ajout de la console ne ferme jamais une liste officielle. Un pays sans liste, où la console ajoute un prêteur, rend `PARTIELLE`, `source: null`.
+- **D-1440-4.** Une vérification avance `dateConsultation` et remet `ancienne` à jour ; `dateListe` ne bouge pas. Le contrat du cabinet ne change pas.
+- **D-1440-5.** Une banque des exigences porte `institutionId`. Les banques publiées avant, sans cet identifiant, gardent leur lien d'aujourd'hui ; ouvrir leurs pièces depuis la fiche y écrit l'identifiant. Un brouillon renvoyé sans ce champ ne le perd pas.
+- **D-1440-6.** Un ajout fait par erreur s'annule au lieu de se retirer : dire « n'a plus son agrément » d'un prêteur mal saisi serait faux.
+- **D-1440-7.** L'export refuse d'écrire tant qu'une contradiction n'est pas tranchée. Les versions des exigences publiées par la console sont livrées dans un fichier neuf, `exigences-livrees.json`, sans identifiant d'opérateur ni origine de relecture.
+- **D-1440-8.** Les brouillons ne sont jamais exportés.
