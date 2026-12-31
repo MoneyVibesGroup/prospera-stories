@@ -302,7 +302,9 @@ export const MANIFESTE_COMPTABILITE = {
   // neuf, aucun fait publié neuf, aucune collection neuve.
   // 0.35.0 (2026-12-25, STORY-1355, D) : le fait publié `comptabilite.arrete-de-caisse.signe` (v1), un par signature d'un
   // arrêté de caisse. Aucun droit neuf, aucune route neuve.
-  version: '0.35.0',
+  // 0.36.0 (2026-12-31, STORY-1437, poste 2) : un fait consommé, `dossier.exercice.dates-corrigees` (les écritures au
+  // brouillard laissées dehors attendent l'exercice suivant), et une lecture, `GET …/exercices/dates/suites`. Aucun droit neuf.
+  version: '0.36.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -352,6 +354,7 @@ export const MANIFESTE_COMPTABILITE = {
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
     'etat-publie.changed.reel@1', // la garde (AD-24), dans le réel
+    'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
     'balance.created', // STORY-967 : le hub a ingéré une balance publiée (apparié par checksum et version)
     'balance.rejected', // STORY-967 : le hub a refusé une balance publiée (apparié par submittedEventId)
     'facturation.facture.emise@1', // STORY-1143 : une facture émise ⇒ une écriture proposée au journal des ventes
@@ -394,6 +397,7 @@ export const MANIFESTE_COMPTABILITE = {
   routesLectureSeule: [
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/referentiel',
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/tenue', // STORY-959
+    'GET /api/v1/dossiers/{dossierId}/exercices/dates/suites', // STORY-1437 : les écritures qui attendent un exercice
     'GET /api/v1/dossiers/{dossierId}/tenues', // STORY-959 : l'historique des tenues et des bascules
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/journaux', // STORY-961 : le plan de journaux
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/ecritures', // STORY-962 : les écritures de l'exercice
