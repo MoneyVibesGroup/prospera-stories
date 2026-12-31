@@ -174,7 +174,7 @@ def construire():
         'auj': AUJ, 'pas': 30, 'regle': 'associes', 'essaisMax': 5, 'blocageMinutes': 15,
         'membres': membres, 'piste': piste, 'qr': q, 'vecteurs': vecteurs,
         'feuillesDemo': feuilles,
-        'motifs': ['Téléphone perdu', 'Téléphone changé', 'Départ du collaborateur', 'Autre'],
+        'motifs': ['Téléphone perdu ou volé', 'Téléphone changé', 'Autre raison'],
     }
 
 
