@@ -1267,6 +1267,49 @@ seulement.
 
 ## ⚠ Contrats
 
+**2026-12-31, `bilan` : exigences des banques et financement (STORY-1356, 1357).** Sur `dev` : #252 `04aa7a5`, #254 `f70684b`, #255 `2160c2a`.
+
+#### #252 : une garantie s'écrit à la révision lue (⚠ casse le contrat)
+Préfixe : `/api/v1/dossiers/{dossierId}/financements/{financementId}`.
+
+- **`GET`, `POST`, `PUT /garanties`** rendent `revision` (nombre ; 0 pour un dossier d'avant).
+- **`POST` et `PUT /garanties`** exigent `revision` dans le corps ; **`DELETE /garanties/{id}`** exige `?revision=`. Il rend toujours 204 : la liste passe à la révision envoyée, plus 1.
+- **Refus** : révision absente, vide ou non numérique, 400 ; une autre révision, 409 `CONFLIT_CONCURRENT`, rien n'est écrit.
+- **`PUT /banques` et la console des exigences** : même contrôle. Une révision vide, `true` ou `"0x4"` n'est plus prise pour un nombre : 400.
+- **Qui est touché** : l'écran des garanties du cabinet (front #166, FE-154), seul appelant, qui envoie déjà la révision. Il fusionne après.
+
+Les deux PR suivantes n'ont que des ajouts : aucun champ retiré ni renommé, aucun droit neuf, aucun refus changé sur une route existante. Tous les champs ajoutés aux réponses sont **obligatoires** : toujours présents, une liste vide plutôt qu'une absence.
+
+#### #254, STORY-1356 : annuler la relecture d'une banque notée par erreur (console)
+Préfixe : `/api/v1/admin/referentiels/exigences-bancaires-uemoa`.
+
+- **Route neuve** : `POST /versions/{version}/relecture/annulation`, droit `exigences-bancaires:publier` (il existe déjà). Corps, tout obligatoire : `banque` (code), `saisieLe` (la date lue dans `relectures[]`, renvoyée telle quelle), `motif` (3 à 500 caractères). Réponse 201 : la version.
+- **Refus** : 400 champ inconnu ; 403 `DROIT_INSUFFISANT` ou `EMAIL_NOT_VERIFIED` ; 404 `VERSION_INTROUVABLE` ; 422 `EXIGENCES_VALEUR_HORS_LIMITES`. **Deux codes neufs, en 409** : `EXIGENCES_RELECTURE_ABSENTE` (aucune relecture en cours pour cette banque) et `EXIGENCES_RELECTURE_CHANGEE` (une autre l'a remplacée). Rien n'est alors écrit.
+- **Champ ajouté** à chaque version rendue, par toutes les routes du préfixe sauf `…/differences` : `relecturesAnnulees[]` = `{ banque, nom, date, origine, saisiePar, saisieLe, motif, annuleePar, annuleeLe }`, des textes. Une relecture annulée n'est plus dans `relectures[]`.
+
+#### #255, STORY-1357 : dire d'où viennent les repères et les décotes
+**Console**, même préfixe, toutes les routes sauf `…/differences` :
+- `provenances[]` sur `enVigueur`, `programmee`, `brouillon` et la version détaillée (pas sur les lignes de `versions[]`) : `{ chemin: string, version, dateEffet, publieeLe, source: string | null, depart: boolean }`. C'est la dernière version où chaque valeur a changé ; les quatre `null` ensemble : changée dans le brouillon.
+
+**Cabinet**, préfixe `/api/v1/dossiers/{dossierId}/financements/{financementId}` :
+
+| Routes | Champ ajouté | Sens |
+|---|---|---|
+| `GET`, `PUT /banques` | `versionsIntrouvables: { banqueId: string, version: string }[]` | Les banques à retirer ou à remplacer ; `seuilsRetenus` est `null` dès qu'il y en a une |
+| Toutes celles qui rendent `seuilsRetenus` : `/banques`, `/garanties`, `/indicateurs`, `/hypotheses/credibilite`, `/montant-soutenable`, `/projet`, `/questionnaire` (écritures comprises) | `propre: boolean` dans chaque `origine` | Vrai : la banque a fixé la valeur elle-même ; faux : valeur générale de Prospera |
+| `GET /garanties/types`, `GET /garanties/suggestions` | `propre: boolean` dans `types[].origine` et `suggestions[].origineDecote` | Le même |
+| `/suivi` et ses gestes (`banques[].offreCalculee.assurance`), `GET /suivi/comparatif` (`offres[].assurance`) | `tauxSaisi: boolean` | Vrai : taux saisi par le cabinet, même 0 ; faux : celui de la banque |
+
+- **Codes d'erreur** : aucun neuf.
+- **À savoir** : `assurance.tauxAnnuelPct` ne sert que si `estime` est vrai. Avec un montant saisi (`estime: false`), ne jamais écrire « au taux de… ».
+
+#### Ce que chacun doit changer
+- **Écrans du cabinet** (`prospera-frontend-expert-comptable`) : rien ne casse à l'exécution. En régénérant `src/types/api/bilan.ts`, ajouter `propre`, `versionsIntrouvables` et `tauxSaisi` aux réponses simulées typées. L'affichage suivra : A s'en charge.
+- **Console** (`frontend-admin-panel`) : le bouton d'annulation est dans #45 : le BFF et le service sont sur `dev`, elle peut passer. L'affichage des provenances suivra : A s'en charge. Autres écrans : rien à changer.
+- **BFF** (`prospera-admin-panel-service`) : la route d'annulation est déjà sur `dev` (#75). Les champs ajoutés passent tels quels : rien à changer pour #255.
+- **Autres services** : rien à changer, aucun ne lit ces routes.
+- **Qui lance bilan-service** : l'annulation demande un MongoDB en « replica set » (`?replicaSet=rs0`, déjà dans `.env.example`).
+
 **2026-12-31, STORY-1469 (poste 2), `comptabilite`, `balance`, annonce avant le code :** la clôture passe de SN à SMT, de SMT à SN et vers un exercice aux
 cahiers. Dans la vue d'une clôture, `aNouveaux.journal` devient nullable ; champs neufs `passesEnEcritures`, `soldes`, `referentiel`. La correction de tenue gagne
 `EXERCICE_PRECEDENT_CLOTURE`. `balance-service` détermine le résultat d'une balance de la comptabilité arrêtée au dernier jour. **B relit ; questions D-1469-3 et D-1469-4 pour B.**
