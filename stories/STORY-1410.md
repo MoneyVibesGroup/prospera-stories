@@ -78,6 +78,10 @@ Textes du 2026-12-30 ; ils remplacent les deux premiers de cette fiche, dont cel
 - Référence d'une pièce donnée pour celle du dossier : « Cette référence est celle d'une pièce d'identité. Donnez la référence du dossier de contrôle. Rien n'a été enregistré. »
 - Contrôle daté dans l'avenir : « Le contrôle ne peut pas être daté après aujourd'hui, 30 décembre 2026. »
 - Contrat changé depuis : « Le contrat a changé depuis ce contrôle. Refaites le contrôle avant de préparer la mise en service. »
+- Contrôle absent au moment de préparer : « Le contrôle d'identité n'est pas rempli. Rien n'a été préparé. Remplissez-le d'abord. »
+- Contrôle refusé sans raison précise : « Le contrôle d'identité n'a pas été accepté. Rien n'a été enregistré. Vérifiez chaque champ. »
+
+Les autres textes de la fenêtre sont arbitrés le 2026-12-31 (`arbitrage-31-12.md`) ; ils sont dans le `fr.json` de la console.
 - Chez le client, espace réel encore fermé (ne devrait pas arriver, mais jamais un code) : « L'espace réel n'est pas encore ouvert : la vérification de votre cabinet par Money Vibes n'est pas terminée. Joignez Money Vibes aux coordonnées de votre contrat. »
 
 ## Repères, lus dans le code
@@ -124,7 +128,7 @@ Plateforme → catalogue → agent 0.24.0 → centrale → BFF → console. Le c
 ## Reste à l'utilisateur, ou à un juriste
 
 - **À l'utilisateur** : qui, à Money Vibes, fait le contrôle d'identité d'un client, et qui l'atteste dans la console.
-- **À un juriste** : Money Vibes doit-il vérifier l'identité de ses clients, et comment ; combien de temps garder les pièces et l'attestation (1379 efface la fiche du premier administrateur trente jours après la fin du contrat : l'attestation ne suit pas forcément) ; un contrôle fait sur pièces, hors du programme, vaut-il celui de l'hébergé ; faut-il le refaire au bout d'un temps ; peut-on signer le contrat avant le contrôle (aujourd'hui : un avertissement, rien de bloqué) ; la phrase « Vous attestez ce contrôle avec votre compte. Votre compte reste noté. », phrase de travail. Rien n'efface aujourd'hui les attestations de la centrale.
+- **À un juriste** : Money Vibes doit-il vérifier l'identité de ses clients, et comment ; combien de temps garder les pièces et l'attestation (1379 efface la fiche du premier administrateur trente jours après la fin du contrat : l'attestation ne suit pas forcément) ; un contrôle fait sur pièces, hors du programme, vaut-il celui de l'hébergé ; faut-il le refaire au bout d'un temps ; peut-on signer le contrat avant le contrôle (aujourd'hui : un avertissement, rien de bloqué) ; la phrase « Vous attestez ce contrôle avec votre compte. Votre compte reste noté. », phrase de travail ; quelles pièces contrôler selon le pays du client (la carte CFE est une pièce du Togo). Rien n'efface aujourd'hui les attestations de la centrale.
 
 ## Pas ici
 
