@@ -1,10 +1,19 @@
 # STORY-1410 : sur site, le contrôle d'identité du cabinet est porté par l'ordre de naissance signé
 
-Status: proposed. Fiche écrite le 2026-12-26 par A en relais, d'après l'avis de B et l'arbitrage de Fable (`arbitrage-1408.md`, point 1). Approuvée par B le même jour, ses ajouts compris. **Aucun code** : l'utilisateur n'a pas encore décidé si les stories d'installation passent avant ou après la v1.0.
+Status: code. Fiche écrite le 2026-12-26 par A en relais, d'après l'avis de B et l'arbitrage de Fable (`arbitrage-1408.md`, point 1). Approuvée par B le même jour, ses ajouts compris. **Code écrit le 2026-12-30, rien de fusionné** ; textes arbitrés par Fable le même jour (`arbitrage-1410-1465.md`). Relu et approuvé par B : plateforme, centrale, agent et catalogue. Pas encore : le BFF et la console.
 
-**Complexité :** forte (cinq dépôts, plus une correction à part dans `prospera-notification-service`)
+| Dépôt | PR (brouillon) |
+|---|---|
+| `prospera-plateforme` | #110, après #107, #108 et #109 |
+| `platform-catalog-service` | #182, après #179. ⛔ Pas de fusion avant l'essai MongoDB (« Pas vérifié ») |
+| `agent-instance` | #38, qui porte toute la suite |
+| `centrale-service` | #28, après #26 et #27 |
+| BFF de la console | #80, après #79 |
+| `frontend-admin-panel` | #76, après #75 |
 
-**Épic :** EPIC-148. **Dépôts :** `prospera-plateforme` (contrat, règle), `centrale-service`, `frontend-admin-panel`, `agent-instance` (la règle), `platform-catalog-service`.
+**Complexité :** forte (six dépôts, plus une correction à part dans `prospera-notification-service`)
+
+**Épic :** EPIC-148. **Dépôts :** `prospera-plateforme` (contrat, règle), `centrale-service`, `frontend-admin-panel` et son BFF, `agent-instance` (la règle), `platform-catalog-service`.
 **Dépend de :** 1379 (l'ordre de naissance), 1403 (les personnes de Money Vibes prouvées ; sans elle, « qui a contrôlé » est déclaré), et la **correction de notification** décrite plus bas, que cette story suppose faite. L'écran prend place dans AP-64. **Avant :** le premier cabinet installé. **Bloque :** l'AC-15 de 1408.
 **Ancrage :** spine du moteur, AD-7, AD-17, AD-28.
 
@@ -25,7 +34,7 @@ Retirer le verrou serait plus simple, mais « le contrat est signé et deux pers
 
 | À la centrale seulement | Dans l'ordre, donc chez le client |
 |---|---|
-| qui a contrôlé (une personne nommée) et quand | la date du contrôle |
+| le compte qui atteste le contrôle, et le moment où il l'a fait ; le jour du contrôle. Aucun nom à saisir | la date du contrôle |
 | les pièces vues : nature et référence de chacune, **jamais leur copie** ; la même liste que sur l'hébergé (`RCCM` et `CFE` aujourd'hui) | |
 | où le dossier est gardé chez Money Vibes | la référence de ce dossier |
 | la date de signature du contrat | cette date |
@@ -52,10 +61,23 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 | AC-13 | Un ordre supérieur, pour la même organisation, redit le fait sous son propre numéro, avec ses propres dates | essai |
 | AC-14 | Aucun code à l'écran si l'espace réel est encore fermé : le texte ci-dessous | essai d'écran, avec 1408 |
 
+## Qui fait quoi
+
+L'administrateur de la plateforme remplit le contrôle, la Direction approuve la mise en service. Le compte vient du jeton de la personne connectée, jamais d'un champ : **aucun nom ne se saisit**. Le journal dit le compte, jamais un nom ni une pièce. Qui n'a pas le droit de voir le contrôle lit qu'il est caché, **jamais « pas fait »**.
+
 ## Les textes (Fable, au mot près ; les dates sont des exemples)
 
-- Console, ordre sans attestation : « L'ordre ne peut pas partir : le contrôle d'identité de ce cabinet n'est pas renseigné. Indiquez qui l'a fait, quand, et quelles pièces ont été vues. »
-- Console, contrôle daté après la signature : « Le contrôle d'identité est daté du 14 janvier 2027, après la signature du contrat (10 janvier 2027). Vérifiez avant d'approuver. »
+Textes du 2026-12-30 ; ils remplacent les deux premiers de cette fiche, dont celui qui demandait « qui l'a fait ».
+
+- Fenêtre du contrôle : « Vous attestez ce contrôle avec votre compte. Votre compte reste noté. »
+- Sans le droit de le remplir : « Seul un administrateur de la plateforme peut remplir le contrôle d'identité. »
+- Pas fait : « Contrôle d'identité : pas fait. »
+- Caché : « Contrôle d'identité : votre rôle ne permet pas de voir cette information. »
+- Illisible : « Contrôle d'identité : n'a pas pu être lu. »
+- Contrôle daté après la signature, pour la personne qui prépare et celle qui approuve : « Le contrôle d'identité a été fait le 14 janvier 2027, après la signature du contrat, le 10 janvier 2027. »
+- Référence d'une pièce donnée pour celle du dossier : « Cette référence est celle d'une pièce d'identité. Donnez la référence du dossier de contrôle. Rien n'a été enregistré. »
+- Contrôle daté dans l'avenir : « Le contrôle ne peut pas être daté après aujourd'hui, 30 décembre 2026. »
+- Contrat changé depuis : « Le contrat a changé depuis ce contrôle. Refaites le contrôle avant de préparer la mise en service. »
 - Chez le client, espace réel encore fermé (ne devrait pas arriver, mais jamais un code) : « L'espace réel n'est pas encore ouvert : la vérification de votre cabinet par Money Vibes n'est pas terminée. Joignez Money Vibes aux coordonnées de votre contrat. »
 
 ## Repères, lus dans le code
@@ -71,11 +93,19 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 - **`emisLe`, et non le jour où l'ordre est appliqué** : cette date est dans le document signé, la même dans les deux espaces. Le jour d'application, lui, changerait si le catalogue réappliquait l'ordre après une base perdue.
 - **L'annonce régulière existe** : l'agent redit la licence toutes les 24 h (`republicationHeures`), et le catalogue la reçoit. S'y accrocher, sans horloge de plus.
 - **Bus sans mot de passe** : confirmé (`PLAINTEXT`), et l'état publié y passe déjà sans signature. Qui pourrait forger ce fait pourrait déjà ouvrir un module : **pas un trou de plus**. Le catalogue, lui, ne croit que l'ordre signé.
-- **AD-17** : `kyc.status.changed` **n'est pas** dans le tableau des contrats nommés. C'est une ligne à ajouter, pas à changer : producteur kyc-service sur l'hébergé, le catalogue de chaque espace sur site, **jamais les deux au même endroit**. À écrire dans la spine avec le code.
+- **AD-17** : `kyc.status.changed` **n'est pas** dans le tableau des contrats nommés. C'est une ligne à ajouter, pas à changer : producteur kyc-service sur l'hébergé, le catalogue de chaque espace sur site, **jamais les deux au même endroit**. Écrite dans la spine le 2026-12-30.
+
+## Limite connue : la même organisation effacée, puis rouverte
+
+Si l'on efface puis rouvre **la même organisation** sur site avec **le même ordre**, dossier et balance ignorent la répétition pendant 30 jours au plus : l'`eventId` est déjà traité chez eux. Tout reste fermé pendant ce temps. **Remède : un ordre de numéro supérieur** (AC-13), qui porte un autre `eventId`. B n'a trouvé cet effacement que dans l'essai d'un prospect. Aucun code pour cela.
+
+## Ordre de mise en service
+
+Plateforme → catalogue → agent 0.24.0 → centrale → BFF → console. Le catalogue et l'agent d'avant **refusent** un ordre qui porte le contrôle : ils passent donc avant la centrale. À la pose de l'étiquette `contrats-agent-v1.29`, recopier les contrats chez l'agent et au catalogue.
 
 ## La correction de notification, à part
 
-⚠ **Le défaut existe déjà, sur l'hébergé aussi.** Ce n'est pas le travail de 1410 : 1410 la **suppose faite**. **Prise par D (chaîne notification).**
+⚠ **Le défaut existait déjà, sur l'hébergé aussi.** Ce n'est pas le travail de 1410 : 1410 la **suppose faite**. **Faite par D** (`DECLENCHEUR_PERIME`, sur `dev` de notification).
 
 **Le défaut.** Le lecteur qui déclenche les règles n'a aucun marqueur d'`eventId` (`declenchement-consumer.bootstrap.ts` le dit). Seule l'unicité de l'envoi protège, par règle et par destinataire. Un fait relu envoie donc le message à qui ne l'avait pas eu : une personne ajoutée depuis, une règle créée depuis, et tout le monde une fois le journal des envois purgé. Sur l'hébergé, il suffit d'un groupe recréé, qui relit le bus depuis le début ; sur site, la répétition de 1410 le ferait chaque jour.
 
@@ -93,8 +123,8 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 
 ## Reste à l'utilisateur, ou à un juriste
 
-- **À l'utilisateur** : la règle de travail « contrôle avant signature », et qui fait ces contrôles.
-- **À un juriste** : Money Vibes doit-il vérifier l'identité de ses clients, et comment ; combien de temps garder les pièces et l'attestation (1379 efface la fiche du premier administrateur trente jours après la fin du contrat : l'attestation ne suit pas forcément) ; un contrôle fait sur pièces, hors du programme, vaut-il celui de l'hébergé ; faut-il le refaire au bout d'un temps.
+- **À l'utilisateur** : qui, à Money Vibes, fait le contrôle d'identité d'un client, et qui l'atteste dans la console.
+- **À un juriste** : Money Vibes doit-il vérifier l'identité de ses clients, et comment ; combien de temps garder les pièces et l'attestation (1379 efface la fiche du premier administrateur trente jours après la fin du contrat : l'attestation ne suit pas forcément) ; un contrôle fait sur pièces, hors du programme, vaut-il celui de l'hébergé ; faut-il le refaire au bout d'un temps ; peut-on signer le contrat avant le contrôle (aujourd'hui : un avertissement, rien de bloqué) ; la phrase « Vous attestez ce contrôle avec votre compte. Votre compte reste noté. », phrase de travail. Rien n'efface aujourd'hui les attestations de la centrale.
 
 ## Pas ici
 
@@ -106,4 +136,8 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 
 ## Pas vérifié
 
-Rien n'a été lancé. Lu le 2026-12-26 dans les branches de 1379 (plateforme `d110884`, centrale `26728ad`, agent `dea3160`, catalogue `e14229b`) et dans dossier `bd481c6`, fiscal `5040f56`, paiement `21c10b7`, notification `16dde00`, balance `694091e`, bilan `c7d6d1d`. Les deux derniers datent de début décembre : leur garde est à relire sur leur branche du jour. La durée de sept jours est la valeur par défaut connue de Kafka, pas mesurée sur l'image.
+- ⛔ **L'essai MongoDB du catalogue**, `test/ordre-de-naissance.integration-spec.ts`, doit être vert sur un **jeu de réplicas** avant la fusion de #182 : `MONGODB_URI_TEST=… npm run test:socle -- ordre-de-naissance`. Il couvre la coupure entre l'issue de l'ordre et le fait, les répétitions et deux ordres simultanés. Pas joué au 2026-12-30.
+- AC-8 (essai sur chaque projection), AC-11 (parcours entier, vrai Docker) et AC-12 (un essai par service) : pas joués.
+- Les suites entières, les types et les images de la console : en file au 2026-12-30.
+
+À l'écriture de la fiche, rien n'avait été lancé. Lu le 2026-12-26 dans les branches de 1379 (plateforme `d110884`, centrale `26728ad`, agent `dea3160`, catalogue `e14229b`) et dans dossier `bd481c6`, fiscal `5040f56`, paiement `21c10b7`, notification `16dde00`, balance `694091e`, bilan `c7d6d1d`. Les deux derniers datent de début décembre : leur garde est à relire sur leur branche du jour. La durée de sept jours est la valeur par défaut connue de Kafka, pas mesurée sur l'image.
