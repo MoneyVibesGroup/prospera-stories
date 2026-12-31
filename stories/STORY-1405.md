@@ -36,7 +36,7 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | AC-3 | ⛔ `dirigeantId` n'est **jamais vidé** par cette voie : l'ancien y reste, l'attente le masque. Vidé, le fondateur redeviendrait dirigeant partout où le repli joue | essai, mutation |
 | AC-4 | **Première connexion de l'attendu** : il est posé une fois, l'attente s'efface dans la même transaction, il reçoit son avis. Deux connexions en même temps ne le posent qu'une fois | essai, connexions simultanées |
 | AC-5 | Le compte créé est rattaché à la personne **par ce que l'état signé porte d'elle**, jamais par son nom : une invitation à l'adresse dont l'état porte l'empreinte crée le compte sous l'identifiant signé | essai : bonne adresse, autre adresse, même nom |
-| AC-5 bis | **Attendu, invité, supprimé avant d'entrer, puis réinvité** à la même adresse : son compte se rouvre sous le même identifiant (lien, rôle et appartenance neufs), et il devient dirigeant en entrant. Un compte qui a servi ne se rouvre pas : `409 DIRIGEANT_ATTENDU_COMPTE_SUPPRIME`, avec quoi demander à Money Vibes. Une autre adresse ne rouvre rien | essais sur la suppression d'aujourd'hui et sur l'annulation de 1472 ; mutations |
+| AC-5 bis | **Attendu, invité, supprimé avant d'entrer, puis réinvité** à la même adresse : son compte se rouvre sous le même identifiant (lien, rôle et appartenance neufs), et il devient dirigeant en entrant. Un compte qui a servi ne se rouvre pas : `409 DIRIGEANT_ATTENDU_COMPTE_SUPPRIME`. Déjà là sous une autre adresse : `409`, selon l'état de son compte, `DIRIGEANT_ATTENDU_AUTRE_ADRESSE`, `_DEJA_INVITE` ou `_DESACTIVE`. Ces quatre refus n'écrivent et n'envoient rien. Une autre adresse ne rouvre rien | essais sur la suppression d'aujourd'hui et sur l'annulation de 1472 ; mutations |
 | AC-6 | **Une révision plus ancienne ne fait rien.** La même, reçue deux fois, ne pose, ne journalise et n'avise qu'une fois. Une plus récente remplace l'attente ; si elle renomme l'ancien, il est remis | un essai par cas ; ordres dans le désordre |
 | AC-7 | auth ne change que sur une charge **signée et revérifiée par le catalogue** : fausse signature, autre instance, clé révoquée, autre organisation ⇒ refus, auth n'est pas appelé | un essai par refus ; mutations |
 | AC-8 | **auth injoignable** : l'agent garde le changement et le représente, sans rien perdre, redémarrage compris | essai de l'agent et du catalogue |
@@ -71,11 +71,18 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 
 **Écrans**
 
-- Administrateurs, nouveau dirigeant pas encore entré : « Le nouveau dirigeant, Kossi Adjo, n'a pas encore de compte actif ici. Invitez-le. Tant qu'il n'est pas entré dans Prospera, ce qui est réservé au dirigeant attend. » puis « Peuvent consentir à sa place, comme l'entreprise l'a demandé : Akouvi Lawson, Yao Agbeko. » ou « Personne ne peut consentir à sa place pour le moment. »
+- Administrateurs, nouveau dirigeant pas encore entré : « Le nouveau dirigeant, Kossi Adjo, n'a pas de compte actif ici. Invitez cette personne avec le rôle « Administrateur », à l'adresse e-mail que votre entreprise a donnée à Money Vibes. Tant qu'elle n'est pas entrée dans Prospera, ce qui est réservé au dirigeant attend. » puis « Peuvent consentir à sa place, comme l'entreprise l'a demandé : Akouvi Lawson, Yao Agbeko. » ou « Personne ne peut consentir à sa place pour le moment. »
 - Ancien dirigeant qui se connecte : « Vous n'êtes plus enregistré comme dirigeant depuis le 12 janvier 2027. Le nouveau dirigeant n'est pas encore entré dans Prospera. »
 - Personne suspendue qui tente de consentir : « Vous consentiez à la place d'Afi Mensah, qui n'est plus le dirigeant enregistré. Votre droit est suspendu jusqu'à ce que Kossi Adjo le confirme. »
 - Sous la liste des personnes suspendues : « Ces personnes consentaient à la place d'Afi Mensah. Leur droit est suspendu depuis le changement de dirigeant : Kossi Adjo le confirmera ou le retirera. »
 - Nouveau dirigeant, à sa première connexion : « Ces personnes consentaient à la place de l'ancien dirigeant. Pour chacune, confirmez ou retirez ce droit : Akouvi Lawson, Yao Agbeko. Tant que vous n'avez rien choisi, elles ne peuvent pas consentir. » Boutons par personne : « Confirmer » / « Retirer ». ⛔ Aucun bouton « Tout confirmer ».
+
+**Refus d'inviter le dirigeant attendu** (Fable, 31/12 ; « déjà invitée » et « désactivé » ajoutés à la relecture de B). Tous commencent par « Aucune invitation n'est partie. Money Vibes a désigné cette personne comme dirigeant, »
+
+- `DIRIGEANT_ATTENDU_AUTRE_ADRESSE` : « et elle a déjà un compte ici, sous une autre adresse e-mail. Demandez-lui de se connecter avec ce compte : elle sera alors reconnue comme dirigeant. »
+- `DIRIGEANT_ATTENDU_DEJA_INVITE` : « et elle a déjà été invitée ici, sous une autre adresse e-mail. Renvoyez-lui cette invitation : une fois entrée, elle sera reconnue comme dirigeant. »
+- `DIRIGEANT_ATTENDU_DESACTIVE` : « mais son compte, sous une autre adresse e-mail, est désactivé. Réactivez-le : une fois entrée, elle sera reconnue comme dirigeant. »
+- `DIRIGEANT_ATTENDU_COMPTE_SUPPRIME` : « mais son compte ici a été supprimé et ne se rouvre pas. Prévenez Money Vibes{joindre} : cette personne doit être désignée de nouveau, avec une autre adresse e-mail. » auth n'a pas le numéro de Money Vibes : il écrit « , aux coordonnées de votre contrat ». La coque met le numéro réglé.
 
 ⚠ Un dirigeant attendu n'a pas de compte : auth ne connaît pas son nom. L'avis à l'ancien et celui aux administrateurs partent alors avec une phrase sans nom : deux textes de plus, d'où cinq modèles (Fable, 31/12 : `demande-D-modeles.md`).
 
@@ -87,6 +94,8 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 - **Transport.** La remise au catalogue du réel existe (1379) : synchrone, et l'agent la représente. Pas de sujet de bus de plus.
 - **Route neuve dans auth** (`PUT /interne/organisations/:id/dirigeant/etat-signe`), à côté de celle de la naissance : une auth plus ancienne ignorerait la révision sans le dire.
 - **Réel seulement.** L'essai garde le dirigeant de sa naissance.
+- **À la rencontre de 1465** (`STORY-1465-auth`, champ `suspenduLe` du compte) : `rouvrirUnInvite` (`users.service.ts`) devra remettre `suspenduLe` à `null`, sinon un compte rouvert garde la date de sa suppression.
+- **À la rencontre de 1472 :** garder `libererUnInvite` ET `rouvrirUnInvite` dans `users.service.ts`.
 - **Mise en service, dans cet ordre :** modèles de courrier et centrale (elle lit le contact v1.30), puis auth et catalogue, puis agent 0.25.0.
 
 ## Ce qui manque encore, hors de cette story
@@ -107,5 +116,5 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | L'heure des avis | Celle du pays de l'entreprise : UTC+1 pour huit pays, sinon l'heure de Lomé |
 | L'essai suit-il ? | Non, le réel seul |
 | L'attendu a déjà eu un compte qui a servi, puis a été supprimé | Refus dit à l'administrateur : le compte ne se rouvre pas, et son adresse reste prise. Money Vibes désigne la personne de nouveau, avec une autre adresse |
-| « Invitez-le » ne dit pas avec quel rôle. Invité comme « Collaborateur » dans un cabinet, il est posé dirigeant sans ses droits | Texte à arbitrer : nommer le rôle « Administrateur », le mot de la fenêtre « Inviter un membre » |
+| « Invitez-le » ne dit pas avec quel rôle. Invité comme « Collaborateur » dans un cabinet, il est posé dirigeant sans ses droits | Tranché par Fable le 31/12 : la phrase nomme le rôle « Administrateur », le mot de la fenêtre « Inviter un membre » dans les deux applications |
 | Une désignation survit-elle au dirigeant qui l'a donnée ? | Suspendue par prudence ; **à un juriste** |
