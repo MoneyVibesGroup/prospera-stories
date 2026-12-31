@@ -23418,6 +23418,13 @@
       .mrc-large { display: none; }
       .mrc-petit { display: block; margin: 0.35rem 0 0 2.8rem; }
       .mrc-corps table.tbl th, .mrc-corps table.tbl td { padding-left: 0.8rem; padding-right: 0.8rem; }
+      /* Les gestes passent sous la personne (motif table.tbl.ins-pile) : sur la même ligne, le dernier sortait de l'écran sans que cela se voie. */
+      .mrc-corps table.tbl thead { display: none; }
+      .mrc-corps table.tbl tr { display: block; border-bottom: 1px solid var(--border); padding: 0.4rem 0; }
+      .mrc-corps table.tbl tr:last-child { border-bottom: 0; }
+      .mrc-corps table.tbl td { display: block; border: 0; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+      .mrc-corps table.tbl td.mrc-large { display: none; }
+      .mrc-corps .row-actions { justify-content: flex-start; margin-left: 2.3rem; }
     }
     @container cq (max-width: 26rem) { .mrc-deux { grid-template-columns: 1fr; } .mrc-voile .dialog-foot { flex-direction: column-reverse; } .mrc-voile .dialog-foot .btn { width: 100%; } }
   </style>
@@ -23471,7 +23478,7 @@
       </div>
       <div class="mrc-notes">
         <div class="dc-note" data-note><b>STORY-1462 · une clé sur la ligne du membre.</b> Dans « Rôles et droits », pour un administrateur, seulement si la double authentification du membre est active, jamais sur sa propre ligne. Un secours sur un accès : la clé reste là quand le module Administration est en lecture seule. La fenêtre dit l'effet, demande une raison et le code de la personne qui fait le geste.</div>
-        <div class="dc-note" data-note><b>STORY-1465 · désactiver le compte d'une personne partie.</b> Sur la ligne d'un autre membre, jamais la sienne, ni celle d'un invité. La fenêtre dit l'effet avant : plus de connexion, sessions fermées, ce qui a été fait reste. Elle dit aussi qu'un appareil déjà connecté peut garder l'accès 15 minutes au plus : les autres services lisent le jeton déjà donné. Le geste se défait (« Réactiver le compte »). La date vient d'<code>auth</code> ; un compte désactivé avant qu'il ne la garde dit « date inconnue ».</div>
+        <div class="dc-note" data-note><b>STORY-1465 · désactiver le compte d'une personne partie.</b> Sur la ligne d'un autre membre, jamais la sienne, ni celle d'un invité. La fenêtre dit l'effet avant : plus de connexion, sessions fermées, ce qui a été fait reste. Elle dit aussi qu'un appareil déjà connecté peut garder l'accès 15 minutes au plus : les autres services lisent le jeton déjà donné. Le geste se défait (« Réactiver le compte »). La date vient d'<code>auth</code> ; un compte désactivé avant qu'il ne la garde dit « date inconnue ». Au téléphone, les boutons passent sous la personne : tous se voient.</div>
         <div class="dc-note" data-note><b>STORY-1472 · annuler une invitation envoyée par erreur.</b> Sur la ligne d'une personne invitée seulement ; mêmes mots dans la coque et au cabinet. La fenêtre nomme l'adresse, pas le nom : c'est l'adresse qui est peut-être fausse. « Garder l'invitation » à la place d'« Annuler », qui se lirait à l'envers. Acceptée entre-temps, rien n'est supprimé : la fenêtre propose « Désactiver le compte ». Si la réponse se perd, elle ne dit ni « fait », ni « refusé » : on relit la liste.</div>
         <div class="dc-note" data-note><b>STORY-1476 · inviter une personne, et lui renvoyer son invitation.</b> À côté de « Donner un droit », pour qui peut écrire dans l'Administration. On choisit « Membre » ou « Administrateur » : c'est ce que le service accepte à l'invitation ; le rôle dans les modules se choisit ensuite, et l'écran le dit quand la personne n'en a aucun. L'écran dit que l'e-mail part, jamais qu'il est arrivé ; s'il n'est pas parti, la liste le montre. Si la réponse se perd, on relit la liste. « Vous pourrez inviter cette personne de nouveau. » est revenu dans l'annulation : c'est vrai maintenant.</div>
         <div class="dc-note" data-note><b>Un seul administrateur.</b> Personne ne pourra le débloquer dans l'application : le bas de la liste et l'écran « Un code de secours » disent de prévenir Money Vibes. La fenêtre dit aussi que personne d'autre ne sera prévenu ; à deux, elle le dit quand on réinitialise l'autre. Le compte vient d'<code>auth</code> ; sans lui, l'écran n'affirme rien. Le numéro et les heures viennent d'un réglage ; sans réglage, la phrase renvoie au contrat.</div>
