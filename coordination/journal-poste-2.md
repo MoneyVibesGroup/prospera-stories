@@ -686,12 +686,16 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 
 ## Demandes de STORY-1424 (poste 2, 26/12)
 
+> ✅ **Droits écrits par C le 2026-12-31** : auth, branche `c-droits-assurance-suite` (0a02523) sur `MNV-1428` (#110), non fusionnée. À intégrer avant sinistres #71.
+
 - **`auth-service` (C, ou le poste 1) :** déclarer `sinistres:recours:consulter` (GEST, GREC, RESP, DG, DT, AUD), `sinistres:recours:qualifier` (GEST, GREC, RESP), `sinistres:recours:valider` (RESP) ; donner `sinistres:recours:gerer` à RESP comme à GREC.
 - **`prospera-app` (PRA-113) :** brancher la liste et les gestes du recours après régénération des types ; les encaissements restent « non installé · module Paiement ».
 - **Plateforme :** le fait `sinistres.recours.changed@1` n'est pas publié.
 - **PO :** Q-PO-1424-1 (constat à la main du paiement de l'assuré suffisant, défaut oui), -2 (`GEST` lit et note « aucun tiers », défaut oui), -3 (arbitrage entre assureurs actif, défaut oui), -4 (négociation au corporel chiffrée à la main, défaut oui).
 
 ## Demandes de STORY-1426 et 1427 (poste 2, 26/12)
+
+> ✅ **Droits écrits par C le 2026-12-31** : auth, branche `c-droits-assurance-suite` (0a02523) sur `MNV-1428` (#110), non fusionnée. À intégrer avant document #68 et #69. `expertises:mission:accepter` pour `MED` était déjà dans #110.
 
 - **`auth-service` (C, ou le poste 1), AVANT de fusionner document-service #68** — attribuer les droits `ged:*` (aucun rôle de l'assurance n'en a sur `MNV-1412` ; sans eux, tout `ged` est fermé ; `ADMIN` et `TENANT_ADMIN` d'une compagnie : aucun) :
   - `ged:piece:consulter` ACC NUM GEST GREC RESP DT DG CPT AUD MED ARCH ; `ged:sante:consulter` GEST GREC RESP DT MED ;
@@ -723,7 +727,7 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 
 - **Écran (A) :** garder le `lectureId` de chaque lecture dans l'assistant « nouveau dossier » et le poster dans `lectures`.
 - **`document-service` (D) :** traiter `SARLU` et `SUARL` comme la même forme en comparant lu et retenu.
-- **`dossier-service` (C ou B) :** ajouter `smt-togo@1.2` au miroir du registre ; `registre-pays.coherence.spec.ts` est rouge face au `dev` de `bilan-service`.
+- **`dossier-service` (C ou B) :** ajouter `smt-togo@1.2` au miroir du registre ; `registre-pays.coherence.spec.ts` est rouge face au `dev` de `bilan-service`. ✅ Fait, dans la suite unique de `dossier-service`.
 
 ## Demandes de STORY-1447 (poste 2, 30/12)
 
