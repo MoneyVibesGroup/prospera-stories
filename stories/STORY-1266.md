@@ -62,6 +62,13 @@ adapté sa copie reçoit la version en vigueur, sans rien changer aux lettres d�
   (STORY-1089, inchangé) : les lettres envoyées ou signées gardent la leur, un brouillon prend la version en vigueur à
   son envoi (AP-52, question 3).
 
+> **Changé depuis, par AP-52** (points du PO tranchés le 25/12) : une révision est demandée à l'abandon et à la
+> publication ; la relecture demande aussi `origine` (« Qui a relu, et comment ») ; l'état rend les différences du
+> brouillon et le nombre de lettres par version ; les différences disent les libellés, plus les codes ; 49 informations
+> au lieu de 20 (STORY-1286). Le pied de page se reformule, ses informations restent. La note Q-SC-2 est remplacée par la
+> mention « Ce texte a été préparé par Prospera… », rendue avec les clauses d'un brouillon, relu ou non. L'écran :
+> `frontend-stories/AP-52.md`.
+
 ## Critères d'acceptation
 
 1. **Étant donné** un porteur de `catalog:read` **quand** il lit la route **alors** il voit la 2026.1 en vigueur, « à
