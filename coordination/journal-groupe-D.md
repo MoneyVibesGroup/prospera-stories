@@ -5,8 +5,8 @@
 
 ## État
 
-- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1452 réservée (comptabilité, puis `ventes`), après 1475 et 1418. La relecture de D est
-  gardée. STORY-1418 (index refusés) part du code de `prospera-notification-service`, que le poste 2 ne modifie pas.
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1452 réservée (comptabilité, puis `ventes`), à venir. La relecture de D est
+  gardée. STORY-1418 (index refusés, **code**, plateforme #111) part du code de `prospera-notification-service`, que le poste 2 ne modifie pas.
 - 🖥 **poste 2** (30/12) : STORY-1331, travail en cours sauvegardé sur `MNV-1331` de `prospera-terrain-service` (`8404dc1`), non testé,
   sans PR : ne pas l'intégrer. STORY-1331 → 1336 restent réservées au poste 2.
 - **STORY-1456 — in-progress** (D, 30/12) : la connexion compte les échecs, plus les réussites. Auth `b4c88c7` (avec 1451), relue par B, à tester ; cabinet et espace client `0e5b53f0`, console `23ae983`. → A : la coque transmet l’adresse du navigateur. ⛔ Pas chez un client avant la preuve de l’AC-12.

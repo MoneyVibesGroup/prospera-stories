@@ -143,13 +143,13 @@ reserved_ranges:
       MongoDB et MinIO reviennent à l’instant de la sauvegarde, Kafka non : un message peut être perdu, ou un message
       d’après la sauvegarde appliqué. Avant la première installation chez un client.
   - range: "STORY-1418"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B — un index MongoDB refusé au démarrage se voit : paquet commun de prospera-plateforme, tiré du code du groupe D (prospera-notification-service) ; puis chaque groupe l’ajoute à ses services"
     source_doc: "prospera-stories/stories/STORY-1418.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : en cours, le paquet de prospera-plateforme seulement ; la pose dans les services reste à chaque groupe.
-      Aucune session du poste 1 ne la prend.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11). Le paquet est codé le 2026-12-31 : plateforme PR #111, non fusionnée ; étiquette `index-absents-v1` à poser après la fusion.
+      La pose dans les services reste à chaque groupe.
       Quand MongoDB refuse un index, Mongoose ne le dit qu’à qui écoute l’événement du modèle : le service démarre sans lui,
       et une unicité perdue ne se voit qu’au premier doublon. Le paquet écrit une ligne INDEX_ABSENT par index manquant.
       À poser dans les services APRÈS la fusion des chaînes en cours. Livré par morceaux.
@@ -538,13 +538,13 @@ reserved_ranges:
     note: >-
       Services déjà livrés, aucun écran. Trouvée le 30/12 en écrivant 1439. V1, avant le test de l'expert-comptable.
   - range: "STORY-1475"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, codée par le poste 2 — les grandes balances et les grands états du bilan acceptés jusqu'à 2 Mo ; prospera-balance-service, prospera-bilan-service"
     source_doc: "prospera-stories/stories/STORY-1475.md"
     reserved_on: "2026-12-30"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12), sans Docker. Posée sur `MNV-1447`.
-      Aucune session du poste 1 ne la prend.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Codée le 2026-12-31, branche `MNV-1475` posée sur `MNV-1447`, non fusionnées :
+      balance PR #241, bilan PR #276 ; à intégrer après balance #240 et bilan #275.
   - range: "STORY-1474"
     status: "proposed"
     owner: "C (service), A (bouton)"

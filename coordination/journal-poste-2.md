@@ -168,8 +168,8 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 |---|:-:|---|---|---|
 | STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | **code** (30/12) | #90 |
 | STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` répondent déjà 413 | **code** (30/12) | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 |
-| STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | en cours (30/12) | — |
-| STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | en cours (30/12) | — |
+| STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | **code** (31/12) | balance #241, bilan #276 |
+| STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
 | STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | réservée (30/12) | — |
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite` (sur 1439) | réservée (30/12) | — |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1439), puis `ventes` | réservée (30/12) | — |
@@ -247,6 +247,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 38 | STORY-1426 `ged` par les droits `ged:*` | document-service #68 (base `dev`, codée sans Docker sur le poste 2) | `auth-service` attribue les droits `ged:*` AVANT | |
 | 39 | STORY-1427 `ged` : expert, numéro, listes | document-service #69 (base `MNV-1426`, codée sans Docker sur le poste 2) | #68 fusionnée ; `SINISTRES_SERVICE_URL` au compose | |
 | 40 | STORY-1289 les valeurs retenues des pièces lues | dossier #90 | aucun ; topic `document.lecture.validee` à créer s'il manque | — |
+| 41 | STORY-1475 grandes balances et grands états du bilan | balance #241, bilan #276 | STORY-1447 (balance #240, bilan #275) | — |
 
 **Groupe B**
 
@@ -264,6 +265,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 10 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt | ia #23 | **#22 fusionnée** (PR empilée, base `MNV-1252`, à rebaser sur `dev`) ; 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/impact-mesure@1`, module `comptabilite`) ; première mesure réelle à publier (C, PO) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#34), dev `e7d2dbc` |
 | 11 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) | ia #24 | 1248 fusionnée ; inscription au pack cabinet (ligne `piece/lecture@1`, module `comptabilite` à confirmer) ; un vrai modèle de vision (`LLM_MODELES_CAPACITES`) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) ; touche `passerelle/`, `capacites/fiche.ts`, `port.service.ts`, `main.ts` | ✅ fusionnée le 21/12 (#36, #24 fermée), dev `98d666e` ; plateforme #67 (`contrats-ia-v9`) |
 | 12 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance | ia #25 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/redaction-sourcee@1`, module `missions` à confirmer) ; après 1249 : lier `ANCRAGE_REDACTION` à `AncrageLegal` ; après 1271 : crochet `verifier` de la passerelle ; conflit trivial possible avec #13, #19 → #24 (`ia.module.ts`) | ✅ fusionnée le 23/12 (#44, #25 fermée), dev `7aa2e7b` ; plateforme #69 (`contrats-ia-v11`), #70 (`contrats-ia-v12`), catalogue #156 |
+| 13 | STORY-1418 un index MongoDB refusé se voit (le paquet) | plateforme #111 | aucun ; étiquette `index-absents-v1` après la fusion | — |
 
 **Groupe D**
 
