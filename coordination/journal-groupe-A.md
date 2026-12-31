@@ -35,6 +35,7 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1477 réservée par A (31/12)** : aux cahiers, solder une facture déjà comptée en charge l'année d'avant.
 - **STORY-1476 réservée par A (31/12)** : Inviter une personne depuis la coque d'une installation.
 - **STORY-1474 réservée par A (30/12)** : Imprimer et exporter le grand livre, le compte d'un tiers et la balance âgée.
 - **STORY-1473 réservée par A (30/12)** : Consulter le grand livre, les comptes de tiers et la balance âgée.
