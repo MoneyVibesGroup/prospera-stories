@@ -354,7 +354,6 @@ export const MANIFESTE_COMPTABILITE = {
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
     'etat-publie.changed.reel@1', // la garde (AD-24), dans le réel
-    'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
     'balance.created', // STORY-967 : le hub a ingéré une balance publiée (apparié par checksum et version)
     'balance.rejected', // STORY-967 : le hub a refusé une balance publiée (apparié par submittedEventId)
     'facturation.facture.emise@1', // STORY-1143 : une facture émise ⇒ une écriture proposée au journal des ventes
@@ -364,6 +363,7 @@ export const MANIFESTE_COMPTABILITE = {
     'immobilisations.inventaire.publie@1', // STORY-1146 : dotations et cessions du registre
     'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
     'notification.reporting.remise@1', // STORY-1318 : ce que notification a fait de l'e-mail du reporting, gardé sur l'envoi
+    'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
   ],
 
   profilCompose: 'comptabilite',
