@@ -120,6 +120,17 @@
 | 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #106) ; `MNV-1412` sur `MNV-1407` | auth #107 |
 | 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
 | 110 | STORY-1415 lecture réduite de la police et noms des auteurs | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #36) ; `MNV-1415` sur `MNV-1404` | assurance #37 |
+| 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
+| 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; `MNV-1417` sur `MNV-1401` | sinistres #69 |
+| 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
+| 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #69) ; `MNV-1419` sur `MNV-1417` | sinistres #70 |
+| 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
+| 116 | PRA-116 écran : le directeur technique (provisions, gros sinistres, réassurance, états CIMA, experts) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #26) ; base `pra-115` | app #27 |
+| 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #70) ; `MNV-1424` sur `MNV-1419` | sinistres #71 |
+| 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après les droits chez `auth-service`) ; PR #68 | |
+| 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; PR #69, base `MNV-1426` | |
+| 119 | STORY-1428 expertises : dossier et visite sur la mission, missions médicales, avis du médecin-conseil | C | `prospera-sinistres-service`, `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #71 ; auth après #107) ; `MNV-1428` sur `MNV-1424` | sinistres #72, auth #110 |
+| 120 | STORY-1429 expertises : barèmes datés, notes d’honoraires | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #72) ; `MNV-1429` sur `MNV-1428` | sinistres #73 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -151,6 +162,21 @@ ni à Docker »).** STORY-1322 → 1326 (EPIC-213), une sous-session par story, 
 **20/12 : lot 6 arrêté après STORY-1295 (décision de l'utilisateur).** STORY-1296 → 1299 (ordre de règlement,
 quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiement : rendues au groupe C, sans fiche.
 
+### Lot 11 du poste 2 (30/12, accord de l'utilisateur)
+
+| Story | Groupe | Dépôts | État | PR |
+|---|:-:|---|---|---|
+| STORY-1289 le dossier créé par l'assistant envoie la validation des lectures | C | `dossier-service` | **code** (30/12) | #90 |
+| STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` répondent déjà 413 | **code** (30/12) | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 |
+| STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | **code** (31/12) | balance #241, bilan #276 |
+| STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
+| STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | **code** (31/12) : à intégrer par le poste 1 | balance #242, comptabilité #99 |
+| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
+| STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
+| STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | **code** (31/12) : à intégrer par le poste 1 | bilan #277 |
+| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | **en cours** (31/12) : `dossier-service` codé, à intégrer ; restent `balance`, `bilan`, comptabilité, fiscal, `document` | dossier #93 |
+| STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
+
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
 
 L'utilisateur a attribué ces stories au poste 2 le 17/12, **sans lancer leur code pour l'instant**. Elles ne sont pas
@@ -166,6 +192,12 @@ les prennent pas sans un accord de l'utilisateur**. Quand le code est lancé, ch
 
 Le groupe titulaire prend **la première ligne de sa file dont les préalables sont remplis**, et la coche ici
 (« ✅ fusionnée le …, dev `<sha>` ») dans sa PR de docs.
+
+**Groupe A**
+
+| Ordre | Story | PR de code | Préalable | Intégrée |
+|:-:|---|---|---|---|
+| 1 | STORY-1447 un envoi trop volumineux répond 413 | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 | aucun ; PR indépendantes, dans n'importe quel ordre | — |
 
 **Groupe C**
 
@@ -212,6 +244,15 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 35 | STORY-1381 provision à zéro pour fraude lue ; le gestionnaire ne voit pas la fraude | sinistres #57 (base `MNV-1350`, codée sans Docker sur le poste 2) | #56 d'abord ; auth #92 → #93 → #95 (le gestionnaire perd `sinistres:fraude:consulter`) ; plateforme #85 ; `docker compose up`, suites Kafka et de câblage | |
 | 36 | STORY-1365 les victimes non conductrices | sinistres #58 (base `MNV-1381`, codée sans Docker sur le poste 2) | #57 d'abord ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile | |
 | 37 | STORY-1366 le registre des sinistres | sinistres #59 (base `MNV-1365`, codée sans Docker sur le poste 2) | #58 d'abord ; rebase ; `docker compose up` (collection et index neufs, rattrapage des dossiers existants), suites Kafka et de câblage, e2e sur la pile ; droits `sinistres:livre:*` dans auth-service ; manifeste `sinistres` au SHA `7ad46e02` | |
+| 38 | STORY-1426 `ged` par les droits `ged:*` | document-service #68 (base `dev`, codée sans Docker sur le poste 2) | `auth-service` attribue les droits `ged:*` AVANT | |
+| 39 | STORY-1427 `ged` : expert, numéro, listes | document-service #69 (base `MNV-1426`, codée sans Docker sur le poste 2) | #68 fusionnée ; `SINISTRES_SERVICE_URL` au compose | |
+| 40 | STORY-1289 les valeurs retenues des pièces lues | dossier #90 | aucun ; topic `document.lecture.validee` à créer s'il manque | — |
+| 41 | STORY-1475 grandes balances et grands états du bilan | balance #241, bilan #276 | STORY-1447 (balance #240, bilan #275) | — |
+| 42 | STORY-1470 corriger une tenue choisie par erreur | balance #242, puis comptabilité #99 | STORY-1439 (balance #239, comptabilité #98) ; `BALANCE_SERVICE_URL` au compose de la comptabilité | — |
+| 43 | STORY-1469 clore même si l'exercice suivant change de système | balance #243, puis comptabilité #100 | STORY-1470 (balance #242, comptabilité #99) | — |
+| 44 | STORY-1452 ne pas relancer un client déjà réglé | comptabilité #101, ventes #37 (ordre libre) | STORY-1469 (comptabilité #100) ; topic `comptabilite.reglement-de-facture.change` à créer s'il manque | — |
+| 45 | STORY-1440 banques et pièces ajoutées par Money Vibes | bilan #277 (base `STORY-1475-sur-la-chaine`) | toute la chaîne bilan (#274, #275, #276) ; rebase sur `dev` ; B branche `preteurs:verifier` | — |
+| 46 | STORY-1437 corriger les dates d'un exercice, partie `dossier-service` | dossier #93 (base `STORY-1439-pas3-dossier`) | dossier #86, #87, #89 ; topic `dossier.exercice.dates-corrigees` à créer ; `SERVICES_DES_EXERCICES` et `JETON_DES_EXERCICES` à poser quand les autres services sont livrés | — |
 
 **Groupe B**
 
@@ -229,6 +270,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 10 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt | ia #23 | **#22 fusionnée** (PR empilée, base `MNV-1252`, à rebaser sur `dev`) ; 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/impact-mesure@1`, module `comptabilite`) ; première mesure réelle à publier (C, PO) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#34), dev `e7d2dbc` |
 | 11 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) | ia #24 | 1248 fusionnée ; inscription au pack cabinet (ligne `piece/lecture@1`, module `comptabilite` à confirmer) ; un vrai modèle de vision (`LLM_MODELES_CAPACITES`) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) ; touche `passerelle/`, `capacites/fiche.ts`, `port.service.ts`, `main.ts` | ✅ fusionnée le 21/12 (#36, #24 fermée), dev `98d666e` ; plateforme #67 (`contrats-ia-v9`) |
 | 12 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance | ia #25 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/redaction-sourcee@1`, module `missions` à confirmer) ; après 1249 : lier `ANCRAGE_REDACTION` à `AncrageLegal` ; après 1271 : crochet `verifier` de la passerelle ; conflit trivial possible avec #13, #19 → #24 (`ia.module.ts`) | ✅ fusionnée le 23/12 (#44, #25 fermée), dev `7aa2e7b` ; plateforme #69 (`contrats-ia-v11`), #70 (`contrats-ia-v12`), catalogue #156 |
+| 13 | STORY-1418 un index MongoDB refusé se voit (le paquet) | plateforme #111 | aucun ; étiquette `index-absents-v1` après la fusion | — |
 
 **Groupe D**
 
@@ -271,6 +313,10 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-110 l’accueil | app #21 (base `pra-108-suite`) | #20 fusionnée ; sinistres jusqu’à `MNV-1401` ; droits `sinistres:contact:*`, `file:guichet`, `proces-verbal:suivre` | — |
 | PRA-111 le responsable | app #22 (base `pra-110`) | #21 fusionnée ; droits `sinistres:dossier:attribuer`, `file:responsable`, `fraude:consulter/revoir/ecarter/confirmer` | — |
 | PRA-112 les gestionnaires | app #23 (base `pra-111`) | #22 fusionnée ; droits `sinistres:sante-affectee:consulter`, `file:corbeille`, `relance:envoyer`, `offre:suivre`, `expertises:mission:consulter` | — |
+| PRA-113 les recours | app #24 (base `pra-112`) | #23 fusionnée ; droits `sinistres:recours:gerer`, `file:corbeille`, `relance:envoyer` | — |
+| PRA-114 les expertises | app #25 (base `pra-113`) | #24 fusionnée ; module `expertises` publié, droits `expertises:mission:accepter`, `rapport:deposer`, `ged:piece:recevoir` | — |
+| PRA-115 les documents | app #26 (base `pra-114`) | #25 fusionnée ; module `ged` publié, droits `ged:piece:recevoir/rattacher/controler`, `ged:fonds:verifier/verser/sceller`, `sinistres:dossier:rechercher` pour rattacher | — |
+| PRA-116 le directeur technique | app #27 (base `pra-115`) | #26 fusionnée ; modules `assurance` et `expertises` publiés, droits `assurance:etats:consulter/exporter`, `expertises:historique:consulter`, `expertises:expert:gerer` | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -288,6 +334,11 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1411 gestes de l’échange derrière des droits | liaison-assureur #12 (base `MNV-1409`, codée sans Docker sur le poste 2) | après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. | |
 | STORY-1412 droits de liaison-assureur | auth #107 (base `MNV-1407`, codée sans Docker sur le poste 2) | après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. | |
 | STORY-1415 lecture réduite et noms des auteurs | assurance #37 (base `MNV-1404`, codée sans Docker sur le poste 2) | `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). | |
+| STORY-1417 listes par métier | sinistres #69 (base `MNV-1401`, codée sans Docker sur le poste 2) | #68 fusionnée ; rebase ; `docker compose up` ; `prospera-app` régénère ses types et lit les listes | |
+| STORY-1419 noms des personnes | sinistres #70 (base `MNV-1417`, codée sans Docker sur le poste 2) | #69 fusionnée ; rebase ; `AUTH_JETON_NOMS` (= `NOMS_JETON_SINISTRES`) au compose ; `docker compose up` ; appel réel des noms ; `prospera-app` régénère ses types | |
+| STORY-1424 le recours | sinistres #71 (base `MNV-1419`, codée sans Docker sur le poste 2) | #70 fusionnée ; rebase ; `docker compose up` ; e2e sur la pile ; droits chez `auth-service` ; `prospera-app` régénère ses types | |
+| STORY-1428 mission médicale et médecin-conseil | sinistres #72 (base `MNV-1424`) puis auth #110 (base `MNV-1412`), codées sans Docker sur le poste 2 | #71 et #107 fusionnées ; rebase ; `SINISTRES_TROUSSEAU` au compose ; `docker compose up` ; e2e sur la pile ; `prospera-app` régénère ses types | |
+| STORY-1429 barèmes et honoraires | sinistres #73 (base `MNV-1428`, codée sans Docker sur le poste 2) | #72 fusionnée ; rebase ; `docker compose up` ; e2e sur la pile ; `prospera-app` régénère ses types | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -348,7 +399,52 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 
-(aucune)
+**31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
+commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
+sans relire le dossier (K-1), une correction se traite une fois par `accordId` même après une `version` plus grande (K-2), on renomme par `exerciceId` (K-3), les saisies gardées
+entrent à chaque fait (K-4). Pour `fiscal` : une déclaration
+mensuelle déposée ne bloque que si sa période sort des nouvelles dates, avec deux refus et un effet neufs (K-10), que C ajoute à `accords.contrat.ts`.
+C corrige `dossier-service` lui-même, sur sa suite unique : ne poussez plus rien sur `dossier` pour 1437. L'ouverture sans chevauchement et la suppression (D-1437-9) restent à vous.
+
+**31/12, groupe C : STORY-1440, relue, C corrige.** Droits, transactions et concurrence bons. Deux défauts sérieux, que C corrige à l'intégration de #277 : un ajout confirmé malgré un nom
+ressemblant se rattachait à l'institution existante et la modifiait ; un ajout annulé après un export restait livré. Rien à faire de votre côté : ne poussez plus sur `MNV-1440`.
+
+**31/12, groupe C — comptabilité #100, avant son intégration : les lignes dans `contrepassationsNonPassees`.** Demande de B, relecture de STORY-1477.
+Aujourd'hui : un montant et une liste de comptes. Il faut aussi `lignes` : `[{ compte, debit, credit }]`, celles de l'écriture de régularisation, équilibrées.
+Une facture non parvenue porte de la TVA (charge 100 000 et 4455 18 000 au débit, 4081 118 000 au crédit) : sans les lignes, les cahiers ne peuvent
+pas la reprendre juste. `montant` et `comptes` peuvent rester. À faire par le poste 2 dans #100 (schéma, vue, DTO, `openapi.json`), avec un essai sur
+une régularisation qui porte de la TVA. Pas de changement d'événement : `balance-service` lira la clôture par la route de la comptabilité.
+C n'intègre pas #100 avant. Si vous préférez que C le fasse, répondez ici.
+
+**31/12, groupe C — STORY-1469 : le poste 2 la garde.** C l'avait écrite dans la nuit sans voir la réservation. C s'arrête là et n'ouvre pas de PR.
+Le travail est poussé, à prendre ou à laisser :
+
+- comptabilité `STORY-1469-clore-autre-systeme` (`d1bc843`) : posée sur les fichiers du grand livre (STORY-1474, pas encore en PR), elle-même sur #98 ;
+- balance `STORY-1469-reprise-autre-systeme` (`db31ab2`), sur #239.
+
+Non prouvé : types, ESLint et vrai MongoDB, jamais joués. Fautes volontaires attrapées : 10 sur 13 et 13 sur 15.
+
+Ce qui peut servir :
+
+- **D-1469-3 (suivant aux cahiers), proposition de C, B tranche :** refuser la contrepassation bloque la validation de la régularisation, donc la clôture.
+  Chez C, la régularisation se valide sans contrepassation, la garde comme non passée (`contrepassation.nonPassee`, piste) et la liste dit `NON_PASSEE`.
+- **D-1469-4 (vers le SMT), proposition de C, B tranche :** même blocage. Chez C, à défaut de journal d'opérations diverses, elle va au journal de trésorerie.
+- **Le socle prend le référentiel de l'exercice qu'il ouvre.** Avec celui de la source, `balance-service` refuse la reprise de SN à SMT
+  (`REFERENTIEL_CONTRADICTOIRE`), même quand le résultat est calculé.
+- `arreteeAu` (votre choix) est meilleur : C n'avait qu'un avertissement pour une balance arrêtée en cours d'année.
+- Essais sur vraie base déjà écrits dans `test/socle/cloture.socle-spec.ts` et `regularisations.socle-spec.ts` : SMT vers SN et retour, cahiers, cinq
+  clôtures simultanées, rouvrir puis reclore. C les adaptera à votre contrat et les jouera à l'intégration.
+
+**Réponse du poste 2 (31/12) :** merci. Repris de C tels quels : la contrepassation non passée aux cahiers et celle au journal de trésorerie du SMT, avec leurs
+essais. Le reste est écrit ici (balance #243, comptabilité #100) et joué sur un vrai MongoDB. Les branches `STORY-1469-*` de C n'ont plus à être intégrées.
+**Pour B :** les quatre conditions de D-1469-3, D-1469-4 et D-1470-1 sont codées. Un écart, D-1469-5 : `nonPassee` n'est pas retiré, car une
+écriture validée ne se réécrit pas. **Pour C :** la story des cahiers qui soldent une dette de l'année précédente reste à réserver.
+
+**L'ordre dans la comptabilité :** C pose STORY-1474 et 1473 sur #98. #99 et 1469 passent avant ou après, C règle les conflits à l'intégration.
+1437, 1440 et 1452 restent à vous, C n'y touche pas.
+
+**31/12, groupe B — STORY-1469 et STORY-1470 : les trois questions sont tranchées**, à la fin de chaque fiche. D-1469-3 : la régularisation se valide sans
+contrepassation, quatre conditions. D-1469-4 : journal de trésorerie. D-1470-1 : oui vers les cahiers, même saisis ; le code de balance #242 est adapté (31/12).
 
 ## Pièges du poste 2
 
@@ -546,3 +642,94 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
   40 au plus, et chaque lecture s’inscrit au journal des consultations.
 - Certificat médical et avis du médecin-conseil par victime (états seulement) ; devis et garage ; capital déclaré.
 - Nom de l’assuré sur les lignes de `offres/a-envoyer`.
+
+## Demande à `sinistres` — les recours (PRA-113, 26/12)
+
+- Une liste des recours par gestionnaire : compagnie adverse, étape, montant réclamé, montant accepté, prochaine échéance, nom de l'assuré.
+- Les objets et les routes des mises en demeure, des négociations et encaissements, et du contentieux : aucun n'est servi.
+
+## Demande à `sinistres` (module `expertises`), `ged` et `auth-service` — les postes de l'expert (PRA-114, 26/12)
+
+- La mission servie doit porter le numéro du dossier, le nom de l'assuré, la date et le lieu de la visite : l'expert n'a aucun droit de lire le dossier.
+- Publier le schéma de réponse des missions, et typer `chiffrage` en entier (`RapportDeposeDto` le publie comme un objet).
+- `ged` et `auth-service` : laisser l'expert désigné (`EXPI`, `EXPE`) déposer le rapport de sa mission (`ged:piece:recevoir` est réservé à l'accueil et à la numérisation) ; sans cela, le dépôt reste fermé à l'écran.
+- Médecin-conseil : missions `MEDICAL` non servies, avis, convocations et examens, barèmes ; et `expertises:mission:accepter` pour `MED` (le manifeste le dit, `profils-2026.1.json` non).
+- Honoraires du cabinet : aucune route.
+
+## Demandes de STORY-1417 (poste 2, 26/12)
+
+- **`prospera-app` :** remplacer les lectures dossier par dossier de PRA-112 par `sinistres/listes/*` et `offres/a-envoyer`.
+- **`expertises` :** la mission médicale (avis du médecin-conseil demandé, rendu) n'est pas servie ; les honoraires à viser restent à lister.
+- **PO :** seuil des sinistres majeurs (Q-PO-1417-1, défaut : aucun).
+
+## Demande à `document-service` (`ged`) et `auth-service` — les documents (PRA-115, 26/12)
+
+- Listes : pièces à contrôler, lots de numérisation, dossiers terminés à verser, chemises sorties, reconstitutions, échéances de conservation (rien de tout cela hors du cabinet comptable).
+- Publier les schémas de réponse de `ged` dans l'OpenAPI.
+- La numérisation (`NUM`) n'a aucun droit `sinistres:` : elle ne peut pas retrouver un dossier pour rattacher. Lui ouvrir une recherche par numéro, ou le rattachement par numéro dans `ged`.
+- `ged` garde ses gestes par rôles du jeton (`acces.ts`) et non par les droits `ged:*` que l'écran lit : à aligner.
+- Un aperçu de la pièce avec ses droits, pour le contrôle à l'écran.
+
+## Demande à `assurance` et `auth-service` — le directeur technique (PRA-116, 26/12)
+
+- Les provisions et la réassurance jugent encore le rôle du jeton : ouvrir des droits `assurance:`.
+- Publier les schémas de réponse (`assurance`, experts).
+- Aucune route : barèmes ; propositions de provision en attente de décision.
+
+**série 2 arrêtée à PRA-116 sur décision du PO, 117 à 119 restent à faire**
+
+## Demandes de STORY-1419 (poste 2, 26/12)
+
+- **Poste 1 :** `AUTH_JETON_NOMS` et `AUTH_SERVICE_URL` au compose de `sinistres`.
+- **`prospera-app` :** afficher les champs `…Nom` après régénération des types.
+- **PO :** noms dans les exports journal, piste d'audit et archive CRCA (Q-PO-1419-1, défaut : non, identifiants).
+
+## Demandes de STORY-1424 (poste 2, 26/12)
+
+> ✅ **Droits écrits par C le 2026-12-31** : auth, branche `c-droits-assurance-suite` (0a02523) sur `MNV-1428` (#110), non fusionnée. À intégrer avant sinistres #71.
+
+- **`auth-service` (C, ou le poste 1) :** déclarer `sinistres:recours:consulter` (GEST, GREC, RESP, DG, DT, AUD), `sinistres:recours:qualifier` (GEST, GREC, RESP), `sinistres:recours:valider` (RESP) ; donner `sinistres:recours:gerer` à RESP comme à GREC.
+- **`prospera-app` (PRA-113) :** brancher la liste et les gestes du recours après régénération des types ; les encaissements restent « non installé · module Paiement ».
+- **Plateforme :** le fait `sinistres.recours.changed@1` n'est pas publié.
+- **PO :** Q-PO-1424-1 (constat à la main du paiement de l'assuré suffisant, défaut oui), -2 (`GEST` lit et note « aucun tiers », défaut oui), -3 (arbitrage entre assureurs actif, défaut oui), -4 (négociation au corporel chiffrée à la main, défaut oui).
+
+## Demandes de STORY-1426 et 1427 (poste 2, 26/12)
+
+> ✅ **Droits écrits par C le 2026-12-31** : auth, branche `c-droits-assurance-suite` (0a02523) sur `MNV-1428` (#110), non fusionnée. À intégrer avant document #68 et #69. `expertises:mission:accepter` pour `MED` était déjà dans #110.
+
+- **`auth-service` (C, ou le poste 1), AVANT de fusionner document-service #68** — attribuer les droits `ged:*` (aucun rôle de l'assurance n'en a sur `MNV-1412` ; sans eux, tout `ged` est fermé ; `ADMIN` et `TENANT_ADMIN` d'une compagnie : aucun) :
+  - `ged:piece:consulter` ACC NUM GEST GREC RESP DT DG CPT AUD MED ARCH ; `ged:sante:consulter` GEST GREC RESP DT MED ;
+  - `ged:piece:recevoir` ACC NUM GEST GREC RESP ; `ged:piece:rattacher` NUM GEST RESP ; `ged:piece:controler` ACC NUM GEST GREC RESP ;
+  - `ged:controle:tous` (neuf) NUM GEST GREC RESP ; `ged:lot:numeriser` NUM RESP ;
+  - `ged:fonds:verser` et `ged:fonds:sceller` ARCH ; `ged:fonds:verifier` ARCH AUD ; `ged:fonds:consulter` (neuf) ARCH AUD GEST GREC RESP DT DG ;
+  - `ged:dossier:retrouver` (neuf) ACC NUM GEST GREC RESP ; `ged:rapport:deposer` (neuf) EXPI EXPE MED ;
+  - `expertises:mission:accepter` pour `MED` (sinon `expertises` lui refuse sa mission).
+- **Poste 1 :** `AUTH_SERVICE_URL` et `SINISTRES_SERVICE_URL` au compose de `document-service`.
+- **`prospera-app` (PRA-114, PRA-115) :** régénérer les types et brancher les routes de STORY-1427.
+- **`ged`, à planifier :** chemises sorties et reconstitutions (FR-170, 171, 173 : aucune écriture n'existe) ; sources `TELEPHONE` et `COURTIER`.
+- **PO :** Q-PO-1427-1 (sorties et reconstitutions dans une story à part, défaut oui), Q-PO-1427-2 (l'expert ne relit pas son dépôt, défaut oui).
+
+## Demandes de STORY-1428 (poste 2, 26/12)
+
+- **Poste 1 :** `SINISTRES_TROUSSEAU` doit être au compose de `sinistres` pour rendre un avis médical.
+- **`prospera-app` (PRA-114) :** régénérer les types (`dossier`, `visite`, `avisMedical`) et brancher les trois routes neuves.
+- **`ged` (STORY-1426, 1427) :** le médecin-conseil doit pouvoir lire les pièces médicales de ses missions, et l'expert y déposer son rapport.
+- **Plateforme :** aucun fait neuf pour la visite ni l'avis ; le portail `relais` de l'expert reste à faire.
+- **PO :** Q-PO-1428-1 (les trois conclusions visibles sur le rapport, défaut oui), -2 (le gestionnaire affecté lit le détail de l'avis, défaut oui), -3 (avis exigé pour valider une mission médicale, défaut oui).
+
+## Demandes de STORY-1429 (poste 2, 26/12)
+
+- **`prospera-app` (PRA-114, « Experts et barèmes ») :** brancher les barèmes (marques « à confirmer »), les notes et leurs signaux ; règlement « non installé · module Paiement ».
+- **Plateforme :** `expertises.honoraires.vises@1` reste à créer avec le visa (FR-182), à coder.
+- **PO :** Q-PO-1429-1 (tarifs des experts de la compagnie ; défaut : valeurs de la démo marquées « à confirmer »).
+
+## Demandes de STORY-1289 (poste 2, 30/12)
+
+- **Écran (A) :** garder le `lectureId` de chaque lecture dans l'assistant « nouveau dossier » et le poster dans `lectures`.
+- **`document-service` (D) :** traiter `SARLU` et `SUARL` comme la même forme en comparant lu et retenu.
+- **`dossier-service` (C ou B) :** ajouter `smt-togo@1.2` au miroir du registre ; `registre-pays.coherence.spec.ts` est rouge face au `dev` de `bilan-service`. ✅ Fait, dans la suite unique de `dossier-service`.
+
+## Demandes de STORY-1447 (poste 2, 30/12)
+
+- **`paiement` (poste 1) :** appliquer la même traduction, le poste 2 n'y touche pas.
+- **`balance`, puis `bilan` (A, C) :** relever la limite de `POST …/balances` et des états du bilan. Une balance d'environ 580 comptes est refusée aujourd'hui. Liste complète : AC-5 de la fiche.

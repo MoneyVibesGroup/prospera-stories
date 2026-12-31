@@ -4,6 +4,26 @@
 
 ## État
 
+- 🖥 **poste 2** (31/12) : STORY-1437, l'**assurance** et la **microfinance** gardent une copie des exercices : à abonner au fait neuf `dossier.exercice.dates-corrigees`
+  (contrat dans la fiche). Leur groupe s'en charge, le poste 2 ne le fait pas.
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1475 — **code** : PR balance #241, bilan #276, à intégrer par le poste 1 après #240 et #275.
+  STORY-1470 — **code** : PR balance #242 puis comptabilité #99, à intégrer par le poste 1 après STORY-1439 (#239, #98).
+  STORY-1469 — **code** : PR balance #243 puis comptabilité #100, à intégrer par le poste 1 après STORY-1470 (#242, #99).
+  STORY-1452 — **code** : PR comptabilité #101, à intégrer par le poste 1 après STORY-1469 (#100). Fait neuf `comptabilite.reglement-de-facture.change` v1, champ neuf `faitDOrigine` sur les lignes d'à-nouveaux. À relire par C.
+  STORY-1440 — **code** : PR bilan #277, à intégrer par le poste 1 après toute la chaîne bilan (#274, #275, #276). À relire par C.
+  **STORY-1437 en cours** (31/12, `MNV-1437`) : le contrat commun de tous les services est dans la fiche, à relire par C. `dossier-service` **codé** : PR #93, à intégrer après #86, #87 et #89, à relire par C.
+  Elle corrige les zones du paquet zone franche 2027, perdues en réunissant #86 et #89 : à garder.
+  Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
+  Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
+- 🖥 STORY-1289 — **code** : dossier-service PR #90 (`MNV-1289`, base `dev`), non fusionnée, à intégrer par le poste 1 : `docker compose up`,
+  topic `document.lecture.validee`, `test/mongo`. → A : poster `lectures` depuis l'assistant ; → D : `SARLU` = `SUARL`.
+- 🖥 STORY-1428 — **code** : sinistres PR #72 (`MNV-1428`, tête `53f607a`, base `MNV-1424`) et auth PR #110 (base `MNV-1412`), non fusionnées, à intégrer par le poste 1 (après #71, et #107 pour auth). Module `expertises` : mission avec dossier et visite, mission médicale, avis du médecin-conseil. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_TROUSSEAU`), e2e sur la pile, suites Kafka, `/moi/droits` réel. Fiche : `stories/STORY-1428.md`.
+- 🖥 STORY-1429 — **code** : sinistres PR #73 (`MNV-1429`, tête `8f29bf3`, base `MNV-1428`), non fusionnée, à intégrer par le poste 1 (après #72). Barèmes d'honoraires datés, notes d'honoraires comparées au convenu, liste à viser. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile, suites Kafka. Fiche : `stories/STORY-1429.md`.
+- 🖥 STORY-1427 — **code** : document-service PR #69 (`MNV-1427`, tête `63210ca`, base `MNV-1426`), non fusionnée, à intégrer par le poste 1 (après #68). Dépôt du rapport par l'expert désigné, recherche d'un dossier par numéro, listes de la numérisation et des archives. **Reste à prouver sur le poste 1** : `docker compose up` (`SINISTRES_SERVICE_URL`), appel réel à `expertises`, e2e sur la pile. Fiche : `stories/STORY-1427.md`.
+- 🖥 STORY-1426 — **code** : document-service PR #68 (`MNV-1426`, tête `8d32156`, base `dev`), non fusionnée, à intégrer par le poste 1 (⛔ après que `auth-service` attribue les droits `ged:*`). `ged` autorise par droits, plus par rôles. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1426.md`.
+- 🖥 STORY-1424 — **code** : sinistres PR #71 (`MNV-1424`, tête `015a075`, base `MNV-1419`), non fusionnée, à intégrer par le poste 1 (après #70). Le recours : liste, mise en demeure, négociation, contentieux, machine propre. **Reste à prouver sur le poste 1** : `docker compose up` et e2e sur la pile.
+- 🖥 STORY-1417 — **code** : sinistres PR #69 (`MNV-1417`, tête `f753a89`, base `MNV-1401`), non fusionnée, à intégrer par le poste 1 (après #68). Listes par métier paginées sans ouverture au journal (victimes, réparations, sinistres majeurs, offres à envoyer). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1417.md`.
+- 🖥 STORY-1419 — **code** : sinistres PR #70 (`MNV-1419`, tête `2b42e74`, base `MNV-1417`), non fusionnée, à intégrer par le poste 1 (après #69). Les auteurs rendus « Prénom Nom », « rappelé par ». **Reste à prouver sur le poste 1** : `docker compose up`, appel réel à auth-service. Fiche : `stories/STORY-1419.md`.
 - 🖥 STORY-1415 — **code** : assurance PR #37 (`MNV-1415`, tête `40610d9`, base `MNV-1404`), non fusionnée, à intégrer par le poste 1 (après #36). La police pour la déclaration se lit en un seul appel réduit chez liaison-assureur ; les auteurs sont rendus « Prénom Nom ». **Reste à prouver sur le poste 1** : `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). Fiche : `stories/STORY-1415.md`.
 - 🖥 STORY-1412 — **code** : auth PR #107 (`MNV-1412`, tête `fcf85d7`, base `MNV-1407`), non fusionnée, à intégrer par le poste 1 (après #106). Dix droits `liaison-assureur:*` au catalogue et aux profils. **Reste à prouver sur le poste 1** : après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. Fiche : `stories/STORY-1412.md`.
 - 🖥 STORY-1411 — **code** : liaison-assureur PR #12 (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée, à intégrer par le poste 1 (après #11). Envoyer (règlement à part), relever, reporter et marquer « saisie » derrière des droits ; chaque envoi tracé. **Reste à prouver sur le poste 1** : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. Fiche : `stories/STORY-1411.md`.
@@ -1251,6 +1271,70 @@ seulement.
 
 ## ⚠ Contrats
 
+**2026-12-31, `balance`, STORY-1477 (PR #245, pas encore sur `dev`) :** aux cahiers, « Ce qui vient de l'année d'avant ». Routes neuves sous
+`/api/v1/dossiers/:dossierId/cahiers` : `GET /ouverture`, `GET`, `POST` et `DELETE /reglements`, `GET`, `POST` et `DELETE /reprises-de-regularisations` ; lecture libre,
+écriture avec `balance:cahier:saisir`. Ajouts ailleurs : `sens` `REGLEMENT` et `REPRISE_REGULARISATION` au détail d'un compte ; `ENCAISSEMENT`, `PAIEMENT` et l'écart
+`REGLEMENT_SANS_MOUVEMENT` au rapprochement ; `details.ouverture` dans `CAHIERS_DEJA_SAISIS`. Rien n'est retiré. Le SHA suivra à la fusion.
+
+**2026-12-31, `balance`, STORY-1451 (PR #244, pas encore sur `dev`) :** chaque geste de balance et du conseil demande son droit ; sans lui, 403 `DROIT_INSUFFISANT`.
+**Ordre de mise en service : auth #114, puis l'écran #235, puis balance #244.** Un autre ordre ferme l'Atelier à tout le monde.
+
+**2026-12-31, `bilan` : exigences des banques et financement (STORY-1356, 1357).** Sur `dev` : #252 `04aa7a5`, #254 `f70684b`, #255 `2160c2a`.
+
+#### #252 : une garantie s'écrit à la révision lue (⚠ casse le contrat)
+Préfixe : `/api/v1/dossiers/{dossierId}/financements/{financementId}`.
+
+- **`GET`, `POST`, `PUT /garanties`** rendent `revision` (nombre ; 0 pour un dossier d'avant).
+- **`POST` et `PUT /garanties`** exigent `revision` dans le corps ; **`DELETE /garanties/{id}`** exige `?revision=`. Il rend toujours 204 : la liste passe à la révision envoyée, plus 1.
+- **Refus** : révision absente, vide ou non numérique, 400 ; une autre révision, 409 `CONFLIT_CONCURRENT`, rien n'est écrit.
+- **`PUT /banques` et la console des exigences** : même contrôle. Une révision vide, `true` ou `"0x4"` n'est plus prise pour un nombre : 400.
+- **Qui est touché** : l'écran des garanties du cabinet (front #166, FE-154), seul appelant, qui envoie déjà la révision. Il fusionne après.
+
+Les deux PR suivantes n'ont que des ajouts : aucun champ retiré ni renommé, aucun droit neuf, aucun refus changé sur une route existante. Tous les champs ajoutés aux réponses sont **obligatoires** : toujours présents, une liste vide plutôt qu'une absence.
+
+#### #254, STORY-1356 : annuler la relecture d'une banque notée par erreur (console)
+Préfixe : `/api/v1/admin/referentiels/exigences-bancaires-uemoa`.
+
+- **Route neuve** : `POST /versions/{version}/relecture/annulation`, droit `exigences-bancaires:publier` (il existe déjà). Corps, tout obligatoire : `banque` (code), `saisieLe` (la date lue dans `relectures[]`, renvoyée telle quelle), `motif` (3 à 500 caractères). Réponse 201 : la version.
+- **Refus** : 400 champ inconnu ; 403 `DROIT_INSUFFISANT` ou `EMAIL_NOT_VERIFIED` ; 404 `VERSION_INTROUVABLE` ; 422 `EXIGENCES_VALEUR_HORS_LIMITES`. **Deux codes neufs, en 409** : `EXIGENCES_RELECTURE_ABSENTE` (aucune relecture en cours pour cette banque) et `EXIGENCES_RELECTURE_CHANGEE` (une autre l'a remplacée). Rien n'est alors écrit.
+- **Champ ajouté** à chaque version rendue, par toutes les routes du préfixe sauf `…/differences` : `relecturesAnnulees[]` = `{ banque, nom, date, origine, saisiePar, saisieLe, motif, annuleePar, annuleeLe }`, des textes. Une relecture annulée n'est plus dans `relectures[]`.
+
+#### #255, STORY-1357 : dire d'où viennent les repères et les décotes
+**Console**, même préfixe, toutes les routes sauf `…/differences` :
+- `provenances[]` sur `enVigueur`, `programmee`, `brouillon` et la version détaillée (pas sur les lignes de `versions[]`) : `{ chemin: string, version, dateEffet, publieeLe, source: string | null, depart: boolean }`. C'est la dernière version où chaque valeur a changé ; les quatre `null` ensemble : changée dans le brouillon.
+
+**Cabinet**, préfixe `/api/v1/dossiers/{dossierId}/financements/{financementId}` :
+
+| Routes | Champ ajouté | Sens |
+|---|---|---|
+| `GET`, `PUT /banques` | `versionsIntrouvables: { banqueId: string, version: string }[]` | Les banques à retirer ou à remplacer ; `seuilsRetenus` est `null` dès qu'il y en a une |
+| Toutes celles qui rendent `seuilsRetenus` : `/banques`, `/garanties`, `/indicateurs`, `/hypotheses/credibilite`, `/montant-soutenable`, `/projet`, `/questionnaire` (écritures comprises) | `propre: boolean` dans chaque `origine` | Vrai : la banque a fixé la valeur elle-même ; faux : valeur générale de Prospera |
+| `GET /garanties/types`, `GET /garanties/suggestions` | `propre: boolean` dans `types[].origine` et `suggestions[].origineDecote` | Le même |
+| `/suivi` et ses gestes (`banques[].offreCalculee.assurance`), `GET /suivi/comparatif` (`offres[].assurance`) | `tauxSaisi: boolean` | Vrai : taux saisi par le cabinet, même 0 ; faux : celui de la banque |
+
+- **Codes d'erreur** : aucun neuf.
+- **À savoir** : `assurance.tauxAnnuelPct` ne sert que si `estime` est vrai. Avec un montant saisi (`estime: false`), ne jamais écrire « au taux de… ».
+
+#### Ce que chacun doit changer
+- **Écrans du cabinet** (`prospera-frontend-expert-comptable`) : rien ne casse à l'exécution. En régénérant `src/types/api/bilan.ts`, ajouter `propre`, `versionsIntrouvables` et `tauxSaisi` aux réponses simulées typées. L'affichage suivra : A s'en charge.
+- **Console** (`frontend-admin-panel`) : le bouton d'annulation est dans #45 : le BFF et le service sont sur `dev`, elle peut passer. L'affichage des provenances suivra : A s'en charge. Autres écrans : rien à changer.
+- **BFF** (`prospera-admin-panel-service`) : la route d'annulation est déjà sur `dev` (#75). Les champs ajoutés passent tels quels : rien à changer pour #255.
+- **Autres services** : rien à changer, aucun ne lit ces routes.
+- **Qui lance bilan-service** : l'annulation demande un MongoDB en « replica set » (`?replicaSet=rs0`, déjà dans `.env.example`).
+
+**2026-12-31, STORY-1469 (poste 2), `comptabilite`, `balance`, annonce avant le code :** la clôture passe de SN à SMT, de SMT à SN et vers un exercice aux
+cahiers. Dans la vue d'une clôture, `aNouveaux.journal` devient nullable ; champs neufs `passesEnEcritures`, `soldes`, `referentiel`. La correction de tenue gagne
+`EXERCICE_PRECEDENT_CLOTURE`. `balance-service` détermine le résultat d'une balance de la comptabilité arrêtée au dernier jour. **B relit ; questions D-1469-3 et D-1469-4 pour B.**
+
+**2026-12-31, STORY-1470 (poste 2), `comptabilite`, `balance`, annonce avant le code :** `POST …/exercices/{e}/tenue/correction` corrige une tenue tant
+que rien n'est saisi. `balance` : `PUT …/exercices/{e}/cahiers/gel` et `POST …/cahiers/gel/issue`, et deux refus neufs à la saisie d'un cahier
+(`CHANGEMENT_DE_TENUE_EN_COURS`, `EXERCICE_TENU_AU_JOURNAL`). Détail dans la fiche. **B relit ; question D-1470-1 pour B.**
+
+**2026-12-31, STORY-1475 (poste 2), `balance`, `bilan` :** les balances, les lots de cahier, les éléments d'une feuille de justification et les états du bilan
+acceptent un corps JSON jusqu'à **2 Mo**, au lieu de 100 Ko. Au-delà : 413 `CORPS_TROP_VOLUMINEUX`. Aucun champ ne change ; rien à faire côté écran.
+
+**2026-12-30, STORY-1289 (poste 2), `dossier-service` :** champ facultatif neuf `lectures: [{ lectureId, typeDocument: STATUTS | CARTE_CFE }]` (10 au plus) sur `POST /dossiers` et `PATCH /dossiers/{id}` ; `dossier-service` émet `document.lecture.validee@1`, une fois par lecture et par organisation. Schéma de STORY-1288 inchangé.
+
 **2026-12-26, STORY-1415 (poste 2), `assurance` :** champs neufs `auteurNom`, `parNom`, `saisiParNom`, `par.nom` (`string | null`) à côté des identifiants d’auteur ; `GET /assurance/polices/{numero}/declaration` inchangé. Configuration neuve `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE` d’`auth-service`).
 
 **2026-12-26, STORY-1412 (poste 2), `auth-service` :** dix droits `liaison-assureur:*` au catalogue, hors du jeton, lus par `GET /moi/droits` : `assure:consulter`, `assure:reveler`, `identite:consulter`, `echange:consulter`, `ecart:consulter`, `ecart:resoudre`, `envoi:transmettre`, `reglement:transmettre`, `releve:declencher`, `numero:reporter`.
@@ -1800,6 +1884,12 @@ seulement.
   `caduc`). Refus nommés : `DOSSIER_BANQUE_NON_FIGE`, `DOSSIER_BANQUE_PERIME`, `DOSSIER_BANQUE_DEJA_VISE` (409),
   `ACCUSE_INTROUVABLE` (422), `DOSSIER_FINANCEMENT_NON_MODIFIABLE`. Aucun topic, aucune migration. FE-155 (P3) lira `visa`
   sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
+
+**2026-12-26, STORY-1424 (poste 2), `sinistres` :** `GET /sinistres/recours?roleExerce&etape&aRelancer&alerte&page&limite` ; `GET|POST /sinistres/dossiers/{id}/recours` ; gestes sous `…/recours/{recoursId}/`. Droits neufs `sinistres:recours:consulter|qualifier|valider` (profils 2026.7). La transition 22 juge désormais `RECOURS_QUALIFIE`. Détail : `stories/STORY-1424.md`.
+
+**2026-12-26, STORY-1428 (poste 2), `sinistres` module `expertises` :** `GET /expertises/missions[/{id}]` rend `dossier {numero, assure?, survenuLe}`, `visite`, `visites` et, au médical, `avisMedical {rendu, conclusion?, detail?}`, `santeMasquee?` ; `POST …/missions/{id}/visite`, `…/visite/constat`, `…/avis-medical`. Droits neufs `expertises:avis:rendre` (MED) et `expertises:santeaffectee:consulter` (GEST) ; manifeste `expertises` 1.1.0. Aucun fait neuf. Détail : `stories/STORY-1428.md`.
+
+**2026-12-26, STORY-1429 (poste 2), `sinistres` module `expertises` :** `GET /expertises/baremes?roleExerce&le=` ; `GET /expertises/honoraires?roleExerce&page&limite` ; `POST …/missions/{id}/honoraires-convenus` et `…/notes-honoraires` ; la mission rend `honoraires {convenu, facture, notes[{ecart, signaux}], reglement}`. Manifeste `expertises` 1.2.0. Aucun droit ni fait neuf. Détail : `stories/STORY-1429.md`.
 
 ## Questions à l'utilisateur ou au PO
 
@@ -2655,3 +2745,7 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   fichier rejoué seul en `-w 1` passe (238/238) ; ne pas corriger le code d'une autre story sur ce seul signal.
 - **L'outil coupe à 180 s et passe la commande en arrière-plan** (1016) : lancer les scripts de vérification avec
   `run_in_background`, redirigés dans un fichier, et attendre leur notification ; ne jamais enchaîner des `sleep`.
+
+**2026-12-26, STORY-1417 (poste 2), `sinistres` :** `GET /sinistres/listes/{victimes,reparations,sinistres-majeurs}?roleExerce&perimetre&page&limite` ; `GET /sinistres/offres/a-envoyer?page&limite` (champs en plus). Détail : `stories/STORY-1417.md`.
+
+**2026-12-26, STORY-1419 (poste 2), `sinistres` :** tout auteur rendu porte un champ compagnon `…Nom` (« Prénom Nom », `null` si inconnu) ; contacts : `action.faitePar`, `action.faiteParNom`. Détail : `stories/STORY-1419.md`.

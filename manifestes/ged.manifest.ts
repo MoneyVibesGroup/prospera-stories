@@ -96,7 +96,11 @@ export const MANIFESTE_GED = {
   //   des copies de la GED ; seuls ces commentaires changent, aucune valeur.
   // 1.12.0 (2026-12-01, demande de A, FE-143, servie par D) : un lot rattaché au fonds d'un client à sa création, et la
   // liste des lots d'un fonds ; une route de lecture neuve.
-  version: '1.12.0',
+  // 1.13.0 (2026-12-26, STORY-1426) : les routes de l'assurance jugent les droits `ged:*`, plus les rôles du jeton ;
+  // droits neufs `ged:controle:tous` et `ged:fonds:consulter`.
+  // 1.14.0 (2026-12-26, STORY-1427) : dépôt du rapport par l'expert désigné, recherche d'un dossier par son numéro,
+  // listes paginées de la numérisation et des archives ; droits neufs `ged:dossier:retrouver` et `ged:rapport:deposer`.
+  version: '1.14.0',
 
   // C1 : aucune dépendance dure. La GED reçoit, lit, classe, conserve et retrouve des pièces sans autre module ; une pièce
   // enregistrée sans dossier va dans la file « à rattacher » (FR-159, FR-166).
@@ -121,11 +125,15 @@ export const MANIFESTE_GED = {
     'ged:piece:recevoir', // ACC, NUM
     'ged:piece:consulter',
     'ged:piece:controler', // NUM, agent récepteur : contrôle humain AVANT tout archivage (FR-165)
+    'ged:controle:tous', // STORY-1426 : contrôler une pièce qu'on n'a pas reçue (NUM, GEST, GREC, RESP)
     'ged:piece:rattacher',
     'ged:lot:numeriser', // NUM
     'ged:fonds:verser', // ARCH
     'ged:fonds:sceller', // ARCH
     'ged:fonds:verifier', // ARCH, AUD
+    'ged:fonds:consulter', // STORY-1426 : lire une archive (ARCH, AUD, GEST, GREC, RESP, DT, DG)
+    'ged:dossier:retrouver', // STORY-1427 : retrouver un dossier par son numéro, sans le lire (ACC, NUM, GEST, GREC, RESP)
+    'ged:rapport:deposer', // STORY-1427 : l'expert désigné dépose sur ses missions (EXPI, EXPE, MED)
     'ged:papier:sortir', // ARCH
     'ged:dossier:reconstituer',
     'ged:destruction:proposer', // ARCH ; au cabinet (STORY-1121) : CAB_ARCHIVISTE, CAB_ASSOCIE
@@ -281,6 +289,11 @@ export const MANIFESTE_GED = {
     'GET /api/v1/ged/pieces/{pieceId}', // la capacité santé s'applique (AD-8)
     'GET /api/v1/ged/pieces/{pieceId}/versions/{version}/lecture',
     'GET /api/v1/ged/pieces/{pieceId}/versions/{version}/contenu',
+    'GET /api/v1/ged/dossiers', // STORY-1427 : retrouver un dossier par son numéro
+    'GET /api/v1/ged/lots', // STORY-1427
+    'GET /api/v1/ged/lots/{lotId}/controles', // STORY-1427
+    'GET /api/v1/ged/fonds', // STORY-1427 : la conservation
+    'GET /api/v1/ged/fonds/a-verser', // STORY-1427
     'GET /api/v1/ged/lots/{lotId}',
     'GET /api/v1/ged/fonds/{numero}',
     'GET /api/v1/ged/cabinet/natures', // STORY-1087 : le plan de classement servi

@@ -5,6 +5,14 @@
 
 ## État
 
+- 🖥 **poste 2** (31/12) : STORY-1437, fait neuf `dossier.exercice.dates-corrigees` v1 (PR dossier #93). Topic à créer ; `SERVICES_DES_EXERCICES` et
+  `JETON_DES_EXERCICES` à prévoir au déploiement ; jamais `AUCUN` là où d'autres services gardent des exercices.
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1418 — **code** : PR plateforme #111, à intégrer par le poste 1, puis
+  étiquette `index-absents-v1`. La pose dans les services reste à chaque groupe.
+  **STORY-1470 codée le 31/12** (comptabilité #99, balance #242) : à relire par B.
+  **STORY-1469 codée le 31/12** (comptabilité #100, balance #243) : à relire par B, dont les réponses sont codées ; D-1469-5 (`nonPassee` reste sur l'écriture validée) à lire d'abord.
+  D-1470-1 est adaptée dans #242 et #99.
+  **STORY-1440 codée le 31/12** (bilan #277) : à B, appeler `npm run preteurs:verifier` à la fabrication d'une version (AC-14 ; variables dans la fiche). La CI n'a pas été touchée.
 - ✅ STORY-1272 — **done** (23/12) : intégrée par le poste 1, ia **#44** (remplace #25, dev `7aa2e7b`), après « at » (ia **#37**) ; détail dans « Lot 10 ».
   → A : FE-190 lit `contenu.phrases[]` (type, texte, `sources[]`), `redaction.texte` et `mentions[]` (« Ce que l'écran lit » de la fiche). → C : `missions` reçoit la reformulation comme proposition, jamais appliquée seule.
 - ✅ STORY-1271 — **done** (21/12) : intégrée par le poste 1, ia #36 (dev `98d666e`, remplace #24, fermée), plateforme #67 (dev `0927753`, `contrats-ia-v9`, pack cabinet 2026.4, ligne `piece/lecture@1` BIENTOT, module `comptabilite`) ; détail : `stories/STORY-1271.md`.
@@ -490,6 +498,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ C, et à faire par B (2026-12-24, STORY-1274) : publier la réalité, sans quoi l'IA n'apprend rien.** — ouverte.
+  - `balance.realite.constatee@1` (**C** : `balance/rattachement@1`) et `comptabilite.realite.constatee@1` (**B** : `comptabilite/imputation@1`, `comptabilite/lettrage@1`), un fait par proposition décidée. Schéma : `prospera-plateforme/contrats/ia/faits/realite.constatee.v1.schema.json` ; règles : fiche 1274, « Contrat ».
+  - **À une correction**, aussitôt, `definitive: false`. **À la clôture** du mois, sinon de l'exercice (sans clôture, fin d'exercice + 6 mois), `definitive: true` pour chaque proposition de la période, corrigée ou non : la calibration n'apprend que de celles-là (D-1274-12). Aucune valeur, aucun nom, aucun montant.
+  - Ajouter le fait à `publie` de vos manifestes le jour où il part, et créer votre sujet Kafka : `ia` ne le crée pas, elle s'y abonne quand il paraît.
+  - **`balance` (vérifié par C, 24/12)** : n'appelle pas encore `ia`, ne publie ni `ia.proposition.decidee` ni réalité ; deux stories après `contrats-ia-v20`. D'ici là, ses cas restent « pas encore de réalité », jamais « confirmés ».
+- **→ D (2026-12-24, STORY-1274 pour 1288) : l'enveloppe de `GET /api/v1/lectures/corrections`.** — contrat reçu (D-1288-12), côté `ia` écrit. Lecture codée pour `{ corrections: [{ lectureId, champ, typeDocument, moteur, versionMoteur, confiance, statut, le }], effacements: [{ lectureId, effaceeLe }], suivant: "<curseur>" | null }` ; `effacements` absent ou mal formé : page refusée, curseur gardé. À tenir : le rang du curseur suit l'ordre des validations en base, sinon un effacement en cours peut être sauté. `IA_CORRECTIONS_URL`, `IA_JETONS_URL` et `IA_JETON_SERVICE` restent vides jusqu'à la fusion des deux côtés. Et il faudra une identité de service pour `ia` dans auth (B, 948).
+- **→ A (2026-12-24, STORY-1274) : l'écran « L'IA a-t-elle raison ? »**, pour l'associé seul (droits par `GET /moi/droits`). — ouverte ; quatre routes et phrases proposées dans la fiche 1274.
 
 - **→ D (2026-12-24, STORY-1321) : un modèle d'e-mail et un champ de la console.** — ouverte ; le modèle avant le code d'auth, le champ à votre prochaine passe de console.
   - **Notification** : modèle `alerte-changement-email-echec`, e-mail, fr et en, sans surcharge, `auth-service` seul appelant ; variables `nom`, `membre`, `motif` ; aucune adresse, aucun lien. `motif` est une phrase courte écrite par auth, dans la langue de l'envoi (fiche, § 3.3) : le modèle la recopie. Proposition : objet « Une alerte de sécurité n'a pas pu être envoyée » ; texte « {{membre}} a changé d'adresse e-mail. L'alerte envoyée à son ancienne adresse n'est pas partie après 72 heures. Motif : {{motif}}. Joignez cette personne autrement : son ancienne adresse est sur sa fiche, dans la console. »
@@ -1146,6 +1162,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-31, STORY-1418 (poste 2), `prospera-plateforme` :** paquet neuf `@prospera/index-absents` (`indexAbsents(connexion, journal)`, ligne
+  `INDEX_ABSENT`). Rien ne change pour l'existant. `mongoose` entre dans les dépendances de développement de la racine.
+  Recette de pose, pour chaque groupe : `paquets/index-absents/README.md`.
+
+- **2026-12-24 : STORY-1274, la boucle locale de l'IA — `prospera-plateforme`, `prospera-ia-service`, `prospera-auth-service`, `prospera-agent-instance`, annoncé avant le code.** Contrat complet : `stories/STORY-1274.md`. Ajouts seuls ; étiquette `contrats-ia` à poser par B.
+  - **Fait neuf `<module>.realite.constatee@1`** : `propositionId`, `issue` (`PROPOSITION_CONFIRMEE`, `DECISION_CONFIRMEE`, `AUTRE_VALEUR`, `NON_OBSERVABLE`), `definitive`. `propositionId` remplace l'`objetRef` d'AD-14.
+  - **Pack cabinet 2026.12** : ligne `apprentissage` `{ horizonJours, attendLaCloture, regle }` sur l'imputation (90 j), le lettrage (90 j) et le rattachement (365 j). Règle publiée avec ses cas d'essai : `qui-avait-raison.json` ; chaque cas dit s'il est `calibrable` (horizon passé et clôture reçue, corrigé ou non ; relecture de B du 24/12, avant l'étiquette).
+  - **Proposition** : `provenance.empreinteCalibration` facultatif ; présent, `maturite` vaut `N2`. Le contenu ne change jamais, seule `confiance` bouge.
+  - **Routes neuves d'`ia`** : `GET …/apprentissage/qui-avait-raison`, `GET …/apprentissage/calibrations`, `POST …/calibrations/{empreinte}/activer`, `POST …/calibrations/revenir` `{ capacite, empreinte }` (l'`empreinte` active telle que lue ; `409` si elle ne sert plus). Refus : `404 INTROUVABLE`, `409 PROMOTION_REFUSEE`, `503 DROITS_INDISPONIBLES`.
+  - **Quatre droits à `CAB_ASSOCIE`, hors du jeton** : `ia:version:promouvoir`, `ia:version:retirer`, `ia:desaccord:lire`, `ia:rapport:lire`. À lire par `GET /moi/droits`.
+  - **Réglages** : `IA_CALIBRATION_HEURE`, `IA_CALIBRATION_FENETRE` (30 minutes au moins), `IA_ROLE`, `AUTH_SERVICE_URL` sur `ia` ; `AGENT_IA_CALIBRATION_FENETRE` sur l'agent.
 
 - **2026-12-24 : STORY-1321, `auth-service`, l'alerte à l'ancienne adresse quand un compte change d'e-mail — annoncé avant le code** (après la branche des invitations). Contrat complet et exemple JSON : `stories/STORY-1321.md`, § 3. Ajouts seuls.
   - **Champ neuf `derniereAlerte: { type, etat, motif, le, changementLe, ancienneAdresse } | null`** sur `members[]` de `GET /admin/organizations/{id}` et sur `GET /admin/users`, pour `PLATFORM_ADMIN` et `PLATFORM_SUPPORT` ; clé absente pour tout autre rôle et sur son propre compte. `ancienneAdresse` : `null` sauf si l'alerte a échoué.

@@ -54,7 +54,7 @@ bloque rien**.
 `ANALYSE`, maturité `N0`, `NON_ENGAGEANT`, `effets: []`, droit `ia:capacite:consulter`). Elle passe par le **port unique** quand
 1248 l'inscrira (ligne au pack cabinet, module `balance`) ; rien n'est servi avant.
 
-- **Entrée** (`donnees`, un seul champ déclaré : `rapport`) : le rapport de `balance-service`, **tel qu'il est servi** :
+- **Entrée** (`donnees`, champs déclarés : `rapport` et `exposant`, l'échelle de la balance) : le rapport de `balance-service`, **tel qu'il est servi** :
   `{ dossierId?, balance { id, version, source, etat }, integrite[], coherence[], statutPreuve { statut, statutEnregistre,
   base?, repartition?, annotationRisque?, controle }, aVerifierEnAval[] { code, libelle, service }, bloquants?, avertissements?,
   pretPourDepot? }`. Toute clé de plus (au rapport, à la balance, à un contrôle) ⇒ **aucune explication**, motif
@@ -192,3 +192,11 @@ avec les PR #13 (1254) et #19 (1273), même ligne.
 - **Inscription** : `balance/controle-explique@1` au montage et au pack cabinet, module `balance`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
 - Le contrat d'entrée est celui du rapport réel de `balance-service` (relu sur `origin/dev` : 11 codes de contrôle et champs identiques) ; l'appel de bout en bout vient avec la clause C11.
 - **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.
+
+## Correction du 2026-12-29 (trouvée par A en écrivant FE-182)
+
+- **Montants cent fois trop grands.** `bilan-service` et `balance-service` servent des unités mineures avec un `exposant`
+  (2 pour le franc CFA de Prospera, STORY-489) ; la capacité les écrivait comme des francs. Rien n'était livré à un client.
+- `exposant` (entier de 0 à 6) est désormais **obligatoire** : au premier niveau de `donnees`. Absent ou illisible, aucune explication (`RAPPORT_ILLISIBLE`). Les phrases disent la valeur
+  réelle ; les montants du contenu restent en unités mineures, à côté de l'`exposant` rendu.
+- Le `detail` d'un contrôle est une phrase écrite par `balance-service`, recopiée : ses montants bruts sont à corriger là-bas.

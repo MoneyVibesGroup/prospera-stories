@@ -62,6 +62,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 | AC-15 | ⛔ **Un cabinet neuf peut vraiment travailler** : du premier administrateur (1379) à un bilan ouvert, dans l'essai **et dans le réel**. ⛔ **Bloqué par STORY-1410** | parcours entier, vrai Docker |
 | AC-16 | **Rien ne change sur l'hébergé** pour qui s'en sert ; seuls les noms des réglages changent (AC-2) | les mêmes parcours en `PLATEFORME`, suite entière du front |
 | AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). Le choix entre elle et la coque se lit dans ce qui est **signé**, jamais dans un réglage posé chez le client ; une installation n'a qu'une des deux. ⚠ Le manifeste de version est le même pour tous les clients : il dit **quels modules** chaque écran sert (`raccordement.modules`), et la licence signée nomme ceux du client, quel que soit leur état du jour. Cette liste ne porte que des modules **propres au cabinet**, à fixer ici | essai : la licence d'un cabinet, celle d'un autre métier ; l'application du cabinet lancée, la coque ne l'est pas |
+| AC-18 | **Ajouté le 2026-12-29.** Un cabinet n'a pas la coque : son application montre **le même numéro de Money Vibes**, avec la même règle. `SUPPORT_TELEPHONE` et `SUPPORT_HORAIRES` réglés : le numéro, cliquable, et les heures ; vide ou mal formé : « aux coordonnées de votre contrat ». Aucun numéro écrit dans une phrase | essai : réglage changé, toutes les phrases changent ; réglage vide, aucun trou |
 
 ## Comment (proposé)
 
@@ -70,6 +71,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 - **Auth sait déjà ne croire que des adresses déclarées** (`TRUSTED_PROXIES`) ; chez un client, le raccordement n'y met que Traefik. Il faut y ajouter le serveur du front, à une adresse qui ne bouge pas, et que le front transmette l'adresse reçue de Traefik au lieu de la sienne.
 - ⚠ **`/api/auth` est déjà pris** : le front y sert sa session (`/api/auth/login`, `refresh`, `logout`, `accept-invitation`), et son cookie porte ce chemin. Traefik ne doit envoyer à auth que `/api/auth/v1/`, et le cookie de session partirait alors aussi vers auth. La coque a réglé ce cas en déplaçant sa session (`/coque/session`) : faire de même.
 - **Les réglages.** Le serveur lit son environnement et donne à la page une petite configuration : l'espace, l'hébergement, les services présents. L'adresse interne d'auth reste au serveur. Une page rendue à la compilation figerait ces valeurs : `connection()` l'interdit, comme dans `src/lib/instance.ts`.
+- **Où joindre Money Vibes** (AC-18). La règle est écrite dans la coque, `src/coque/espace/money-vibes.ts` (`prospera-app` #30, STORY-1402) : mêmes noms, mêmes formes, mêmes mots. Les deux réglages sont à son raccordement, `installation`, non requis ; la valeur livrée est au gabarit de l'agent.
 - **L'image.** `standalone`, Node 24, comme la coque ; les mesures d'usage de Next coupées. Les polices se prennent à la fabrication, chez Money Vibes, qui a internet.
 
 ## Tranché (Fable, le 2026-12-26, par délégation de l'utilisateur ; `arbitrage-1408.md`)

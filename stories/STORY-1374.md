@@ -5,7 +5,7 @@ Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. 
 **Complexité :** moyenne
 
 **Épic :** EPIC-148. **Dépôts :** `agent-instance`, `prospera-plateforme`, `centrale-service` (AC-6 : le refus de signer).
-**Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
+**Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité ; **PRA-11 (l'image de la coque)** pour l'AC-6. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
 **Ancrage :** AD-10, AD-36, NFR-2 ; amendement du 2026-12-25.
 
 ---
@@ -33,6 +33,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-13 | Le bandeau de l'essai est sur toutes ses pages, connexion comprise ; jamais dans le réel | essai d'écran |
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 | AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
+| AC-16 | **Ajouté le 2026-12-26 (STORY-1433).** Une application arrêtée, ou toutes pendant une restauration, donne une page simple en français, jamais l'erreur brute de Traefik (502, 504) ; elle disparaît seule quand l'application répond | essai, vrai Traefik, conteneurs arrêtés |
 
 ## Traefik : quelle version
 
@@ -80,6 +81,45 @@ Le cabinet ouvre son adresse pour travailler : la coque ne lui montrerait rien d
 - **Le choix se fait sur les modules que la licence NOMME, pas sur leur état du jour.** Une licence expirée, en lecture seule ou en gel ne retire pas l'application du cabinet et ne met pas la coque à sa place : le client garde son écran, qui dit où il en est.
 - **Deux applications de métier ouvertes par la même licence : la centrale refuse de la signer**, comme ses autres refus d'avant signature (`refusDeSigner`, `src/licence.ts`), avec une phrase claire. Proposée, à relire par Fable : « Cette licence ouvre deux applications de métier. Une installation n'en a qu'une : retirez les modules de l'une des deux. » La centrale entre donc dans les dépôts de cette story.
 - ⚠ Un écran de métier ne doit nommer, à son raccordement, que des modules **propres à ce métier**. Un module commun à plusieurs (la paie, la comptabilité) donnerait l'écran du cabinet à une entreprise, ou ferait refuser une bonne licence. La liste de l'application du cabinet se fixe avec 1408.
+
+## Poser la coque : ce que son raccordement porte (AC-6 ; ajouté le 2026-12-29)
+
+PRA-11 fait l'image, cette story la pose. Au 29/12, la coque n'a ni image ni raccordement. Ses réglages, lus dans `prospera-app` #30 (`27df931`), **à la demande**, jamais à la compilation :
+
+| Réglage | Exigé | Ce que c'est |
+|---|:--:|---|
+| `PROSPERA_ESPACE` | oui | `ESSAI` ou `REEL`, en majuscules ; autre chose : `/coque/config` répond 500 |
+| `PROSPERA_DEPLOIEMENT_ID` | oui | l'identifiant du déploiement ; absent : `/coque/config` répond 500 |
+| `PROSPERA_PROXY_URL_INTERNE` | oui | l'adresse interne du proxy : la coque y appelle `/api/auth/v1/…` pour la session. Absente, personne ne se connecte |
+| `PROSPERA_AUTRE_ESPACE_URL` | non | l'adresse de l'autre espace ; seule sa racine sert |
+| `SUPPORT_TELEPHONE` | non | où joindre Money Vibes, le même réglage que `notification` ; vide ou mal formé : « aux coordonnées de votre contrat » |
+| `SUPPORT_HORAIRES` | non | `HH:MM-HH:MM` ; vide ou mal formé : aucune heure n'est dite |
+
+- Les deux derniers sont des réglages d'`installation` : leur valeur livrée est au gabarit de l'agent (plateforme, STORY-1402). Le jour où ce raccordement déclare `SUPPORT_HORAIRES`, l'ôter des `ATTENDUS` de `test/gabarits-instance.test.ts`, et lui donner une réponse factice bien formée (`08:00-18:00`) dans `scripts/garde-de-publication.ts` : sinon la sonde reçoit `factice.invalid`. Pas écrit avant : la coque se tait devant des heures mal formées, aucun essai ne rougirait.
+- `NEXT_DEV_ORIGINS` ne sert qu'au développement : jamais au raccordement.
+- **La santé** : `GET /coque/sante`. Elle se lit sur le réseau de l'espace (état du conteneur) et elle est **exclue de la route publique `/`** : la coque répond à la racine, donc une route posée sans exception la publierait (AC-2). Essai : l'adresse publique ne la rend pas, le conteneur est `healthy`.
+- **Le port vient du raccordement**, jamais en dur dans l'agent. PRA-11 le fixe dans l'image : **3200**, lu dans `PORT`.
+- **L'image, vue par PRA-11 (2026-12-29)** : utilisateur `node` (1000), commande `node --import ./brancher-journal.mjs server.js`, aucun fichier écrit, étiquettes `org.opencontainers.image.version` et `.revision`.
+- ⚠ **Le raccordement d'aujourd'hui ne sait pas décrire un écran** (lu dans `prospera-plateforme`, `origin/dev`, le 2026-12-29) : `sante` n'accepte que `/api/v1/…`, donc pas `/coque/sante` ; `audience`, `mongo`, `kafka` et `espaceDans` (`PROSPERA_ESPACE` convient) sont obligatoires, et la coque n'a ni base ni Kafka ; la garde de publication joue `dist/config/env.validation.js` et `dist/config/configuration.js`, que la coque n'a pas. À ouvrir ici, dans le schéma et dans la garde, sans affaiblir la règle des services.
+
+## La page quand une application est arrêtée (AC-16)
+
+Traefik est dans le projet de l'agent : une restauration ne l'arrête pas. Il ne sert pas de page lui-même : il faut un petit serveur de plus dans ce projet (même image, sans
+secret) et une règle d'erreur dans les routes, donc le gabarit et son juge à mettre à jour.
+
+- Adresse de l'entreprise : « Prospera est fermé pour le moment. » / « Vous ne pouvez pas y travailler pour l'instant. Adressez-vous à la personne qui s'occupe de Prospera dans
+  votre entreprise. »
+- Adresse ouverte aux clients du cabinet, ou application demandée inconnue : ne pas nommer Prospera. « Le service est fermé pour le moment. » / « Réessayez plus tard. Si cela dure,
+  adressez-vous à votre cabinet. »
+- La page ne dit ni la cause, ni qu'un courrier est parti : elle ne le sait pas. Elle garde le code d'erreur (jamais 200), porte `Cache-Control: no-store` et se
+  recharge seule de temps en temps.
+- **Seulement sur les routes des écrans, et seulement pour 502 et 504.** Posée sur les API, la règle remplacerait les réponses 502 et 503 de nos propres services.
+  Une API arrêtée laisse donc passer l'erreur brute de Traefik, qui n'est pas du JSON : l'écran doit le traiter comme une panne, avec sa phrase habituelle.
+- Le petit serveur est un conteneur à part : même image, ni secret ni volume, racine en lecture seule, sur un réseau à lui avec Traefik seul. Jamais l'exécuteur (il tient
+  le socket Docker) ni le contact (il tient l'identité de l'instance).
+- Essais : un service qui répond lui-même 503 en JSON garde sa réponse ; conteneur arrêté et conteneur supprimé, sur un vrai Traefik 3.8 (même code ? pas mesuré).
+
+Textes arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur (`arbitrage-1433.md`, complément 2). Limites de la règle et serveur à part : B, le 2026-12-26.
 
 ## Repères
 

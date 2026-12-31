@@ -5,6 +5,12 @@
 
 ## État
 
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1452 — **code** : PR ventes #37 (et comptabilité #101), à intégrer par le poste 1 ; contrat et décisions dans la fiche, à relire par D. La relecture de D est
+  gardée. STORY-1418 (index refusés, **code**, plateforme #111) part du code de `prospera-notification-service`, que le poste 2 ne modifie pas.
+- 🖥 **poste 2** (30/12) : STORY-1331, travail en cours sauvegardé sur `MNV-1331` de `prospera-terrain-service` (`8404dc1`), non testé,
+  sans PR : ne pas l'intégrer. STORY-1331 → 1336 restent réservées au poste 2.
+- **STORY-1456 — in-progress** (D, 30/12) : la connexion compte les échecs, plus les réussites. Auth `b4c88c7` (avec 1451), relue par B, à tester ; cabinet et espace client `0e5b53f0`, console `23ae983`. → A : la coque transmet l’adresse du navigateur. ⛔ Pas chez un client avant la preuve de l’AC-12.
+- **STORY-1431 — in-progress** (D, 26/12) : un service prévenu par Docker s’arrête de lui-même. Notification écrite (`563c7b1`), à prouver dans Docker. → A, B, C : vos services et le correctif sont dans la fiche.
 - 🖥 **poste 2 : STORY-1327 → 1336 réservées (24/12), backend seul, sans toucher à `paiement-service`** (lot 7 du
   poste 2, distributeur suite, consigne de l'utilisateur du 24/12). Recouvrement (sur MNV-1304) : 1327 zone du tiers et
   portée du dossier, 1328 prévision d'encaissement et provision (FR-117). Terrain (sur MNV-1309) : 1329 consommateurs

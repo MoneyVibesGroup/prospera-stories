@@ -5,6 +5,20 @@
 
 ## État
 
+- 🖥 **poste 2** (31/12) : STORY-1437, le serveur de `dossier-service` est codé (PR dossier #93). Le contrat de l'écran (aperçu, puis correction avec `empreinte` et `motif`)
+  est dans la fiche, « Routes pour l'écran ». **Ne pas ouvrir l'écran aux cabinets avant la livraison des autres services** : la correction répond 503 d'ici là.
+- 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1437, 1440, 1452, 1469 et 1470 réservées, **partie serveur seule** ; leurs écrans
+  restent à A. **1470 codée le 31/12** (comptabilité #99, balance #242) : routes et refus dans la fiche, l'écran peut se préparer.
+  **1469 codée le 31/12** (comptabilité #100, balance #243) : `aNouveaux.journal` peut être `null` ; « Contrat, pour l'écran » dans la fiche.
+  **1452 codée le 31/12** (comptabilité #101, ventes #37) : `reglementAConfirmer`, règlements du comptable et route de réponse ; « Contrat, pour l'écran » dans la fiche.
+  **1440 codée le 31/12** (bilan #277) : routes `admin/referentiels/preteurs` pour l'écran de console ; « Contrat, pour l'écran » dans la fiche. Le BFF doit accepter 2 Mo sur le brouillon des exigences.
+  Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
+  Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
+- 🖥 STORY-1447 — **code** : 16 PR `MNV-1447` non fusionnées, à intégrer par le poste 1, dans n'importe quel ordre :
+  admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36.
+  Reste à vous : `paiement`. ⚠ **Une balance d'environ 580 comptes ne passe pas** par `POST …/balances` (100 Ko) : limite à relever,
+  liste des routes dans la fiche (AC-5).
+
 ### Lot 9 du groupe A (depuis le 2026-12-21) — `_passation-groupe-A/brief-commun-groupe-A-lot9.md`
 
 - **Ordre (décision de l'utilisateur, 22/12)** : FE-159 → FE-160 → **FE-167 → FE-168** → 161 → 162 → 163 → 164 → 166 → 169 → 183 → 102 → 143 → 151 → 165 → 178 → AP-50 → AP-52 → AP-53 → AP-63 → FE-094 → FE-078, puis FE-181, FE-182, FE-157 (serveur incomplet). FE-167 et FE-168 avancent pour débloquer FE-176 et FE-177 de **D** (bandeau cabinet dans « Avec le client », « Mes ventes » du dirigeant) ; D ne reprend pas FE-168. À la fusion de FE-167 puis de FE-168, A écrit à D le dépôt et le chemin de l'app de la PME et l'endroit de l'onglet « Avec le client ».
@@ -25,6 +39,56 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1481 réservée par A (31/12)** : Front du cabinet : la monnaie s'écrit F CFA partout, par une fonction commune.
+- **STORY-1480 réservée par A (31/12)** : prévenir les cabinets qui ont envoyé une lettre pendant une relecture annoncée à tort.
+- **STORY-1479 réservée par A (31/12)** : déclarer la TVA des prestations de services au règlement.
+- **STORY-1478 réservée par A (31/12)** : aux cahiers, enregistrer un mouvement d'argent qui n'est ni une charge ni un produit.
+- **STORY-1477 réservée par A (31/12)** : aux cahiers, solder une facture déjà comptée en charge l'année d'avant.
+- **STORY-1476 réservée par A (31/12)** : Inviter une personne depuis la coque d'une installation.
+- **STORY-1474 réservée par A (30/12)** : Imprimer et exporter le grand livre, le compte d'un tiers et la balance âgée.
+- **STORY-1473 réservée par A (30/12)** : Consulter le grand livre, les comptes de tiers et la balance âgée.
+- **STORY-1472 réservée par A (30/12)** : Annuler une invitation partie à la mauvaise adresse.
+- **STORY-1471 réservée par A (30/12)** : La console sait jusqu'a quand un client refuse un changement de version.
+- **STORY-1470 réservée par A (30/12)** : Corriger une tenue choisie par erreur, tant que rien n'est saisi.
+- **STORY-1469 réservée par A (30/12)** : Clore l'exercice meme si le suivant change de systeme ou est tenu aux cahiers.
+- **STORY-1468 réservée par A (30/12)** : clore la comptabilité d'un exercice à l'écran, passer les à-nouveaux, rouvrir.
+- **STORY-1466 réservée par A (30/12)** : la centrale avant la page « Chez les clients » : versions, coordonnees du client, contrat sans dirigeant.
+- **STORY-1465 réservée par A (30/12)** : desactiver le compte d une personne partie, dans la coque.
+- **STORY-1464 réservée par A (30/12)** : activer sa double authentification dans la coque.
+- **STORY-1463 réservée par A (30/12)** : un devis et une facture s'ouvrent dans la coque.
+- **STORY-1462 réservée par A (30/12)** : débloquer un membre qui a perdu son second facteur.
+- **STORY-1461 réservée par A (30/12)** : noter le dépôt d'une déclaration rectificative.
+- **STORY-1459 réservée par A (30/12)** : ne pas proposer l'invitation d'un salarié quand l'espace du déclarant n'est pas réglé.
+- **STORY-1457 réservée par A (30/12)** : dire le vrai jour du dépôt d'une déclaration sans liasse.
+- **STORY-1455 réservée par A (30/12)** : « Mon profil » dans la coque.
+- **STORY-1454 réservée par A (30/12)** : l'écran ouvre une déclaration rectificative.
+- **STORY-1453 réservée par A (30/12)** : l'application installée chez un client a ses écrans de connexion.
+- **STORY-1452 réservée par A (29/12)** : ne pas relancer un client dont le règlement est déjà en comptabilité.
+- **STORY-1451 réservée par A (26/12)** : droits du service balance et du module conseil.
+- **STORY-1450 réservée par A (26/12)** : corriger une implantation, et relire les motifs de clôture et de révocation.
+- **STORY-1449 réservée par A (26/12)** : dire ce qui reste ouvert avant d'archiver un dossier.
+- **STORY-1448 réservée par A (26/12)** : rien ne s'écrit sous un dossier qui vient d'être archivé.
+- **STORY-1447 réservée par A (26/12)** : un envoi trop volumineux répond 413, pas 500.
+- **STORY-1446 réservée par A (26/12)** : Garder le contrôle fiscal d'un dossier.
+- **STORY-1445 réservée par A (26/12)** : Ranger un brouillon rédigé avec l'assistant.
+- **STORY-1444 réservée par A (26/12)** : un administrateur ne s'ouvre pas de droits à lui-même par son rôle par défaut.
+- **STORY-1443 réservée par A (29/12)** : Une étape déclarée sans objet se relit.
+- **STORY-1442 réservée par A (26/12)** : Remplacer le NIF d'une personne redevable.
+- **STORY-1441 réservée par A (26/12)** : noter un dépôt fait avant l'arrivée du dossier dans Prospera.
+- **STORY-1440 réservée par A (26/12)** : Money Vibes ajoute les banques, les microfinances et les pièces qu elles demandent.
+- **STORY-1439 réservée par A (26/12)** : Deux exercices ouverts en même temps pour un dossier.
+- **STORY-1438 réservée par A (26/12)** : une liasse rouverte reprend la balance corrigée.
+- **STORY-1437 réservée par A (26/12)** : corriger les dates d'un exercice, puis refuser les chevauchements.
+- **STORY-1436 réservée par A (26/12)** : deux exercices clos la même année portent deux noms.
+- **STORY-1435 réservée par A (26/12)** : une déclaration ne se vise qu'avec la liasse de son exercice.
+- **STORY-1434 réservée par A (26/12)** : changer le nom et les adresses d'un client dans la centrale.
+- **STORY-1433 réservée par A (26/12)** : une installation arrêtée chez un client prévient tout de suite.
+- **STORY-1432 réservée par A (26/12)** : un ancien message de dossier ou d'exercice n'écrase plus un plus récent.
+- **STORY-1430 réservée par A (26/12)** : analyser les fichiers reçus avec un antivirus.
+- **STORY-1425 réservée par A (26/12)** : retirer un reclassement de compte déjà validé.
+- **STORY-1423 réservée par A (26/12)** : deux opérateurs sur la même pièce KYC, aucune marque ne se perd.
+- **STORY-1422 réservée par A (26/12)** : ne pas figer une liasse en silence quand l'impôt n'a pas été contrôlé (bilan, avec FE-078).
+- **STORY-1420 et STORY-1421 réservées pour B (26/12), écrites par A**, trouvées pendant 1399 : prouver le retour de chaque version publiée ; restaurer remet aussi la version d'avant.
 
 ### Lot 7 du groupe A (2026-11-25) — FE-150 ✅, FE-158 ✅
 
@@ -1032,6 +1096,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
     front de FE-168 ; D est prévenu à sa fusion.
 
 ## ⚠ Contrats
+
+- **2026-12-30, STORY-1447 (poste 2), 16 services :** un corps au-delà de la limite répond **413** `CORPS_TROP_VOLUMINEUX` au lieu de 500.
 
 - ✅ **FE-159 (21/12, fusionné le 22/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
   l'écran.** Ajouts **facultatifs** aux réponses `EcritureDto` de `GET …/ecritures`, `GET …/ecritures/{id}` et de

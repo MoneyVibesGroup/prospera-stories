@@ -50,10 +50,10 @@ maturité `N0`, `NON_ENGAGEANT`, `effets: []`, droit `ia:capacite:consulter`). E
 l'inscrira ; rien n'est servi avant (`capacitesServies` non touché).
 
 - **Entrée** (`donnees`, champs déclarés : `liasse`, `etats`, `indicateurs`) :
-  - `liasse` : `{ jeuEtatsId, version, exercice, exerciceN1?, referentiel` (`SYSCOHADA`)`, devise` (`XOF`)`, statut` (`VALIDEE` seul
+  - `liasse` : `{ jeuEtatsId, version, exercice, exposant, exerciceN1?, referentiel` (`SYSCOHADA`)`, devise` (`XOF`)`, statut` (`VALIDEE` seul
     ouvre le texte)`, valideePar?, valideeLe? }` — ce que le jeu d'états et sa version figée disent d'eux-mêmes.
   - `etats` : `contenu.etats` de la liasse figée, tel que `bilan-service` le sert (`{ COMPTE_RESULTAT: { XB: { montantN, montantN1 } },
-    BILAN_PASSIF: { CJ: … }, BILAN_ACTIF: { BT: { netN, netN1 } } }`). Seuls les postes que le gabarit nomme sont lus.
+    BILAN_PASSIF: { CJ: … }, BILAN: { BT: { valeurN, valeurN1 } } }`). Seuls les postes que le gabarit nomme sont lus.
   - `indicateurs[]` (≤ 19) : les indicateurs de `…/bilan/analyse`, tels que servis (`code`, `unite`, `n`, `n1`, `referentiel`).
 - **Sortie** (`contenu`) : `gabarit` (`bilan-clair@1`), `versionGabarit`, `statutGabarit` (« AMORCE »), `avertissement`, `liasse`
   (reprise des champs lus), `phrases[]` `{ rang, code, variante, texte, chiffres[] (`{ valeur, nature: RECOPIE | EVOLUTION_ARRONDIE,
@@ -171,3 +171,15 @@ inerte tant que le catalogue ne l'inscrit pas.
 - **Inscription** : `bilan/langage-clair@1` au montage et au pack cabinet, module `bilan`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
 - La lecture d'une vraie liasse validée se prouve avec l'appelant (module `bilan`), à sa clause C11.
 - **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.
+
+## Correction du 2026-12-29 (trouvée par A en écrivant FE-182)
+
+- **Montants cent fois trop grands.** `bilan-service` et `balance-service` servent des unités mineures avec un `exposant`
+  (2 pour le franc CFA de Prospera, STORY-489) ; la capacité les écrivait comme des francs. Rien n'était livré à un client.
+- `exposant` (entier de 0 à 6) est désormais **obligatoire** : `donnees.liasse.exposant`, repris de `devise.exposant`. Absent ou illisible, la réponse est `LIASSE_ILLISIBLE`. Les phrases disent la valeur
+  réelle ; les montants du contenu restent en unités mineures, à côté de l'`exposant` rendu.
+- **La phrase sur la trésorerie n'était jamais écrite** : le gabarit cherchait `BILAN_ACTIF | BT | netN`, le total est servi en
+  `BILAN | BT | valeurN`. Gabarit `2026-12-29`.
+- `NON_SOURCEE` rend maintenant `indisponibles[]` (référentiel, devise, liasse) avec son motif.
+- Une analyse sans effet (`ANALYSE`, `NON_ENGAGEANT`, `effets: []`) n'entre plus dans la file « à valider » : personne ne la
+  décide. Vaut pour toutes les capacités d'ia de cette forme.
