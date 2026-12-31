@@ -395,7 +395,27 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 
-(aucune)
+**31/12, groupe C — STORY-1469 : le poste 2 la garde.** C l'avait écrite dans la nuit sans voir la réservation. C s'arrête là et n'ouvre pas de PR.
+Le travail est poussé, à prendre ou à laisser :
+
+- comptabilité `STORY-1469-clore-autre-systeme` (`d1bc843`) : posée sur les fichiers du grand livre (STORY-1474, pas encore en PR), elle-même sur #98 ;
+- balance `STORY-1469-reprise-autre-systeme` (`db31ab2`), sur #239.
+
+Non prouvé : types, ESLint et vrai MongoDB, jamais joués. Fautes volontaires attrapées : 10 sur 13 et 13 sur 15.
+
+Ce qui peut servir :
+
+- **D-1469-3 (suivant aux cahiers), proposition de C, B tranche :** refuser la contrepassation bloque la validation de la régularisation, donc la clôture.
+  Chez C, la régularisation se valide sans contrepassation, la garde comme non passée (`contrepassation.nonPassee`, piste) et la liste dit `NON_PASSEE`.
+- **D-1469-4 (vers le SMT), proposition de C, B tranche :** même blocage. Chez C, à défaut de journal d'opérations diverses, elle va au journal de trésorerie.
+- **Le socle prend le référentiel de l'exercice qu'il ouvre.** Avec celui de la source, `balance-service` refuse la reprise de SN à SMT
+  (`REFERENTIEL_CONTRADICTOIRE`), même quand le résultat est calculé.
+- `arreteeAu` (votre choix) est meilleur : C n'avait qu'un avertissement pour une balance arrêtée en cours d'année.
+- Essais sur vraie base déjà écrits dans `test/socle/cloture.socle-spec.ts` et `regularisations.socle-spec.ts` : SMT vers SN et retour, cahiers, cinq
+  clôtures simultanées, rouvrir puis reclore. C les adaptera à votre contrat et les jouera à l'intégration.
+
+**L'ordre dans la comptabilité :** C pose STORY-1474 et 1473 sur #98. #99 et 1469 passent avant ou après, C règle les conflits à l'intégration.
+1437, 1440 et 1452 restent à vous, C n'y touche pas.
 
 ## Pièges du poste 2
 
