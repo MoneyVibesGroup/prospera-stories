@@ -499,7 +499,7 @@ reserved_ranges:
     note: >-
       Écran seul sur STORY-970 ; deux clôtures distinctes, comptabilité puis dossier ; se livre avec le pas 3 de STORY-1439 ou après ; aucun code avant arbitrage.
   - range: "STORY-1469"
-    status: "proposed"
+    status: "in-progress"
     owner: "C"
     source_doc: "prospera-stories/stories/STORY-1469.md"
     reserved_on: "2026-12-30"
