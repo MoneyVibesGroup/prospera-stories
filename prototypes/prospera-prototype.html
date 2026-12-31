@@ -23844,7 +23844,10 @@
       dirigeant: ["DIRIGEANT_SANS_COMPTE", "Le dirigeant, Kossi Adjo, n'a pas de compte actif dans l'espace réel : cette personne n'est pas comptée."],
       rappel: ["RAPPEL_DE_L_ESSAI", "Une personne invitée dans l'espace d'essai ne l'est pas dans l'espace réel : invitez-la ici de nouveau."],
       /* Qui ne peut pas inviter (complément du 31/12) : l'écran les met à la place des deux d'au-dessus. */
-      inviterSansDroit: ["INVITER", "Une seconde personne doit être invitée et recevoir le rôle d'administrateur de l'installation. Ce rôle seul n'ouvre aucun dossier. Demandez-le à un administrateur de votre organisation et à l'administrateur de l'installation. L'ouverture reprendra seule après sa première connexion."],
+      inviterSansDroit: ["INVITER", "Une seconde personne doit être invitée et recevoir le rôle d'administrateur de l'installation. Ce rôle seul n'ouvre aucun dossier. Demandez à un administrateur de votre organisation de l'inviter, puis à l'administrateur de l'installation ou au dirigeant de lui donner ce rôle. L'ouverture reprendra seule après sa première connexion."],
+      /* Troisième complément du 31/12 : inviter et donner le rôle sont deux droits. */
+      inviterSansNommer: ["INVITER", "Invitez une seconde personne. Demandez ensuite à l'administrateur de l'installation ou au dirigeant de lui donner le rôle d'administrateur de l'installation. Ce rôle seul n'ouvre aucun dossier. L'ouverture reprendra seule après sa première connexion."],
+      nommerSansInviter: ["INVITER", "Une seconde personne doit être invitée. Demandez-le à un administrateur de votre organisation. Vous lui donnerez ensuite le rôle d'administrateur de l'installation. Ce rôle seul n'ouvre aucun dossier. L'ouverture reprendra seule après sa première connexion."],
       rappelSansDroit: ["RAPPEL_DE_L_ESSAI", "Une personne invitée dans l'espace d'essai ne l'est pas dans l'espace réel : elle doit y être invitée de nouveau."],
       installation: ["INSTALLATION", "Deux personnes sont entrées. Les modules s'installent dans l'espace réel."],
       reprise: ["REPRISE_A_VALIDER", "Les données de la Reprise ne sont pas validées. Elles se valident dans la Reprise, par une personne qui en a le droit."],
@@ -23854,7 +23857,9 @@
       expiree: ["EXPIREE", "L'ouverture a attendu trente jours sans aboutir. Elle doit être préparée de nouveau. Prévenez Money Vibes{joindre}."],
       refusee: ["REFUSEE", "L'ouverture n'a pas abouti. Rien de plus n'a été ouvert. Prévenez Money Vibes{joindre}."],
       illisible: ["ILLISIBLE", "L'état de l'ouverture n'a pas pu être lu."],
-      /* Les deux phrases que l'écran ajoute, d'après la liste d'auth. */
+      /* Les phrases que l'écran ajoute, d'après la liste d'auth ; le nom peut manquer. */
+      premierInviteSansNom: ["ECRAN", "Une personne a reçu une invitation pour l'espace réel."],
+      secondInviteSansNom: ["ECRAN", "Une seconde personne a reçu une invitation pour l'espace réel, sans s'y connecter depuis. L'ouverture reprendra à sa première connexion."],
       premierInvite: ["ECRAN", "Afi Mensah a reçu une invitation pour l'espace réel."],
       secondInvite: ["ECRAN", "Kossi Adjo a reçu une invitation pour l'espace réel, sans s'y connecter depuis. L'ouverture reprendra à sa première connexion."]
     };
@@ -23868,7 +23873,11 @@
       ["une-dirigeant-sans-compte", "Une personne est entrée, le dirigeant n'a pas de compte actif", ["une", "inviter", "dirigeant", "rappel"]],
       ["une-seconde-invitee", "La seconde personne est invitée, jamais connectée", ["une", "secondInvite", "rappel"]],
       ["une-dirigeant-invite", "La seconde personne invitée est le dirigeant", ["une", "secondInvite", "dirigeant", "rappel"]],
-      ["une-sans-droit-d-inviter", "Une personne est entrée, qui lit ne peut pas inviter", ["uneDirigeant", "inviterSansDroit", "rappelSansDroit"], { qui: "Kossi", sansDroit: 1 }],
+      ["personne-invitee-sans-nom", "Personne n'est entré, invitation partie, nom inconnu", ["personne", "premierInviteSansNom", "rappelSansDroit"], { qui: "Ama", sansDroit: 1 }],
+      ["une-seconde-invitee-sans-nom", "La seconde personne est invitée, nom inconnu", ["une", "secondInviteSansNom", "rappel"]],
+      ["une-sans-droit-d-inviter", "Le dirigeant lit : donne le rôle, ne peut pas inviter", ["uneDirigeant", "nommerSansInviter", "rappelSansDroit"], { qui: "Kossi", sansDroit: 1 }],
+      ["une-invite-sans-donner-le-role", "Qui lit peut inviter, pas donner le rôle", ["une", "inviterSansNommer", "rappel"], { qui: "Ama" }],
+      ["une-sans-aucun-des-deux-droits", "Qui lit ne peut ni inviter, ni donner le rôle", ["une", "inviterSansDroit", "rappelSansDroit"], { qui: "Ama", sansDroit: 1 }],
       ["une-sans-nom", "Une personne est entrée, sans nom connu", ["uneSansNom", "inviter", "rappel"]],
       ["une-nom-long", "Une personne est entrée, un nom long", ["uneLongue", "inviter", "rappel"]],
       ["installation", "Deux personnes entrées, installation en cours", ["installation"], { modules: "EN_INSTALLATION" }],
@@ -23937,7 +23946,7 @@
           (e[2] || []).forEach(function (k) { vues[k] = 1; });
           if (/undefined|NaN|\{|\}|\b[A-Z]{3,}_|Aujourd|seule personne|personne seule/.test(t)) bad.push(e[0] + " : texte fautif");
           if (!!ici.querySelector('[data-bloc="ouverture"]') !== !!e[2]) bad.push(e[0] + " : bloc");
-          if (!!ici.querySelector('[data-cle="INVITER"] .btn') !== ((e[2] || []).indexOf("inviter") >= 0 && !o.sansDroit)) bad.push(e[0] + " : bouton pour inviter");
+          if (!!ici.querySelector('[data-cle="INVITER"] .btn') !== (((e[2] || []).indexOf("inviter") >= 0 || (e[2] || []).indexOf("inviterSansNommer") >= 0) && !o.sansDroit)) bad.push(e[0] + " : bouton pour inviter");
           if (o.sansDroit && /[Ii]nvitez/.test(t)) bad.push(e[0] + " : conseille un geste impossible");
           if ((e[2] || []).indexOf("secondInvite") >= 0 && e[2].indexOf("inviter") >= 0) bad.push(e[0] + " : inviter une personne déjà invitée");
         });
