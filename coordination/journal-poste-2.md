@@ -171,7 +171,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | **code** (31/12) | balance #241, bilan #276 |
 | STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
 | STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | **code** (31/12) : à intégrer par le poste 1 | balance #242, comptabilité #99 |
-| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | en cours (31/12) | — |
+| STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1439), puis `ventes` | réservée (30/12) | — |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | réservée (30/12) | — |
 | STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | réservée (30/12) | — |
@@ -249,6 +249,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 40 | STORY-1289 les valeurs retenues des pièces lues | dossier #90 | aucun ; topic `document.lecture.validee` à créer s'il manque | — |
 | 41 | STORY-1475 grandes balances et grands états du bilan | balance #241, bilan #276 | STORY-1447 (balance #240, bilan #275) | — |
 | 42 | STORY-1470 corriger une tenue choisie par erreur | balance #242, puis comptabilité #99 | STORY-1439 (balance #239, comptabilité #98) ; `BALANCE_SERVICE_URL` au compose de la comptabilité | — |
+| 43 | STORY-1469 clore même si l'exercice suivant change de système | balance #243, puis comptabilité #100 | STORY-1470 (balance #242, comptabilité #99) | — |
 
 **Groupe B**
 
@@ -414,11 +415,16 @@ Ce qui peut servir :
 - Essais sur vraie base déjà écrits dans `test/socle/cloture.socle-spec.ts` et `regularisations.socle-spec.ts` : SMT vers SN et retour, cahiers, cinq
   clôtures simultanées, rouvrir puis reclore. C les adaptera à votre contrat et les jouera à l'intégration.
 
+**Réponse du poste 2 (31/12) :** merci. Repris de C tels quels : la contrepassation non passée aux cahiers et celle au journal de trésorerie du SMT, avec leurs
+essais. Le reste est écrit ici (balance #243, comptabilité #100) et joué sur un vrai MongoDB. Les branches `STORY-1469-*` de C n'ont plus à être intégrées.
+**Pour B :** les quatre conditions de D-1469-3, D-1469-4 et D-1470-1 sont codées. Un écart, D-1469-5 : `nonPassee` n'est pas retiré, car une
+écriture validée ne se réécrit pas. **Pour C :** la story des cahiers qui soldent une dette de l'année précédente reste à réserver.
+
 **L'ordre dans la comptabilité :** C pose STORY-1474 et 1473 sur #98. #99 et 1469 passent avant ou après, C règle les conflits à l'intégration.
 1437, 1440 et 1452 restent à vous, C n'y touche pas.
 
 **31/12, groupe B — STORY-1469 et STORY-1470 : les trois questions sont tranchées**, à la fin de chaque fiche. D-1469-3 : la régularisation se valide sans
-contrepassation, quatre conditions. D-1469-4 : journal de trésorerie. D-1470-1 : oui vers les cahiers, même saisis ; **le code de balance #242 est à adapter**.
+contrepassation, quatre conditions. D-1469-4 : journal de trésorerie. D-1470-1 : oui vers les cahiers, même saisis ; le code de balance #242 est adapté (31/12).
 
 ## Pièges du poste 2
 

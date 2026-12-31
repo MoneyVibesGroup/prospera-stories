@@ -6,8 +6,10 @@
 ## État
 
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1418 — **code** : PR plateforme #111, à intégrer par le poste 1, puis
-  étiquette `index-absents-v1`. La pose dans les services reste à chaque groupe. STORY-1469 réservée, partie serveur : la relecture de B est gardée.
-  **STORY-1470 codée le 31/12** (comptabilité #99, balance #242) : à relire par B, qui répond aussi à la question D-1470-1 de la fiche.
+  étiquette `index-absents-v1`. La pose dans les services reste à chaque groupe.
+  **STORY-1470 codée le 31/12** (comptabilité #99, balance #242) : à relire par B.
+  **STORY-1469 codée le 31/12** (comptabilité #100, balance #243) : à relire par B, dont les réponses sont codées ; D-1469-5 (`nonPassee` reste sur l'écriture validée) à lire d'abord.
+  D-1470-1 est adaptée dans #242 et #99.
 - ✅ STORY-1272 — **done** (23/12) : intégrée par le poste 1, ia **#44** (remplace #25, dev `7aa2e7b`), après « at » (ia **#37**) ; détail dans « Lot 10 ».
   → A : FE-190 lit `contenu.phrases[]` (type, texte, `sources[]`), `redaction.texte` et `mentions[]` (« Ce que l'écran lit » de la fiche). → C : `missions` reçoit la reformulation comme proposition, jamais appliquée seule.
 - ✅ STORY-1271 — **done** (21/12) : intégrée par le poste 1, ia #36 (dev `98d666e`, remplace #24, fermée), plateforme #67 (dev `0927753`, `contrats-ia-v9`, pack cabinet 2026.4, ligne `piece/lecture@1` BIENTOT, module `comptabilite`) ; détail : `stories/STORY-1271.md`.
