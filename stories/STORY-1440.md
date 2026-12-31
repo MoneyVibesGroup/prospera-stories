@@ -120,7 +120,7 @@ Refus : `PRETEUR_SANS_SOURCE` 422, `PRETEUR_VALEUR_HORS_LIMITES` 422 (`details.c
 
 ## Reprise par C (2026-12-31)
 
-Branche `STORY-1440-sur-la-chaine` (43c11ab), posée sur la version unique de `bilan-service` avec 1447, 1475 et le texte de 1438. Elle remplace #277 à l'intégration.
+Branche `STORY-1440-sur-la-chaine` (655e558), posée sur la version unique de `bilan-service` avec 1447, 1475 et le texte de 1438. Elle remplace #277 à l'intégration.
 
 **Corrigé.**
 - Un ajout homonyme d'un prêteur du fichier ne modifie plus ce dernier, même après un changement de nom.
@@ -130,9 +130,12 @@ Branche `STORY-1440-sur-la-chaine` (43c11ab), posée sur la version unique de `b
 - Un retrait `RETIRE` exige le titre de la décision ; la raison d'un retrait et le nom de l'opérateur ne partent pas chez les clients.
 
 **Contrat, ce qui s'ajoute (demandes de A).**
-- `GET /:id` rend aussi un ajout annulé, avec son historique : `ajoutAnnule: true`. `GET ?pays=` les liste dans `ajoutsAnnules`. Aucun geste dessus : l'ajouter de nouveau lui
-  rend son identifiant et la suite de son historique.
+- `GET /:id` rend aussi un ajout annulé, avec son historique : `ajoutAnnule: true`. `GET ?pays=` les liste dans `ajoutsAnnules`. Aucun geste dessus : l'ajouter de nouveau
+  (même nom, pays, type et réseau, quel que soit le numéro d'agrément) lui rend son identifiant et la suite de son historique.
 - `verification.par` : l'identifiant de l'opérateur.
+- Changer ou ôter un numéro d'agrément exige sa source : sinon 422 `PRETEUR_SANS_SOURCE`, même si l'écran l'oublie.
+- `historique[].ressemblants { id, nom }` : les prêteurs vus et dits différents quand la personne a passé outre `PRETEUR_RESSEMBLANT`. Absent sinon.
+- `source.sansDate: true`, à l'envoi et en réponse : le document ne porte aucune date, `date` est le jour de sa lecture. Absent sinon.
 - `enFaute` sur chaque liste : le fichier livré se contredit, la liste est fermée. `ABSENTE` avec `enFaute: false` : pas de liste, ou tous ses prêteurs retirés.
 - Un pays sans liste officielle, où la console a ajouté un prêteur, se lit `PARTIELLE` avec `source: null` : l'écran du cabinet ne doit plus y dire que la liste manque sans
   montrer les prêteurs proposés.
