@@ -7120,6 +7120,7 @@
     <button role="tab" aria-selected="false" data-view="coque-profil">Coque · mon profil</button>
     <button role="tab" aria-selected="false" data-view="coque-lien">Coque · le devis et la facture, chez le client</button>
     <button role="tab" aria-selected="false" data-view="coque-membre">Coque · inviter, débloquer ou désactiver un membre</button>
+    <button role="tab" aria-selected="false" data-view="coque-ouverture">Coque · l'ouverture de l'espace réel</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -23728,6 +23729,221 @@
     };
   })();
   </script>
+
+  <!-- ═════════ STORY-1383 · Coque · « Ouverture de l'espace réel », en tête du bilan d'installation ═════════
+       Reprend la coquille (.cq-cadre / .app / .topbar), .card-surface, .ins-*, .badge, .btn, .mrc-tel.
+       Les phrases sont celles que sert platform-catalog-service (src/ordres/texte-de-l-ouverture.ts) : l'écran les montre telles quelles.
+       Personnes fictives. Préfixe mou-. window.__mou.verifier() rend []. -->
+  <style>
+    #view-coque-ouverture { overflow: auto; background: var(--content-bg); }
+    #mouCadre { max-width: 76rem; height: 52rem; }
+    #mouCadre[data-w="360"] { max-width: 360px; }
+    .mou-corps { width: 100%; padding: 1.4rem 1.5rem 3rem; min-width: 0; display: grid; gap: 1.25rem; align-content: start; }
+    .mou-corps > * { min-width: 0; }
+    .mou-dit { display: grid; gap: 0.9rem; padding: 1.1rem 1.15rem; }
+    .mou-ligne { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); gap: 0.7rem; align-items: start; font-size: 0.9rem; line-height: 1.55; }
+    .mou-ligne > svg { width: 1.15rem; height: 1.15rem; margin-top: 0.13rem; color: var(--muted-fg); }
+    .mou-ligne p { margin: 0; max-width: 46rem; overflow-wrap: anywhere; text-wrap: pretty; }
+    .mou-ligne .btn { margin-top: 0.7rem; }
+    .mou-ligne.ouvert > svg { color: var(--success); }
+    .mou-ligne.attend > svg { color: #b45309; }
+    .mou-ligne.manque { border-radius: 0.55rem; padding: 0.75rem 0.85rem; background: color-mix(in srgb, var(--danger) 9%, transparent); color: var(--danger); }
+    .mou-ligne.manque > svg { color: inherit; }
+    .mou-ligne.manque .mrc-tel { color: inherit; }
+    .mou-ligne.geste { border-top: 1px solid var(--border); padding-top: 0.9rem; }
+    .mou-corps .ins-mod b, .mou-corps .badge { white-space: nowrap; }
+    :root[data-theme="dark"] .mou-ligne.attend > svg { color: var(--warning); }
+    @container cq (max-width: 40rem) {
+      .mou-corps { padding: 1.1rem 1rem 2rem; }
+      .mou-corps .ins-col-opt { display: none; }
+      .mou-corps .ins-mob { display: block; margin-top: 0.35rem; }
+      .mou-corps table.tbl th, .mou-corps table.tbl td { padding-left: 0.8rem; padding-right: 0.8rem; }
+    }
+    @container cq (max-width: 26rem) { .mou-ligne .btn { width: 100%; justify-content: center; } }
+  </style>
+  <section class="view" id="view-coque-ouverture">
+    <div class="mrc-stage">
+      <div class="mrc-banc" role="group" aria-label="Réglages de la maquette">
+        <label>État <select id="mouEtat"></select></label>
+        <label>Largeur <select id="mouLargeur"><option value="full">Bureau</option><option value="360">360 px</option></select></label>
+      </div>
+      <div class="cq-cadre" id="mouCadre" data-w="full">
+        <div class="app">
+          <aside class="sidebar" aria-label="Navigation principale">
+            <div class="sb-head">
+              <div class="wordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <defs>
+                    <linearGradient id="mouMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="mouMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#mouMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#mouMkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="cq-ruban" id="mouRuban" hidden><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
+              <div class="sb-cabinet"><span class="badge">CM</span><span class="meta"><b>Cabinet Mensah</b><span>Espace de l'organisation</span></span></div>
+            </div>
+            <nav class="sb-nav">
+              <span class="sb-label">Organisation</span>
+              <button class="nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Accueil</button>
+              <span class="sb-label">Réglages</span>
+              <button class="nav-item" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg> Administration</button>
+            </nav>
+            <div class="sb-foot"><span class="env"><span class="d"></span> Organisation active</span><span>v1.4.0</span></div>
+          </aside>
+          <div class="main">
+            <header class="topbar">
+              <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo<span class="cq-point"> · </span></span>Administration</h1></div>
+              <div class="actions"><div class="usermenu"><button class="trigger" type="button" id="mouQui"></button></div></div>
+            </header>
+            <div class="mou-corps" id="mouCorps"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mrc-notes">
+        <div class="dc-note" data-note><b>STORY-1383 · l'ouverture de l'espace réel, vue par le client.</b> Un bloc en tête du bilan d'installation, sur site et dans l'espace réel seulement : dans l'essai et sur l'hébergement de Money Vibes, il n'existe pas. Il lit <code>GET /mises-en-service/{organisationId}/ordre</code> et montre <code>phrases</code> telles quelles ; <code>cle</code> ne sert qu'aux deux boutons. La voie d'une personne seule n'est ni montrée ni évoquée (STORY-1406).</div>
+        <div class="dc-note" data-note><b>Ce que l'écran ajoute.</b> Qui a reçu une invitation ne se lit que chez <code>auth</code> (<code>GET /organizations/me/installation/administrateurs</code>, état <code>INVITE</code>). Une seconde personne invitée remplace « Invitez une seconde personne… » et son bouton. Si cette lecture échoue, rien n'est ajouté ni remplacé. Le numéro et les heures viennent du réglage de la coque ; sans réglage, la phrase renvoie au contrat.</div>
+        <div class="dc-note" data-note><b>Le bouton « Inviter une personne ».</b> Il mène à « Rôles et droits », où la personne s'invite (STORY-1476) puis reçoit le rôle (« Nommer », STORY-1379). Il ne se montre qu'à qui peut inviter. ⛔ L'écran ne se livre pas avant que ces deux gestes soient réunis.</div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var trait = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var ICO = {
+      ouvert: trait('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+      attend: trait('<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>'),
+      manque: trait('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>'),
+      info: trait('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+      geste: trait('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>'),
+      lettre: trait('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+      relire: trait('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+      boite: trait('<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'),
+      pouls: trait('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'),
+      pause: trait('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'),
+      ok: trait('<path d="m5 12 5 5 9-10"/>'),
+      moi: trait('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+      bas: trait('<path d="m6 9 6 6 6-6"/>').replace("<svg ", '<svg class="chev" ')
+    };
+    var TEL = "+228\u00a070\u00a051\u00a077\u00a094", NUMERO = " au " + TEL + ", de 8\u00a0h à 18\u00a0h", CONTRAT = ", aux coordonnées de votre contrat";
+    /* ── Les phrases du catalogue, mot pour mot. `J` : la date vient du service, insécable. */
+    var J = "15\u00a0novembre\u00a02026";
+    var DEUX = "Il faut deux personnes différentes entrées dans l'espace réel : deux administrateurs de l'installation, ou un administrateur et le dirigeant.";
+    var PH = {
+      preparer: ["PAS_PREPARE", "L'espace réel n'est pas ouvert. C'est Money Vibes qui prépare son ouverture : vous n'avez rien à faire ici."],
+      personne: ["CONDITION", "L'espace réel n'est pas ouvert. " + DEUX + " Pour le moment, personne n'y est entré."],
+      une: ["CONDITION", "L'espace réel n'est pas ouvert. " + DEUX + " Pour le moment, il y en a une : Afi Mensah."],
+      uneSansNom: ["CONDITION", "L'espace réel n'est pas ouvert. " + DEUX + " Pour le moment, il y en a une."],
+      uneLongue: ["CONDITION", "L'espace réel n'est pas ouvert. " + DEUX + " Pour le moment, il y en a une : Abla-Philomène Kpodar-Amégandjin."],
+      uneDirigeant: ["CONDITION", "L'espace réel n'est pas ouvert. " + DEUX + " Pour le moment, il y en a une : Kossi Adjo."],
+      unePlus: ["CONDITION", DEUX + " Pour le moment, il y en a une : Afi Mensah."],
+      inviter: ["INVITER", "Invitez une seconde personne et donnez-lui le rôle d'administrateur de l'installation. Ce rôle seul n'ouvre aucun dossier. L'ouverture reprendra seule après sa première connexion."],
+      dirigeant: ["DIRIGEANT_SANS_COMPTE", "Le dirigeant, Kossi Adjo, n'a pas de compte actif dans l'espace réel : cette personne n'est pas comptée."],
+      rappel: ["RAPPEL_DE_L_ESSAI", "Une personne invitée dans l'espace d'essai ne l'est pas dans l'espace réel : invitez-la ici de nouveau."],
+      installation: ["INSTALLATION", "Deux personnes sont entrées. Les modules s'installent dans l'espace réel."],
+      reprise: ["REPRISE_A_VALIDER", "Les données de la Reprise ne sont pas validées. Elles se valident dans la Reprise, par une personne qui en a le droit."],
+      autre: ["AUTRE_CAUSE", "L'ouverture attend, et ce n'est pas de votre côté. Vous n'avez rien à faire."],
+      ouvert: ["OUVERT", "L'espace réel est ouvert depuis le " + J + ". Modules ouverts : Balance, Paie."],
+      ouvertReprise: ["OUVERT", "L'espace réel est ouvert depuis le " + J + ". Modules ouverts : Reprise des données."],
+      expiree: ["EXPIREE", "L'ouverture a attendu trente jours sans aboutir. Elle doit être préparée de nouveau. Prévenez Money Vibes{joindre}."],
+      refusee: ["REFUSEE", "L'ouverture n'a pas abouti. Rien de plus n'a été ouvert. Prévenez Money Vibes{joindre}."],
+      illisible: ["ILLISIBLE", "L'état de l'ouverture n'a pas pu être lu."],
+      /* Les deux phrases que l'écran ajoute, d'après la liste d'auth. */
+      premierInvite: ["ECRAN", "Afi Mensah a reçu une invitation pour l'espace réel."],
+      secondInvite: ["ECRAN", "Kossi Adjo a reçu une invitation pour l'espace réel, sans s'y connecter depuis. L'ouverture reprendra à sa première connexion."]
+    };
+    var TON = { OUVERT: "ouvert", PAS_PREPARE: "info", CONDITION: "attend", INVITER: "geste", INSTALLATION: "attend", REPRISE_A_VALIDER: "attend", AUTRE_CAUSE: "attend", EXPIREE: "manque", REFUSEE: "manque", ILLISIBLE: "manque", ECRAN: "lettre" };
+    var A = { Afi: ["Afi Mensah", "Administrateur"], Kossi: ["Kossi Adjo", "Directeur"], Ama: ["Ama Koudjo", "Contrôleuse"] };
+    /* [nom, titre, phrases, { qui, sansNumero, sansDroit, modules, essai, charge }] */
+    var ETATS = [
+      ["aucune", "Aucune ouverture reçue", ["preparer"]],
+      ["personne-invitee", "Personne n'est entré, une invitation est partie", ["personne", "premierInvite", "rappel"], { qui: "Ama" }],
+      ["une", "Une personne est entrée", ["une", "inviter", "rappel"]],
+      ["une-dirigeant-sans-compte", "Une personne est entrée, le dirigeant n'a pas de compte actif", ["une", "inviter", "dirigeant", "rappel"]],
+      ["une-seconde-invitee", "La seconde personne est invitée, jamais connectée", ["une", "secondInvite", "rappel"]],
+      ["une-dirigeant-invite", "La seconde personne invitée est le dirigeant", ["une", "secondInvite", "dirigeant", "rappel"]],
+      ["une-sans-droit-d-inviter", "Une personne est entrée, qui lit ne peut pas inviter", ["uneDirigeant", "inviter", "rappel"], { qui: "Kossi", sansDroit: 1 }],
+      ["une-sans-nom", "Une personne est entrée, sans nom connu", ["uneSansNom", "inviter", "rappel"]],
+      ["une-nom-long", "Une personne est entrée, un nom long", ["uneLongue", "inviter", "rappel"]],
+      ["installation", "Deux personnes entrées, installation en cours", ["installation"], { modules: "EN_INSTALLATION" }],
+      ["reprise", "La Reprise est ouverte, ses données ne sont pas validées", ["ouvertReprise", "reprise"], { modules: "REPRISE" }],
+      ["autre-cause", "Attente d'une autre cause", ["autre"]],
+      ["ouvert", "Ouvert", ["ouvert"], { modules: "EN_SERVICE" }],
+      ["ouvert-plus-une", "Ouvert, des modules de plus attendent une personne", ["ouvert", "unePlus", "inviter", "rappel"], { modules: "EN_SERVICE" }],
+      ["ouvert-plus-installation", "Ouvert, des modules de plus s'installent", ["ouvert", "installation"], { modules: "PLUS" }],
+      ["ouvert-plus-refusee", "Ouvert, des modules de plus refusés", ["ouvert", "refusee"], { modules: "EN_SERVICE" }],
+      ["expiree", "Trente jours passés", ["expiree"]],
+      ["expiree-sans-numero", "Trente jours passés, aucun numéro réglé", ["expiree"], { sansNumero: 1 }],
+      ["refusee", "Refusée", ["refusee"]],
+      ["illisible", "Lecture en échec", ["illisible"]],
+      ["chargement", "Lecture en cours", [], { charge: 1 }],
+      ["essai", "Dans l'espace d'essai : le bloc n'existe pas", null, { essai: 1, modules: "EN_SERVICE" }]
+    ];
+    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+    /* Le deux-points ne passe jamais seul à la ligne. */
+    function dire(texte, o) { return esc(texte.replace("{joindre}", o.sansNumero ? CONTRAT : NUMERO)).replace(/ ([:;?!»])/g, "\u00a0$1").replace(TEL, '<a class="mrc-tel" href="#" onclick="return false">' + TEL + "</a>"); }
+    function ligne(k, o) {
+      var cle = PH[k][0], ton = TON[cle] || "info";
+      var bouton = cle === "INVITER" && !o.sansDroit ? '<button class="btn btn-primary btn-sm" type="button">Inviter une personne</button>' : cle === "ILLISIBLE" ? '<button class="btn btn-ghost btn-sm" type="button">' + ICO.relire + " Réessayer</button>" : "";
+      return '<div class="mou-ligne ' + ton + '" data-cle="' + cle + '"' + (ton === "manque" ? ' role="alert"' : "") + ">" + ICO[ton] + "<div><p>" + dire(PH[k][1], o) + "</p>" + bouton + "</div></div>";
+    }
+    function bloc(phrases, o) {
+      return '<section class="card-surface" aria-labelledby="mou-titre" data-bloc="ouverture"><div class="panel-head"><div><h2 id="mou-titre">Ouverture de l\'espace réel</h2></div></div><div class="mou-dit">' +
+        (o.charge ? '<div role="status" aria-label="Chargement en cours"><div class="sk-row"><span class="sk sk-line" style="width:62%"></span></div><div class="sk-row"><span class="sk sk-line" style="width:44%"></span></div></div>' : phrases.map(function (k) { return ligne(k, o); }).join("")) + "</div></section>";
+    }
+    /* Le bilan d'installation, comme aujourd'hui (PRA-09) : le bloc se pose au-dessus. */
+    function bilan(o) {
+      var M = [["Administration", "instance", "EN_SERVICE"]];
+      if (o.modules === "EN_INSTALLATION") M.push(["Balance", "balance", "EN_INSTALLATION"], ["Paie", "paie", "EN_INSTALLATION"]);
+      if (o.modules === "EN_SERVICE" || o.modules === "PLUS") M.push(["Balance", "balance", "EN_SERVICE"], ["Paie", "paie", "EN_SERVICE"]);
+      if (o.modules === "PLUS") M.push(["Bilan", "bilan", "EN_INSTALLATION"]);
+      if (o.modules === "REPRISE") M.push(["Reprise des données", "reprise", "EN_SERVICE"], ["Balance", "balance", "EN_INSTALLATION"]);
+      var n = M.length, ouverts = M.filter(function (m) { return m[2] === "EN_SERVICE"; }).length;
+      var stat = function (ico, v, t, ton) { return '<div class="wstat"><span class="ws-ico' + (ton || "") + '">' + ico + '</span><span class="ws-txt"><b>' + v + "</b><small>" + t + "</small></span></div>"; };
+      var sante = '<span class="ins-sante ok">' + ICO.ok + "Bonne</span>", rien = '<span class="ins-sante na">—</span>';
+      return '<section class="card-surface"><div class="panel-head"><div><h2>Bilan d\'installation</h2><p>' + n + (n > 1 ? " modules installés" : " module installé") + " · version de la plateforme 2026.12.1 · installée sur site</p></div></div>" +
+        '<div class="ins-stats">' + stat(ICO.boite, ouverts, "ouverts") + stat(ICO.pouls, 0, "à surveiller", " warn") + stat(ICO.pause, n - ouverts, "fermés") + "</div>" +
+        '<div class="tbl-wrap"><table class="tbl ins-tbl"><thead><tr><th>Module</th><th>État</th><th class="ins-col-opt">Santé</th><th class="ins-col-opt">Version</th></tr></thead><tbody>' +
+        M.map(function (m) {
+          var ici = m[2] === "EN_SERVICE";
+          return '<tr><td><span class="ins-mod"><b>' + m[0] + "</b></span></td><td>" + (ici ? '<span class="badge badge-active"><span class="d"></span>En service</span><span class="ins-mob">' + sante + "</span>" : '<span class="badge badge-user"><span class="d"></span>Installation en cours</span><span class="ins-sub">Disponible dès la fin de l\'installation</span>') +
+            '</td><td class="ins-col-opt">' + (ici ? sante : rien) + '</td><td class="ins-col-opt"><span class="ins-ver">' + (ici ? "1.4.0" : "—") + "</span></td></tr>";
+        }).join("") + "</tbody></table></div></section>";
+    }
+    var choix = $("mouEtat"), largeur = $("mouLargeur");
+    choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
+    function rendre() {
+      var e = ETATS.filter(function (x) { return x[0] === choix.value; })[0], o = e[3] || {}, moi = A[o.qui || "Afi"], cadre = $("mouCadre");
+      $("mouCorps").innerHTML = (e[2] ? bloc(e[2], o) : "") + bilan(o);
+      $("mouQui").innerHTML = '<span class="avatar">' + ICO.moi.replace("<svg ", '<svg style="width:1rem;height:1rem" ') + '</span><span class="who"><b>' + moi[0] + "</b><span>" + moi[1] + "</span></span>" + ICO.bas; $("mouQui").setAttribute("aria-label", moi[0]);
+      cadre.dataset.w = largeur.value; $("mouRuban").hidden = !o.essai; if (o.essai) cadre.dataset.essai = "1"; else delete cadre.dataset.essai;
+    }
+    [choix, largeur].forEach(function (s) { s.addEventListener("change", rendre); });
+    rendre();
+    window.__mou = {
+      etats: ETATS.map(function (e) { return e[0]; }),
+      phrases: PH,
+      montrer: function (id) { choix.value = id; rendre(); },
+      verifier: function () {
+        var bad = [], avant = choix.value, vues = {};
+        ETATS.forEach(function (e) {
+          choix.value = e[0]; rendre(); var ici = $("mouCorps"), t = ici.textContent, o = e[3] || {};
+          (e[2] || []).forEach(function (k) { vues[k] = 1; });
+          if (/undefined|NaN|\{|\}|\b[A-Z]{3,}_|Aujourd|seule personne|personne seule/.test(t)) bad.push(e[0] + " : texte fautif");
+          if (!!ici.querySelector('[data-bloc="ouverture"]') !== !!e[2]) bad.push(e[0] + " : bloc");
+          if (!!ici.querySelector('[data-cle="INVITER"] .btn') !== ((e[2] || []).indexOf("inviter") >= 0 && !o.sansDroit)) bad.push(e[0] + " : bouton pour inviter");
+          if ((e[2] || []).indexOf("secondInvite") >= 0 && e[2].indexOf("inviter") >= 0) bad.push(e[0] + " : inviter une personne déjà invitée");
+        });
+        Object.keys(PH).forEach(function (k) { if (!vues[k]) bad.push(k + " : jamais montrée"); });
+        choix.value = avant; rendre(); return bad;
+      }
+    };
+  })();
+  </script>
+  <!-- fin STORY-1383 · Coque -->
   <!-- ═════════ STORY-1455 · Coque · « Mon profil » de l'application installée ═════════
        Reprend la coquille (.cq-cadre / .app / .topbar / .usermenu / .menu), .card-surface, .field, .btn, .badge.
        Les phrases (#mpcData) sont celles de src/coque/i18n/messages/fr.json, espaces « profil » et « connexion ».
