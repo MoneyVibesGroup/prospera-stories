@@ -117,3 +117,24 @@ Refus : `PRETEUR_SANS_SOURCE` 422, `PRETEUR_VALEUR_HORS_LIMITES` 422 (`details.c
 - Accueil : `aujourdhui`, `listes[]` (`aSignaler`, `verification`, `revision`), `aTrancher[] { id, nom, pays }`.
 - Doublon : `details.existants`. `PRETEUR_RESSEMBLANT` passe en renvoyant la même demande avec `confirme: true` ; `PRETEUR_EXISTE`, jamais.
 - Une banque du brouillon des exigences porte `institutionId` : le renvoyer. Le BFF de la console doit laisser passer 2 Mo sur le `PUT` du brouillon.
+
+## Reprise par C (2026-12-31)
+
+Branche `STORY-1440-sur-la-chaine` (43c11ab), posée sur la version unique de `bilan-service` avec 1447, 1475 et le texte de 1438. Elle remplace #277 à l'intégration.
+
+**Corrigé.**
+- Un ajout homonyme d'un prêteur du fichier ne modifie plus ce dernier, même après un changement de nom.
+- Un ajout annulé après un export quitte aussi le fichier livré, et n'est plus servi.
+- La commande de contrôle est rouge si la console interrogée ignore ce que les fichiers tiennent d'elle.
+- La `revision` se compare avant tout autre contrôle ; la vérification dite dans la console l'emporte sur celle du fichier.
+- Un retrait `RETIRE` exige le titre de la décision ; la raison d'un retrait et le nom de l'opérateur ne partent pas chez les clients.
+
+**Contrat, ce qui s'ajoute (demandes de A).**
+- `GET /:id` rend aussi un ajout annulé, avec son historique : `ajoutAnnule: true`. `GET ?pays=` les liste dans `ajoutsAnnules`. Aucun geste dessus : l'ajouter de nouveau lui
+  rend son identifiant et la suite de son historique.
+- `verification.par` : l'identifiant de l'opérateur.
+- `enFaute` sur chaque liste : le fichier livré se contredit, la liste est fermée. `ABSENTE` avec `enFaute: false` : pas de liste, ou tous ses prêteurs retirés.
+- Un pays sans liste officielle, où la console a ajouté un prêteur, se lit `PARTIELLE` avec `source: null` : l'écran du cabinet ne doit plus y dire que la liste manque sans
+  montrer les prêteurs proposés.
+
+Essais légers verts. Contrôles complets et essais sur un vrai MongoDB : en file.
