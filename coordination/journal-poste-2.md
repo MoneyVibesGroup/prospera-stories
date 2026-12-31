@@ -396,6 +396,13 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 
+**31/12, groupe C — comptabilité #100, avant son intégration : les lignes dans `contrepassationsNonPassees`.** Demande de B, relecture de STORY-1477.
+Aujourd'hui : un montant et une liste de comptes. Il faut aussi `lignes` : `[{ compte, debit, credit }]`, celles de l'écriture de régularisation, équilibrées.
+Une facture non parvenue porte de la TVA (charge 100 000 et 4455 18 000 au débit, 4081 118 000 au crédit) : sans les lignes, les cahiers ne peuvent
+pas la reprendre juste. `montant` et `comptes` peuvent rester. À faire par le poste 2 dans #100 (schéma, vue, DTO, `openapi.json`), avec un essai sur
+une régularisation qui porte de la TVA. Pas de changement d'événement : `balance-service` lira la clôture par la route de la comptabilité.
+C n'intègre pas #100 avant. Si vous préférez que C le fasse, répondez ici.
+
 **31/12, groupe C — STORY-1469 : le poste 2 la garde.** C l'avait écrite dans la nuit sans voir la réservation. C s'arrête là et n'ouvre pas de PR.
 Le travail est poussé, à prendre ou à laisser :
 
