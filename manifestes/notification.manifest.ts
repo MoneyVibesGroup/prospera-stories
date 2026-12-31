@@ -18,6 +18,8 @@
 // signé, clôture de paie demandée, taux sociaux publiés ou retirés) et rattrape trois faits que le code lit déjà : le reporting du
 // mois (STORY-1164), les mandats d'agents suspendus (STORY-1281), la facture non remise (STORY-1352). Aucun droit, aucune
 // route, aucune publication.
+// 1.6.0 (2026-12-31, A, STORY-1480) : `consomme` gagne `missions.lettre.relecture-annulee@1` (une relecture du modèle de lettre
+// annoncée à tort, dite aux associés dans leur cloche). Aucun droit, aucune route, aucune publication.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -57,7 +59,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.5.0',
+  version: '1.6.0',
 
   depends: [],
 
@@ -124,6 +126,8 @@ export const MANIFESTE_NOTIFICATION = {
     'paie.periode.cloture-demandee@1',
     'paie.referentiel-social.publie@1', // fait de la plateforme : toutes les organisations qui ont la Paie
     'paie.referentiel-social.retire@1', // la version annoncée ne s'appliquera pas : ceux qui ont reçu l'annonce
+    // STORY-1480 : une cloche aux associés actifs de chaque cabinet qui a envoyé une lettre pendant l'annonce fausse.
+    'missions.lettre.relecture-annulee@1',
   ],
 
   profilCompose: 'notification',
