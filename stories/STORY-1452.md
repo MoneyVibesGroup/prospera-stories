@@ -1,6 +1,6 @@
 # STORY-1452 : ne pas relancer un client dont le règlement est déjà en comptabilité
 
-Status: proposed — fiche écrite le 2026-12-29 par A à la demande de C ; **relue par C** (comptabilité) le même jour, à relire par D (`ventes-service`).
+Status: in-progress (poste 2, 2026-12-31, partie serveur) — fiche écrite le 2026-12-29 par A à la demande de C ; **relue par C** (comptabilité) le même jour, à relire par D (`ventes-service`).
 
 **Nature :** défaut trouvé en répondant à C sur STORY-1439 (AC-13) ; il existe déjà avec un seul exercice ouvert. **Complexité :** moyenne.
 **Dépôts :** `prospera-ventes-service` (D) et `prospera-comptabilite-service` (le fait à publier). Écran : si la vue change, A.
@@ -75,3 +75,40 @@ La proposition tient : un état complet, publié dans la transaction du lettrage
 **AC-10 peut tomber** : aucun client n'a encore utilisé les services, il n'y a rien à reprendre. À livrer avant le premier client.
 
 **Partage :** C écrit la partie comptabilité après STORY-1439 (pas 1 et 2), dont dépendent les points 1 et 2 ; D écrit `ventes` ensuite.
+
+## Comment (poste 2, 2026-12-31, partie serveur)
+
+Comptabilité : branche `MNV-1452`, posée sur `MNV-1469`. `ventes-service` : branche `MNV-1452`, posée sur `dev`. **AC-4 : avis de C retenu par l'utilisateur** (31/12).
+
+### Le fait `comptabilite.reglement-de-facture.change` v1
+
+L'état complet du règlement d'une facture née de `facturation.facture.emise@1`, écrit dans la transaction du geste. Clé `<organisationId>:<factureId>`.
+
+| Champ | Sens |
+|---|---|
+| `organisationId`, `dossierId`, `factureId`, `numero`, `devise` | la facture, telle que `ventes` l'a émise |
+| `version` | un compteur par facture ; le plus grand l'emporte |
+| `regleMineur`, `dontAvoirsMineur` | le total réglé, et la part des avoirs |
+| `reglements[]` | `reglementId`, `etat` (`LETTRE`, `RATTACHE`), `nature` (`PAIEMENT`, `AVOIR`, `ECART`), `montantMineur`, `date`, `reference` |
+
+Il part au lettrage, à l'acceptation d'une proposition, au délettrage, et quand un règlement rattaché se valide ou se contre-passe. Rien ne part si l'état n'a pas changé.
+
+### `ventes-service`
+
+Les règlements du comptable sont gardés à part de `payeMineur`. Le réglé retenu vient d'un rapprochement : même montant, et même référence ou sept jours d'écart au plus.
+S'il reste des règlements non rapprochés **des deux côtés**, le reste dû est à confirmer : aucune relance ne part, automatique ou à la main, et le dirigeant répond.
+
+| Route | Ce qui change |
+|---|---|
+| `POST …/factures/{factureId}/reglements/confirmation` | neuve : `{ situation, reponse: LE_MEME \| DEUX_REGLEMENTS }` ; une situation dépassée répond 409 |
+| vues de la facture et des impayés | `payeMineur`, `resteDuMineur` et `statutDeReglement` tiennent compte du comptable ; `reglementAConfirmer` dit la question à poser |
+| liste des paiements | les règlements notés par le comptable, à part (AC-9) |
+
+### Décisions
+
+- **D-1452-1 :** un règlement est **rattaché** s'il est validé dans un exercice postérieur à celui de la facture, au même client, et cite son numéro en référence.
+  Dans le même exercice, il doit être lettré : rien ne l'empêche. Le rattachement attendu par AC-13 de STORY-1439 n'existait pas dans le code.
+- **D-1452-2 :** la ligne d'à-nouveaux garde le fait dont elle vient (`faitDOrigine` : facture ou avoir), pas seulement le `factureId`.
+- **D-1452-3 :** un lettrage de plusieurs factures répartit les règlements dans l'ordre des lignes.
+- **D-1452-4 :** AC-10 tombe (aucun client n'a encore utilisé les services).
+- **D-1452-5 :** pendant le doute, les étapes du calendrier sont sautées avec leur motif et ne se rattrapent pas.
