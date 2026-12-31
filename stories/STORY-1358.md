@@ -1,6 +1,6 @@
 # STORY-1358 : Annuler une relecture du modèle de lettre de mission notée par erreur, avec trace
 
-Status: à relire par B avant le code
+Status: approuvée par B le 31/12/2026, code en cours
 
 **Épic :** AP-EPIC-005 (suite d'AP-52). **Points :** 3 (proposition). **Exigée avant la 1.0** (arbitrage AP-50, f).
 **Dépôts :** `prospera-cabinet-service` (B relit), `prospera-admin-panel-service` (B relit), `frontend-admin-panel` (A).
@@ -26,6 +26,8 @@ La relecture n'est copiée nulle part chez le cabinet : elle se lit à chaque af
 | **Lettre envoyée** | Rien. Elle ne porte aucune mention, ni avant ni après ; son texte et son PDF sont figés. |
 | **Lettre signée, avenant signé** | Rien, jamais. |
 | **PDF** | Rien : la mention n'y a jamais été. |
+
+**De quoi retrouver les cabinets qui ont lu une mention fausse :** `modele_lettre_relectures_annulees` garde `le` et `annuleeLe`, et une lettre envoyée garde sa version (`lettre.versionModeleDeBase`) et sa date d'envoi (`lettre.figeeLe`), même signée. L'avis qui s'en servira est une **story à part, juste après celle-ci** : rien n'en est écrit ici.
 
 Le cabinet ne lit ni le motif, ni l'auteur, ni qu'une relecture a été annulée. Une page déjà ouverte garde l'ancienne mention jusqu'à sa prochaine lecture.
 
@@ -77,9 +79,10 @@ Dans celle de la console, `docs/mockups/ap-02-organisations.html` (`#panel-lettr
 - **AC-4** : un brouillon qui emploie cette version revoit la mention « sans modèle de l'Ordre » ; une lettre envoyée ou signée ne bouge pas.
 - **AC-5** : chaque refus se dit en phrase, jamais par un code ; l'écran se lit à 1280 et à 360.
 - **AC-6** : le référentiel social n'a pas la route.
+- **AC-7** : après une annulation, on peut encore retrouver les lettres parties entre la saisie et l'annulation : les deux instants, la version et la date d'envoi de chaque lettre sont gardés.
 
 ## Tests attendus
-- **Cabinet :** chaque refus ; les trois statuts de version et la 2026.1 ; annuler, relire, annuler ; `GET …/lettre/clauses` d'un brouillon avant et après, et d'une lettre envoyée ; OpenAPI.
+- **Cabinet :** chaque refus ; les trois statuts de version et la 2026.1 ; annuler, relire, annuler ; `GET …/lettre/clauses` d'un brouillon avant et après, et d'une lettre envoyée ; après l'envoi puis la signature, la lettre garde sa version et sa date d'envoi, et la trace garde les deux instants ; OpenAPI.
 - **Cabinet, MongoDB réel :** seconde écriture en échec, la relecture reste ; huit annulations simultanées, une seule trace ; annuler et relire au même instant.
 - **BFF :** adresse et corps exacts, 409 et 422 relayés avec `code` et `details`, 403 sans le droit et sans appel, 404 sur `social-tg` sans appel, noms des auteurs.
 - **Console :** unitaires, parcours simulé avec captures, gate réel (noter, annuler, revoir « à relire »).
@@ -87,10 +90,11 @@ Dans celle de la console, `docs/mockups/ap-02-organisations.html` (`#panel-lettr
 ## Ordre de fusion
 Après AP-52 et STORY-1356 : cabinet, puis BFF, puis écran. Un écran en avance ne montre ni bouton ni phrase.
 
-## Points à arbitrer (recommandation appliquée sauf avis contraire)
-1. **Prévenir les cabinets** qui ont envoyé une lettre pendant que la mention disait « relu » ? Recommandé : non. La lettre reçue par le client n'a jamais porté la mention, et le cabinet reste l'auteur de son texte. La console montre déjà le nombre de lettres envoyées et signées de chaque version.
-2. **Limiter l'annulation dans le temps** ? Recommandé : non, comme STORY-1356 : une promesse fausse se retire à tout moment.
+## Arbitrages (Fable, 31/12/2026, par délégation de l'utilisateur)
+1. **Prévenir les cabinets** qui ont envoyé une lettre pendant que la mention disait « relu » : **oui**, dans une story à part, à la suite de celle-ci. La lettre reçue par le client n'a jamais porté la mention ; seul l'écran du cabinet la disait.
+2. **Limiter l'annulation dans le temps** : **non**. Une promesse fausse se retire à tout moment.
+3. **Au juriste** : quand une mention « relu par un professionnel » a été affichée à tort, faut-il prévenir les cabinets autrement que dans l'application, et que doit dire l'avis ?
 
-## Questions à B
-1. `details.champ` plutôt que `details.chemin` : d'accord ?
-2. BFF : une seule classe commune aux exigences et à la lettre porte `annulerRelecture` ; `SocialTgProxyService` n'en hérite pas. D'accord ?
+## Réponses de B (31/12/2026)
+1. `details.champ`, et non `details.chemin` : d'accord.
+2. BFF : une classe entre `ConsoleAvecNoms` et les deux consoles à relecture (exigences, lettre) porte `annulerRelecture` ; `SocialTgProxyService` reste sur `ConsoleAvecNoms` : d'accord.
