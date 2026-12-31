@@ -1,6 +1,6 @@
 # STORY-1375 : charger chez le client les images signées d'une version
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. Aucun code.
+Status: in-progress. Codée le 2026-12-31 dans les trois dépôts par A en relais de B, PR en brouillon. ⛔ Rien de ce qui demande un vrai Docker n'est joué : la construction de `minio` et de `mc`, AC-3, AC-8. Fiche écrite le 2026-12-25.
 
 **Complexité :** forte (transport, vérification, et deux images bâties par nous)
 
@@ -29,6 +29,55 @@ L'agent refuse une version dont une image manque (`IMAGE_ABSENTE`), et rien n'en
 | AC-9 | La version signée apporte ce que la partie A attend : catalogue, packs, référentiels. Ce qui manque est nommé à la publication | garde de publication |
 | AC-10 | L'image de l'agent se charge et se met à jour par le même chemin, hors du plan d'une version (AD-3) | essai |
 
+## Ce qui est fait
+
+| # | Où | État |
+|:--:|---|---|
+| AC-1 | `agent-instance` `contact/images.ts`, `executeur/images.ts` ; `centrale-service` `images.ts` | codé, essais verts |
+| AC-2 | copie privée comparée à l'empreinte signée, puis chargée ; l'archive fausse est effacée et dite (`ARCHIVE_FAUSSE`) | codé, essais verts |
+| AC-3 | `docker image save` par le **nom** de l'image ; après le chargement, l'empreinte est relue. Magasin d'images de containerd exigé (`MAGASIN_D_IMAGES_ANCIEN`) | codé, essais sur un faux Docker ; **vrai Docker à jouer** |
+| AC-4 | reprise au dernier octet (`Range`) ; place mesurée avant de demander quoi que ce soit | codé, essais verts |
+| AC-5 | `REFERENCE_CHANGEE`, `REFERENCE_REUTILISEE` à la publication ; `--precedente` reprend l'archive telle quelle | codé, essais verts |
+| AC-6 | purge : jamais une version en service, d'avant, visée, d'un plan ou d'une réponse ; seulement ce que l'agent a chargé ; jamais de force | codé, essais verts |
+| AC-7 | `images/minio/Dockerfile` (plateforme), étape `mc` du `Dockerfile` de l'agent : commit fixé, vérifié, licence et code source **dans** l'image | écrit, **jamais construit** |
+| AC-8 | – | **à jouer** en passe Docker |
+| AC-9 | `SOCLE_INCOMPLET` nomme chaque service du socle absent de la version ; `IMAGE_NON_LIVREE` chaque image absente | codé, essais verts |
+| AC-10 | l'image de l'agent est livrée et chargée par le même chemin, jamais posée par un plan | chargement codé ; **son remplacement reste un geste de l'installateur** (à arbitrer) |
+
+## Le parcours
+
+1. **Publication** (`publier-version.ts --archives <dossier>`) : une archive par image, nommée `<sha256>.tar` ; le manifeste signé porte `images[]`
+   (rôle, référence, empreinte, empreinte et taille de l'archive, place prise une fois chargée).
+2. **Centrale** : les archives d'abord, dans `CENTRALE_IMAGES` ; le manifeste ensuite. Une archive absente ou coupée : `422 ARCHIVES_ABSENTES`.
+3. **Agent** : la version visée est connue, le plan attend (`IMAGES_EN_CHEMIN`, ou `DISQUE_INSUFFISANT` avec ce qu'il faut libérer). Ce n'est pas
+   une version en échec.
+4. **Site relié** : le contact tire `GET /api/centrale/v1/images/{sha256}`, au même certificat que le contact, une image à la fois.
+   **Site coupé** : les mêmes fichiers déposés dans `images/` du volume d'échange ; `GET /promotion` les nomme.
+5. L'exécuteur compare, charge, relit l'empreinte, efface l'archive. La dernière image chargée, le plan s'ouvre.
+
+**Contrat :** `contrats-agent-v1.31` (contact 1.24.0, exécuteur 1.25.0). **Agent :** `agent-0.26.0`.
+
+## Mise en service
+
+1. La centrale, avec `CENTRALE_IMAGES`.
+2. L'agent 0.26.0 partout. ⚠ Un agent d'avant refuse un manifeste qui porte `images`.
+3. Bâtir `images/minio`, poser son nom et son empreinte dans `gabarits/instance/espace.compose.json`. ⛔ D'ici là aucune version ne se publie avec
+   ses images : celle de Chainguard n'a pas d'étiquette (`IMAGE_SANS_ETIQUETTE`).
+4. La première version avec `images`.
+
+La toute première fois chez un client, l'agent n'existe pas : l'archive de l'agent et celle de Traefik se comparent et se chargent à la main
+(`gabarits/instance/README.md`).
+
+## Décisions prises
+
+- **L'archive est signée à l'octet**, pas seulement l'image : une seule comparaison, avant que Docker ne lise quoi que ce soit.
+- **Docker lit une copie privée**, jamais l'échange : le contact, sans privilège, y écrit encore.
+- **Un site coupé et un site relié lisent les mêmes fichiers** ; seul celui qui les pose change.
+- **Le corps d'une publication peut faire 1 Mio** à la centrale, contre 128 Kio pour les autres gestes : seize raccordements pèsent déjà 57 Kio, un
+  manifeste avec tous les métiers et ses images aurait été refusé.
+- **Une image que la machine ne sert pas** (un modèle de langage au-dessus de son palier) n'est ni demandée ni attendue.
+- Réserve de disque : 2 Gio libres une fois tout chargé. L'échange et Docker sont supposés sur le **même disque**.
+
 ## Repères
 
 - Les images de Chainguard ne servent qu'en développement ; SILO est le secours, même format de disque. Détail : `_passation-groupe-B/lot10-etats/arbitrage-stockage-s3.md`.
@@ -39,4 +88,9 @@ L'agent refuse une version dont une image manque (`IMAGE_ABSENTE`), et rien n'en
 ## Reste à trancher
 
 - Tranché par B : pas de registre, un seul chemin pour les sites en ligne et coupés. AD-9 est amendée (prospera-stories #1970).
-- **Au juriste** : la forme de l'offre du code source (AGPL-3.0), dans l'archive ou par une adresse.
+- **Au juriste** : la forme de l'offre du code source (AGPL-3.0). Fait en attendant : la licence et le code source exact, dépendances comprises,
+  sont dans l'image (`/usr/share/minio`, `/usr/share/mc`).
+- **À arbitrer** : qui remplace l'agent qui tourne ? Recommandation : l'installateur, comme aujourd'hui ; l'image neuve est déjà sur la machine. Un
+  agent qui se remplace seul et échoue laisse l'installation sans personne pour revenir en arrière.
+- **À décider avec 1384** : combien de versions la centrale garde dans `CENTRALE_IMAGES` (plusieurs dizaines de Gio chacune). Recommandation :
+  toute version encore servie ou visée par une installation, puis un ménage à la main.
