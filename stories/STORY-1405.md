@@ -1,12 +1,12 @@
 # STORY-1405 : sur site, le dirigeant changé par l'état voulu signé arrive aussi dans auth
 
-Status: in-progress. Fiche écrite le 2026-12-31 par A en relais de B, d'après la réponse de B (`reponse-B-1405-1406.md`) et l'arbitrage de Fable du 26/12 (`arbitrage-1405-1406.md`, points 3 et 3 bis). Chaque fait ci-dessous est lu dans le code des têtes de la chaîne d'installation.
+Status: in-progress. Codée le 2026-12-31 dans les quatre dépôts, PR en brouillon ; types, lint, suites entières et MongoDB pas encore joués. Fiche écrite le 2026-12-31 par A en relais de B, d'après la réponse de B (`reponse-B-1405-1406.md`) et l'arbitrage de Fable du 26/12 (`arbitrage-1405-1406.md`, points 3 et 3 bis). Chaque fait ci-dessous est lu dans le code des têtes de la chaîne d'installation.
 
 **Complexité :** forte (quatre dépôts)
 
 **Épic :** EPIC-148. **Dépôts :** `prospera-plateforme` (contrat, règle), `agent-instance`, `platform-catalog-service`, `prospera-auth-service`.
 **Dépend de :** 1379 (l'ordre de naissance et la remise au réel), 1399 (l'administrateur de l'installation), 1402 (l'assistance), 1466 (le dirigeant enregistré à la centrale).
-**Demande à un autre groupe :** trois modèles de courrier dans `prospera-notification-service` (D). **Hors de cette story :** le geste à deux personnes à la centrale et les écrans (section « Ce qui manque encore »).
+**Demande à un autre groupe :** cinq modèles de courrier dans `prospera-notification-service` (D), à fusionner avant auth. **Hors de cette story :** le geste à deux personnes à la centrale et les écrans (section « Ce qui manque encore »).
 **Ancrage :** spine du moteur, AD-7, AD-9, AD-13, AD-28.
 
 ---
@@ -42,7 +42,8 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | AC-9 | L'ancien dirigeant ne peut plus fermer l'accès de Money Vibes pendant l'attente ; les administrateurs gardent ce geste. Les avis du dirigeant vont aux administrateurs | essai |
 | AC-10 | **Personnes désignées pour consentir** : suspendues dès l'état appliqué, sauf celles que `designesMaintenus` nomme. Suspendue, une personne ne peut ni consentir ni approuver un export. Le nouveau dirigeant confirme ou retire, **une par une** | essai par geste ; mutation de chaque lecteur |
 | AC-11 | Une désignation suspendue n'est pas effacée : le journal garde qui l'avait donnée, quand, et qui l'a confirmée | essai |
-| AC-12 | Les trois avis partent : l'ancien tout de suite, même si son compte n'est plus actif ; le nouveau quand il est posé ; les administrateurs dans les deux cas. Aucun lien dans le courrier | essai |
+| AC-12 | Les trois avis partent : l'ancien tout de suite, même si son compte n'est plus actif ; le nouveau quand il est posé ; les administrateurs dans les deux cas. Aucun lien dans le courrier. Dus dès la transaction, ils repartent à la remise suivante si l'envoi rate, sans doublon | essai |
+| AC-12 bis | `/moi/droits` pendant l'attente : `dirigeant.etat` vaut `INCONNU` (aucune valeur neuve) et `dirigeant.attendu` dit depuis quand et si la personne était le dirigeant | essai |
 | AC-13 | **Hébergé : rien ne change.** Les routes neuves n'existent pas hors du réel sur site | essai sur chaque route |
 | AC-14 | **Naissance** : le premier dirigeant est posé comme aujourd'hui ; personne n'est avisé d'un « changement » | essai |
 | AC-15 | Une fois un état signé reçu, l'ancienne route de la naissance ne peut plus poser quelqu'un d'autre (`409 DIRIGEANT_PAR_ORDRE_SIGNE`) | essai |
@@ -56,6 +57,8 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 - `paquets/point-de-decision` : `dirigeant-recu`, la règle qui lit le dirigeant d'un état signé, la même partout.
 - Consentements : commande `DESIGNATION_CONFIRMER`, refus `DESIGNATION_SUSPENDUE`, événements `DESIGNATION_CONFIRMEE` et `DESIGNATIONS_SUSPENDUES`.
 - Contact : `supervision.dirigeant`, facultatif.
+- `moi-droits` d'auth : 1.4.0, champ facultatif `dirigeant.attendu {depuis, vousLEtiez}` (1.3.0 est à 1451).
+- Après l'étiquette : recopier la plateforme chez l'agent et le catalogue (`ORIGINE`).
 
 ## Les textes (Fable, 26/12, au mot près ; noms et dates sont des exemples)
 
@@ -73,7 +76,7 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 - Sous la liste des personnes suspendues : « Ces personnes consentaient à la place d'Afi Mensah. Leur droit est suspendu depuis le changement de dirigeant : Kossi Adjo le confirmera ou le retirera. »
 - Nouveau dirigeant, à sa première connexion : « Ces personnes consentaient à la place de l'ancien dirigeant. Pour chacune, confirmez ou retirez ce droit : Akouvi Lawson, Yao Agbeko. Tant que vous n'avez rien choisi, elles ne peuvent pas consentir. » Boutons par personne : « Confirmer » / « Retirer ». ⛔ Aucun bouton « Tout confirmer ».
 
-⚠ Un dirigeant attendu n'a pas de compte : auth ne connaît pas son nom. L'avis à l'ancien et celui aux administrateurs partent alors avec une phrase sans nom (point à arbitrer plus bas).
+⚠ Un dirigeant attendu n'a pas de compte : auth ne connaît pas son nom. L'avis à l'ancien et celui aux administrateurs partent alors avec une phrase sans nom : deux textes de plus, d'où cinq modèles (point à arbitrer plus bas).
 
 ## Repères, lus dans le code
 
@@ -83,18 +86,21 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 - **Transport.** La remise au catalogue du réel existe (1379) : synchrone, et l'agent la représente. Pas de sujet de bus de plus.
 - **Route neuve dans auth** (`PUT /interne/organisations/:id/dirigeant/etat-signe`), à côté de celle de la naissance : une auth plus ancienne ignorerait la révision sans le dire.
 - **Réel seulement.** L'essai garde le dirigeant de sa naissance.
+- **Mise en service, dans cet ordre :** modèles de courrier et centrale (elle lit le contact v1.30), puis auth et catalogue, puis agent 0.25.0.
 
 ## Ce qui manque encore, hors de cette story
 
 1. ⛔ **À la centrale, aucun geste ne nomme un autre dirigeant après la naissance.** Un nouvel ordre de naissance renomme toujours le premier administrateur, et `PUT …/contrat-client` refuse un second dirigeant (`409 DIRIGEANT_DEJA_ENREGISTRE`). Sans ce geste, préparé par une personne et approuvé par une autre, cette story n'a rien à recevoir. À faire avec 1406 : même écran, mêmes deux personnes.
 2. **Les écrans** : bandeau des administrateurs, message à l'ancien dirigeant, confirmation une par une.
-3. **Trois modèles de courrier** (D).
+3. **Cinq modèles de courrier** (D) : `dirigeant-signe-ancien`, `-ancien-attendu`, `-nouveau`, `-administrateur`, `-administrateur-attendu`.
 
 ## Points à arbitrer
 
 | Point | Choix pris dans le code |
 |---|---|
 | L'état signé porte-t-il le nom du nouveau dirigeant ? | Non : une empreinte de son adresse. Le nom n'apparaît qu'une fois la personne entrée |
-| Avis envoyés pendant l'attente, sans nom connu | « Le nouveau dirigeant n'est pas encore entré dans Prospera. » à la place du nom |
+| Avis envoyés pendant l'attente, sans nom connu | « Le nouveau dirigeant n'est pas encore entré dans Prospera. » à la place du nom ; textes à faire relire par Fable |
+| L'ancien est remis pendant l'attente : qui est avisé ? | Lui seul |
+| L'heure des avis | Celle du pays de l'entreprise : UTC+1 pour huit pays, sinon l'heure de Lomé |
 | L'essai suit-il ? | Non, le réel seul |
 | Une désignation survit-elle au dirigeant qui l'a donnée ? | Suspendue par prudence ; **à un juriste** |
