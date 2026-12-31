@@ -6,7 +6,7 @@
 ## État
 
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1437, 1440, 1452, 1469 et 1470 réservées, **partie serveur seule** ; leurs écrans
-  restent à A.
+  restent à A. **1470 codée le 31/12** (comptabilité #99, balance #242) : routes et refus dans la fiche, l'écran peut se préparer.
   Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
   Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1447 — **code** : 16 PR `MNV-1447` non fusionnées, à intégrer par le poste 1, dans n'importe quel ordre :

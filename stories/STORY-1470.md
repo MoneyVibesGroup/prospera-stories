@@ -1,6 +1,6 @@
 # STORY-1470 : Corriger une tenue choisie par erreur, tant que rien n'est saisi
 
-Status: in-progress (poste 2, 2026-12-31) — demandée par A et B le 30/12/2026, protocole écrit **avant le code**, à relire par B. **Entre dans la V1.**
+Status: code (poste 2, 2026-12-31) — PR comptabilité #99 et balance #242, à intégrer par le poste 1 — demandée par A et B le 30/12/2026, protocole écrit **avant le code**, à relire par B. **Entre dans la V1.**
 
 **Dépôts :** comptabilité, balance-service, écran de la tenue (A). **Proposé :** C écrit, B relit.
 
@@ -24,8 +24,8 @@ STORY-1439, 1468, et la story « clore l'exercice même si le suivant change de 
 Branches posées sur `STORY-1439-pas2-comptabilite` et `STORY-1439-socle-a-refaire`.
 
 **Lu dans le code.** `balance-service` ignore la tenue : il laisse saisir un cahier sur un exercice tenu au journal. Une saisie restée ouverte à
-l'écran tomberait donc du mauvais côté juste après le changement. Dans la comptabilité, toute écriture prend son numéro et relit le plan de
-journaux dans sa transaction : c'est là que la course se tranche.
+l'écran tomberait donc du mauvais côté juste après le changement. Dans la comptabilité, toute écriture prend son numéro et consigne la
+piste dans sa transaction. La correction aussi : MongoDB fait recommencer la seconde des deux, c'est là que la course se tranche.
 
 ### Les routes
 
@@ -39,7 +39,7 @@ journaux dans sa transaction : c'est là que la course se tranche.
 ### Le déroulé
 
 1. La comptabilité vérifie qu'elle n'a aucune écriture, puis demande le gel. Pas de réponse : 503, rien ne change.
-2. Une seule transaction : aucune écriture (relu), la tenue, le plan de journaux posé ou retiré, la piste `TENUE_CORRIGEE` avec l'ancienne
+2. Une seule transaction : aucune écriture (relu), la tenue, le plan de journaux si c'est le journal (D-1470-6), la piste `TENUE_CORRIGEE` avec l'ancienne
    tenue, la nouvelle et le motif.
 3. Elle dit l'issue à `balance-service`. Si cet appel se perd, le gel tombe seul au bout de cinq minutes et les cahiers se comportent comme
    aujourd'hui ; redemander la même tenue referme les cahiers.
@@ -53,5 +53,25 @@ journaux dans sa transaction : c'est là que la course se tranche.
   reprend une fois l'exercice au journal.
 - **D-1470-4 :** l'exercice suivant déjà ouvert garde sa tenue ; seules ses mentions « précédent » et « bascule » suivent la correction.
 - **D-1470-5 :** les cahiers d'un exercice choisi d'emblée au journal restent ouverts, comme aujourd'hui. Les fermer est une autre story.
+- **D-1470-6 :** aucun plan de journaux n'est supprimé (D-975-6). Un exercice repassé aux cahiers garde le sien, et sa tenue le ferme. De
+  retour au journal, il ressert ; il n'est récrit que si le référentiel a changé entre-temps, dans la transaction qui a vérifié qu'aucune
+  écriture n'existe.
 
 **AC-5 et l'écran** restent à A.
+
+## Livraison (poste 2, 2026-12-31)
+
+| Dépôt | PR | Base réelle |
+|---|---|---|
+| `prospera-balance-service` | #242 | `STORY-1439-socle-a-refaire` (#239) |
+| `prospera-comptabilite-service` | #99 | `STORY-1439-pas2-comptabilite` (#98) |
+
+**Prouvé ici.** Suites unitaires : comptabilité 2 989 vertes ; balance 6 961 vertes et un rouge déjà connu (`referentiel-assets-coherence`,
+rouge aussi sans ce changement). Sur un vrai MongoDB : la correction (11 essais, dont 25 courses avec une écriture), la reprise des flux
+(2), le gel des cahiers (10, dont 25 courses avec une saisie). 22 mutations sur 22 tuées.
+
+**À relire en priorité.** La tenue et le plan de journaux sont en ajout seul : la correction est le seul endroit qui les récrit, par le pilote
+natif. Toute saisie de cahier passe désormais par une transaction sur un document par dossier.
+
+**Reste au poste 1.** Intégrer après 1439, balance avant comptabilité ; `test:socle` et e2e ; démarrage sous Docker ; un appel réel entre les
+deux services (`BALANCE_SERVICE_URL` posée) ; réponse de B à D-1470-1 ; l'écran (A).

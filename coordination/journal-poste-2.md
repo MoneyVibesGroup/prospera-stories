@@ -170,7 +170,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1447 un envoi trop volumineux répond 413, pas 500 | A | 16 services, sans `paiement` ; `comptabilite` et `ia` répondent déjà 413 | **code** (30/12) | admin-panel #81, auth #115, balance #240, bilan #275, document #76, dossier #91, expert-comptable #15, kyc #44, catalogue #183, assurance #38, liaison-assureur #13, microfinance #21, notification #125, paie #16, sinistres #74, ventes #36 |
 | STORY-1475 grandes balances et grands états du bilan | C | `balance-service`, `bilan-service` (sur `MNV-1447`) | **code** (31/12) | balance #241, bilan #276 |
 | STORY-1418 un index MongoDB refusé se voit | B | `prospera-plateforme` (le paquet) | **code** (31/12) | plateforme #111 |
-| STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | en cours (31/12) | — |
+| STORY-1470 corriger une tenue choisie par erreur | C | `comptabilite`, `balance` (sur 1439) | **code** (31/12) : à intégrer par le poste 1 | balance #242, comptabilité #99 |
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite` (sur 1439) | réservée (30/12) | — |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1439), puis `ventes` | réservée (30/12) | — |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | réservée (30/12) | — |
@@ -248,6 +248,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 39 | STORY-1427 `ged` : expert, numéro, listes | document-service #69 (base `MNV-1426`, codée sans Docker sur le poste 2) | #68 fusionnée ; `SINISTRES_SERVICE_URL` au compose | |
 | 40 | STORY-1289 les valeurs retenues des pièces lues | dossier #90 | aucun ; topic `document.lecture.validee` à créer s'il manque | — |
 | 41 | STORY-1475 grandes balances et grands états du bilan | balance #241, bilan #276 | STORY-1447 (balance #240, bilan #275) | — |
+| 42 | STORY-1470 corriger une tenue choisie par erreur | balance #242, puis comptabilité #99 | STORY-1439 (balance #239, comptabilité #98) ; `BALANCE_SERVICE_URL` au compose de la comptabilité | — |
 
 **Groupe B**
 
