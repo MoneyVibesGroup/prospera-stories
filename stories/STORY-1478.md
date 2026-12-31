@@ -8,6 +8,9 @@ STORY-1477.
 
 ---
 
+> **À lire en premier : la relecture de B, en fin de fiche. Là où elle diffère des AC ou des propositions ci-dessous, c'est elle qui vaut**
+> (limite de la TVA et des impôts, contrôle `ARTICULATION_TVA`, versement de TPU dans la première partie, comptes libres refusés).
+
 ## L'état réel (lu dans le code le 31/12/2026, rien d'exécuté)
 
 La balance d'un exercice aux cahiers additionne les soldes repris à l'ouverture, les recettes (classe 7) et les dépenses (classe 6), avec leur TVA. **Rien
@@ -66,3 +69,89 @@ de la balance ne peuvent donc pas tomber juste.
 - Même année avec et sans ces mouvements : même résultat comptable, même résultat fiscal, même déclaration de TVA.
 - Deux paiements de la même dette au même moment sur un vrai MongoDB : la limite tient.
 - Acompte saisi au module fiscal puis ici : compté une fois.
+
+---
+
+## Relecture de B (31/12/2026, code de `balance-service` lu à `db31ab2`, rien d'exécuté)
+
+**Accord sur la story, avec deux corrections à faire avant le code (points 1 et 2).**
+
+### 1. Correction : pour la TVA et les impôts, la limite n'est pas le solde du compte (AC-1)
+
+La TVA de l'année reste en 443 et 445 jusqu'aux provisions. Le 4441 ne porte donc, en cours d'année, que la dette reprise : une limite au « solde du
+compte à cette date » refuserait **chaque** paiement de TVA. Même chose pour les acomptes : la dette 441 n'existe qu'à la clôture.
+
+Il reste une seule fonction, mais chaque nature dit d'où vient sa dette :
+
+| Nature | Dette | Si le paiement dépasse |
+|---|---|---|
+| Client, fournisseur de l'année | ce qui reste dû sur **la ligne** d'origine | refusé ; le surplus est une avance (409, 419), comme en 1477 |
+| Solde repris | solde repris du compte, comme en 1477 | refusé |
+| TVA | dette 4441 reprise + `aPayer` des périodes déclarées − paiements déjà saisis | accepté et signalé : l'argent est sorti, la banque le prouve |
+| Acompte d'impôt, versement de TPU | aucune limite ; l'échéance vient du calendrier du paquet | signalé au-delà du montant proposé |
+| Virement interne | aucune | AC-12 seulement |
+
+Le paiement de TVA dit **quelle période** il règle. Une ligne de cahier corrigée ensuite peut rendre le paiement supérieur à la dette : on le montre, on
+n'annule rien.
+
+### 2. Correction : le contrôle `ARTICULATION_TVA` donnerait une fausse alerte
+
+`controlerArticulationTva` (`controles.regles.ts`) exige « solde du 4441 = TVA à payer de l'année ». Dès le premier paiement, c'est faux. Il faut :
+**solde du 4441 = dette reprise + TVA à payer de l'année − paiements de l'année**. De plus, avant les provisions, ce contrôle ne se tait que si le 4441 est
+**absent** de la balance ; un paiement l'y fait entrer. La condition doit devenir « balance non provisionnée », sans regarder si le compte est là.
+
+### 3. Réponses aux propositions
+
+- **D-1478-1 : oui**, en deux fois. Ajouter à la première partie le **versement de TPU** : c'est l'impôt des plus petits clients, et le module fiscal a déjà
+  son registre (`tpu-versement`), avec le même risque de double saisie que l'acompte.
+- **D-1478-2 : oui, le 4441 débiteur en cours d'année, sans soldage mensuel.** Vérifié : `construireSoldageTva` crédite 4441 de la TVA à payer de toute l'année
+  et la fusion fait la différence avec ce qui est payé. Rien n'est compté deux fois. Un soldage mensuel, lui, le serait. Une condition : le paiement va
+  toujours au compte `due` du paquet fiscal, jamais en 443 ou 445 (sinon `SOLDE_TVA_DIVERGENT`). L'écran dit « TVA payée, soldée à la clôture » au lieu
+  de montrer une créance sur l'État.
+- **D-1478-3 : oui**, avec les conditions du point 5.
+- **D-1478-4 : oui, mais pas tout compte de 1 à 5.** Refuser ceux qui ont déjà leur propre source : 443 et 445, les comptes de TVA et d'impôt du paquet, le
+  résultat (13), les immobilisations et amortissements (2), les stocks (3), les dépréciations (29, 39, 49, 59) et la trésorerie (virement interne).
+
+### 4. Réponses aux vérifications demandées
+
+- **`provisions/appliquer` quand 441 porte déjà un paiement : juste.** `construireEcritureImpot` compare l'impôt dû à la charge **891**, pas au 441 ; les
+  acomptes y sont supposés déjà comptabilisés (D-094-6). Le 441 ressort net. La TPU suit la même règle (charge 641, dette 441).
+- **Limite à couvrir :** un acompte déjà saisi comme **dépense** en 641 ou 891, puis comme règlement, ferait sortir l'argent deux fois. La proposition d'AC-5
+  regarde donc aussi les dépenses de même montant et de date proche, et prévient.
+- **Comptes d'impôt :** ils se lisent dans le **paquet fiscal** (`due`, `detteImpot`, `detteTpu`), pas dans la liste par référentiel d'AC-2. Sinon le
+  paiement et la provision peuvent viser deux comptes différents.
+- **Acompte payé après la clôture :** le registre le range dans l'exercice de l'**impôt**, avec sa date de paiement à part. S'il est payé en janvier, il
+  n'entre pas dans la balance de l'année passée : c'est le règlement d'un solde repris de la nouvelle année (1477).
+- **Ordre des balances :** les balances dérivées ne servent pas de base à elles-mêmes. Un règlement ajouté après coup demande donc de refaire l'agrégation, puis
+  inventaire, dotations et provisions, dans cet ordre, comme pour une vente ajoutée après coup. L'écran doit le dire dans les deux cas.
+- **Régime synthétique :** la nature « payer la TVA » n'y est pas proposée, sauf pour une dette reprise.
+
+### 5. Deuxième partie : à régler avant de la coder
+
+- **TVA d'un bien immobilisé.** La déclaration ne lit que les cahiers, et une dépense doit être de classe 6. La TVA déductible d'une machine n'est donc déclarée
+  nulle part. Si le registre l'apporte, la déclaration change : l'essai « même déclaration de TVA » ne vaut que **sans** achat de bien. Le registre ne porte
+  aujourd'hui ni TVA ni mode de règlement.
+- **Cession.** Elle touche la classe 8, donc le résultat : AC-3 ne la couvre pas. Elle s'écrit depuis le registre, pas depuis une nature du cahier.
+- **Biens anciens.** Seuls ceux acquis **dans** l'exercice entrent par le registre. Les autres sont déjà dans les soldes repris.
+
+### 6. Virement interne (AC-6)
+
+- La ligne porte **deux dates**, sortie et entrée. Entre les deux, l'argent est sur le compte de virements de fonds (58). Une remise d'espèces du 31/12 reçue
+  le 2 janvier est ainsi juste des deux côtés de la clôture.
+- « Deux comptes différents » se juge sur les comptes de trésorerie du dossier, pas sur le numéro : deux banques peuvent partager le 521. Le virement ne change
+  alors pas la balance, mais il sert au rapprochement.
+- Le rapprochement doit pouvoir lier **un** virement à **une ligne de chaque** relevé, sans que la première interdise la seconde.
+
+### 7. Client ou fournisseur de l'année (AC-9)
+
+Le règlement est lié à **la ligne** et reprend le compte que cette ligne a mouvementé, même si le réglage des comptes a changé depuis. Une ligne qui a déjà un moyen
+de paiement n'a plus rien à régler. Une ligne qui a un règlement ne peut plus recevoir de moyen de paiement, ni voir son montant passer sous ce
+qui est réglé, sans annuler d'abord le règlement. Mettre à jour les deux dans la même transaction.
+
+### 8. Essais à ajouter
+
+- TVA payée en cours d'année, avant toute provision : acceptée. Après les provisions : le 4441 vaut la dette restante et `ARTICULATION_TVA` est vert.
+- Client au régime synthétique : deux versements de TPU, puis les provisions. Le 641 vaut la TPU due, le 441 le reste à payer.
+- Dernier acompte de l'année payé en janvier : absent de la balance de l'année passée.
+- Virement parti le 31/12 et reçu le 2/01 : juste dans les deux exercices.
+- Règlement partiel d'une vente et correction de cette vente au même moment, sur un vrai MongoDB.
