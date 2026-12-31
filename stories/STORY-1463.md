@@ -2,7 +2,7 @@
 
 Status: proposed. Fiche écrite le 2026-12-30 par A, relevée par B en relisant STORY-1408.
 **Complexité :** petite. **Dépôts :** `prospera-app`, puis `raccordements/coque.json` (plateforme) et sa copie dans l'agent.
-**Pour :** avant la première installation, chez un client, d'un métier qui a la facturation et qui n'est pas un cabinet. Pas pour la v1.0.
+**Pour :** la V1 (décision de l'utilisateur, 2026-12-30).
 
 ---
 
@@ -22,6 +22,43 @@ métiers, ne les a pas : le contrôle du raccordement le dit (`PAGE_SANS_ECRAN`)
 | AC-4 | Le jeton ne part ni dans les journaux, ni dans une adresse envoyée ailleurs |
 | AC-5 | Les deux chemins sont dans les `pages` de `raccordements/coque.json` ; `PAGE_SANS_ECRAN` disparaît pour eux |
 | AC-6 | Maquette dans le prototype cumulatif, images vues à 1280 et 360 |
+
+## Le contrat (ventes-service, lu dans `origin/dev` à `cf424db` le 2026-12-31, rien de joué)
+
+| Geste | Appel, sans session ni cookie | Refus propres |
+|---|---|---|
+| Lire le devis | `GET /api/facturation/v1/facturation/devis-publics/{jeton}` | 404 `LIEN_INCONNU` ; 410 `LIEN_EXPIRE`, `LIEN_REMPLACE`, `LIEN_DEJA_UTILISE`, `LIEN_BLOQUE`, `DEVIS_ANNULE`, `DEVIS_PLUS_VALABLE` |
+| Recevoir un code | `POST …/code` | 409 `CODES_EPUISES` (cinq par lien) ; 422 `CODE_NON_REMIS` ; 503 `ENVOI_DU_CODE_INDISPONIBLE` |
+| Accepter | `POST …/acceptation` `{ code, nom }` | 422 `CODE_FAUX`, `CODE_EXPIRE`, `CODE_NON_DEMANDE`, `ACCEPTATION_INVALIDE` |
+| Refuser | `POST …/refus` `{ motif? }` | comme la lecture |
+| Lire la facture | `GET /api/facturation/v1/facturation/factures-publiques/{jeton}` | 404 `LIEN_INCONNU` seulement |
+
+Vingt appels par minute et par adresse. Une réponse perdue à l'accord n'est dite ni acceptée ni refusée : le lien ne sert qu'une fois, refaire le
+geste est sans danger et apprend ce qui s'est passé.
+
+## Où c'est
+
+- Écran : prospera-app, branche `STORY-1463-devis-et-facture`, au-dessus de #41. Pages : `src/app/(public)/devis` et `/facture` ; code :
+  `src/modules/facturation/liens/`.
+- Raccordement : prospera-plateforme et prospera-agent-service, branches `STORY-1463-pages-de-la-coque`, sur celles de STORY-1408.
+- Maquette : onglet « Coque · le devis et la facture, chez le client » du prototype cumulatif.
+
+## Choix
+
+- **Les adresses `/devis` et `/facture`** sont celles des messages déjà envoyés, pas `/p/facturation/…` comme le veut AD-18 : même écart que
+  `/accept-invitation` (STORY-1453).
+- **`facturation` entre au registre de la coque sans écran** : ni ligne au menu, ni page sous `/m/facturation`, qui reste « non installé ». Le
+  descripteur ne déclare que ses deux pages publiques, et un essai vérifie que chaque page publique est déclarée.
+- **AC-5** : `coque.json` reçoit aussi les deux pages de STORY-1453 (`/accept-invitation`, `/reinitialiser-mot-de-passe`), livrées par la même
+  image. ⛔ À ne publier qu'avec une image de la coque qui porte 1453 et 1463.
+- **AC-4** : aucun jeton de session ni cookie ne part ; l'adresse de la page ne part pas en provenance ; le journal du navigateur garde le statut
+  et le code d'une erreur, jamais le texte du serveur, qui peut répéter l'adresse. Le service des ventes masque déjà le jeton dans son journal.
+
+## Limites, les mêmes que dans l'application du cabinet
+
+- La facture ne se paie pas en ligne, et sa page ne montre ni les lignes ni le PDF : le service ne les rend pas.
+- Un lien de facture ne finit jamais : il sert toute la vie de la facture (D-1188-3). AC-3 ne concerne donc que le lien inconnu, pour elle.
+- La coque n'a pas encore d'écran pour ENVOYER un devis ou une facture : les liens viennent du service, ou de l'application du cabinet.
 
 ## Dépend de
 
