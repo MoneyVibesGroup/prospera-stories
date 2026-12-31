@@ -30,7 +30,7 @@ Sous `/dossiers/{dossierId}/exercices/{exerciceId}` :
 - Maquette : prototype cumulatif, Atelier › Grand livre (22 états au banc d'essai).
 - Les totaux viennent du service et comptent tous les comptes, même quand la liste n'en affiche que 500 : l'écran le dit.
 - Au téléphone, chaque ligne de tableau devient une carte.
-- Un dossier archivé s'ouvre au grand livre seulement, depuis sa fiche (« Lire son grand livre »).
+- Un dossier archivé s'ouvre au grand livre seulement, depuis sa fiche (« Lire le grand livre »).
 
 ## Limites dites à l'écran, demandes à C
 1. Filtrer `grand-livre` par compte ou par début de compte : aujourd'hui la recherche ne porte que sur les comptes affichés, et un numéro exact s'ouvre directement.
@@ -39,10 +39,16 @@ Sous `/dossiers/{dossierId}/exercices/{exerciceId}` :
 4. Rendre le nombre total de tiers dans la liste par pages.
 5. Déclarer la catégorie du tiers dans le type `TiersCiteDto` : elle est rendue, pas déclarée.
 
-## À arbitrer
-- La place et les noms : un seul onglet « Grand livre », « Clients et fournisseurs », « Balance âgée ».
-- La balance âgée garde les signes du service (débit moins crédit) : ce qui est dû à un fournisseur est négatif, et une phrase l'explique.
+## Arbitré le 31/12/2026
+- Un seul onglet « Grand livre », trois vues : « Comptes », « Clients et fournisseurs », « Balance âgée ».
+- La balance âgée garde les signes du service (débit moins crédit) : ce qui est dû à un fournisseur est négatif. Une phrase toujours visible, au-dessus du tableau, l'explique.
+- Un dossier archivé n'ouvre que le grand livre, depuis sa fiche.
 - Imprimer et exporter : STORY-1474. La place du menu est gardée à droite du titre, rien n'est affiché.
+- Sans date choisie, la balance âgée est au jour même, ou au dernier jour d'un exercice fini. Vérifié dans comptabilité (`dateDArrete`, tête 26899225 et ses essais). Un exercice qui n'a pas commencé prend son premier jour : l'écran le dit aussi.
+
+## À demander à l'expert-comptable
+- Une dette envers un fournisseur montrée en négatif est-elle lisible pour un cabinet ?
+- « Clients et fournisseurs » montre aussi les salariés : garder ce nom, ou dire « Comptes de tiers » ?
 
 ## Liens
 STORY-1439 (exercice de travail, soldes provisoires), FE-073, STORY-1300 (recouvrement), STORY-1474 (fichiers du grand livre).

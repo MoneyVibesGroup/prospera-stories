@@ -53132,7 +53132,7 @@
   var rangs = function (l, repris) { return l.map(function (x, i) { var s = x[2] - x[3] + (repris ? [-3200000, 3200000][i] || 0 : 0); return [lien(x[0], 'compte') + ' ' + x[1], x[2] ? c(x[2]) : '', x[3] ? c(x[3]) : '', s >= 0 ? c(s) : '', s < 0 ? c(-s) : '']; }); };
   var TOTAL = function (n) { return ['Total des ' + n + ' comptes', c(261353000), c(261353000), c(109253000), c(109253000)]; };
   var livre = function (l, n) { return montants + table('Comptes du grand livre', COLS, rangs(l), TOTAL(n)); };
-  var MOTS = { CLIENT: 'Un montant positif est dû par le client. Un montant négatif est en sa faveur : un avoir ou un acompte pas encore lettré.', FOURNISSEUR: 'Un montant négatif est dû au fournisseur. Un montant positif est en faveur de l’entreprise : un avoir ou un acompte pas encore lettré.' };
+  var MOTS = { CLIENT: 'Un montant positif est dû par le client. Un montant négatif est en sa faveur : un avoir ou un acompte non lettré.', FOURNISSEUR: 'Un montant négatif est dû au fournisseur. Un montant positif est en faveur de l’entreprise : un avoir ou un acompte non lettré.' };
   var categories = function () { return '<div class="gl73-pilules" role="group" aria-label="Catégorie de tiers">' + [['CLIENT', 'Clients'], ['FOURNISSEUR', 'Fournisseurs'], ['SALARIE', 'Salariés']].map(function (x) { return '<button type="button" data-gl73-cat="' + x[0] + '" aria-pressed="' + (x[0] === categorie) + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
   var chiffres = function (l) { return '<div class="gl73-chiffres">' + l.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b>' + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</div>'; }).join('') + '</div>'; };
   var PROVI = avis('<span><b>Soldes d’ouverture provisoires : l’exercice 2025 n’est pas clôturé.</b></span>');
@@ -53153,7 +53153,7 @@
     var cols = [[four ? 'Fournisseur' : 'Client'], ['Reste en tout', 1], ['Pas encore échu', 1], ['0 à 30' + N + 'jours', 1], ['31 à 60' + N + 'jours', 1], ['61 à 90' + N + 'jours', 1], ['91' + N + 'jours et plus', 1]];
     var L = four ? [['Cimtogo', -13200000, -9400000, -3800000, null, null, null], ['Quincaillerie du Port', 250000, 250000, null, null, null, null]] : [['Établissements Kodjo et Fils', 7400000, 2400000, 5000000, null, null, null], ['Société générale de distribution de matériaux de construction du Golfe de Guinée', 17090000, null, null, 9000000, null, 8090000], ['Awa SARL', -40000, -40000, null, null, null, null]];
     var T = four ? ['Total', -12950000, -9150000, -3800000, 0, 0, 0] : ['Total', 24450000, 2360000, 5000000, 9000000, 0, 8090000];
-    return (provisoire ? PROVI : '') + '<p>Situation au 30 juin 2026, la date du jour ramenée dans l’exercice. Montants en F CFA, sans les lignes déjà lettrées. Le retard se compte depuis l’échéance, ou depuis la date de l’écriture quand elle n’en a pas.</p><p>' + (MOTS[categorie] || 'Un montant négatif est dû au salarié. Un montant positif est en faveur de l’entreprise : une avance pas encore lettrée.') + '</p>' +
+    return (provisoire ? PROVI : '') + '<p>Situation au 30 juin 2026. Sans date choisie : aujourd’hui, ou le dernier jour de l’exercice s’il est fini. Montants en F CFA, sans les lignes déjà lettrées. Le retard se compte depuis l’échéance, ou depuis la date de l’écriture quand elle n’en a pas.</p><p>' + (MOTS[categorie] || 'Un montant négatif est dû au salarié. Un montant positif est en faveur de l’entreprise : une avance non lettrée.') + '</p>' +
       (categorie === 'SALARIE' ? vide('Rien à lettrer chez les salariés', 'À cette date, aucune ligne validée ne garde un reste.') : table('Balance âgée', cols, L.map(function (x) { return [lien(x[0], 'client')].concat(x.slice(1).map(c)); }), [T[0]].concat(T.slice(1).map(c))));
   }
   var dateAgee = '<div class="gl73-champs"><label>Situation au <input type="date"></label>' + bouton('Afficher') + '</div>';
@@ -53179,7 +53179,7 @@
     lettrage: function () { return client(avis('<span>Le lettrage n’a pas pu être lu : on ne sait pas quelles lignes sont lettrées.</span>' + bouton('Réessayer', 'client'), true) + chiffres(CHIFFRES) + montants + mouvements('non')); },
     agee: function () { return cadre('agee', categories() + dateAgee + agee(false)); },
     ageeprovisoire: function () { return cadre('agee', categories() + dateAgee + agee(true)); },
-    ageeattente: function () { return cadre('agee', categories() + dateAgee + '<p class="gl73-attente" role="status">Calcul de la balance âgée… Sur un gros dossier, il prend quelques secondes.</p>'); }
+    ageeattente: function () { return cadre('agee', categories() + dateAgee + '<p class="gl73-attente" role="status">Calcul de la balance âgée… Sur un gros dossier, il peut prendre un moment.</p>'); }
   };
   function dessine() { root.innerHTML = VUES[cas](); }
   document.addEventListener('click', function (e) {
