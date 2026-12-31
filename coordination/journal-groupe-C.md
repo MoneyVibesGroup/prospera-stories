@@ -9,7 +9,7 @@
   STORY-1469 — **code** : PR balance #243 puis comptabilité #100, à intégrer par le poste 1 après STORY-1470 (#242, #99).
   STORY-1452 — **code** : PR comptabilité #101, à intégrer par le poste 1 après STORY-1469 (#100). Fait neuf `comptabilite.reglement-de-facture.change` v1, champ neuf `faitDOrigine` sur les lignes d'à-nouveaux. À relire par C.
   STORY-1440 — **code** : PR bilan #277, à intégrer par le poste 1 après toute la chaîne bilan (#274, #275, #276). À relire par C.
-  **STORY-1437 réservée**, à venir.
+  **STORY-1437 en cours** (31/12, `MNV-1437`) : le contrat commun de tous les services est dans la fiche, à relire par C. `dossier-service` d'abord, sur #89 et #87.
   Elles seront codées **par-dessus vos branches ouvertes de STORY-1439** et des chaînes, pas depuis `dev`. **Ne les prenez pas.**
   Si une de ces branches change de nom ou de base, dites-le dans `journal-poste-2.md`.
 - 🖥 STORY-1289 — **code** : dossier-service PR #90 (`MNV-1289`, base `dev`), non fusionnée, à intégrer par le poste 1 : `docker compose up`,

@@ -1,6 +1,6 @@
 # STORY-1437 : corriger les dates d'un exercice, puis refuser ceux qui se chevauchent
 
-Status: proposed — fiche écrite le 2026-12-26 par C, relue par A, choix et textes arbitrés le même jour. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
+Status: in-progress — partie serveur, poste 2, 2026-12-31 : contrat commun ci-dessous, puis `dossier-service` (`MNV-1437`), puis les autres services un par un. Fiche écrite le 2026-12-26 par C, relue par A, choix et textes arbitrés le même jour. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
 
 **Nature :** manque trouvé en écrivant STORY-1436. **Complexité :** grande (plusieurs services lisent ces dates).
 **Dépôts :** `dossier-service`, les services qui gardent les exercices (`balance-service`, `bilan-service`, `document-service`, `prospera-comptabilite-service`, `prospera-fiscal-service`… liste à établir), `prospera-frontend-expert-comptable`.
@@ -163,3 +163,101 @@ Chacun s'affiche dans la fenêtre, rien n'est changé, et la dernière phrase di
 | Dossier archivé | « Ce dossier est archivé. Ses exercices restent consultables, mais leurs dates ne se corrigent plus. Désarchivez le dossier pour les corriger. » |
 
 Si plusieurs refus tombent ensemble, l'aperçu les montre tous, sous le titre : **Cette correction n'est pas possible pour le moment** et la phrase « Voici ce qui la bloque, et quoi faire pour chaque point. »
+
+---
+
+## Contrat commun (poste 2, 2026-12-31, avant le code)
+
+Partie serveur seule. Lu dans les branches les plus avancées de chaque dépôt.
+
+### Qui lit les dates d'un exercice
+
+| Service | Ce qu'il garde | Ce qu'il devra faire |
+|---|---|---|
+| `dossier-service` | l'exercice lui-même ; l'état des balances et des liasses et la décision d'axes, rangés par nom ou par date de début | orchestrer ; faire suivre les deux (D-1437-6, D-1437-7) |
+| `balance-service` | une copie de l'exercice ; balances, cahiers, retraitements et suivis fiscaux rangés par dates ou par année | refuser ou garder les lignes hors dates (AC-6), ne plus choisir l'ancienne balance (AC-12) |
+| `bilan-service` | une copie ; liasses, budget, hypothèses et consolidation rangés par nom | refuser si figée ou déposée (AC-2), suivre le nouveau nom, brouillon « à revoir » (AC-13) |
+| `prospera-comptabilite-service` | aucune copie, il relit le dossier à chaque geste ; écritures, mois clos, tenue par `exerciceId` | refuser les mois clos hors dates, compter et garder les écritures (AC-6) |
+| `prospera-fiscal-service` | une copie ; échéances, dépôts, paquet choisi par l'année | refuser si une déclaration est déposée, recalculer les échéances |
+| `document-service` | aucune copie de l'exercice | compter les pièces hors dates (AC-6) |
+| assurance, microfinance | une copie | s'abonner au nouveau fait ; à faire par leur groupe |
+
+### L'accord, demandé à chaque service
+
+Routes de service, jamais ouvertes à un membre : `Authorization: Bearer <jeton>`, reconnu par `JETONS_DE_SERVICE=dossier-service:<jeton>`
+(patron de STORY-1213). `dossier-service` a déjà jugé la portée du dossier et le droit du membre.
+
+| Route, sous `/api/v1` | Rôle |
+|---|---|
+| `POST /service/exercices/{exerciceId}/dates/examen` | dit les refus et les effets, n'écrit rien |
+| `PUT /service/exercices/{exerciceId}/dates/accords/{accordId}` | le même examen ; sans refus, plus rien ne se fige ni ne se saisit sur cet exercice. Rejouable avec le même `accordId` |
+| `DELETE /service/exercices/{exerciceId}/dates/accords/{accordId}` | la correction n'a pas eu lieu : l'accord tombe. `204`, même s'il n'existe plus |
+
+Corps des deux premières : `{ orgId, dossierId, version, avant, apres, garderPourLeSuivant }`, où `avant` et `apres` sont `{ libelle, debut, fin }`,
+dates `AAAA-MM-JJ`. Réponse `200` : `{ refus[], effets[], dureeSecondes }` (`dureeSecondes` pour l'accord seulement, 60 au moins). Avec un refus, aucun accord
+n'est posé. Un service qui ne tient rien sur cet exercice répond deux listes vides.
+
+| `refus[].code` | Champs |
+|---|---|
+| `LIASSE_FIGEE`, `LIASSE_DEPOSEE` | aucun |
+| `DECLARATION_DEPOSEE` | `nombre`, `premiere { nom, periode }` |
+| `MOIS_CLOTURES` | `nombre`, `premier`, `dernier` (`AAAA-MM`) |
+| `SAISIES_AVANT_LE_DEBUT`, `SAISIES_APRES_LA_FIN` | `saisies`, `pieces`, `premiereDate`, `derniereDate` |
+| `CORRECTION_EN_COURS` | aucun : un autre accord tient déjà |
+
+| `effets[].code` | Champs |
+|---|---|
+| `ECHEANCES_RECALCULEES` | `nombre` |
+| `REGLES_FISCALES` | `annee` |
+| `AMORTISSEMENTS_RECALCULES` | aucun |
+| `ELEMENTS_A_REVOIR` | `nombre`, `elements[]` (textes courts) |
+| `BALANCES_A_REFAIRE` | `nombre` |
+| `LIASSE_BROUILLON_A_REVOIR` | aucun |
+| `SAISIES_GARDEES` | `saisies`, `pieces`, `premiereDate`, `derniereDate` |
+
+`dossier-service` additionne les saisies et les pièces de plusieurs services. Une réponse hors de ces listes vaut un service muet.
+
+### Le fait publié
+
+Topic neuf **`dossier.exercice.dates-corrigees`**, v1, clé `dossierId` : l'état complet de l'exercice, comme les trois autres, plus
+`correction { accordId, avant { libelle, debut, fin }, garderPourLeSuivant, par, le }`. C'est ce fait, jamais une réponse HTTP, qui fait appliquer les nouvelles dates et
+lève l'accord. Il suit la règle de STORY-1432 : une `version` plus ancienne ne change rien.
+
+### Routes pour l'écran, `dossiers/{dossierId}/exercices/{exId}`
+
+| Route | Rôle |
+|---|---|
+| `POST …/dates/apercu` : `{ version, debut, fin, garderPourLeSuivant? }` | « Ce qui va changer », avec tous les refus ; n'écrit rien |
+| `POST …/dates/correction` : les mêmes, plus `motif` et `empreinte` (rendue par l'aperçu) | revérifie tout, puis corrige |
+
+Aperçu : `{ possible, empreinte, avant, apres (avec dureeEnJours), refus[], effets[] }`. Correction : l'exercice corrigé.
+
+| Refus de la correction | Statut |
+|---|---|
+| `CORRECTION_DES_DATES_REFUSEE`, tous les refus dans `details.refus[]` | 409 |
+| `APERCU_PERIME`, le nouvel aperçu dans `details.apercu` | 409 |
+| `CONFLIT_CONCURRENT` : l'exercice a changé | 409 |
+| `EXERCICES_NON_VERIFIES` : un service ne répond pas, rien n'est changé | 503 |
+| `BORNES_EXERCICE_INVALIDES`, `DOSSIER_ARCHIVE` | comme aujourd'hui |
+
+Refus ajoutés par `dossier-service` dans la même liste : `EXERCICE_CLOS`, `DROIT_ADMINISTRATEUR_REQUIS`, `DATES_INCHANGEES`, `CHEVAUCHEMENT` (`exercice { exerciceId, libelle,
+debut, fin }`). Effet ajouté : `EXERCICES_NON_CONTIGUS`.
+
+### Décisions
+
+- **D-1437-1.** La liste des services à consulter est une configuration, `SERVICES_DES_EXERCICES=<nom>=<adresse>,…`, ou `AUCUN`. Absente, la correction répond
+  `EXERCICES_NON_VERIFIES` : un service oublié ne se découvre jamais après coup.
+- **D-1437-2.** Le jeton de service, pas celui du membre : un cabinet dont un module n'est plus au contrat y a encore des données, et un refus de droit ne
+  doit pas se lire « rien sur cet exercice ».
+- **D-1437-3.** La correction s'écrit avant la moitié de la durée du plus court accord. Au-delà, elle s'annule.
+- **D-1437-4.** L'accord tombe de trois façons : le fait reçu, l'abandon dit par `dossier-service`, ou sa durée. Un service qui relit le dossier à chaque geste
+  s'appuie sur la `version` de l'exercice.
+- **D-1437-5.** Deux exercices ouverts se suivent (STORY-1439), sauf juste après une correction : sinon, avancer la fin de 2026 quand 2027 est ouvert serait
+  impossible, dans un ordre comme dans l'autre. Le trou est montré (`EXERCICES_NON_CONTIGUS`), et se ferme en corrigeant le suivant. Un chevauchement
+  reste toujours refusé.
+- **D-1437-6.** La décision d'axes qui vaut au début de l'exercice le suit : une décision identique est écrite à la nouvelle date de début, avec le motif. Sans
+  elle, un exercice commençant plus tôt n'aurait plus de régime fiscal.
+- **D-1437-7.** L'état de l'ancienne balance quitte la ligne du portefeuille. Celui de la liasse en brouillon suit le nouveau nom.
+- **D-1437-8.** Un exercice repris se corrige clos, par l'administrateur, avec les mêmes accords.
+- **D-1437-9.** Le refus des chevauchements **à l'ouverture** (AC-8) et la suppression d'un exercice vide (AC-11) viennent dans une PR à part, à intégrer quand tous les
+  services répondent. Avant, ils enfermeraient le cabinet.
