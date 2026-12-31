@@ -27,8 +27,8 @@
 //   (`DossierScopeGuard`, hors portée = 404). ⚠️ Écarts à combler à la prochaine gate du service :
 //   · la garde lit encore `entitlement.changed`, pas l'état publié (C2, AD-24 du moteur) ;
 //   · aucune route `instance/balance/…` (C13) n'existe ; aucun profil compose (C10) ;
-//   · aucun droit de tenant : les rôles TENANT_ADMIN/TENANT_USER ouvrent tout. Les droits ci-dessous sont à
-//     ajouter à `TenantPermission` (auth-service) par une PR, au moment où le service les lit (C7).
+//   (les droits ci-dessous sont lus par le service depuis STORY-1451, chez auth-service, hors du jeton ; la table des
+//   routes est dans la fiche.)
 // - ⛔ Le service porte aujourd'hui TROIS modules commerciaux derrière la SEULE gate `balance` :
 //   · `balance` (AB-01 → AB-06, AB-08) : ce manifeste ;
 //   · `conseil` (AB-07 : scénarios d'optimisation, comparatif, dossier de justification) : voir
@@ -63,7 +63,10 @@ export const MANIFESTE_BALANCE = {
   // Aucune route, aucun droit, aucun fait neuf.
   // 1.7.0 (2026-12-24, B, constat de A pour FE-189) : la famille `sycebnl` (associations, ordres, projets). Le service la
   // sert depuis STORY-1231 ; sans elle, son octroi était refusé (422). Aucun droit, aucune route, aucun fait neuf.
-  version: '1.7.0',
+  // 1.8.0 (2026-12-31, STORY-1451) : trois droits neufs, `balance:immobilisation:gerer`, `balance:revision:preparer` et
+  // `balance:revision:revoir`. Le service exige désormais les droits de ce manifeste : chaque route qui écrit déclare le
+  // sien. Les deux routes de STORY-1470 (le gel des cahiers) prennent `balance:cahier:saisir`. Aucun fait neuf.
+  version: '1.8.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -94,6 +97,9 @@ export const MANIFESTE_BALANCE = {
     'balance:inventaire:realiser', // inventaire de clôture, créances et dettes en devises, réévaluation
     'balance:a-nouveaux:reprendre', // ouverture d'exercice, à-nouveaux, affectation du résultat (FR-A13)
     'balance:profil:administrer', // profil société, OCR des statuts et de la carte CFE, deux axes (AB-01)
+    'balance:immobilisation:gerer', // acquérir, mettre en service, céder, mettre au rebut, annuler (STORY-526)
+    'balance:revision:preparer', // feuilles, revue analytique, contrôle interne, observations, programme (STORY-1159 → 1162)
+    'balance:revision:revoir', // revoir ou renvoyer une feuille, seuils, responsables, terminer, lettre
   ],
 
   // C5 : faits publiés et consommés, tels qu'ils existent sur origin/dev (topics sans suffixe de version :
