@@ -1,6 +1,6 @@
 # STORY-1473 : Consulter le grand livre, les comptes de tiers et la balance âgée
 
-Status: proposed — trouvée le 30/12/2026 par A en écrivant les écrans de 1439. **Entre dans la V1, avant le test de l'expert-comptable.**
+Status: in-progress — écrans et maquette écrits le 31/12/2026 (front #248, brouillon), essais d’écran, images et parcours à jouer. Story trouvée le 30/12/2026 par A en écrivant les écrans de 1439. **Entre dans la V1, avant le test de l'expert-comptable.**
 
 **Dépôt :** prospera-frontend (A). Les services existent déjà (comptabilité). C relit l'usage du contrat.
 
@@ -25,9 +25,24 @@ Sous `/dossiers/{dossierId}/exercices/{exerciceId}` :
 | AC-7 | Sans le droit de consulter : refus clair. Dossier archivé ou exercice clos : tout se lit |
 | AC-8 | Lisible à 1280 et à 360, montants en « F CFA », sans débordement |
 
+## Ce qui est écrit (31/12/2026)
+- Un onglet « Grand livre » dans l'Atelier, avec trois vues : « Comptes », « Clients et fournisseurs », « Balance âgée ». Adresses sous `/atelier/grand-livre`.
+- Maquette : prototype cumulatif, Atelier › Grand livre (22 états au banc d'essai).
+- Les totaux viennent du service et comptent tous les comptes, même quand la liste n'en affiche que 500 : l'écran le dit.
+- Au téléphone, chaque ligne de tableau devient une carte.
+- Un dossier archivé s'ouvre au grand livre seulement, depuis sa fiche (« Lire son grand livre »).
+
+## Limites dites à l'écran, demandes à C
+1. Filtrer `grand-livre` par compte ou par début de compte : aujourd'hui la recherche ne porte que sur les comptes affichés, et un numéro exact s'ouvre directement.
+2. Rendre le lettrage (code, reste) sur chaque mouvement du compte d'un tiers : aujourd'hui il est croisé avec les lignes à lettrer et les lettrages ; ce qui manque s'affiche « Lettrage non connu ».
+3. Rendre le nom du compte dans le grand livre : aujourd'hui il est lu dans le plan de comptes.
+4. Rendre le nombre total de tiers dans la liste par pages.
+5. Déclarer la catégorie du tiers dans le type `TiersCiteDto` : elle est rendue, pas déclarée.
+
 ## À arbitrer
-- Où placer l'entrée, et les noms (« Grand livre », « Comptes clients et fournisseurs », « Balance âgée »).
-- Imprimer ou exporter : dans cette story ou dans une suivante. À dire : ce que le service sait déjà produire.
+- La place et les noms : un seul onglet « Grand livre », « Clients et fournisseurs », « Balance âgée ».
+- La balance âgée garde les signes du service (débit moins crédit) : ce qui est dû à un fournisseur est négatif, et une phrase l'explique.
+- Imprimer et exporter : STORY-1474. La place du menu est gardée à droite du titre, rien n'est affiché.
 
 ## Liens
-STORY-1439 (exercice de travail, soldes provisoires), FE-073, STORY-1300 (recouvrement).
+STORY-1439 (exercice de travail, soldes provisoires), FE-073, STORY-1300 (recouvrement), STORY-1474 (fichiers du grand livre).

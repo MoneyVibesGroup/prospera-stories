@@ -10683,6 +10683,9 @@
                          deux destinations la ou il y en aura une, et l'un des deux
                          devrait disparaitre a la livraison — ce qui se lit comme une
                          regression. D'ou « FE-050+ », comme le Bilan ecrit « FE-031+ ».
+                         ✔ STORY-1473 (30/12/2026) : `comptabilite-service` existe, l'onglet
+                         « Grand livre » (comptes, tiers, balance âgée) est OUVERT, en fin de
+                         barre. Ce qui suit est la raison d'AVANT, gardée pour l'histoire.
                          ⛔ Journaux / Grand livre / Tiers N'Y SONT PAS, et c'est la
                          decision la plus contre-intuitive de la story : un item
                          desactive PROMET une story datable. Ces trois-la dependent de
@@ -10770,8 +10773,22 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
                       Inventaire <span class="count">Stocks</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="grandlivre" aria-selected="false" title="STORY-1473 : le grand livre, le compte d’un client ou d’un fournisseur et la balance âgée">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                      Grand livre
+                    </button>
                     <span class="grow"></span>
                     <span class="badge badge-active"><span class="d"></span>Module actif</span>
+                  </div>
+
+                  <!-- ═════ STORY-1473 · Grand livre, comptes de tiers, balance âgée ═════ -->
+                  <div class="atl-panel atl-body" data-atl-panel="grandlivre" hidden>
+                    <div class="gl73" data-gl73-root></div>
+                    <div class="dc-note" data-note>
+                      <b>Banc d’essai (STORY-1473).</b> Chaque bouton montre un état de l’écran.
+                      <div class="dp-rig" data-gl73-rig><button class="btn btn-ghost btn-sm" type="button" data-gl73="comptes">Grand livre</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="partielle">Une page de 500 comptes</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="provisoires">Soldes provisoires</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="illisibles">Soldes illisibles</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="refusee">Dates refusées</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="absent">Compte introuvable</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="vide">Rien de validé</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="attente">Lecture</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="erreur">Panne</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="droit">Sans le droit</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="cahiers">Exercice aux cahiers</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="archive">Dossier archivé</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="clos">Exercice clos</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="compte">Un compte</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="compterepris">Un compte, soldes provisoires</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="ecriture">Une écriture et sa pièce</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="tiers">Clients et fournisseurs</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="client">Compte d’un client</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="lettrage">Lettrage illisible</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="agee">Balance âgée, clients</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="agee" data-gl73-de="FOURNISSEUR">Balance âgée, fournisseurs</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="agee" data-gl73-de="SALARIE">Balance âgée, salariés</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="ageeprovisoire">Balance âgée provisoire</button> <button class="btn btn-ghost btn-sm" type="button" data-gl73="ageeattente">Balance âgée, calcul</button></div>
+                      <p>Routes de comptabilité : <code>grand-livre</code>, <code>grand-livre/comptes/{compte}</code>, <code>tiers/{tiersId}/grand-livre</code>, <code>tiers/balance-agee</code>. Tous les totaux viennent du service. Le menu « Exporter » (STORY-1474) prendra place à droite du titre : il n’est pas montré tant que le service ne rend pas les fichiers.</p>
+                    </div>
                   </div>
 
                   <!-- ═════ FE-149 · Factures → écritures (lot 6) ═════ -->
@@ -12356,7 +12373,7 @@
                            PIÈCE. Ne pas le dire ici ferait lire un oubli. -->
                       <div class="prof-note info">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                        <span><b>Ces écritures n'ont pas de journal, et c'est voulu&nbsp;: il n'y a pas de comptabilité générale ici.</b> Pas de VE, AC, BQ, OD — la balance est <b>reconstituée</b> à partir des cahiers, elle n'est pas la synthèse d'écritures saisies. <b>Ce qui existe, en revanche, c'est la pièce</b>&nbsp;: chaque ligne remonte à la page de cahier, au reçu ou à la capture dont elle sort, et c'est ce que porte la colonne <b>Preuve</b> de la balance. ⛔ Journaux, grand livre et comptes de tiers dépendent d'une fondation <b>différée</b>&nbsp;: elle n'est ni datée, ni planifiée, et l'Atelier ne la promet nulle part.</span>
+                        <span><b>Ces écritures n'ont pas de journal, et c'est voulu&nbsp;: un exercice tenu aux cahiers n'a pas de comptabilité générale.</b> Pas de VE, AC, BQ, OD — la balance est <b>reconstituée</b> à partir des cahiers, elle n'est pas la synthèse d'écritures saisies. <b>Ce qui existe, en revanche, c'est la pièce</b>&nbsp;: chaque ligne remonte à la page de cahier, au reçu ou à la capture dont elle sort, et c'est ce que porte la colonne <b>Preuve</b> de la balance. ⛔ Journaux, grand livre et comptes de tiers dépendent d'une fondation <b>différée</b>&nbsp;: elle n'est ni datée, ni planifiée, et l'Atelier ne la promet nulle part.</span>
                       </div>
 
                       <p class="helper" style="text-align:left">
@@ -53037,5 +53054,141 @@
     reimputer: function (o, i, cpt, q, d0) { majB(o, { cpt: cpt, i: i, cptPar: q, cptLe: quand(d0), phrase: null, etat: null }); dessine("bro"); },
     retirer: function (o, q, d0) { majB(o, { retiree: { par: q, le: quand(d0) }, phrase: null, etat: null }); dessine("bro"); } };
   try { if (window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le brouillard de FE-171 n'est pas là */ }
+})();
+</script>
+
+<style>
+  /* STORY-1473 : grand livre, comptes de tiers, balance âgée */
+  .gl73 { display: grid; gap: 0.9rem; min-width: 0; font-size: 0.88rem; }
+  .gl73 h3, .gl73 h4, .gl73 p { margin: 0; }
+  .gl73-pilules, .gl73-champs { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+  .gl73-pilules button { border: 1px solid transparent; border-radius: 99px; background: transparent; color: var(--muted-fg); font: inherit; font-weight: 650; padding: 0.35rem 0.85rem; cursor: pointer; }
+  .gl73-pilules button[aria-pressed="true"] { color: inherit; border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+  .gl73-champs label { display: grid; gap: 0.25rem; font-weight: 600; flex: 0 1 10rem; }
+  .gl73-champs input, .gl73-champs select { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 0.45rem; background: var(--card); color: inherit; font: inherit; padding: 0.4rem 0.55rem; }
+  .gl73-avis { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.8rem; }
+  .gl73-avis.alerte { background: var(--warning-soft); border-color: transparent; }
+  .gl73-avis > span { flex: 1 1 15rem; }
+  .gl73-lien { border: 0; background: none; padding: 0; color: var(--link); font: inherit; font-weight: 650; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .gl73-lien:hover { text-decoration: underline; }
+  .gl73 small { display: block; color: var(--muted-fg); font-weight: 400; overflow-wrap: anywhere; }
+  .gl73-chiffres { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .gl73-chiffres > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.7rem; }
+  .gl73-chiffres b { display: block; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+  .gl73-table { overflow-x: auto; }
+  .gl73-table table { width: 100%; border-collapse: collapse; }
+  .gl73-table th, .gl73-table td { padding: 0.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .gl73-table thead th { font-size: 0.75rem; color: var(--muted-fg); vertical-align: bottom; }
+  .gl73-table .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gl73-table tfoot th, .gl73-table tfoot td { font-weight: 650; background: var(--hover-surface); }
+  .gl73-table td > i { display: none; }
+  .gl73-puce { display: inline-block; border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.05rem 0.55rem; font-size: 0.78rem; }
+  .gl73-puce.ok { background: var(--success-soft); border-color: transparent; }
+  .gl73-attente { padding: 3rem 1rem; text-align: center; color: var(--muted-fg); }
+  @media (max-width: 1023px) {
+    /* Des colonnes de chiffres ne tiennent pas au téléphone : chaque ligne devient une carte. */
+    .gl73-table table, .gl73-table tbody, .gl73-table tfoot, .gl73-table tr { display: block; }
+    .gl73-table thead { display: none; }
+    .gl73-table tr { border-bottom: 1px solid var(--border); padding: 0.6rem 0.2rem; }
+    .gl73-table tbody th, .gl73-table tfoot th { display: block; border: 0; padding: 0 0 0.25rem; }
+    .gl73-table td, .gl73-table .n { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.8rem; border: 0; padding: 0.12rem 0; text-align: left; white-space: normal; }
+    .gl73-table td.vide { display: none; }
+    .gl73-table td > i { display: inline; font-style: normal; font-size: 0.75rem; font-weight: 400; color: var(--muted-fg); }
+    .gl73-table td > span { min-width: 0; overflow-wrap: anywhere; }
+    .gl73-table .n > span { white-space: nowrap; }
+  }
+</style>
+<script>
+/* STORY-1473 : grand livre, compte, écriture et pièce, compte d'un tiers, balance âgée. Les montants viennent du service ; ici, d'un exemple. */
+(function () {
+  var root = document.querySelector('[data-gl73-root]'), rig = document.querySelector('[data-gl73-rig]');
+  if (!root || !rig) return;
+  var N = '\u00a0', F = N + 'F' + N + 'CFA', cas = 'comptes', categorie = 'CLIENT';
+  var c = function (n) { return n === null ? '' : (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, N); };
+  var bouton = function (t, vers) { return '<button class="btn btn-ghost btn-sm" type="button"' + (vers ? ' data-gl73="' + vers + '"' : '') + '>' + t + '</button>'; };
+  var lien = function (t, vers) { return '<button class="gl73-lien" type="button" data-gl73="' + vers + '">' + t + '</button>'; };
+  var avis = function (h, alerte) { return '<div class="gl73-avis' + (alerte ? ' alerte' : '') + '" role="status">' + h + '</div>'; };
+  var vide = function (t, d, b) { return '<div class="gate"><h3>' + t + '</h3><p>' + d + '</p><div class="gl73-champs" style="justify-content:center">' + (b || '') + '</div></div>'; };
+  /* colonnes : [titre, chiffre ?] ; ligne : [entête, case, case…] ; '' : rien à dire. */
+  function table(nom, colonnes, lignes, pied) {
+    var cases = function (l) { return l.slice(1).map(function (v, i) { var k = colonnes[i + 1]; return '<td class="' + (k[1] ? 'n' : '') + (v === '' ? ' vide' : '') + '"><i>' + k[0] + '</i><span>' + v + '</span></td>'; }).join(''); };
+    var rang = function (l) { return '<tr><th scope="row">' + l[0] + '</th>' + cases(l) + '</tr>'; };
+    return '<div class="gl73-table" role="region" aria-label="' + nom + '" tabindex="0"><table><thead><tr>' + colonnes.map(function (k) { return '<th scope="col"' + (k[1] ? ' class="n"' : '') + '>' + k[0] + '</th>'; }).join('') + '</tr></thead><tbody>' + lignes.map(rang).join('') + '</tbody>' + (pied ? '<tfoot>' + rang(pied) + '</tfoot>' : '') + '</table></div>';
+  }
+  var VUE = { comptes: 'Comptes', tiers: 'Clients et fournisseurs', agee: 'Balance âgée' };
+  function cadre(vue, corps, o) {
+    o = o || {};
+    return '<div><h3>Grand livre</h3><p style="color:var(--muted-fg)">Exercice ' + (o.clos ? '2025 (clos), du 1er janvier au 31 décembre 2025' : '2026, du 1er janvier au 31 décembre 2026') + '. Seules les écritures validées comptent.</p></div>' +
+      '<div class="gl73-champs"><label>Exercice à lire <select data-gl73-an><option>2026</option><option' + (o.clos ? ' selected' : '') + '>2025 (clos)</option></select></label></div>' +
+      (o.archive ? avis('<span>Ce dossier est archivé : tout se lit ici, rien ne s’y écrit plus.</span>') : '') +
+      '<div class="gl73-pilules" role="group" aria-label="Vues du grand livre">' + Object.keys(VUE).map(function (v) { return '<button type="button" data-gl73="' + v + '" aria-pressed="' + (v === vue) + '">' + VUE[v] + '</button>'; }).join('') + '</div>' + corps;
+  }
+  var periode = function (du, au, plus) { return '<div class="gl73-champs"><label>Du <input type="date" value="' + (du || '2026-01-01') + '"></label><label>Au <input type="date" value="' + (au || '2026-12-31') + '"></label>' + bouton('Afficher') + (plus || '') + '</div>'; };
+  var recherche = function (v, plus) { return '<div class="gl73-champs"><input type="search" aria-label="Chercher un compte" placeholder="Numéro ou nom du compte" value="' + (v || '') + '" style="flex:1 1 14rem;max-width:18rem">' + (plus || '') + '</div>'; };
+  var montants = '<p style="color:var(--muted-fg)">Montants en F CFA, du 1er janvier au 31 décembre 2026.</p>';
+  var brouillard = avis('<span>4 écritures de cette période sont encore au brouillard : elles ne sont pas comptées ici.</span>' + bouton('Ouvrir le brouillard'));
+  var COLS = [['Compte'], ['Débit', 1], ['Crédit', 1], ['Solde débiteur', 1], ['Solde créditeur', 1]];
+  var COMPTES = [['401100', 'Fournisseurs d’exploitation', 8400000, 21350000], ['411100', 'Clients ordinaires de la région maritime et des plateaux, ventes à crédit', 96300000, 71850000], ['443100', 'État, T.V.A. facturée sur ventes', 0, 14690000], ['521100', 'Banques locales', 71850000, 71850000], ['601100', 'Achats de marchandises', 84803000, 0], ['701100', 'Ventes de marchandises dans la région', 0, 81613000]];
+  var rangs = function (l, repris) { return l.map(function (x, i) { var s = x[2] - x[3] + (repris ? [-3200000, 3200000][i] || 0 : 0); return [lien(x[0], 'compte') + ' ' + x[1], x[2] ? c(x[2]) : '', x[3] ? c(x[3]) : '', s >= 0 ? c(s) : '', s < 0 ? c(-s) : '']; }); };
+  var TOTAL = function (n) { return ['Total des ' + n + ' comptes', c(261353000), c(261353000), c(109253000), c(109253000)]; };
+  var livre = function (l, n) { return montants + table('Comptes du grand livre', COLS, rangs(l), TOTAL(n)); };
+  var MOTS = { CLIENT: 'Un montant positif est dû par le client. Un montant négatif est en sa faveur : un avoir ou un acompte pas encore lettré.', FOURNISSEUR: 'Un montant négatif est dû au fournisseur. Un montant positif est en faveur de l’entreprise : un avoir ou un acompte pas encore lettré.' };
+  var categories = function () { return '<div class="gl73-pilules" role="group" aria-label="Catégorie de tiers">' + [['CLIENT', 'Clients'], ['FOURNISSEUR', 'Fournisseurs'], ['SALARIE', 'Salariés']].map(function (x) { return '<button type="button" data-gl73-cat="' + x[0] + '" aria-pressed="' + (x[0] === categorie) + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
+  var chiffres = function (l) { return '<div class="gl73-chiffres">' + l.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b>' + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</div>'; }).join('') + '</div>'; };
+  var PROVI = avis('<span><b>Soldes d’ouverture provisoires : l’exercice 2025 n’est pas clôturé.</b></span>');
+  var MVT = [['Date et écriture'], ['Libellé'], ['Débit', 1], ['Crédit', 1], ['Solde après', 1]];
+  var ecr = function (d, n) { return d + ' ' + lien(n, 'ecriture'); };
+  var mouvements = function (lettre) {
+    var L = [['05/03/2026', 'VE-000031', 'Vente de ciment et de fers à béton<small>Facture FA-2026-031 · Échéance 04/04/2026</small>', 12400000, null, '12' + N + '400' + N + '000 débiteur', '<span class="gl73-puce ok">Lettrée AA</span>'], ['28/03/2026', 'BQ-000012', 'Virement reçu<small>Réf. FA-2026-031</small>', null, 12400000, '0', '<span class="gl73-puce ok">Lettrée AA</span>'], ['02/05/2026', 'VE-000047', 'Vente de tôles<small>Facture FA-2026-047 · Échéance 01/06/2026</small>', 9000000, null, '9' + N + '000' + N + '000 débiteur', '<span class="gl73-puce">Lettrée en partie AB, reste 5' + N + '000' + N + '000' + F + '</span>'], ['20/05/2026', 'BQ-000021', 'Acompte reçu', null, 4000000, '5' + N + '000' + N + '000 débiteur', '<span class="gl73-puce ok">Lettrée AB</span>'], ['11/06/2026', 'VE-000058', 'Vente de carrelage<small>Facture FA-2026-058</small>', 2400000, null, '7' + N + '400' + N + '000 débiteur', '<span class="gl73-puce">Non lettrée</span>']];
+    var cols = MVT.slice(); if (lettre) cols.splice(2, 0, ['Lettrage']);
+    return table('Mouvements du compte', cols, L.map(function (x) { var r = [ecr(x[0], x[1]), x[2], c(x[3]), c(x[4]), x[5]]; if (lettre) r.splice(2, 0, lettre === 'non' ? 'Non lu' : x[6]); return r; }));
+  };
+  var CHIFFRES = [['Solde au 1er janvier 2026, avant les mouvements', '0' + F], ['Débits de la période', c(23800000) + F], ['Crédits de la période', c(16400000) + F], ['Solde au 31 décembre 2026', c(7400000) + F + ' débiteur']];
+  var COMPTE = [CHIFFRES[0], ['Débits de la période', c(96300000) + F], ['Crédits de la période', c(71850000) + F], ['Solde au 31 décembre 2026', c(24450000) + F + ' débiteur']];
+  var titre = function (t, nom, vers, mot) { return '<div>' + lien('← ' + mot, vers) + '<h4 style="margin-top:0.3rem;font-size:1rem;overflow-wrap:anywhere">' + t + (nom ? ' <span style="font-weight:400">' + nom + '</span>' : '') + '</h4></div>'; };
+  var compte = function (corps) { return cadre('comptes', titre('Compte 411100', 'Clients ordinaires', 'comptes', 'Tous les comptes') + periode() + corps); };
+  var client = function (corps) { return cadre('tiers', titre('Établissements Kodjo et Fils', '(CKODJO)', 'tiers', 'Clients et fournisseurs') + periode() + corps); };
+  function agee(provisoire) {
+    var four = categorie === 'FOURNISSEUR';
+    var cols = [[four ? 'Fournisseur' : 'Client'], ['Reste en tout', 1], ['Pas encore échu', 1], ['0 à 30' + N + 'jours', 1], ['31 à 60' + N + 'jours', 1], ['61 à 90' + N + 'jours', 1], ['91' + N + 'jours et plus', 1]];
+    var L = four ? [['Cimtogo', -13200000, -9400000, -3800000, null, null, null], ['Quincaillerie du Port', 250000, 250000, null, null, null, null]] : [['Établissements Kodjo et Fils', 7400000, 2400000, 5000000, null, null, null], ['Société générale de distribution de matériaux de construction du Golfe de Guinée', 17090000, null, null, 9000000, null, 8090000], ['Awa SARL', -40000, -40000, null, null, null, null]];
+    var T = four ? ['Total', -12950000, -9150000, -3800000, 0, 0, 0] : ['Total', 24450000, 2360000, 5000000, 9000000, 0, 8090000];
+    return (provisoire ? PROVI : '') + '<p>Situation au 30 juin 2026, la date du jour ramenée dans l’exercice. Montants en F CFA, sans les lignes déjà lettrées. Le retard se compte depuis l’échéance, ou depuis la date de l’écriture quand elle n’en a pas.</p><p>' + (MOTS[categorie] || 'Un montant négatif est dû au salarié. Un montant positif est en faveur de l’entreprise : une avance pas encore lettrée.') + '</p>' +
+      (categorie === 'SALARIE' ? vide('Rien à lettrer chez les salariés', 'À cette date, aucune ligne validée ne garde un reste.') : table('Balance âgée', cols, L.map(function (x) { return [lien(x[0], 'client')].concat(x.slice(1).map(c)); }), [T[0]].concat(T.slice(1).map(c))));
+  }
+  var dateAgee = '<div class="gl73-champs"><label>Situation au <input type="date"></label>' + bouton('Afficher') + '</div>';
+  var VUES = {
+    comptes: function () { return cadre('comptes', periode() + brouillard + recherche() + livre(COMPTES, 6)); },
+    partielle: function () { return cadre('comptes', periode() + recherche('4', '<p style="color:var(--muted-fg)">La recherche ne porte que sur les comptes affichés.</p>') + livre(COMPTES.slice(0, 3), '1' + N + '240') + '<div class="gl73-champs" style="align-items:center"><p>500 comptes affichés sur 1' + N + '240. Le total compte tous les comptes, même non affichés.</p>' + bouton('Afficher la suite') + '</div>'); },
+    provisoires: function () { return cadre('comptes', periode() + PROVI + recherche() + montants + table('Comptes du grand livre', [COLS[0], ['Repris (provisoire)', 1]].concat(COLS.slice(1)), rangs(COMPTES, true).map(function (l, i) { l.splice(1, 0, i === 0 ? c(3200000) + ' créditeur' : i === 1 ? c(3200000) + ' débiteur' : ''); return l; }), ['Total des 6 comptes', c(3200000) + ' débiteur<br>' + c(3200000) + ' créditeur', c(261353000), c(261353000), c(112453000), c(112453000)])); },
+    illisibles: function () { return cadre('comptes', periode() + avis('<span>Les soldes d’ouverture n’ont pas pu être lus : ils sont peut-être provisoires.</span>', true) + livre(COMPTES, 6)); },
+    vide: function () { return cadre('comptes', periode() + vide('Aucune écriture validée dans cette période', 'Un compte apparaît ici dès qu’une de ses écritures est validée.')); },
+    attente: function () { return cadre('comptes', periode() + '<p class="gl73-attente" role="status">Lecture du grand livre…</p>'); },
+    erreur: function () { return cadre('comptes', periode() + vide('Les montants n’ont pas pu être lus', 'Rien n’a été changé. Réessayez dans un instant.', bouton('Réessayer', 'comptes'))); },
+    droit: function () { return cadre('comptes', periode() + vide('Vous n’avez pas accès à la comptabilité de ce dossier', 'Demandez à un administrateur du cabinet le droit de consulter les dossiers en comptabilité.')); },
+    cahiers: function () { return cadre('comptes', periode() + vide('L’exercice 2026 est tenu aux cahiers : il n’a pas de grand livre', 'Un grand livre se lit sur des écritures. Ici, les recettes et les dépenses sont dans les cahiers, et les soldes dans la balance.', bouton('Ouvrir les cahiers') + bouton('Voir les balances'))); },
+    archive: function () { return cadre('comptes', periode() + recherche() + livre(COMPTES, 6), { archive: true }); },
+    clos: function () { return cadre('comptes', periode('2025-01-01', '2025-12-31') + recherche() + livre(COMPTES, 6).replace('31 décembre 2026', '31 décembre 2025'), { clos: true }); },
+    refusee: function () { return cadre('comptes', periode('2025-12-01', '', '<p role="alert" style="flex-basis:100%;color:var(--danger)">Ces dates doivent être dans l’exercice, du 1er janvier au 31 décembre 2026.</p>' + bouton('Tout l’exercice', 'comptes')) + livre(COMPTES, 6)); },
+    absent: function () { return cadre('comptes', periode() + recherche('5711', bouton('Ouvrir le compte 5711', 'compte')) + '<p style="text-align:center">Aucun compte affiché ne correspond à «' + N + '5711' + N + '».</p>'); },
+    compte: function () { return compte(chiffres(COMPTE) + montants + mouvements() + '<div class="gl73-champs" style="align-items:center"><p>5 mouvements affichés sur 212. Les montants du haut comptent toute la période.</p>' + bouton('Afficher la suite') + '</div>'); },
+    compterepris: function () { return compte(PROVI + chiffres([['Solde au 1er janvier 2026, avant les mouvements', c(3200000) + F + ' débiteur', 'dont ' + c(3200000) + F + ' débiteur repris de l’exercice d’avant, provisoire'], COMPTE[1], COMPTE[2], ['Solde au 31 décembre 2026', c(27650000) + F + ' débiteur']])); },
+    ecriture: function () { return compte('<div class="card-surface" style="padding:1rem;display:grid;gap:0.7rem;min-width:0" role="dialog" aria-label="Écriture VE-000031"><h4>Écriture VE-000031</h4><p>5 mars 2026, journal Ventes (VE). Facture FA-2026-031</p>' + table('Lignes de l’écriture', [['Compte'], ['Libellé'], ['Débit', 1], ['Crédit', 1]], [['<b>411100</b> Clients ordinaires<small>La ligne d’où vous venez</small>', 'Client', c(12400000), ''], ['<b>443100</b> État, T.V.A. facturée sur ventes', 'T.V.A.', '', c(1891525)], ['<b>701100</b> Ventes de marchandises', 'Ciment et fers', '', c(10508475)]], ['Total', '', c(12400000), c(12400000)]) + '<h4>Pièces</h4><div class="gl73-champs" style="align-items:center;justify-content:space-between"><span style="flex:1 1 12rem;overflow-wrap:anywhere">facture-FA-2026-031.pdf<small>Déposée le 6 mars 2026</small></span>' + bouton('Ouvrir') + '</div>' + bouton('Fermer', 'compte') + '</div>'); },
+    tiers: function () { return cadre('tiers', categories() + '<input type="search" aria-label="Chercher un tiers" placeholder="Nom ou code" style="max-width:18rem;width:100%;border:1px solid var(--border);border-radius:0.45rem;background:var(--card);color:inherit;font:inherit;padding:0.4rem 0.55rem"><div>' + (categorie === 'FOURNISSEUR' ? [['Cimtogo', 'FCIMTOGO'], ['Quincaillerie du Port', 'FQUINCA']] : categorie === 'SALARIE' ? [['Kossi Mensah', 'SMENSAH']] : [['Awa SARL', 'CAWA'], ['Établissements Kodjo et Fils', 'CKODJO']]).map(function (t) { return '<div class="gl73-avis" style="margin-bottom:0.4rem"><span>' + lien(t[0], 'client') + '</span><small>' + t[1] + '</small></div>'; }).join('') + '</div>'); },
+    client: function () { return client(chiffres(CHIFFRES) + montants + mouvements('oui')); },
+    lettrage: function () { return client(avis('<span>Le lettrage n’a pas pu être lu : on ne sait pas quelles lignes sont lettrées.</span>' + bouton('Réessayer', 'client'), true) + chiffres(CHIFFRES) + montants + mouvements('non')); },
+    agee: function () { return cadre('agee', categories() + dateAgee + agee(false)); },
+    ageeprovisoire: function () { return cadre('agee', categories() + dateAgee + agee(true)); },
+    ageeattente: function () { return cadre('agee', categories() + dateAgee + '<p class="gl73-attente" role="status">Calcul de la balance âgée… Sur un gros dossier, il prend quelques secondes.</p>'); }
+  };
+  function dessine() { root.innerHTML = VUES[cas](); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gl73]'), k = e.target.closest('[data-gl73-cat]');
+    if (b) { cas = b.getAttribute('data-gl73'); if (b.closest('[data-gl73-rig]')) categorie = b.getAttribute('data-gl73-de') || 'CLIENT'; dessine(); }
+    else if (k) { categorie = k.getAttribute('data-gl73-cat'); dessine(); }
+  });
+  root.addEventListener('change', function (e) { if (e.target.matches('[data-gl73-an]')) { cas = e.target.selectedIndex ? 'clos' : 'comptes'; dessine(); } });
+  window.__s1473 = { vues: Object.keys(VUES), verifier: function () { return [].slice.call(document.querySelectorAll('[data-gl73]')).map(function (x) { return x.getAttribute('data-gl73'); }).filter(function (v) { return !VUES[v]; }); } };
+  dessine();
 })();
 </script>
