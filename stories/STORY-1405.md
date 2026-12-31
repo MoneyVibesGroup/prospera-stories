@@ -76,7 +76,7 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 - Sous la liste des personnes suspendues : « Ces personnes consentaient à la place d'Afi Mensah. Leur droit est suspendu depuis le changement de dirigeant : Kossi Adjo le confirmera ou le retirera. »
 - Nouveau dirigeant, à sa première connexion : « Ces personnes consentaient à la place de l'ancien dirigeant. Pour chacune, confirmez ou retirez ce droit : Akouvi Lawson, Yao Agbeko. Tant que vous n'avez rien choisi, elles ne peuvent pas consentir. » Boutons par personne : « Confirmer » / « Retirer ». ⛔ Aucun bouton « Tout confirmer ».
 
-⚠ Un dirigeant attendu n'a pas de compte : auth ne connaît pas son nom. L'avis à l'ancien et celui aux administrateurs partent alors avec une phrase sans nom : deux textes de plus, d'où cinq modèles (point à arbitrer plus bas).
+⚠ Un dirigeant attendu n'a pas de compte : auth ne connaît pas son nom. L'avis à l'ancien et celui aux administrateurs partent alors avec une phrase sans nom : deux textes de plus, d'où cinq modèles (Fable, 31/12 : `demande-D-modeles.md`).
 
 ## Repères, lus dans le code
 
@@ -99,7 +99,7 @@ L'état voulu signé porte le dirigeant enregistré (`dgEnregistre.utilisateurId
 | Point | Choix pris dans le code |
 |---|---|
 | L'état signé porte-t-il le nom du nouveau dirigeant ? | Non : une empreinte de son adresse. Le nom n'apparaît qu'une fois la personne entrée |
-| Avis envoyés pendant l'attente, sans nom connu | « Le nouveau dirigeant n'est pas encore entré dans Prospera. » à la place du nom ; textes à faire relire par Fable |
+| Avis envoyés pendant l'attente, sans nom connu | Deux textes à part, écrits par Fable le 31/12 : « Le nouveau dirigeant n'est pas entré dans Prospera : son nom n'y est pas connu. » Un ancien dont le compte n'existe plus est dit « l'ancien dirigeant » |
 | L'ancien est remis pendant l'attente : qui est avisé ? | Lui seul |
 | L'heure des avis | Celle du pays de l'entreprise : UTC+1 pour huit pays, sinon l'heure de Lomé |
 | L'essai suit-il ? | Non, le réel seul |
