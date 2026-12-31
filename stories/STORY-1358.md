@@ -87,6 +87,11 @@ Dans celle de la console, `docs/mockups/ap-02-organisations.html` (`#panel-lettr
 - **BFF :** adresse et corps exacts, 409 et 422 relayés avec `code` et `details`, 403 sans le droit et sans appel, 404 sur `social-tg` sans appel, noms des auteurs.
 - **Console :** unitaires, parcours simulé avec captures, gate réel (noter, annuler, revoir « à relire »).
 
+## Livré avec, pour AP-52 (arbitrages du 31/12)
+Les deux premiers commits de la branche du cabinet, avant le code de cette story :
+- `GET /cabinet/modele-lettre` ne rend plus `base.source` : la source d'une version se lit dans la console seulement. Un essai prouve qu'elle n'est ni dans le modèle du cabinet, ni dans sa lettre, ni dans le PDF.
+- Le pied de la 2026.1 devient « Modèle de base {version} · version {lettre} » : ni l'éditeur, ni l'outil, ni l'empreinte (elle est sur la page d'acceptation). La 2026.1 change sur place, sans version nouvelle.
+
 ## Ordre de fusion
 Après AP-52 et STORY-1356 : cabinet, puis BFF, puis écran. Un écran en avance ne montre ni bouton ni phrase.
 
