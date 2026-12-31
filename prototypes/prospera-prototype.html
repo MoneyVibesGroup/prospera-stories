@@ -6919,6 +6919,13 @@
     /* Tiroir fermé, le ruban ne se voit pas : le titre de la page commence par « Mode démo ». */
     .cq-cadre[data-essai="1"] .cq-titre-demo { display: inline; }
   }
+  @container cq (max-width: 40rem) {
+    /* À côté, il ne laissait plus la place de lire le nom de la page. */
+    .cq-cadre[data-essai="1"] .cq-titre-demo { display: block; font-size: 0.7rem; line-height: 1.2; }
+    .cq-cadre .cq-titre-demo .cq-point { display: none; }
+    .cq-cadre .topbar { gap: 0.6rem; }
+    .cq-cadre .topbar .title h1 { font-size: 1.05rem; }
+  }
   .cq-zone { display: flex; flex-direction: column; }
   .cq-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.85rem; padding: 0.7rem 1.15rem; border-bottom: 1px solid var(--border); }
   .cq-bandeau > div { flex: 1 1 12rem; min-width: 0; }
@@ -23438,7 +23445,7 @@
           <div class="main">
             <header class="topbar">
               <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
-              <div class="title"><h1><span class="cq-titre-demo">Mode démo · </span><span id="mrcTitre"></span></h1></div>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo<span class="cq-point"> · </span></span><span id="mrcTitre"></span></h1></div>
               <div class="actions">
                 <div class="usermenu">
                   <button class="trigger" id="mrcNom" type="button"></button>
@@ -23741,7 +23748,7 @@
           <div class="main">
             <header class="topbar">
               <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
-              <div class="title"><h1><span class="cq-titre-demo">Mode démo · </span><span id="mpcTitre"></span></h1></div>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo<span class="cq-point"> · </span></span><span id="mpcTitre"></span></h1></div>
               <div class="actions">
                 <div class="usermenu">
                   <button class="trigger" id="mpcNom" type="button" aria-haspopup="menu" aria-expanded="false"></button>
@@ -24638,7 +24645,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
                 </button>
                 <div class="title">
-                  <h1><span class="cq-titre-demo">Mode démo · </span>Articles</h1>
+                  <h1><span class="cq-titre-demo">Mode démo<span class="cq-point"> · </span></span>Articles</h1>
                   <p>Stock</p>
                 </div>
                 <div class="actions">
