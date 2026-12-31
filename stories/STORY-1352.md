@@ -1,6 +1,6 @@
 # STORY-1352 : un message accepté puis perdu ne laisse ni la relance ni la facture « envoyées »
 
-Status: code — fiche et code écrits le 2026-12-24 par la session A en relais du groupe D ; non fusionnés. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28), PR **#30**, puis l'étage `MNV-suivi-ventes-refaire` (PR **#31**, D-1352-10) ; catalogue des faits, prospera-plateforme, branche `MNV-1352-facture-non-remise`. Annoncée d'abord sous un autre numéro, pris depuis par les sinistres.
+Status: done — fusionnée le 2026-12-30 dans la chaîne ventes #35 (dev `cf424db`), catalogue des faits par plateforme #99. Fiche et code écrits le 2026-12-24 par la session A en relais du groupe D. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28), PR **#30**, puis l'étage `MNV-suivi-ventes-refaire` (PR **#31**, D-1352-10) ; catalogue des faits, prospera-plateforme, branche `MNV-1352-facture-non-remise`. Annoncée d'abord sous un autre numéro, pris depuis par les sinistres.
 
 **Dépôt :** `prospera-ventes-service` (module `facturation`, factures de la PME). **Dépend de :** 1186 (port d'envoi), 1188 (envoi, relances), 1185 (manifeste). **Lit :** `notification.envoi.echoue` (`prospera-notification-service`). **Publie :** `facturation.facture.non-remise`.
 
