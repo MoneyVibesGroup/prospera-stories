@@ -26,7 +26,7 @@ vient d'accepter, il la supprime. (La première version de cette fiche disait à
 
 ## Textes de travail (Fable)
 - Bouton : « Annuler l'invitation »
-- Fenêtre : « Annuler l'invitation de {adresse} ? Le lien reçu ne marchera plus. Vous pourrez inviter cette personne de nouveau. » (AC-2 est tenu par auth, la phrase reste)
+- Fenêtre : « Annuler l'invitation de {adresse} ? Le lien reçu ne marchera plus. Vous pourrez inviter cette personne de nouveau. » (AC-2 est tenu par auth). **Au cabinet seulement** : la coque n'a pas encore d'écran pour inviter, elle dit « Le lien reçu ne marchera plus. » (arbitré le 31/12). L'écran pour inviter remettra la phrase.
 - Réussite : « Invitation annulée. »
 
 - L'autre bouton de la fenêtre : « Garder l'invitation ». « Annuler », à côté d'« Annuler l'invitation », se lirait à l'envers.
@@ -47,13 +47,16 @@ vient d'accepter, il la supprime. (La première version de cette fiche disait à
 - Un droit retiré à un rôle composé de la plateforme, sans changer le rôle de la personne, reste dans son jeton 15 minutes au plus.
 - Si l'invité annulé est le dirigeant enregistré, il faut en désigner un nouveau (support ou ordre de Money Vibes) pour rouvrir le droit de
   consentir. Supprimer cet invité avait déjà cet effet.
-- La coque n'a pas encore d'écran pour inviter : « Vous pourrez inviter cette personne de nouveau » est vrai du service, pas encore d'un bouton
-  de la coque. Le cabinet a ce bouton.
 
 ## Fait avec, au cabinet (STORY-1465)
 - « Suspendre l'accès » devient « Désactiver le compte », « Suspendu » devient « Désactivé », avec l'effet dit avant de confirmer.
 - Sur sa propre ligne, ni désactiver, ni supprimer : auth le refuse.
 - Sur un téléphone, les actions d'un membre restent à l'écran.
+- « Supprimer » dit encore « (suppression logique) ». Le texte arbitré le 31/12 n'est pas posé : lu dans le code, un compte supprimé ne se réactive
+  pas (auth répond 404), et ce qu'il a fait reste ; mais **pas à son nom** au cabinet. La liste des membres ne rend plus la personne, et
+  l'écran écrit « par un ancien membre du cabinet ». Texte proposé, à arbitrer : « Supprimer {name} du cabinet ? Cette personne ne pourra plus se
+  connecter, et son compte ne se réactive pas. Ce qu'elle a fait reste, sous « ancien membre du cabinet ». Si elle est seulement partie,
+  désactivez plutôt son compte. »
 
 ## Où c'est
 Coque : prospera-app, branche `STORY-1472-annuler-une-invitation`, au-dessus de #40. Cabinet : prospera-frontend-expert-comptable, branche
