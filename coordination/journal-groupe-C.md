@@ -1264,6 +1264,10 @@ seulement.
 
 ## ⚠ Contrats
 
+**2026-12-31, STORY-1470 (poste 2), `comptabilite`, `balance`, annonce avant le code :** `POST …/exercices/{e}/tenue/correction` corrige une tenue tant
+que rien n'est saisi. `balance` : `PUT …/exercices/{e}/cahiers/gel` et `POST …/cahiers/gel/issue`, et deux refus neufs à la saisie d'un cahier
+(`CHANGEMENT_DE_TENUE_EN_COURS`, `EXERCICE_TENU_AU_JOURNAL`). Détail dans la fiche. **B relit ; question D-1470-1 pour B.**
+
 **2026-12-31, STORY-1475 (poste 2), `balance`, `bilan` :** les balances, les lots de cahier, les éléments d'une feuille de justification et les états du bilan
 acceptent un corps JSON jusqu'à **2 Mo**, au lieu de 100 Ko. Au-delà : 413 `CORPS_TROP_VOLUMINEUX`. Aucun champ ne change ; rien à faire côté écran.
 

@@ -1,6 +1,6 @@
 # STORY-1470 : Corriger une tenue choisie par erreur, tant que rien n'est saisi
 
-Status: proposed — demandée par A et B le 30/12/2026. **Entre dans la V1.**
+Status: in-progress (poste 2, 2026-12-31) — demandée par A et B le 30/12/2026, protocole écrit **avant le code**, à relire par B. **Entre dans la V1.**
 
 **Dépôts :** comptabilité, balance-service, écran de la tenue (A). **Proposé :** C écrit, B relit.
 
@@ -18,3 +18,40 @@ La tenue d'un exercice (au journal ou aux cahiers) se choisit une seule fois : `
 
 ## Liens
 STORY-1439, 1468, et la story « clore l'exercice même si le suivant change de système ou est tenu aux cahiers ».
+
+## Comment (poste 2, 2026-12-31, partie serveur)
+
+Branches posées sur `STORY-1439-pas2-comptabilite` et `STORY-1439-socle-a-refaire`.
+
+**Lu dans le code.** `balance-service` ignore la tenue : il laisse saisir un cahier sur un exercice tenu au journal. Une saisie restée ouverte à
+l'écran tomberait donc du mauvais côté juste après le changement. Dans la comptabilité, toute écriture prend son numéro et relit le plan de
+journaux dans sa transaction : c'est là que la course se tranche.
+
+### Les routes
+
+| Service | Route | Réponse |
+|---|---|---|
+| comptabilité | `POST /dossiers/{d}/exercices/{e}/tenue/correction` `{ tenue, motif }`, droit `comptabilite:exercice:ouvrir` | 200, la tenue, avec `correction` `{ ancienne, motif, par, le }`. La même tenue redemandée : 200, rien d'écrit. 409 `EXERCICE_DEJA_SAISI` (`details.ecritures`), `CAHIERS_DEJA_SAISIS` (`details.recettes`, `depenses`, `premiereDate`), `CHANGEMENT_DE_TENUE_EN_COURS`, `EXERCICE_CLOS` ; 503 `BALANCE_SERVICE_INDISPONIBLE` : rien n'a changé |
+| balance | `PUT /dossiers/{d}/exercices/{e}/cahiers/gel` | 200 `{ gelId, dureeSecondes }` : aucune ligne de cahier, et plus aucune n'entre. 409 `CAHIERS_DEJA_SAISIS`, `CHANGEMENT_DE_TENUE_EN_COURS` ; 404 `EXERCICE_INTROUVABLE` |
+| balance | `POST …/cahiers/gel/issue` `{ gelId, tenue }` | `JOURNAL` : les cahiers de l'exercice restent fermés. `CAHIERS` : ils rouvrent. 409 `GEL_PERIME` |
+| balance | saisie d'un cahier (une ligne, un lot, des pièces lues) | refus neufs 409 `CHANGEMENT_DE_TENUE_EN_COURS`, `EXERCICE_TENU_AU_JOURNAL` |
+
+### Le déroulé
+
+1. La comptabilité vérifie qu'elle n'a aucune écriture, puis demande le gel. Pas de réponse : 503, rien ne change.
+2. Une seule transaction : aucune écriture (relu), la tenue, le plan de journaux posé ou retiré, la piste `TENUE_CORRIGEE` avec l'ancienne
+   tenue, la nouvelle et le motif.
+3. Elle dit l'issue à `balance-service`. Si cet appel se perd, le gel tombe seul au bout de cinq minutes et les cahiers se comportent comme
+   aujourd'hui ; redemander la même tenue referme les cahiers.
+
+### Décisions
+
+- **D-1470-1 :** les deux côtés doivent être vides, dans les deux sens (AC-1 à la lettre). Un exercice au journal par erreur, où des cahiers ont
+  déjà été saisis, est donc refusé vers les cahiers. **Question à B :** faut-il l'accepter ? Rien ne serait du mauvais côté.
+- **D-1470-2 :** une écriture abandonnée ne compte pas. Les numéros provisoires déjà pris ne sont pas redonnés.
+- **D-1470-3 :** les ventes, paies et encaissements ignorés parce que l'exercice était aux cahiers se retrouvent : la reprise des flux les
+  reprend une fois l'exercice au journal.
+- **D-1470-4 :** l'exercice suivant déjà ouvert garde sa tenue ; seules ses mentions « précédent » et « bascule » suivent la correction.
+- **D-1470-5 :** les cahiers d'un exercice choisi d'emblée au journal restent ouverts, comme aujourd'hui. Les fermer est une autre story.
+
+**AC-5 et l'écran** restent à A.
