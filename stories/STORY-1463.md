@@ -47,7 +47,8 @@ geste est sans danger et apprend ce qui s'est passé.
 
 - **Les adresses `/devis` et `/facture`** sont celles des messages déjà envoyés, pas `/p/facturation/…` comme le veut AD-18 : même écart que
   `/accept-invitation` (STORY-1453).
-- **`facturation` entre au registre de la coque sans écran** : ni ligne au menu, ni page sous `/m/facturation`, qui reste « non installé ». Le
+- **`facturation` entre au registre de la coque sans écran** : ni ligne au menu, ni page sous `/m/facturation`, qui dit
+  « Cette page n'existe pas dans votre installation. » (arbitré le 31/12 : « non installé » serait faux). Le
   descripteur ne déclare que ses deux pages publiques, et un essai vérifie que chaque page publique est déclarée.
 - **AC-5** : `coque.json` reçoit aussi les deux pages de STORY-1453 (`/accept-invitation`, `/reinitialiser-mot-de-passe`), livrées par la même
   image. ⛔ À ne publier qu'avec une image de la coque qui porte 1453 et 1463.
@@ -58,7 +59,11 @@ geste est sans danger et apprend ce qui s'est passé.
 
 - La facture ne se paie pas en ligne, et sa page ne montre ni les lignes ni le PDF : le service ne les rend pas.
 - Un lien de facture ne finit jamais : il sert toute la vie de la facture (D-1188-3). AC-3 ne concerne donc que le lien inconnu, pour elle.
-- La coque n'a pas encore d'écran pour ENVOYER un devis ou une facture : les liens viennent du service, ou de l'application du cabinet.
+- La coque n'a pas d'écran pour ENVOYER un devis ou une facture, et n'en aura pas (arbitré le 31/12) : c'est FE-176 et FE-177.
+- **Aucune application n'envoie de lien chez un client installé, aujourd'hui.** « Mes ventes » est dans l'application du cabinet, sur le
+  téléphone du dirigeant (`/espace`), et masqué tant que FE-176 n'est pas faite ; or cet espace n'est pas livré chez un client en 1.0
+  (`raccordements/prospera-cabinet.json`). Les deux pages y sont donc prêtes, mais sans rien à montrer.
+- Chez un cabinet, `/devis` et `/facture` sont servies par l'application du cabinet, à la racine ; la coque les sert pour les autres métiers.
 
 ## Dépend de
 
