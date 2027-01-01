@@ -116,11 +116,12 @@ Joué le 01/01/2027, à l'outil léger, sur les têtes réunies avec STORY-1406 
 
 | Dépôt | Essais, sans échec | Fautes volontaires, toutes vues |
 |---|---|---|
-| centrale | 14 fichiers, 446 essais, dont 66 de cette story | 77, et les 42 de STORY-1406 |
+| centrale | 16 fichiers, 454 essais, dont 66 de cette story | 77, et les 48 de STORY-1406 |
 | notification | 1604, sur les quatre fichiers touchés | 20 |
-| BFF | 186, et 138 des routes du parc | 39, les 34 de STORY-1406 et 23 de STORY-1434 |
+| BFF | 189, 138 des routes du parc et 54 du contrat publié | 39, les 36 de STORY-1406 et 23 de STORY-1434 |
 | console | 69 des phrases, 16 de la liste | 29 |
 
+Après la dernière reprise de STORY-1406 (`remisLe`), seules les fautes de STORY-1406 et les deux d’`ordres.ts` ont été rejouées : elle ne touche pas les fichiers des autres.
 Un contrôle compare les dépôts : 16 natures de la centrale, chacune a son nom au BFF et sa phrase à la console.
 Pas joué : les types, eslint, Jest et Vitest réels, les suites entières, les images, la vraie pile.
 
