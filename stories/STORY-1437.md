@@ -1,6 +1,6 @@
 # STORY-1437 : corriger les dates d'un exercice, puis refuser ceux qui se chevauchent
 
-Status: in-progress — partie serveur, poste 2, 2027-01-01 : les six services sont codés, PR non fusionnées (dossier repris par C, balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291). ⛔ **Relues par C et B : sept défauts bloquants à corriger dans balance et fiscal, rien ne s'intègre avant.** AC-8 et AC-11 codés côté dossier (#94), à écrire dans les cinq services pour AC-11. Restent ensuite l'intégration et l'écran (A). Fiche écrite le 2026-12-26 par C, relue par A. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
+Status: in-progress — partie serveur, poste 2, 2027-01-01 : les six services sont codés, PR non fusionnées (dossier repris par C, balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291). ✅ **Les points de C et de B sont corrigés, à relire par C et B (« Corrections livrées », en fin de fiche).** AC-8 et AC-11 codés partout. Restent l'intégration et l'écran (A). Fiche écrite le 2026-12-26 par C, relue par A. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
 
 **Nature :** manque trouvé en écrivant STORY-1436. **Complexité :** grande (plusieurs services lisent ces dates).
 **Dépôts :** `dossier-service`, les services qui gardent les exercices (`balance-service`, `bilan-service`, `document-service`, `prospera-comptabilite-service`, `prospera-fiscal-service`… liste à établir), `prospera-frontend-expert-comptable`.
@@ -514,4 +514,57 @@ lu après, sur un autre topic, ne doit pas le recréer. Assurance et microfinanc
 - **D-1437-18.** La décision d'axes n'est pas un contenu, et elle reste au dossier : elle est datée, elle ne dépend pas de l'exercice.
 - **D-1437-19.** Ce sont les services qui disent « vide », pas les états du portefeuille, qui peuvent être en retard. Ces états partent avec l'exercice.
 
-**Reste :** les trois routes et le fait dans les cinq services, en même temps que les corrections demandées par C et B ; l'écran.
+**Reste :** l'écran, et les essais des six services ensemble. Les cinq services sont livrés ci-dessous.
+
+## Corrections livrées après les relectures de C et B, et suppression (poste 2, 2027-01-01)
+
+Mêmes branches, mêmes PR. Chaque service a les trois routes `…/suppression/…` et lit `dossier.exercice.supprime`.
+
+| Service | Points corrigés | À savoir |
+|---|---|---|
+| balance #246 | B1 à B4, C1 et suivants | une règle automatique refuse tout dépôt qui écrirait sans relire l'accord. Refus neuf : `409 VERSION_PRISE_PAR_UN_AUTRE_EXERCICE` |
+| fiscal #149 | F1 à F3 et les suivants | `migrate:exercice-des-declarations` à jouer **une fois** au déploiement. Un acompte sans date connue bloque la correction |
+| bilan #278 | E1 et suivants, points communs | écriture partie sur les anciennes dates : `409 EXERCICE_REDATE` |
+| comptabilité #104 | G1 à G5 et les deux mineurs | `EXERCICE_DATES_CORRIGEES` porte `accordId` et `version`, comme demandé par B |
+| document #77 | D1, jeton réservé à `dossier-service` | 503 `EXERCICE_PAS_A_JOUR` si la copie de l'exercice manque ou diffère |
+| manifestes #2291 | la comptabilité lit cinq faits des exercices | à fusionner avec le code |
+
+### Décisions
+
+- **D-1437-20 (comptabilité, à relire par B).** La seule ouverture de l'exercice n'est pas un contenu. À la suppression, la tenue est gardée et marquée supprimée : la garde de D-975-6 réserve l'effacement
+  au module d'effacement, et la piste reste vérifiable. Elle n'apparaît plus nulle part.
+- **D-1437-21 (bilan, à relire par C).** Une écriture de consolidation annulée compte comme contenu et empêche la suppression. Un budget retiré, non.
+- **D-1437-22 (balance, à relire par C).** Le déficit du premier exercice d'une année ne s'impute pas sur le second de la même année : il est rangé par année d'origine.
+
+### Limites connues
+
+- **Import de STORY-1173 (à C).** G3 remet dans le fichier des écritures les paires annulées hors des dates. L'import refuse ces lignes (`DATE_HORS_EXERCICE`) : ce fichier ne se réimporte pas tel quel
+  dans un exercice aux dates corrigées.
+- **Comptabilité.** Si une correction expire sans être abandonnée par `dossier-service`, les brouillards en attente n'entrent dans leur exercice qu'au prochain fait ou à la prochaine ouverture.
+- **D-1437-11** attend toujours le fiscaliste.
+
+### Pour l'écran (A)
+
+- Nouvelle route de `document-service` : `GET /dossiers/{dossierId}/exercices/dates/suites`, réponse `{ piecesEnAttente: { pieces, premiereDate, derniereDate } | null }`.
+- Refus à traduire : `EXERCICE_DATES_CORRIGEES`, `EXERCICE_REDATE`, `VERSION_PRISE_PAR_UN_AUTRE_EXERCICE`, `LIASSE_A_REVOIR`, `BALANCE_AUX_ANCIENNES_DATES`.
+
+### Au déploiement (B, poste 1)
+
+- Topic `dossier.exercice.supprime` à créer et à ouvrir aux cinq services.
+- Groupe de la comptabilité `comptabilite-dates-des-exercices` : il lit maintenant `ouvert`, `dates-corrigees`, `clos`, `rouvert` et `supprime`.
+- Comptabilité #104 : après la suite de B (`MNV-suite-comptabilite`, manifeste 0.37.0).
+
+### Preuves
+
+Vrai MongoDB, saisies et accords simultanés compris. Les faits `ouvert`, `dates-corrigees` et `clos` sont joués dans tous les ordres. Dans chaque service, des règles retirées exprès font rougir les essais.
+Aucun rouge ne vient d'un défaut connu de la story.
+
+| Service | Verts | Rouges |
+|---|---|---|
+| balance | unitaire 7 341, HTTP 2 782 | 1 et 3, identiques sans la story |
+| fiscal | unitaire 5 800, HTTP 521, dates 43 | 14 en conformité MongoDB, identiques sans la story |
+| bilan | unitaire 17 517, HTTP 4 358 | 4 : trois identiques sans la story, le quatrième compare le manifeste `financement`, non touché |
+| comptabilité | unitaire 3 073, socle 208 (parties touchées seulement) | 1, jusqu'à la fusion de #2291 |
+| document | unitaire 2 404, HTTP 347 (deux rejoués à part) | 4 identiques sans la story ; 3 dans `ged`, qui attendent un numéro « 2026 » |
+
+**Pas prouvé ici.** Docker, un vrai Kafka, les six services ensemble. GitHub n'a lancé aucune vérification sur ces PR.

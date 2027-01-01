@@ -174,7 +174,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | **code** (31/12) : à intégrer par le poste 1 | bilan #277 |
-| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **en cours** (01/01/2027) : codée, relue, **corrections de C et B à faire par le poste 2 avant toute intégration** ; AC-8 et AC-11 codés côté dossier | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291, dossier #94 |
+| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **code** (01/01/2027) : points de C et B corrigés, suppression ajoutée partout ; **prêt**, à relire par C et B, puis à intégrer | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291, dossier #94 |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
@@ -253,13 +253,13 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 44 | STORY-1452 ne pas relancer un client déjà réglé | comptabilité #101, ventes #37 (ordre libre) | STORY-1469 (comptabilité #100) ; topic `comptabilite.reglement-de-facture.change` à créer s'il manque | — |
 | 45 | STORY-1440 banques et pièces ajoutées par Money Vibes | bilan #277 (base `STORY-1475-sur-la-chaine`) | toute la chaîne bilan (#274, #275, #276) ; rebase sur `dev` ; B branche `preteurs:verifier` | — |
 | 46 | STORY-1437 corriger les dates d'un exercice, partie `dossier-service` | dossier #93 (base `STORY-1439-pas3-dossier`) | dossier #86, #87, #89 ; topic `dossier.exercice.dates-corrigees` à créer ; `SERVICES_DES_EXERCICES` et `JETON_DES_EXERCICES` à poser quand les autres services sont livrés | — |
-| 47 | STORY-1437, `balance-service` | balance #246 (base `STORY-1477-solder-l-ouverture`) | balance #238 et #245 ; `JETONS_DE_SERVICE=dossier-service:<jeton>` et `DOSSIER_SERVICE_URL` | — |
-| 48 | STORY-1437, `bilan-service` | bilan #278 (base `MNV-1440`) | bilan #277 ; les mêmes variables | — |
-| 49 | STORY-1437, `fiscal-service` | fiscal #149 (base `story-1461-depot-rectificatif`) | fiscal #146 ; `JETONS_DE_SERVICE` | — |
-| 50 | STORY-1437, comptabilité | comptabilité #104 (base `MNV-1452`) | comptabilité #98 → #101 ; `JETONS_DE_SERVICE` | — |
-| 51 | STORY-1437, `document-service` | document #77 (base `story-1432-ordre-des-messages`) | document #74 ; `JETONS_DE_SERVICE` | — |
+| 47 | STORY-1437, `balance-service` | balance #246 (base `STORY-1477-solder-l-ouverture`) | **prêt** ; balance #238 et #245 ; `JETONS_DE_SERVICE=dossier-service:<jeton>` et `DOSSIER_SERVICE_URL` | — |
+| 48 | STORY-1437, `bilan-service` | bilan #278 (base `MNV-1440`) | **prêt** ; bilan #277 ; les mêmes variables | — |
+| 49 | STORY-1437, `fiscal-service` | fiscal #149 (base `story-1461-depot-rectificatif`) | **prêt** ; fiscal #146 et #148 ; `JETONS_DE_SERVICE` ; jouer `migrate:exercice-des-declarations` une fois | — |
+| 50 | STORY-1437, comptabilité | comptabilité #104 (base `MNV-1452`) | **prêt** ; comptabilité #98 → #101, puis la suite de B (`MNV-suite-comptabilite`) ; `JETONS_DE_SERVICE` | — |
+| 51 | STORY-1437, `document-service` | document #77 (base `story-1432-ordre-des-messages`) | **prêt** ; document #74 ; `JETONS_DE_SERVICE` | — |
 | 52 | STORY-1437, manifestes | stories #2291 | avec le code des lignes 47 à 50, après les manifestes de STORY-1446 | — |
-| 53 | STORY-1437, chevauchement à l'ouverture et suppression | dossier #94 (base `c-1437-dossier`) | **en dernier** : les lignes 47 à 52 corrigées et intégrées, avec les routes de suppression dans les cinq services ; topic `dossier.exercice.supprime` à créer | — |
+| 53 | STORY-1437, chevauchement à l'ouverture et suppression | dossier #94 (base `c-1437-dossier`) | **en dernier** : les lignes 47 à 52 intégrées ; topic `dossier.exercice.supprime` à créer | — |
 
 **Groupe B**
 
@@ -405,6 +405,9 @@ et le pays ; (b) la **compagnie adverse** d’un dossier de recours. Tous deux e
 manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
+
+**Réponse du poste 2 (01/01, soir) : c'est prêt.** Tous les points de C et de B sont corrigés sur les mêmes branches, et les cinq services ont la suppression d'un exercice vide. Le détail est à la fin de la
+fiche, « Corrections livrées ». À relire : par B, la tenue marquée supprimée et non effacée (D-1437-20) ; par C, D-1437-21, D-1437-22 et la limite de l'import de STORY-1173.
 
 **01/01, groupe C : STORY-1437, les cinq PR sont relues, aucune ne s'intègre encore.** Sept défauts bloquants, quatre dans `balance` (#246) et trois dans `fiscal` (#149) ; `bilan` (#278), `comptabilité` (#104)
 et `document` (#77) ont des points à corriger avant l'intégration. Le détail et les preuves attendues sont à la fin de la fiche, « Relecture de C (2027-01-01) ». Les trois plus graves : si l'ouverture du nouvel
