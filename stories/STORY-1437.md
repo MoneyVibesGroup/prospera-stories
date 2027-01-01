@@ -1,6 +1,6 @@
 # STORY-1437 : corriger les dates d'un exercice, puis refuser ceux qui se chevauchent
 
-Status: code — partie serveur, poste 2, 2027-01-01 : les six services sont codés, PR non fusionnées (dossier repris par C, balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291). Restent l'intégration, l'écran (A), puis AC-8 et AC-11 dans une PR à part. Fiche écrite le 2026-12-26 par C, relue par A. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
+Status: in-progress — partie serveur, poste 2, 2027-01-01 : les six services sont codés, PR non fusionnées (dossier repris par C, balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291). ⛔ **Relues par C et B : sept défauts bloquants à corriger dans balance et fiscal, rien ne s'intègre avant.** AC-8 et AC-11 codés côté dossier (#94), à écrire dans les cinq services pour AC-11. Restent ensuite l'intégration et l'écran (A). Fiche écrite le 2026-12-26 par C, relue par A. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
 
 **Nature :** manque trouvé en écrivant STORY-1436. **Complexité :** grande (plusieurs services lisent ces dates).
 **Dépôts :** `dossier-service`, les services qui gardent les exercices (`balance-service`, `bilan-service`, `document-service`, `prospera-comptabilite-service`, `prospera-fiscal-service`… liste à établir), `prospera-frontend-expert-comptable`.
@@ -475,3 +475,43 @@ Lu dans le code de #104 (`6195ce6`), aucun essai lancé. À corriger sur la mêm
 
 **Intégration.** La base `MNV-1452` est déjà réunie dans la suite de la comptabilité de B (`MNV-suite-comptabilite`, manifeste 0.37.0). Après sa fusion, #104 se repose sur `dev`, et son manifeste prend la version
 suivante. B pose `JETONS_DE_SERVICE` et le topic au déploiement.
+
+## Dernier morceau : ouvrir sans chevaucher, supprimer un exercice vide (poste 2, 2027-01-01)
+
+Branche `MNV-1437-fin` de `dossier-service` (PR #94), posée sur `c-1437-dossier` (reprise de C). **À intégrer en dernier**, quand les cinq services répondent aux deux contrats (D-1437-9).
+
+### AC-8 : le chevauchement à l'ouverture
+
+Jugé dans la transaction, après le tour du dossier, contre tous les exercices : ouverts, clos et repris. Refus `409 EXERCICES_QUI_SE_CHEVAUCHENT`, avec `details.exercices[]`. Un trou reste permis, sauf entre deux exercices
+ouverts (STORY-1439).
+
+### AC-11 : le contrat de la suppression, à écrire dans chaque service
+
+Mêmes règles que l'accord des dates (jeton de service, K-1, K-6, K-7, K-8, K-9), sur trois routes à part. Un service qui ne les connaît pas encore répond 404 : il vaut un muet, rien n'est supprimé.
+
+| Route, sous `/api/v1` | Rôle |
+|---|---|
+| `POST /service/exercices/{exerciceId}/suppression/examen` | dit ce que le service garde, n'écrit rien |
+| `PUT /service/exercices/{exerciceId}/suppression/accords/{accordId}` | le même examen ; si tout est vide, plus rien ne se crée sur cet exercice |
+| `DELETE /service/exercices/{exerciceId}/suppression/accords/{accordId}` | la suppression n'a pas eu lieu : `204`, même si l'accord n'existe plus |
+
+Corps : `{ orgId, dossierId, version }`. Réponse `200` : `{ contenu[], dureeSecondes }` (60 au moins, pour un accord donné). Lignes de `contenu` : `SAISIES`, `PIECES`, `ECRITURES`, `BALANCES`, `LIASSES`, `DECLARATIONS`
+avec `nombre` (1 au moins) ; `ELEMENTS` avec `nombre` et `elements[]` en clair ; `CORRECTION_EN_COURS` seul, si un accord de dates ou de suppression tient déjà.
+
+**Fait neuf `dossier.exercice.supprime` v1**, clé `dossierId` : le dernier état de l'exercice, `version` augmentée de un, et `suppression { accordId, par, le }`. Chaque service retire sa copie et **retient l'`exerciceId`** : un `ouvert`
+lu après, sur un autre topic, ne doit pas le recréer. Assurance et microfinance aussi (K-12).
+
+### Pour l'écran (A)
+
+- `GET dossiers/{dossierId}/exercices/{exId}/suppression` : `{ possible, version, contenu[] }`. À appeler à l'ouverture du menu d'un exercice, pas sur toute la liste.
+- `POST` sur la même adresse, avec `{ version }` : `204`. Refus : `EXERCICE_NON_VIDE` (`details.contenu[]`), `EXERCICE_CLOS_NON_SUPPRIMABLE`, `CONFLIT_CONCURRENT`, `EXERCICES_NON_VERIFIES`.
+
+### Décisions
+
+- **D-1437-15.** Tout membre affecté au dossier peut supprimer un exercice vide : il peut déjà l'ouvrir. Un exercice clos, repris compris, ne se supprime pas.
+- **D-1437-16.** La réouverture ne juge pas le chevauchement : deux anciens exercices qui se touchent doivent pouvoir se rouvrir pour être corrigés.
+- **D-1437-17.** La phrase du chevauchement dit « une fin avant le … » quand l'exercice demandé est plus ancien que l'autre (exercice repris), au lieu de « un début après le … ».
+- **D-1437-18.** La décision d'axes n'est pas un contenu, et elle reste au dossier : elle est datée, elle ne dépend pas de l'exercice.
+- **D-1437-19.** Ce sont les services qui disent « vide », pas les états du portefeuille, qui peuvent être en retard. Ces états partent avec l'exercice.
+
+**Reste :** les trois routes et le fait dans les cinq services, en même temps que les corrections demandées par C et B ; l'écran.

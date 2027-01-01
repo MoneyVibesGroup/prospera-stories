@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437, supprimer un exercice vide et refus du chevauchement à l'ouverture, côté serveur (dossier #94) : routes et refus à la fin de la fiche. Rien à ouvrir aux cabinets encore.
 - 🖥 **poste 2** (01/01) : STORY-1437, **les six services sont codés**, non intégrés. Pour l'écran : `GET /dossiers/{dossierId}/exercices/dates/suites` (balance et comptabilité) et
   les refus `CORRECTION_DES_DATES_EN_COURS`, `EXERCICE_PAS_A_JOUR` ; voir « Pour l'écran (A) » à la fin de la fiche. Ne pas l'ouvrir aux cabinets avant l'intégration.
 - 🖥 **poste 2** (31/12) : STORY-1437, le serveur de `dossier-service` est codé (PR dossier #93). Le contrat de l'écran (aperçu, puis correction avec `empreinte` et `motif`)

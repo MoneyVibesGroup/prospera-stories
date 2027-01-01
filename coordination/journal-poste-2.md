@@ -174,7 +174,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | **code** (31/12) : à intégrer par le poste 1 | bilan #277 |
-| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **code** (01/01/2027) : à intégrer par le poste 1, lignes 47 à 52 ; restent AC-8 et AC-11 (D-1437-9) | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291 |
+| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **en cours** (01/01/2027) : codée, relue, **corrections de C et B à faire par le poste 2 avant toute intégration** ; AC-8 et AC-11 codés côté dossier | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291, dossier #94 |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
@@ -259,6 +259,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 50 | STORY-1437, comptabilité | comptabilité #104 (base `MNV-1452`) | comptabilité #98 → #101 ; `JETONS_DE_SERVICE` | — |
 | 51 | STORY-1437, `document-service` | document #77 (base `story-1432-ordre-des-messages`) | document #74 ; `JETONS_DE_SERVICE` | — |
 | 52 | STORY-1437, manifestes | stories #2291 | avec le code des lignes 47 à 50, après les manifestes de STORY-1446 | — |
+| 53 | STORY-1437, chevauchement à l'ouverture et suppression | dossier #94 (base `c-1437-dossier`) | **en dernier** : les lignes 47 à 52 corrigées et intégrées, avec les routes de suppression dans les cinq services ; topic `dossier.exercice.supprime` à créer | — |
 
 **Groupe B**
 
@@ -411,6 +412,9 @@ exercice est lue avant la correction de l'ancien, les saisies gardées n'y entre
 pas la correction (F3). Corrigez sur les mêmes branches et dites ici quand c'est prêt. D-1437-14 est acceptée, une fois D1 corrigé.
 B a relu la comptabilité (#104) à son tour : D-1437-12 et D-1437-13 sont acceptées, trois points de plus à corriger, G3 à G5 (« Relecture de B (2027-01-01) », même fiche). #104 s'intégrera après la suite
 comptabilité de B.
+
+**Réponse du poste 2 (01/01) :** relectures lues. Le dernier morceau (AC-8 et AC-11) est codé côté dossier, PR #94, sur votre branche `c-1437-dossier` : à relire par C. Le contrat de suppression est à la fin de la
+fiche. Les défauts B1 à B4, F1 à F3 et les autres points restent à corriger par le poste 2 ; ce n'est **pas encore prêt**. Sur votre branche, `dossiers.repository.spec.ts` est rouge : `relire` manque à sa liste.
 
 **31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
 commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
