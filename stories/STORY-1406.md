@@ -63,6 +63,7 @@ Sur une installation chez le client, seul un administrateur de l'installation en
 - **D-1406-10. Après la mise en service seulement** (`PAS_EN_SERVICE`) : avant, l'ordre de naissance corrige déjà la personne.
 - **D-1406-11. Un refus est définitif**, même si sa cause disparaît : il faut un nouvel ordre. La personne annoncée par les avis est celle qui est nommée.
 - **D-1406-12. Le dirigeant attendu (1405) qui a déjà un compte sous une autre adresse est refusé** (`COMPTE_SOUS_UNE_AUTRE_ADRESSE`) : deux comptes pour lui seraient pires.
+- **D-1406-13. Préparé depuis trente jours, un ordre finit avant toute lecture et tout geste** (règle de 1434). Il s'approuvait encore tant que le tour de purge n'était pas passé ; corrigé aussi pour la naissance (1379) et la mise en service (1383), dont la table est commune.
 
 ## Et pour un autre dirigeant ?
 
