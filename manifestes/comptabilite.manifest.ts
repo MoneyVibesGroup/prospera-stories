@@ -302,7 +302,7 @@ export const MANIFESTE_COMPTABILITE = {
   // neuf, aucun fait publié neuf, aucune collection neuve.
   // 0.35.0 (2026-12-25, STORY-1355, D) : le fait publié `comptabilite.arrete-de-caisse.signe` (v1), un par signature d'un
   // arrêté de caisse. Aucun droit neuf, aucune route neuve.
-  // 0.36.0 (2026-12-31, STORY-1437, poste 2) : un fait consommé, `dossier.exercice.dates-corrigees` (les écritures au
+  // 0.36.0 (2026-12-31, STORY-1437, poste 2) : cinq faits consommés, `dossier.exercice.*` (les écritures au
   // brouillard laissées dehors attendent l'exercice suivant), et une lecture, `GET …/exercices/dates/suites`. Aucun droit neuf.
   version: '0.36.0',
 
@@ -364,7 +364,10 @@ export const MANIFESTE_COMPTABILITE = {
     'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
     'notification.reporting.remise@1', // STORY-1318 : ce que notification a fait de l'e-mail du reporting, gardé sur l'envoi
     'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
-    'dossier.exercice.supprime@1', // STORY-1437 : l'exercice ouvert par erreur, supprimé
+    'dossier.exercice.supprime@1', // STORY-1437 : un exercice vide supprimé
+    'dossier.exercice.ouvert@1', // STORY-1437 : les écritures en attente sont reprises, comme aux deux suivants
+    'dossier.exercice.clos@1',
+    'dossier.exercice.rouvert@1',
   ],
 
   profilCompose: 'comptabilite',
