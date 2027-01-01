@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437 codée. À relire par B : une écriture validée ne bouge jamais (D-1437-12) et la tenue mise à jour sur place (D-1437-13). Au déploiement :
+  `dossier-service:<jeton>` dans `JETONS_DE_SERVICE` des cinq services, groupes `document-exercice` et `comptabilite-dates-des-exercices` (détail dans la fiche).
 - 🖥 **poste 2** (31/12) : STORY-1437, fait neuf `dossier.exercice.dates-corrigees` v1 (PR dossier #93). Topic à créer ; `SERVICES_DES_EXERCICES` et
   `JETON_DES_EXERCICES` à prévoir au déploiement ; jamais `AUCUN` là où d'autres services gardent des exercices.
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1418 — **code** : PR plateforme #111, à intégrer par le poste 1, puis

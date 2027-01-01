@@ -4,6 +4,8 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437 — **code** : balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291. À relire par C, surtout D-1437-13 et D-1437-14.
+  STORY-1469 : les `lignes` demandées sont dans comptabilité #100, qui peut s'intégrer.
 - 🖥 **poste 2** (31/12) : STORY-1437, l'**assurance** et la **microfinance** gardent une copie des exercices : à abonner au fait neuf `dossier.exercice.dates-corrigees`
   (contrat dans la fiche). Leur groupe s'en charge, le poste 2 ne le fait pas.
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1475 — **code** : PR balance #241, bilan #276, à intégrer par le poste 1 après #240 et #275.

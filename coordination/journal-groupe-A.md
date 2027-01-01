@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437, **les six services sont codés**, non intégrés. Pour l'écran : `GET /dossiers/{dossierId}/exercices/dates/suites` (balance et comptabilité) et
+  les refus `CORRECTION_DES_DATES_EN_COURS`, `EXERCICE_PAS_A_JOUR` ; voir « Pour l'écran (A) » à la fin de la fiche. Ne pas l'ouvrir aux cabinets avant l'intégration.
 - 🖥 **poste 2** (31/12) : STORY-1437, le serveur de `dossier-service` est codé (PR dossier #93). Le contrat de l'écran (aperçu, puis correction avec `empreinte` et `motif`)
   est dans la fiche, « Routes pour l'écran ». **Ne pas ouvrir l'écran aux cabinets avant la livraison des autres services** : la correction répond 503 d'ici là.
 - 🖥 **poste 2** (30/12, accord de l'utilisateur) : STORY-1437, 1440, 1452, 1469 et 1470 réservées, **partie serveur seule** ; leurs écrans

@@ -1,6 +1,6 @@
 # STORY-1437 : corriger les dates d'un exercice, puis refuser ceux qui se chevauchent
 
-Status: in-progress — partie serveur, poste 2, 2026-12-31 : contrat commun ci-dessous ; **`dossier-service` codé, PR #93** ; restent `balance`, `bilan`, comptabilité, fiscal et `document`, un par un. Fiche écrite le 2026-12-26 par C, relue par A, choix et textes arbitrés le même jour. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
+Status: code — partie serveur, poste 2, 2027-01-01 : les six services sont codés, PR non fusionnées (dossier repris par C, balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291). Restent l'intégration, l'écran (A), puis AC-8 et AC-11 dans une PR à part. Fiche écrite le 2026-12-26 par C, relue par A. ⛔ **À livrer avant le premier client : aujourd'hui, une date fausse à l'ouverture ne se corrige pas.**
 
 **Nature :** manque trouvé en écrivant STORY-1436. **Complexité :** grande (plusieurs services lisent ces dates).
 **Dépôts :** `dossier-service`, les services qui gardent les exercices (`balance-service`, `bilan-service`, `document-service`, `prospera-comptabilite-service`, `prospera-fiscal-service`… liste à établir), `prospera-frontend-expert-comptable`.
@@ -345,3 +345,47 @@ Branche `c-1437-dossier` (e10ba4b), posée sur la version unique de `dossier-ser
 - Une date qui n'existe pas (31 juin) est refusée.
 
 Essais légers verts. Contrôles complets et essais sur un vrai MongoDB : en file.
+
+## Livraison des cinq autres services (poste 2, 2027-01-01)
+
+Partie serveur, non fusionnée. Les compléments K-1 à K-11 de C sont suivis ; K-12 reste à l'assurance et à la microfinance.
+
+| PR | Base | Rôle |
+|---|---|---|
+| balance #246 | `STORY-1477-solder-l-ouverture` (#245), avec #238 réunie dedans | juge les cahiers et les balances, garde les lignes tardives, marque les balances à refaire |
+| bilan #278 | `MNV-1440` (#277) | refuse si la liasse est figée ou déposée, suit le nouveau nom, brouillon à revoir |
+| fiscal #149 | `story-1461-depot-rectificatif` (#146) | juge les déclarations sur leur période, recalcule les échéances |
+| comptabilité #104 | `MNV-1452` (#101) | juge les mois clos et les écritures, garde les brouillards tardifs, tenue et nouvelles dates |
+| document #77 | `story-1432-ordre-des-messages` (#74) | les pièces suivent les dates, compte les pièces gardées |
+| stories #2291 | `main` | manifestes : **à fusionner avec le code**, après ceux de STORY-1446 |
+
+**Prouvé ici**, sur un vrai MongoDB, accord et saisie au même instant compris : balance 20 essais, bilan 24, fiscal 26, comptabilité 23, document 9. Suites unitaires
+complètes : les rouges restants sont dits dans chaque PR. Mutations jouées sauf sur `fiscal`.
+
+**Pas prouvé ici.** Docker, un vrai Kafka, et les six services ensemble.
+
+### Décisions
+
+- **D-1437-10 (K-1).** À la fin de la durée, le premier geste sur l'exercice est encore refusé ; le service relit alors le dossier avec le jeton du membre, et le geste suivant passe si la
+  correction n'a pas eu lieu.
+- **D-1437-11 (fiscal, à confirmer par le fiscaliste).** Un acompte se juge à sa date limite. Déposer une déclaration mensuelle ou trimestrielle attend aussi pendant une correction.
+- **D-1437-12 (comptabilité, à relire par B).** Seuls les brouillards peuvent attendre l'exercice suivant ; ils y prennent un numéro à lui. Une écriture validée hors des dates bloque, même avec
+  « garder » : elle ne bouge jamais, il faut la contre-passer. Un brouillard d'inventaire, une contrepassation ou des à-nouveaux bloquent aussi.
+- **D-1437-13 (comptabilité, à relire par B).** Les dates de la tenue sont mises à jour sur place, par l'exception déjà admise par STORY-1470 ; l'historique est dans la piste. K-5
+  demandait une tenue ajoutée à la suite : c'est un écart.
+- **D-1437-14 (document, à relire par C).** Ce service ne refuse jamais. Une pièce n'a de date que par la ligne de cahier qu'elle justifie, et `balance-service` refuse déjà cette
+  ligne. Refuser ici aussi laisserait le cabinet sans issue quand la ligne a été corrigée ou supprimée.
+
+### Pour l'écran (A)
+
+- Ce qui attend l'exercice suivant : `GET /dossiers/{dossierId}/exercices/dates/suites` dans la comptabilité **et** dans `balance-service`, qui y ajoute `aRevoir`.
+- Refus neufs à traduire, pendant une correction ou juste après : `CORRECTION_DES_DATES_EN_COURS` et, en 503, `EXERCICE_PAS_A_JOUR` (« réessayez dans un instant »).
+- L'écran ne s'ouvre aux cabinets qu'une fois les six services intégrés.
+
+### Au déploiement (B, poste 1)
+
+- `JETONS_DE_SERVICE` : ajouter `dossier-service:<jeton>` dans **les cinq services**, le même que `JETON_DES_EXERCICES`.
+- `DOSSIER_SERVICE_URL` : neuve dans `bilan-service`, et lue aussi par `balance-service` pour relire l'exercice. Vérifier qu'elle est au compose des deux.
+- Topic `dossier.exercice.dates-corrigees`. Groupes neufs : `document-exercice`, `comptabilite-dates-des-exercices`.
+
+**Reste de la story :** le refus des chevauchements à l'ouverture (AC-8) et la suppression d'un exercice vide (AC-11), D-1437-9 ; l'écran ; les essais des six services ensemble.

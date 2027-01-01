@@ -133,7 +133,7 @@ Les réponses de B sont codées :
 |---|---|
 | D-1469-3, point 2 | la validation relit la tenue du suivant dans sa transaction et consigne `CONTREPASSATION_NON_PASSEE` dans la piste de cet exercice. Croisée avec une correction, elle répond au pire `CHANGEMENT_DE_TENUE_EN_COURS` : il suffit de recommencer |
 | D-1469-3, point 3 | la correction vers le journal crée les contrepassations manquantes au brouillard, une seule fois, sauf celles d'une régularisation contre-passée (voir D-1469-5) |
-| D-1469-3, point 4 | `aNouveaux.contrepassationsNonPassees` (écriture, numéro, libellé, montant, comptes) à la clôture ; un avertissement à la reprise si le 408, le 418, le 476 ou le 477 porte un solde |
+| D-1469-3, point 4 | `aNouveaux.contrepassationsNonPassees` (écriture, numéro, libellé, montant, comptes, et depuis le 01/01 les `lignes` : compte, débit, crédit, TVA comprise) à la clôture ; un avertissement à la reprise si le 408, le 418, le 476 ou le 477 porte un solde |
 | D-1469-4 | journal d'opérations diverses, sinon journal de trésorerie, sinon le refus d'aujourd'hui |
 
 **Prouvé ici.** Les trois essais demandés par B, dont la validation et la correction de tenue au même moment dans les deux ordres, sur un vrai MongoDB
