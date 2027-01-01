@@ -52,15 +52,17 @@ Sur une installation chez le client, seul un administrateur de l'installation en
 ## Les choix faits
 
 - **D-1406-1. Un seul type d'ordre, `ordre-de-remplacement`**, qui nomme (`administrateur`) ou arrête (`arrete` : un numéro). Un arrêt est donc un ordre plus haut du même type : la règle du numéro croissant suffit à empêcher l'ordre arrêté de revenir, partout.
-- **D-1406-2. Le délai vit dans auth, sans minuteur.** L'agent remet le même ordre toutes les cinq minutes ; chaque remise fait avancer. L'heure est l'heure scellée du catalogue, pas celle de la machine, que le client peut avancer. La remise est refusée (`DELAI_TROP_COURT`) si l'ordre expire avant les 7 jours.
+- **D-1406-2. Le délai vit dans auth, sans minuteur.** L'agent remet le même ordre toutes les cinq minutes, puis une fois par heure pendant l'attente ; chaque remise fait avancer. L'heure est l'heure scellée du catalogue, pas celle de la machine, que le client peut avancer. La remise est refusée (`DELAI_TROP_COURT`) si l'ordre expire avant les 7 jours.
 - **D-1406-3. « Actif » veut dire : s'est connecté depuis l'ordre.** L'état du compte ne suffit pas : auth interdit de désactiver ou de supprimer le dernier administrateur (`garderUnPorteur`), donc **un administrateur parti garde un compte actif** et la voie serait toujours refusée. La règle lit `derniereActiviteAt` (FE-166). Se connecter suffit donc à arrêter. ⚠ Point du PO.
 - **D-1406-4. La personne nommée ne compte pas** parmi celles dont la connexion arrête : le dirigeant, seul restant, peut être nommé.
-- **D-1406-5. Le premier avis part directement**, pas par la file : auth doit savoir que notification l'a accepté pour dater l'effet, que le texte annonce. Il compte s'il va à une **autre** personne que celle qui est nommée. Les suivants passent par la file.
+- **D-1406-5. Le premier avis part directement**, pas par la file : auth doit savoir que notification l'a accepté pour dater l'effet, que le texte annonce. Il compte s'il va à une **autre** personne que celle qui est nommée ; s'il n'y a personne d'autre à prévenir, le sien compte, sinon rien n'avancerait jamais. ⚠ Point du PO. Les suivants passent par la file.
 - **D-1406-6. Un contact par heure pendant l'attente**, et un dès l'échéance. Le contact ordinaire est quotidien : un arrêt mettrait un jour à se voir. L'effet vient donc quelques minutes après l'heure annoncée, jamais avant.
 - **D-1406-7. Le rôle du compte créé.** « Membre » (`TENANT_USER`) s'il reste à l'organisation un administrateur qui n'administre pas l'installation ; sinon « Administrateur » (`TENANT_ADMIN`), sans quoi personne ne pourrait inviter. Un membre déjà là garde son rôle. ⚠ Point du PO : dans un cabinet, « Administrateur » ouvre les dossiers.
 - **D-1406-8. Les droits existants de la centrale suffisent** : `centrale:naissance:preparer` prépare et retire, `centrale:naissance:approuver` approuve, refuse et **arrête**. Aucun droit neuf dans auth.
 - **D-1406-9. Une nomination à la fois.** Tant qu'un ordre signé n'est pas fini, aucun autre ne se prépare (`ORDRE_EN_COURS`).
 - **D-1406-10. Après la mise en service seulement** (`PAS_EN_SERVICE`) : avant, l'ordre de naissance corrige déjà la personne.
+- **D-1406-11. Un refus est définitif**, même si sa cause disparaît : il faut un nouvel ordre. La personne annoncée par les avis est celle qui est nommée.
+- **D-1406-12. Le dirigeant attendu (1405) qui a déjà un compte sous une autre adresse est refusé** (`COMPTE_SOUS_UNE_AUTRE_ADRESSE`) : deux comptes pour lui seraient pires.
 
 ## Et pour un autre dirigeant ?
 
@@ -85,6 +87,7 @@ Changer le dirigeant suit une autre route, déjà écrite par 1405 : l'état vou
 |---|---|
 | Que veut dire « redevenu actif » ? | S'être connecté depuis l'ordre (D-1406-3) |
 | Le rôle du compte créé | D-1406-7 ; le courrier ne dit pas que ce rôle peut ouvrir les dossiers du cabinet |
+| Personne d'autre à prévenir que la personne nommée | Son avis fait courir les 7 jours (D-1406-5) ; il reste le bandeau et le rappel au numéro du contrat |
 | Une personne désactivée ou supprimée peut-elle être nommée ? | Non : l'ordre rouvrirait un compte que l'entreprise a fermé |
 | Qui arrête : l'administrateur de la plateforme seul ? | Lui et la Direction (D-1406-8) : arrêter ne fait courir aucun risque |
 | Le texte d'un refus pour une autre raison | La phrase proposée ci-dessus |
@@ -97,6 +100,9 @@ Changer le dirigeant suit une autre route, déjà écrite par 1405 : l'état vou
 - Un administrateur absent 7 jours, qui ne lit ni ses courriers ni le bandeau, n'arrête rien ; une fois revenu, il garde son compte et son rôle.
 - Une adresse de dirigeant ou d'administrateur volée ne protège plus : les avis y partent. Money Vibes rappelle au numéro du contrat, jamais à une adresse.
 - La veille ne part pas si la machine du client est éteinte ce jour-là ; l'effet n'en dépend pas.
+- Une session restée ouverte ne se note qu'une fois par 24 h : elle peut ne se voir que le lendemain. Une connexion se voit tout de suite.
+- **La fin du contrat pendant l'attente n'arrête pas** une nomination déjà livrée : il faut l'arrêter.
+- Une auth restaurée à une date antérieure à un arrêt peut montrer le bandeau jusqu'à l'expiration de l'ordre ; le catalogue, lui, n'applique plus rien.
 - L'ordre expire après 30 jours : si la centrale ou auth restent injoignables jusque-là, rien n'est nommé et il faut recommencer. Aucun avis ne le dit.
 
 ## Ordre de fusion et de mise en service
