@@ -7121,6 +7121,7 @@
     <button role="tab" aria-selected="false" data-view="coque-lien">Coque · le devis et la facture, chez le client</button>
     <button role="tab" aria-selected="false" data-view="coque-membre">Coque · inviter, débloquer ou désactiver un membre</button>
     <button role="tab" aria-selected="false" data-view="coque-ouverture">Coque · l'ouverture de l'espace réel</button>
+    <button role="tab" aria-selected="false" data-view="coque-nomination">Coque · un administrateur nommé par Money Vibes</button>
     <button role="tab" aria-selected="false" data-view="console">Console · support et comptes</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -23957,6 +23958,191 @@
   })();
   </script>
   <!-- fin STORY-1383 · Coque -->
+
+  <!-- ═════════ STORY-1406 · Coque · ce que voit le client quand Money Vibes nomme un administrateur ═════════
+       Le bandeau (.cq-bandeau), la liste « Administrateur de l'installation » (STORY-1379) et les courriers. Coquille de 1383 (.cq-cadre / .app / .topbar).
+       Le bandeau montre `nomination.texte` d'auth tel quel. Personnes fictives. Préfixe nmn-. window.__nmn.verifier() rend []. -->
+  <style>
+    #view-coque-nomination { overflow: auto; background: var(--content-bg); }
+    #nmnCadre { max-width: 76rem; height: 46rem; }
+    #nmnCadre[data-w="360"] { max-width: 360px; }
+    #nmnCadre .cq-bandeau > div p { margin: 0; color: var(--foreground); font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; max-width: 62rem; }
+    #nmnCadre .cq-bandeau { align-items: flex-start; flex-wrap: nowrap; }
+    #nmnCadre .cq-bandeau > div { flex: 1 1 auto; }
+    .nmn-corps { padding: 1.4rem 1.5rem 3rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; }
+    .nmn-page { padding: 1.1rem 1.15rem; display: grid; gap: 0.9rem; }
+    .nmn-rappel { display: flex; gap: 0.55rem; align-items: flex-start; margin: 1rem 1.15rem; padding: 0.7rem 0.85rem; border-radius: calc(var(--radius) - 2px); background: var(--warning-soft); font-size: 0.84rem; line-height: 1.45; }
+    .nmn-rappel svg { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.1rem; color: #b45309; }
+    :root[data-theme="dark"] .nmn-rappel svg { color: var(--warning); }
+    .nmn-qui { display: flex; align-items: center; gap: 0.7rem; }
+    .nmn-qui > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    .nmn-qui b { font-weight: 600; }
+    .nmn-qui small { display: block; font-size: 0.78rem; color: var(--muted-fg); }
+    .nmn-corps .panel-head { flex-wrap: wrap; }
+    .nmn-corps table.tbl td:last-child, .nmn-corps table.tbl th:last-child { text-align: right; }
+    .nmn-courrier { max-width: 42rem; width: 100%; margin: 0 auto; }
+    .nmn-courrier .panel-head { display: grid; gap: 0.2rem; }
+    .nmn-courrier .panel-head h2 { overflow-wrap: anywhere; line-height: 1.35; }
+    .nmn-courrier .nmn-page p { margin: 0; font-size: 0.9rem; line-height: 1.6; overflow-wrap: anywhere; }
+    @container cq (max-width: 40rem) {
+      .nmn-corps { padding: 1.1rem 1rem 2rem; }
+      .nmn-corps table.tbl thead { display: none; }
+      .nmn-corps table.tbl tr { display: grid; gap: 0.5rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+      .nmn-corps table.tbl tr:last-child { border-bottom: 0; }
+      .nmn-corps table.tbl td { display: block; padding: 0; border: 0; text-align: left !important; }
+      .nmn-corps table.tbl td:empty { display: none; }
+    }
+  </style>
+  <section class="view" id="view-coque-nomination">
+    <div class="mrc-stage">
+      <div class="mrc-banc" role="group" aria-label="Réglages de la maquette">
+        <label>État <select id="nmnEtat"></select></label>
+        <label>Largeur <select id="nmnLargeur"><option value="full">Bureau</option><option value="360">360 px</option></select></label>
+      </div>
+      <div class="cq-cadre" id="nmnCadre" data-w="full">
+        <div class="app">
+          <aside class="sidebar" aria-label="Navigation principale">
+            <div class="sb-head">
+              <div class="wordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <defs>
+                    <linearGradient id="nmnMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="nmnMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#nmnMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#nmnMkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="cq-ruban" id="nmnRuban" hidden><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
+              <div class="sb-cabinet"><span class="badge">CM</span><span class="meta"><b>Cabinet Mensah</b><span>Espace de l'organisation</span></span></div>
+            </div>
+            <nav class="sb-nav">
+              <span class="sb-label">Organisation</span>
+              <button class="nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Accueil</button>
+              <span class="sb-label">Réglages</span>
+              <button class="nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg> Administration</button>
+            </nav>
+            <div class="sb-foot"><span class="env"><span class="d"></span> Organisation active</span><span>v1.4.0</span></div>
+          </aside>
+          <div class="main">
+            <header class="topbar">
+              <button class="hamburger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></button>
+              <div class="title"><h1><span class="cq-titre-demo">Mode démo<span class="cq-point"> · </span></span><span id="nmnTitre"></span></h1></div>
+              <div class="actions"><div class="usermenu"><button class="trigger" type="button" id="nmnQui"></button></div></div>
+            </header>
+            <div class="cq-zone" id="nmnZone" aria-label="Bandeaux"></div>
+            <div class="nmn-corps" id="nmnCorps"></div>
+          </div>
+        </div>
+        <div class="nmn-corps" id="nmnPli" hidden></div>
+      </div>
+      <div class="mrc-notes">
+        <div class="dc-note" data-note><b>STORY-1406 · le bandeau pendant les 7 jours.</b> Lu par <code>GET /organizations/me/installation/nomination</code> : tout membre connecté le voit, sur toutes les pages, sur site et dans l'espace réel seulement. <code>texte</code> se montre tel quel, sans bouton ni lien, et ne se ferme pas. <code>nomination: null</code> ou une lecture en échec : pas de bandeau, pas d'erreur. Il passe après les bandeaux plus graves.</div>
+        <div class="dc-note" data-note><b>Après.</b> Le bandeau disparaît, que la nomination ait eu lieu, ait été arrêtée ou refusée. Faite, la personne est dans la liste « Administrateur de l'installation » de STORY-1379, qui ne change pas ; son compte vient d'être créé : elle y est « Invité ». L'issue se dit par courrier.</div>
+        <div class="dc-note" data-note><b>Les courriers</b> sont ceux demandés au groupe D (<code>1406/demande-D-modeles.md</code>), montrés ici pour se relire avec l'écran. Les deux derniers partent de la centrale aux adresses du contrat.</div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var trait = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var ICO = { attention: trait('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'), alerte: trait('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>'), moi: trait('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'), bas: trait('<path d="m6 9 6 6 6-6"/>').replace("<svg ", '<svg class="chev" '), plus: trait('<path d="M12 5v14M5 12h14"/>') };
+    var ORG = "Cabinet Mensah", QUI = "Kossi Adjo", LONG = "Marie-Joséphine Akouvi Dogbé-Tomégah", DATE = "19 janvier 2027 à 14 h 30", JOUR_ARRET = "15 janvier 2027";
+    /* Le bandeau, servi par auth, mot pour mot. */
+    var TEXTE = "À la demande de votre entreprise auprès de Money Vibes, {personne} deviendra administrateur de cette installation le 19 janvier 2027. Si cela vous surprend, prévenez votre dirigeant.";
+    var SEUL = "Une seule personne administre cette installation. Nommez-en une seconde : si elle n'est plus là, seul le dirigeant pourra la remplacer ; s'il ne le peut pas, il faudra une demande écrite à Money Vibes et plusieurs jours d'attente.";
+    var SEUL_INVITE = "Une seule personne administre cette installation pour le moment. {personne} n'a pas encore accepté son invitation : d'ici là, cette personne n'administre rien.";
+    var INVITE = "Invitation pas encore acceptée : cette personne n'administre rien pour le moment.";
+    /* Les courriers de `1406/demande-D-modeles.md`, mot pour mot : [objet, texte]. */
+    var DOUTE = " Si cette demande ne vient pas de l'entreprise, ou si vous avez un doute, dites-le à Money Vibes avant cette date : la nomination sera arrêtée.", SANS_LIEN = " Ce message ne contient aucun lien ; joignez Money Vibes aux coordonnées de votre contrat.", MAINTENUE = " Cette nomination ne s'arrêtera pas si un administrateur se connecte : pour la contester, joignez Money Vibes.";
+    var SERA = "Un nouvel administrateur va être nommé sur l'installation Prospera de {organisationNom}", PAS_LIEU = "La nomination d'un administrateur sur l'installation Prospera de {organisationNom} n'a pas eu lieu";
+    var ORDRE = "Money Vibes a reçu, au nom de {organisationNom}, la demande de nommer {personne} administrateur de son installation Prospera. Cette nomination prendra effet ";
+    var COURRIERS = {
+      "remplacement-administrateur-ordre": [SERA, ORDRE + "le {date}." + DOUTE + SANS_LIEN],
+      "remplacement-administrateur-ordre-maintenue": [SERA, ORDRE + "le {date}." + DOUTE + MAINTENUE + SANS_LIEN],
+      "remplacement-administrateur-veille": [SERA, "Rappel : demain, le {date}, {personne} deviendra administrateur de l'installation Prospera de {organisationNom}." + DOUTE + SANS_LIEN],
+      "remplacement-administrateur-effet": ["Un nouvel administrateur est nommé sur l'installation Prospera de {organisationNom}", "{personne} est administrateur de l'installation Prospera de {organisationNom} depuis le {date}. Si vous contestez cette nomination, dites-le à Money Vibes aux coordonnées de votre contrat."],
+      "remplacement-administrateur-arret": ["La nomination d'un administrateur sur l'installation Prospera de {organisationNom} est arrêtée", "La nomination de {personne} comme administrateur de l'installation Prospera de {organisationNom} a été arrêtée le {date}. Rien n'a changé sur l'installation."],
+      "remplacement-administrateur-refus": [PAS_LIEU, "La nomination de {personne} n'a pas eu lieu : le dirigeant ou une personne qui administre déjà l'installation s'y est connecté depuis la demande. Rien n'a changé. Si ce n'est pas vous, ou si cela vous surprend, dites-le à Money Vibes aux coordonnées de votre contrat."],
+      "remplacement-administrateur-sans-effet": [PAS_LIEU, "La nomination de {personne} comme administrateur de l'installation Prospera de {organisationNom} n'a pas eu lieu. Rien n'a changé sur l'installation. Pour une question, joignez Money Vibes aux coordonnées de votre contrat."],
+      "remplacement-administrateur-contrat": [SERA, ORDRE + "7 jours après son premier avis." + DOUTE.replace("avant cette date", "avant la fin de ce délai") + SANS_LIEN],
+      "remplacement-administrateur-contrat-maintenue": [SERA, ORDRE + "7 jours après son premier avis." + DOUTE.replace("avant cette date", "avant la fin de ce délai") + MAINTENUE + SANS_LIEN]
+    };
+    var MEMBRES = { ama: ["Ama Koudjo", "Contrôleuse"], afi: ["Afi Mensah", "Administrateur"] }, AFI = { nom: "Afi Mensah", vous: 1 };
+    /* [repère, titre, { qui, page, personne, bandeau, avant, admins, essai, courrier }] ; `bandeau` : ce qu'auth a rendu. */
+    var ETATS = [
+      ["pendant", "Pendant les 7 jours, tout membre", { qui: "ama", bandeau: QUI }],
+      ["pendant-nom-long", "Pendant les 7 jours, nom long", { qui: "ama", bandeau: LONG }],
+      ["pendant-autre-bandeau", "Pendant, avec un bandeau plus grave", { qui: "afi", bandeau: QUI, avant: 1 }],
+      ["pendant-administrateur", "Pendant, l'administrateur lit « Rôles et droits »", { qui: "afi", bandeau: QUI, admins: [AFI] }],
+      ["apres-membre", "Après, tout membre : plus de bandeau", { qui: "ama" }],
+      ["apres-nomme", "Après, la personne avait déjà un compte", { qui: "afi", admins: [AFI, { nom: QUI }] }],
+      ["apres-nomme-invite", "Après, son compte vient d'être créé", { qui: "afi", admins: [AFI, { nom: QUI, invite: 1 }] }],
+      ["apres-sans-effet", "Après un arrêt ou un refus : rien n'a changé", { qui: "afi", admins: [AFI] }],
+      ["essai", "Dans l'espace d'essai : pas de bandeau", { qui: "ama", essai: 1 }]
+    ].concat(Object.keys(COURRIERS).map(function (k) { return ["courrier-" + k.replace("remplacement-administrateur-", ""), "Courrier : " + k.replace("remplacement-administrateur-", ""), { courrier: k }]; }));
+    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+    /* Le deux-points ne passe jamais seul à la ligne ; le jour tient à son mois, l'heure à ses minutes. */
+    var typo = function (s) { return esc(s).replace(/ ([:;?!»])/g, "\u00a0$1").replace(/(\d) (janvier|jours)/g, "$1\u00a0$2").replace(/(\d) h (\d)/g, "$1\u00a0h\u00a0$2"); };
+    var mettre = function (s, v) { return typo(s.replace(/\{(\w+)\}/g, function (_, n) { return v[n] !== undefined ? v[n] : "{" + n + "}"; })); };
+    var bandeau = function (cle, ton, html) { return '<div class="cq-bandeau ' + ton + '" role="status" data-bandeau="' + cle + '"><span class="ico" aria-hidden="true">' + ICO[ton] + "</span><div>" + html + "</div></div>"; };
+    var initiales = function (n) { return n.split(" ").map(function (m) { return m[0]; }).join("").slice(0, 2); };
+    function liste(a) {
+      var actifs = a.filter(function (p) { return !p.invite; }), rappel = a.length === 1 ? typo(SEUL) : actifs.length === 1 ? mettre(SEUL_INVITE, { personne: QUI }) : "";
+      return '<section class="card-surface" data-bloc="administrateurs"><div class="panel-head"><div class="grow"><h2>Administrateur de l\'installation</h2></div><button class="btn btn-ghost btn-sm" type="button">' + ICO.plus + " Nommer une personne</button></div>" + (rappel ? '<div class="nmn-rappel" role="note">' + ICO.alerte + "<span>" + rappel + "</span></div>" : "") +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Personne</th><th>Statut</th><th>Actions</th></tr></thead><tbody>' + a.map(function (p) {
+          return '<tr><td><div class="nmn-qui"><span class="avatar" aria-hidden="true">' + initiales(p.nom) + "</span><span><b>" + esc(p.nom) + "</b>" + (p.vous ? ' <span class="badge badge-user">Vous</span>' : "") + (p.invite ? "<small>" + typo(INVITE) + "</small>" : "") + "</span></div></td><td>" + (p.invite ? '<span class="badge badge-invited"><span class="d"></span>Invité</span>' : '<span class="badge badge-active"><span class="d"></span>Actif</span>') + "</td><td>" + (p.vous ? "" : '<button class="btn btn-ghost btn-sm" type="button">Retirer ce rôle</button>') + "</td></tr>";
+        }).join("") + "</tbody></table></div></section>";
+    }
+    /* La page derrière le bandeau : n'importe laquelle. */
+    var PAGE = '<section class="card-surface nmn-page" aria-hidden="true"><span class="sk sk-line" style="width:38%"></span><span class="sk sk-line" style="width:72%"></span><span class="sk sk-line" style="width:64%"></span><span class="sk sk-line" style="width:46%"></span></section>';
+    function courrier(k) {
+      var c = COURRIERS[k], contrat = /-contrat/.test(k), v = { organisationNom: ORG, personne: QUI, date: /-arret$/.test(k) ? JOUR_ARRET : DATE };
+      return '<section class="card-surface nmn-courrier" data-bloc="courrier"><div class="panel-head"><h2>' + mettre(c[0], v) + "</h2></div>" + '<div class="nmn-page"><p>' + (contrat ? "Bonjour," : "Bonjour Afi Mensah,") + "</p><p>" + mettre(c[1], v) + "</p></div></section>";
+    }
+    var choix = $("nmnEtat"), largeur = $("nmnLargeur");
+    choix.innerHTML = ETATS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + "</option>"; }).join("");
+    function rendre() {
+      var o = ETATS.filter(function (x) { return x[0] === choix.value; })[0][2], moi = MEMBRES[o.qui || "afi"], cadre = $("nmnCadre"), app = cadre.querySelector(".app");
+      app.hidden = !!o.courrier; app.style.display = o.courrier ? "none" : ""; $("nmnPli").hidden = !o.courrier;
+      $("nmnPli").innerHTML = o.courrier ? courrier(o.courrier) : "";
+      $("nmnZone").innerHTML = (o.avant ? bandeau("INSTANCE_GELEE", "alerte", "<b>Instance gelée.</b><p>Plus de 30 jours sans contact avec la plateforme.</p>") : "") + (o.bandeau ? bandeau("NOMINATION", "attention", "<p>" + mettre(TEXTE, { personne: o.bandeau }) + "</p>") : "");
+      $("nmnZone").hidden = !o.bandeau && !o.avant;
+      $("nmnCorps").innerHTML = o.admins ? liste(o.admins) : PAGE;
+      $("nmnTitre").textContent = o.admins ? "Administration" : "Accueil";
+      cadre.querySelectorAll(".nav-item").forEach(function (b, i) { if ((i === 1) === !!o.admins) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+      $("nmnQui").innerHTML = '<span class="avatar">' + ICO.moi.replace("<svg ", '<svg style="width:1rem;height:1rem" ') + '</span><span class="who"><b>' + moi[0] + "</b><span>" + moi[1] + "</span></span>" + ICO.bas; $("nmnQui").setAttribute("aria-label", moi[0]);
+      cadre.dataset.w = largeur.value; $("nmnRuban").hidden = !o.essai; if (o.essai) cadre.dataset.essai = "1"; else delete cadre.dataset.essai;
+    }
+    [choix, largeur].forEach(function (s) { s.addEventListener("change", rendre); });
+    rendre();
+    window.__nmn = {
+      etats: ETATS.map(function (e) { return e[0]; }),
+      courriers: COURRIERS,
+      montrer: function (id) { choix.value = id; rendre(); },
+      verifier: function () {
+        var bad = [], avant = choix.value, vus = {}, plat = function (s) { return s.replace(/\u00a0/g, " "); };
+        ETATS.forEach(function (e) {
+          choix.value = e[0]; rendre();
+          var o = e[2], cadre = $("nmnCadre"), zone = $("nmnZone"), lu = $("nmnPli").textContent + zone.textContent + $("nmnCorps").textContent, dit = function (si, quoi) { if (si) bad.push(e[0] + " : " + quoi); };
+          dit(vus[cadre.innerHTML], "le même écran que " + vus[cadre.innerHTML]); vus[cadre.innerHTML] = e[0];
+          dit(/undefined|NaN|\{|\}|\b[A-Z]{3,}_/.test(lu), "texte fautif");
+          dit(/ [:;?!»]/.test(lu) || /\d (janvier|h)|h \d/.test(lu), "une espace simple qui peut couper la ligne");
+          var b = zone.querySelectorAll('[data-bandeau="NOMINATION"]');
+          dit(b.length !== (o.bandeau ? 1 : 0), "bandeau, à tort ou oublié");
+          if (b.length) { dit(b[0].querySelector("a, button"), "un bouton ou un lien dans le bandeau"); dit(plat(b[0].textContent) !== TEXTE.replace("{personne}", o.bandeau), "le texte d'auth, changé"); dit(zone.lastElementChild !== b[0], "devant un bandeau plus grave"); }
+          dit(o.essai && o.bandeau, "un bandeau dans l'essai");
+          dit(o.courrier && $("nmnPli").querySelector("a, button"), "un lien dans un courrier");
+          dit(!!cadre.querySelector(".nmn-rappel") !== !!(o.admins && o.admins.filter(function (p) { return !p.invite; }).length === 1), "le rappel « une seule personne »");
+          dit(o.admins && o.admins.length === 1 && lu.indexOf("Nommez-en une seconde") < 0, "le rappel ne dit pas d'en nommer une seconde");
+        });
+        choix.value = avant; rendre(); return bad;
+      }
+    };
+  })();
+  </script>
+  <!-- fin STORY-1406 · Coque -->
   <!-- ═════════ STORY-1455 · Coque · « Mon profil » de l'application installée ═════════
        Reprend la coquille (.cq-cadre / .app / .topbar / .usermenu / .menu), .card-surface, .field, .btn, .badge.
        Les phrases (#mpcData) sont celles de src/coque/i18n/messages/fr.json, espaces « profil » et « connexion ».
