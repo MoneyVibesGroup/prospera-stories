@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437, AC-8 et AC-11 côté dossier : PR dossier #94, sur `c-1437-dossier`, à relire par C. Les corrections de votre relecture ne sont pas encore faites.
 - 🖥 **poste 2** (01/01) : STORY-1437 — **code** : balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291. À relire par C, surtout D-1437-13 et D-1437-14.
   STORY-1469 : les `lignes` demandées sont dans comptabilité #100, qui peut s'intégrer.
 - 🖥 **poste 2** (31/12) : STORY-1437, l'**assurance** et la **microfinance** gardent une copie des exercices : à abonner au fait neuf `dossier.exercice.dates-corrigees`
