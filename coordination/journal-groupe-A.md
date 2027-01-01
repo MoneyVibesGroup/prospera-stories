@@ -41,6 +41,7 @@
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
 - **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
+- **STORY-1483 réservée par A (01/01)** : changer le dirigeant d'une installation en service, à deux personnes.
 - **STORY-1482 réservée par A (01/01)** : une alerte de l'installation prévient quelqu'un.
 - **STORY-1481 réservée par A (31/12)** : Front du cabinet : la monnaie s'écrit F CFA partout, par une fonction commune.
 - **STORY-1480 réservée par A (31/12)** : prévenir les cabinets qui ont envoyé une lettre pendant une relecture annoncée à tort.
