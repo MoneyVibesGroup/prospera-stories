@@ -1,6 +1,6 @@
 # STORY-1391 : sur site, un module installé reçoit ses nouveaux référentiels
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue et acceptée par B le même jour. Aucun code.
+Status: in-progress. Fiche écrite le 2026-12-25 par A en relais, relue et acceptée par B le même jour. **Bilan livré le 2027-01-01** : #260 (`e8c4922`) et #267 (`95031f6`). Restent balance et les autres services.
 
 **Complexité :** moyenne (deux dépôts, plus une correction dans le service fiscal)
 

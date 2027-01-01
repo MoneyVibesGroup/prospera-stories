@@ -1,6 +1,6 @@
 # STORY-1461 : noter le dépôt d'une déclaration rectificative
 
-Status: proposed. Fiche écrite le 2026-12-30 par A, relevée en écrivant l'écran de STORY-1454.
+Status: in-progress. Fiche écrite le 2026-12-30 par A, relevée en écrivant l'écran de STORY-1454. **Bilan livré le 2027-01-01** : #274 (`916b5c8`). Reste fiscal #146.
 **Complexité :** moyenne. **Dépôt :** `prospera-fiscal-service` (service de C).
 **Dépend de :** STORY-1435 (#143, #144). **Débloque :** STORY-1454 (front #237). **Pour :** la v1.0.
 

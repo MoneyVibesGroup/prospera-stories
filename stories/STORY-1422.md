@@ -1,6 +1,6 @@
 # STORY-1422 : ne pas figer une liasse en silence quand l’impôt n’a pas été contrôlé
 
-Status: in-progress (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
+Status: in-progress (groupe A) — fiche écrite le 2026-12-26 avant le code. **Serveur livré le 2027-01-01** : bilan #264 (`efeb422`) et #271 (`04b3660`). Reste l'écran FE-078, à installer en même temps.
 
 **Nature :** contrat, puis écran. **Complexité :** moyenne.
 **Dépôts :** `prospera-bilan-service`, puis `prospera-frontend-expert-comptable` avec FE-078.

@@ -1,6 +1,6 @@
 # STORY-1425 : retirer un reclassement de compte déjà validé
 
-Status: ready-for-dev (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
+Status: in-progress (groupe A) — fiche écrite le 2026-12-26 avant le code. **Serveur livré le 2027-01-01** : bilan #262 (`e771339`) et #263 (`bc0632d`). Reste l'écran FE-030.
 
 **Nature :** route manquante, rendue nécessaire par STORY-1413. **Complexité :** moyenne.
 **Dépôt :** `prospera-bilan-service` ; une ligne à l’écran avec FE-078.

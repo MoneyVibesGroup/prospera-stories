@@ -1273,6 +1273,38 @@ seulement.
 
 ## ⚠ Contrats
 
+**2027-01-01, `bilan` : figement, reprise d'une balance, exercices datés (STORY-1391, 1413, 1422, 1425, 1432, 1436, 1438, 1461, et 1110, 1111).** Sur `dev` : `3a1d386` (#260 → #269, #271, #273, #274, #272).
+
+⛔ **Mise en service, dans cet ordre** : balance #233 et #234 d'abord, puis bilan, **en même temps que l'écran FE-078** (front #212). Une balance plus ancienne refuse `balanceId` : plus aucune liasse ne se figerait. Un écran plus ancien n'envoie pas la confirmation de l'impôt : le figement répondrait 422. Retour arrière : bilan d'abord.
+
+#### ⚠ Ce qui change pour un appelant
+- **Un nombre ou un booléen du corps est jugé tel que reçu** (#272) : `"3"`, `""` ou `"non"` répondent 400. Avant, un vide devenait 0 et « non » devenait oui. Les adresses et les formulaires avec fichier ne changent pas.
+- **`POST …/bilan/etats/{id}/valider`** accepte un corps, facultatif : `{ confirmationChiffreAffaires?, confirmationImpotNonControle? }`. Refus neufs, en 422 : `CONFIRMATION_CHIFFRE_AFFAIRES_REQUISE` et `_REFUSEE`, `CONFIRMATION_IMPOT_NON_CONTROLE_REQUISE` et `_REFUSEE`, `ETATS_FISCAUX_REFUSES`. Le détail est dans `details.controles`, `details.motif`, `details.reclassements`.
+- **Deux chiffres d'affaires différents ne se confirment jamais** : écart, 422 `ETATS_FISCAUX_INCOHERENTS`.
+- **409 `REFERENTIEL_VERSION_NON_SERVIE`** sur toutes les routes d'un dossier : le plan comptable de l'année n'est pas servi par cette version de Prospera. Les versions figées se lisent encore.
+- **Listes fermées qui s'allongent** : statut d'un reclassement `RETIRED` ; journal `MAPPING_SURCHARGE_RETIREE` et `JEU_BALANCE_REPRISE`.
+- **Créer ou recalculer une liasse** avec des soldes différents de ceux de la balance nommée est refusé.
+
+#### Routes neuves (préfixe `/api/v1/dossiers/{dossierId}/bilan`)
+| Route | Sert à |
+|---|---|
+| `GET /etats/{id}/controles-fiscaux` | Ce que le figement déciderait maintenant ; rien n'est enregistré. Balance en panne : 200 et `ILLISIBLE` |
+| `POST /etats/{id}/reprendre-balance/apercu` | Les chiffres avant et après, sans rien écrire |
+| `POST /etats/{id}/reprendre-balance` | Une liasse en brouillon reprend une autre balance validée du même exercice |
+| `POST /mapping-overrides/{id}/retirer` | Un administrateur retire un reclassement validé ; `{ motif }` obligatoire |
+
+#### Champs ajoutés
+- Liste des liasses : `exerciceId`, `datesExercice`, `planServi` ; `planServi` aussi dans chaque réponse qui rend une liasse.
+- `etatsFiscaux` d'une liasse : `confirmationChiffreAffaires`, `confirmationImpotNonControle`, `raisonSansImpot`, tous facultatifs.
+- `POST …/deposer` : `empreinteAccuse`, facultatif ; une autre empreinte que celle de la version répond 409 `EMPREINTE_DIVERGENTE`.
+- Reclassements : `motifRetrait`, `retireAt`, `retirePar` (`null` hors retrait).
+- Financement : `premierMoisCivil` (plan mensuel), `exercicesSansDate` (suggestions) ; refus 409 `DEMANDE_MODIFIEE_DEPUIS_AJUSTEMENT` au retour à la demande initiale.
+
+#### Ce que chacun doit changer
+- **Écrans du cabinet** (A) : régénérer les types ; les écrans FE-078, FE-030, reprise d'une balance et FE-157 attendaient ce contrat.
+- **fiscal** : rien à changer au contrat de l'événement de dépôt. #145 et #146 peuvent suivre ce bilan.
+- **Autres services** : rien à changer.
+
 **2026-12-31, `balance`, STORY-1477 (PR #245, pas encore sur `dev`) :** aux cahiers, « Ce qui vient de l'année d'avant ». Routes neuves sous
 `/api/v1/dossiers/:dossierId/cahiers` : `GET /ouverture`, `GET`, `POST` et `DELETE /reglements`, `GET`, `POST` et `DELETE /reprises-de-regularisations` ; lecture libre,
 écriture avec `balance:cahier:saisir`. Ajouts ailleurs : `sens` `REGLEMENT` et `REPRISE_REGULARISATION` au détail d'un compte ; `ENCAISSEMENT`, `PAIEMENT` et l'écart

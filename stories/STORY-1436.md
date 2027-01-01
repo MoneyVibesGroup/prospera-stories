@@ -1,6 +1,6 @@
 # STORY-1436 : deux exercices de la même année ne se confondent plus
 
-Status: in-progress — fiche écrite le 2026-12-26 par C. Dossier et première partie du bilan écrits ; balance et financement à faire.
+Status: in-progress — fiche écrite le 2026-12-26 par C. **Bilan livré le 2027-01-01** : #265 (`a5496c3`) et #268 (`5642901`, AC-5). Restent dossier, balance et l'AC-4.
 
 **Nature :** défaut trouvé par A (index de la liasse), cause remontée par C au nom de l'exercice. **Complexité :** moyenne.
 **Dépôts :** `dossier-service` (#87), `bilan-service`, `balance-service`, `prospera-frontend-expert-comptable`.
