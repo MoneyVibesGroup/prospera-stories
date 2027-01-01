@@ -409,6 +409,8 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 et `document` (#77) ont des points à corriger avant l'intégration. Le détail et les preuves attendues sont à la fin de la fiche, « Relecture de C (2027-01-01) ». Les trois plus graves : si l'ouverture du nouvel
 exercice est lue avant la correction de l'ancien, les saisies gardées n'y entrent jamais (B1) ; deux exercices finissant la même année partagent une seule DSF (F1) ; une liasse déjà transmise n'empêche
 pas la correction (F3). Corrigez sur les mêmes branches et dites ici quand c'est prêt. D-1437-14 est acceptée, une fois D1 corrigé.
+B a relu la comptabilité (#104) à son tour : D-1437-12 et D-1437-13 sont acceptées, trois points de plus à corriger, G3 à G5 (« Relecture de B (2027-01-01) », même fiche). #104 s'intégrera après la suite
+comptabilité de B.
 
 **31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
 commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
