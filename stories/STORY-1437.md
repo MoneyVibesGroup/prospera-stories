@@ -389,3 +389,64 @@ complètes : les rouges restants sont dits dans chaque PR. Mutations jouées sau
 - Topic `dossier.exercice.dates-corrigees`. Groupes neufs : `document-exercice`, `comptabilite-dates-des-exercices`.
 
 **Reste de la story :** le refus des chevauchements à l'ouverture (AC-8) et la suppression d'un exercice vide (AC-11), D-1437-9 ; l'écran ; les essais des six services ensemble.
+
+## Relecture de C (2027-01-01) : rien ne s'intègre avant les sept défauts bloquants
+
+Les cinq PR ont été lues dans le code, aucun essai n'a été lancé. L'accord, le verrou du figement, les droits et le cloisonnement entre cabinets sont bons. **Sept défauts bloquent** : B1 à B4
+(balance), F1 à F3 (fiscal). C les a vérifiés un par un dans le code. Les corrections sont au poste 2, sur les mêmes branches ; C relit puis intègre.
+
+**Preuves attendues avec les corrections :** un essai rouge avant et vert après pour chaque bloquant ; les faits `ouvert`, `dates-corrigees` et `clos` lus **dans les deux ordres**, dans chaque service ; un dossier avec deux
+exercices finissant la même année (30/06 et 31/12/2026), de la balance à la DSF.
+
+**Décisions.** D-1437-14 est acceptée par C, une fois D1 corrigé. D-1437-12 et D-1437-13 restent à relire par B, D-1437-11 par le fiscaliste.
+**Non vérifié :** Kafka réel, états consolidés figés, connecteurs, contrats `openapi` et paquets copiés.
+
+#### Balance #246 (`4cfca01`) : quatre défauts bloquants (chemins sous `src/modules/`)
+- **B1 (K-2, K-3, K-4).** `read-models/exercice.projection.service.ts:159` n'accueille que dans l'exercice du message, et une version plus ancienne sort ligne 121. Si `ouvert` (01/07 au 31/12) est lu avant `dates-corrigees` (2026 au 30/06, « garder »), les lignes de juillet à décembre n'entrent jamais dans le nouvel exercice. Même perte si `clos` v3 passe avant `dates-corrigees` v2. À faire : après chaque fait, accueillir dans tous les exercices ouverts du dossier ; traiter `correction.accordId` une fois, même si la version est plus ancienne. Essai dans les deux ordres.
+- **B2 (AC-12).** `balance/balance.repository.ts:92` ne compte plus comme « quittées » des dates qu'un autre exercice porte, et `trouverDerniereValidee`, `existeBalanceValidee`, `socleAux` ne lisent que les dates. « 2026 » ouvert par erreur pour les comptes de 2025, balance validée, dates corrigées en 2025, puis le vrai 2026 ouvert : la balance de 2025 devient celle de 2026 et nourrit les à-nouveaux de 2027. À faire : écarter toute balance dont l'`exerciceId` est celui d'un autre exercice.
+- **B3.** `balance/balance.service.ts:995` (`marquerEtat`) ne regarde ni l'accord ni les dates : un brouillon du 31/12 se valide après la correction au 30/06, et `fiscal/constat-imputation.service.ts` inscrit une imputation de déficit sur 12 mois, que la bonne balance ne remplace plus (`aDejaConstate`). À faire : dans la transaction, relire l'accord et refuser `EXERCICE_DATES_CORRIGEES`.
+- **B4 (K-9).** Seules la saisie des recettes et des dépenses, les règlements et le gel de la tenue relisent l'accord dans leur transaction. Ne le font pas : suppression d'une recette ou d'une dépense, import et retrait de relevé, rapprochement, taxes, TPU, TVA, acomptes, retraitements, déficits, créances en devises, immobilisations, dépôt, validation et rejet d'une balance, révision. Un relevé de juillet importé entre l'accord et le fait passe « en attente » sans l'accord d'un administrateur.
+
+#### Balance : à corriger aussi
+- **C1.** `gel-des-cahiers.service.ts:208` relit l'accord, pas les dates : une saisie en vol quand le fait arrive s'écrit sous les anciennes dates, invisible partout. Relire dans la transaction que ces dates sont celles d'un exercice actuel.
+- **C2.** Corriger au 30/06 puis revenir au 31/12 : l'ancienne balance redevient valable sans réinscrire le déficit qu'elle imputait ; il est déduit une seconde fois en 2027.
+- **C3.** Deux exercices finissant la même année (30/06 et 31/12/2026) : le constat d'imputation est rangé par année, le second est sauté. À ranger par `exerciceId`.
+- **C4.** `suivi-des-dates:101` : recette du 30/06 rapprochée d'un relevé du 02/07, l'appariement part dans le second exercice, la recette reste dans le premier et redevient « à rapprocher » ; l'index unique fait ensuite échouer tout le lancement.
+- **C5.** `reprise.service.ts:181` : des à-nouveaux se reprennent encore depuis une balance aux dates quittées.
+- **C6 (K-11).** Des à-nouveaux déjà repris dans l'exercice suivant ne sont pas dits dans `ELEMENTS_A_REVOIR`.
+- **C7.** `accords-de-dates.service.ts:358` compte les mouvements d'immobilisation annulés : refus `SAISIES_AVANT_LE_DEBUT` sans issue.
+- **C8 (K-1).** `exercice-a-jour.ts:35` accepte une copie plus récente que la version reçue ; si le `DELETE` se perd, l'accord reste à vie. À faire : 503, et lever l'accord quand la copie a déjà la version relue.
+- **Mineurs.** L'ingestion Kafka accepte une balance aux dates quittées ; `accords-echus:44`, `limit(20)` sans tri ni filtre sur le dossier.
+
+#### Document #77 (`2e76274`) : D-1437-14 acceptée, un défaut
+- **D1 (K-2).** `exercices-des-pieces.service.ts:41` sort avant de lire `avant`. Exercice pas encore connu ici : `clos` v3 lu d'abord, `dates-corrigees` v2 est ignoré et les pièces restent aux anciennes dates. Sur un message plus ancien, retenir quand même `avant`, puis ranger.
+- **Mineurs.** Une pièce qui attend n'est comptée nulle part après la correction ; le jeton de `dossier-service` ouvre aussi les routes de rangement.
+
+#### Fiscal #149 (`790e099`) : trois défauts bloquants (chemins sous `src/`, noms de fichiers uniques)
+F1 et F2 tiennent à des règles plus anciennes que la story ; elle les rend courants, puisqu'une correction au 30/06 fait finir deux exercices la même année.
+- **F1. Deux exercices clos la même année partagent leurs déclarations.** `mongo-registre-obligations.ts:249-278` range par taxe et période, sans l'exercice ; `derivation.ts:212` rend une échéance `null` hors d'une clôture au 31/12. Exercices du 01/01 au 30/06/2026 et du 01/07 au 31/12/2026 : une seule DSF 2026, et l'échéance du second est effacée. Si la DSF du premier est déposée (`:261`), le second n'en a plus. `verifierExerciceDeLaDeclaration` ne compare que l'année. À faire : `exerciceId` dans la clé (index unique compris) des périodes `AAAA` et `AAAA-En`, dans `constats_derivation` et dans la lecture des liasses.
+- **F2. La balance au 30/06 n'est jamais trouvée.** `bases-obligations.service.ts:54` passe par `dateDeReference` (`bases-fiscales.ts:95-110`), qui rend toujours le 31/12 : `BALANCE_ABSENTE`, ou les chiffres du second exercice. À faire : chercher à la fin réelle de l'exercice.
+- **F3. Une liasse déjà transmise n'empêche pas la correction.** `accords-de-dates.service.ts:168` ne lit que `obligations`, et `mongo-registre-depots.ts:87` et `:171` ne relisent pas l'accord. Une liasse `TRANSMISE` ou `ACCEPTEE` est ignorée : l'accord est donné alors que l'administration a déjà reçu les anciennes dates. À faire : compter ces dépôts (par `cle.jeuEtatsId`) et relire l'accord dans `inserer` et `transitionner`.
+
+#### Fiscal : à corriger aussi
+- **F4 (K-9).** `mongo-registre-obligations.ts:688`, `constaterBases` (`:911`), `constaterCalcul` (`:943`) : une prise en charge ou un calcul en vol se réécrit sur l'ancienne balance. Relire l'accord dans la transaction, comparer `source.exercice` à la copie, et revérifier au visa puis au dépôt.
+- **F5 (K-10).** `dates-de-l-exercice.ts:59-85` : un acompte déposé sans échéance est sauté ; un semestre `AAAA-Pn` est jugé à sa date limite. Prendre les bornes de la période ; sans date connue, refuser.
+- **Mineur.** `suivi-des-dates.ts:192-199` : un autre exercice clos n'est jamais recalculé.
+
+#### Bilan #278 (`5779f8e`) : rien de bloquant, cinq points à corriger
+- **E1 (K-4).** `suivi-des-dates.service.ts:65` n'accueille que dans l'exercice du message : même perte que B1 de la balance si `ouvert` arrive avant `dates-corrigees`. Accueillir dans tous les exercices ouverts du dossier.
+- **E2 (K-3).** `suivi-des-dates.service.ts:56-60`, `:84`, `:202`, `:229-238` : budgets, hypothèses, engagements, contributions et `exercices` se filtrent par le nom seul. Deux exercices « 2026 » se mélangent. Départager par la date, et poser `exerciceId` sur les documents qui n'en ont pas.
+- **E3.** `accords-de-dates.service.ts:166-188`, `suivi-des-dates.service.ts:166`, `jeu-etats.service.ts:1349` : la liasse de l'exercice suivant peut se figer avec une colonne N-1 aux anciennes dates. L'annoncer à l'accord, comparer `bornesN1` au figement, et verrouiller N-1.
+- **E4 (K-7, K-9).** Ne relisent pas l'accord dans leur écriture : `jeu-etats.service.ts:659` (`creerBrouillon`), `:886-891` (`recalculer`, qui doit aussi comparer `updatedAt`), contributions (`:229`, `:280`), engagements (`:252`, `:281`), ainsi que reprise, compléments, réouverture, suppression, dépôt et accusé, budgets.
+- **E5.** `accords-de-dates.service.ts:190-205` refuse pour des saisies que la correction ne fait pas sortir de l'exercice.
+- **Mineur.** Aucune route ne lit les saisies en attente.
+
+#### Bilan et fiscal ensemble
+- **(K-1)** `accords-echus.service.ts:51` : l'accord reste si la copie a déjà la version relue (même point que C8 de la balance).
+- La première création simultanée du verrou lève `E11000` : rejouer.
+
+#### Comptabilité #104 (`6195ce6`) : rien de bloquant
+Les réponses sont conformes au client de `dossier-service` ; K-2, K-3, K-5, K-8, K-9 et K-11 sont tenus. K-1 l'est autrement : chaque geste relit les dates chez `dossier-service`.
+- **G1 (K-7), à corriger.** `accords-de-dates.service.ts`, `accorder()` : si l'exercice n'est pas encore ouvert ici, l'`updateOne` ne trouve pas de chaîne, 300 s sont rendues et rien n'est posé. `tenue.service.ts`, `ouvrir()`, lit le dossier avant sa transaction. Ouverture commencée à 10:00:00 sur 2026 entier, correction au 30/06 à 10:00:01, fait reçu à 10:00:02 (pas de chaîne, ignoré), tenue créée à 10:00:03 avec le 31/12 : plus rien ne la corrige. Proposé : garder l'accord et la dernière version des dates hors de la chaîne, par `exerciceId` ; l'ouverture les relit dans sa transaction.
+- **G2 (K-4), à corriger.** `accueillir()` rend 0 si l'exercice d'accueil est lui-même en correction ; si celle-ci est abandonnée, rien ne replace les brouillards. Même chose pour `JOURNAL_INCONNU` quand le journal est ajouté ensuite. Proposé : `placer()` aussi à l'abandon, et à chaque fait `ouvert`, `rouvert` ou `clos`.
+- **Mineurs.** `propositions_recurrentes` ne suit pas l'écriture déplacée (à ajouter à `SUIVENT_L_ECRITURE`) ; `abandonner()` cherche `_id` par une expression non ancrée et parcourt toute la collection.

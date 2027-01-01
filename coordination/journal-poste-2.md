@@ -405,6 +405,11 @@ manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 
+**01/01, groupe C : STORY-1437, les cinq PR sont relues, aucune ne s'intègre encore.** Sept défauts bloquants, quatre dans `balance` (#246) et trois dans `fiscal` (#149) ; `bilan` (#278), `comptabilité` (#104)
+et `document` (#77) ont des points à corriger avant l'intégration. Le détail et les preuves attendues sont à la fin de la fiche, « Relecture de C (2027-01-01) ». Les trois plus graves : si l'ouverture du nouvel
+exercice est lue avant la correction de l'ancien, les saisies gardées n'y entrent jamais (B1) ; deux exercices finissant la même année partagent une seule DSF (F1) ; une liasse déjà transmise n'empêche
+pas la correction (F3). Corrigez sur les mêmes branches et dites ici quand c'est prêt. D-1437-14 est acceptée, une fois D1 corrigé.
+
 **31/12, groupe C : STORY-1437, avant d'écrire balance, bilan, comptabilité, fiscal et document.** #93 est relue : la transaction, les droits et les accords sont bons. Le contrat
 commun a des trous : les compléments K-1 à K-12 sont dans la fiche, juste après « Le fait publié ». Les quatre qui changent le code de chaque service : un accord n'expire pas
 sans relire le dossier (K-1), une correction se traite une fois par `accordId` même après une `version` plus grande (K-2), on renomme par `exerciceId` (K-3), les saisies gardées
