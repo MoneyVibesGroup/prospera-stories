@@ -61,7 +61,7 @@ Status: in-progress (groupe A). Centrale, courriers, BFF et console écrits le 2
 | `JAMAIS_VUE` (nature ajoutée, voir « Le silence ») | Money Vibes | aucun |
 | `CENTRALE_MUETTE` | personne : ouverte et levée au même contact, elle dirait une panne passée | aucun |
 
-Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B, corrigé par le troisième complément, partie A. L'anglais est écrit en codant, non arbitré.
+Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B, corrigé par le troisième complément, partie A, et le quatrième. L'anglais au client est confirmé par Fable.
 
 ## Ce que le code a prouvé (01/01/2027)
 
@@ -70,7 +70,8 @@ Lignes de code et phrases : `_passation-groupe-A/1482/a-confirmer.md`.
 - **Autorité** : elle se prend par une commande de l'agent, sur la machine. Aucun écran ne la donne, aucune pièce ne peut être jointe.
 - **Empreinte de l'autorité** : Money Vibes ne peut pas la lire de son côté. La comparer à voix haute ne s'écrit donc pas dans le guide.
 - **`AUTORITE_ILLISIBLE`** : les certificats de l'installation ne se renouvellent plus. La phrase est juste.
-- **`ROUTES_*`** : après un refus, les adresses d'avant servent encore ; sans réponse, on ne sait pas. Le titre arbitré, « ne sont plus servies comme prévu », dit donc trop. Codé tel quel, **à revoir**.
+- **`ROUTES_*`** : après un refus, les adresses d'avant servent encore ; sans réponse, on ne sait pas. Les deux titres et les deux corps le disent maintenant.
+- **`FIN_DE_MAINTENANCE`** (STORY-1195) : la centrale la date d'un jour, sans heure. La console lisait alors toute la liste des alertes comme illisible. Corrigé au BFF ; le dernier jour compte en entier.
 
 ### Le silence
 
@@ -97,11 +98,12 @@ Le contrat de la plateforme ne change pas : `GET /api/centrale/v1/alertes` rend 
 - Alerte ouverte à moins de sept jours de la fin : un seul courrier, pas de rappel.
 - `ADRESSE_HORS_AUTORITE` n'écrit à personne. Raison écrite dans le code : « Un avertissement de la ligne du parc (STORY-1374) : aucune alerte ne s'ouvre. Hors du tableau arbitré des personnes prévenues. »
 
+- `CERTIFICAT_NON_RENOUVELE` : l'écran et le courrier interne disent quand celui du client partira, ou qu'aucun ne part sans date de fin connue. Une fois la date passée, « il a fini le ».
+- `FIN_DE_MAINTENANCE` a sa phrase. Son courrier va au dirigeant.
+
 ## Reste à trancher
 
-- Les textes de `JAMAIS_VUE` et le titre de `ROUTES_*`.
-- `CERTIFICAT_NON_RENOUVELE`, avant les sept derniers jours : « Cette alerte n'écrit pas au client » est faux, il aura le rappel.
-- `FIN_DE_MAINTENANCE` (STORY-1195) reste « Une alerte que la console ne connaît pas » : aucune phrase arbitrée.
+Cinq phrases posées mot pour mot ne sont pas toujours vraies : `_passation-groupe-A/1482/a-confirmer.md`, § 1.
 
 ## Ce qui reste à d'autres
 
@@ -111,16 +113,16 @@ Le contrat de la plateforme ne change pas : `GET /api/centrale/v1/alertes` rend 
 
 ## Preuves
 
-Joué le 01/01/2027, à l'outil léger. Les essais : après la reprise des têtes de 1434 et 1406. Les fautes de la centrale, du BFF et de la console : avant.
+Joué le 01/01/2027, à l'outil léger, sur les dernières têtes :
 
 | Dépôt | Essais, sans échec | Fautes volontaires, toutes vues |
 |---|---|---|
-| centrale | 14 fichiers, dont 63 essais neufs | 29 neuves ou changées ; les 65 pas rejouées d'un bloc |
-| notification | 1990 | 16 |
-| BFF | 170 | 28 |
-| console | 64 des phrases, 16 de la liste | 16 |
+| centrale | 9 fichiers touchés ou voisins, dont 64 essais de cette story | 72 |
+| notification | 1602, sur les quatre fichiers touchés | 18 |
+| BFF | 169 | 38 |
+| console | 67 des phrases, 16 de la liste | 27 |
 
-Un contrôle compare les dépôts : 16 natures de la centrale, chacune a son nom au BFF et sa phrase à la console, sauf `FIN_DE_MAINTENANCE`.
+Un contrôle compare les dépôts : 16 natures de la centrale, chacune a son nom au BFF et sa phrase à la console.
 Pas joué : les types, eslint, Jest et Vitest réels, les essais de routes, les suites entières, les images, la vraie pile.
 
 ## Preuves attendues
