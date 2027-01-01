@@ -46,7 +46,7 @@ Sur une installation chez le client, seul un administrateur de l'installation en
 | AC-12 | Le bandeau se lit par tout membre connecté, pendant l'attente, puis **7 jours encore pour dire l'issue** : faite, arrêtée, sans effet. Rien si la nomination n'avait jamais été annoncée ; un client du cabinet ne le lit pas | essais |
 | AC-13 | auth n'agit que sur un ordre **signé et revérifié par le catalogue** ; une fausse signature, une autre instance, une clé révoquée, un numéro plus ancien ne font rien | vecteurs, un essai par refus |
 | AC-14 | Hébergé, ou dans l'essai : rien de tout cela n'existe (404) | essai par route |
-| AC-15 | Ni nom, ni adresse au journal de l'agent, de la centrale ou du catalogue ; après la fin, auth oublie l'adresse de l'ordre | essais |
+| AC-15 | Ni nom, ni adresse au journal de l'agent, de la centrale ou du catalogue ; après la fin, **même par expiration**, auth oublie l'adresse de l'ordre | essais |
 | AC-16 | La centrale ne donne l'ordre qu'à un agent ≥ 0.28.0 | essai |
 | AC-17 | **Nomination maintenue** : permise seulement si la dernière nomination signée a été refusée pour `ADMINISTRATEUR_ACTIF` ; deux personnes, un motif, 7 jours. La connexion d'un administrateur ne l'arrête plus, celle du dirigeant toujours | essais centrale et auth, mutations |
 | AC-18 | À l'approbation, la centrale écrit aux adresses du contrat ; un envoi manqué repart ; une nomination arrêtée ne s'annonce plus | essais |
@@ -56,7 +56,7 @@ Sur une installation chez le client, seul un administrateur de l'installation en
 ## Les choix faits
 
 - **D-1406-1. Un seul type d'ordre, `ordre-de-remplacement`**, qui nomme (`administrateur`) ou arrête (`arrete` : un numéro). Un arrêt est donc un ordre plus haut du même type : la règle du numéro croissant suffit à empêcher l'ordre arrêté de revenir, partout.
-- **D-1406-2. Le délai vit dans auth, sans minuteur.** L'agent remet le même ordre toutes les cinq minutes, puis une fois par heure pendant l'attente ; chaque remise fait avancer. L'heure est l'heure scellée du catalogue, pas celle de la machine, que le client peut avancer. La remise est refusée (`DELAI_TROP_COURT`) si l'ordre expire avant les 7 jours.
+- **D-1406-2. Le délai vit dans auth, sans minuteur** (un passage ne sert qu'à finir un ordre expiré : D-1406-20). L'agent remet le même ordre toutes les cinq minutes, puis une fois par heure pendant l'attente ; chaque remise fait avancer. L'heure est l'heure scellée du catalogue, pas celle de la machine, que le client peut avancer. La remise est refusée (`DELAI_TROP_COURT`) si l'ordre expire avant les 7 jours.
 - **D-1406-3. « Actif » veut dire : s'est connecté depuis l'ordre.** L'état du compte ne suffit pas : auth interdit de désactiver ou de supprimer le dernier administrateur (`garderUnPorteur`), donc **un administrateur parti garde un compte actif** et la voie serait toujours refusée. La règle lit `derniereActiviteAt` (FE-166). Se connecter suffit donc à arrêter (sauf D-1406-14).
 - **D-1406-4. La personne nommée ne compte pas** parmi celles dont la connexion arrête : le dirigeant, seul restant, peut être nommé.
 - **D-1406-5. Le premier avis part directement**, pas par la file : auth doit savoir que notification l'a accepté pour dater l'effet, que le texte annonce. Il compte s'il va à une **autre** personne que celle qui est nommée ; s'il n'y a personne d'autre à prévenir, le sien compte, sinon rien n'avancerait jamais (D-1406-15 et 16 protègent ce cas). Les suivants passent par la file.
@@ -74,6 +74,7 @@ Sur une installation chez le client, seul un administrateur de l'installation en
 - **D-1406-17. Un seul code neuf que Fable n'a pas vu**, `MAINTIEN_NON_PERMIS` : maintenir quand la voie n'est pas ouverte. Phrase proposée dans le contrat.
 - **D-1406-18. Après la fin du contrat.** Trente jours après, l'effacement de la fiche vidait aussi la nomination qui courait encore, et plus rien ne pouvait l'arrêter : corrigé. La personne est oubliée, l'ordre reste ; un arrêt pas encore parti part encore. La phrase « Cette nomination continue » ne vaut que pour une nomination déjà livrée : pas encore livrée, elle ne part plus.
 - **D-1406-19. La centrale sait si un ordre est parti** (`remisLe`, 01/01). Avant, « jamais remise » et « remise, sans réponse » se lisaient pareil (`issue` `null`), et une nomination partie sans réponse passait pour abandonnée à l'effacement de la fiche : corrigé. La console ne dit « pas reçue » ou « rien n'a changé » que si c'est su.
+- **D-1406-20. auth finit elle-même un ordre expiré** (01/01). L'agent, puis le catalogue, refusent un ordre expiré sans rien dire à auth : elle gardait l'adresse de la personne pour toujours (400 jours à l'essai), et ceux qu'elle avait avisés n'apprenaient rien. Toutes les heures, sur site seulement, auth finit un ordre expiré depuis un jour (`ORDRE_EXPIRE`) : courrier « n'a pas eu lieu » à ceux qui avaient été avisés, et à eux seuls ; puis l'adresse est oubliée. Même chose pour un ordre fini dont le dernier courrier n'était jamais parti, et pour un ordre expiré quand le suivant arrive. Un jour de marge : l'horloge de la machine n'est pas l'heure scellée. Ce passage ne sait que fermer, jamais nommer.
 
 ## Et pour un autre dirigeant ?
 
@@ -100,7 +101,7 @@ L'arbitrage (§8) supposait que le dirigeant d'une installation en service se ch
 - **Aux adresses du contrat** (centrale, à l'approbation) : le texte à l'ordre, sans date : « Cette nomination prendra effet 7 jours après son premier avis. »
 - **Objets, versions anglaises et clés** : `_passation-groupe-A/1406/demande-D-modeles.md`. Phrases de la console : `contrat-1406.md`, G.
 - **Bandeau** : « À la demande de votre entreprise auprès de Money Vibes, Kossi Adjo deviendra administrateur de cette installation le 19 janvier 2027. Si cela vous surprend, prévenez votre dirigeant. »
-- **Bandeau, l'issue, pendant 7 jours** (Fable, `arbitrage-1406-3.md`) : « Kossi Adjo administre cette installation depuis le 19 janvier 2027. Cette nomination a été demandée par votre entreprise auprès de Money Vibes. » · « La nomination de Kossi Adjo comme administrateur de cette installation a été arrêtée le 15 janvier 2027. Rien n'a changé. » · « La nomination de Kossi Adjo comme administrateur de cette installation n'a pas eu lieu. Rien n'a changé. »
+- **Bandeau, l'issue, pendant 7 jours** (Fable, `arbitrage-1406-3.md` et son complément) : « La nomination de Kossi Adjo comme administrateur de cette installation a eu lieu le 19 janvier 2027. Elle a été demandée par votre entreprise auprès de Money Vibes. » (la même phrase, que la personne soit entrée ou seulement invitée) · « La nomination de Kossi Adjo comme administrateur de cette installation a été arrêtée le 15 janvier 2027. Rien n'a changé. » · « La nomination de Kossi Adjo comme administrateur de cette installation n'a pas eu lieu. Rien n'a changé. »
 
 ## Points arbitrés (Fable, 01/01, `arbitrage-1406-2.md`)
 
@@ -127,7 +128,7 @@ L'arbitrage (§8) supposait que le dirigeant d'une installation en service se ch
 - Une session restée ouverte ne se note qu'une fois par 24 h : elle peut ne se voir que le lendemain. Une connexion se voit tout de suite.
 - **La fin du contrat pendant l'attente n'arrête pas** une nomination déjà livrée : il faut l'arrêter (AC-20).
 - Une auth restaurée à une date antérieure à un arrêt peut montrer le bandeau jusqu'à l'expiration de l'ordre ; le catalogue, lui, n'applique plus rien.
-- L'ordre expire après 30 jours : si la centrale ou auth restent injoignables jusque-là, rien n'est nommé et il faut recommencer. Aucun courrier ne le dit, parce que le catalogue refuse l'ordre expiré sans passer par auth ; le bandeau dit, lui, que la nomination n'a pas eu lieu. auth garde alors l'adresse de la personne : à corriger.
+- L'ordre expire après 30 jours : si la centrale ou auth restent injoignables jusque-là, rien n'est nommé et il faut recommencer. Le bandeau le dit dès l'expiration ; le courrier part un jour plus tard (D-1406-20).
 
 ## Ordre de fusion et de mise en service
 
