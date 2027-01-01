@@ -597,7 +597,7 @@ reserved_ranges:
     note: >-
       relais A, branche a-front-fcfa
   - range: "STORY-1482"
-    status: "backlog"
+    status: "in-progress"
     owner: "groupe A"
     source_doc: "prospera-stories/stories/STORY-1482.md"
     reserved_on: "2027-01-01"
