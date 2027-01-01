@@ -24038,7 +24038,7 @@
       </div>
       <div class="mrc-notes">
         <div class="dc-note" data-note><b>STORY-1406 · le bandeau pendant les 7 jours, puis l'issue.</b> Lu par <code>GET /organizations/me/installation/nomination</code> : tout membre connecté le voit, sur toutes les pages, sur site et dans l'espace réel seulement. <code>texte</code> se montre tel quel, sans bouton ni lien, et ne se ferme pas. <code>nomination: null</code> ou une lecture en échec : pas de bandeau, pas d'erreur. Il passe après les bandeaux plus graves.</div>
-        <div class="dc-note" data-note><b>Après.</b> Le même bandeau dit l'issue aux mêmes lecteurs pendant 7 jours : faite, arrêtée ou sans effet (<code>etat</code>). La coque n'a rien à calculer : auth cesse de rendre <code>nomination</code>. Il ne dit rien d'une nomination que personne n'avait vue, ni d'un rôle ôté depuis. Faite, la personne est dans la liste « Administrateur de l'installation » de STORY-1379, qui ne change pas ; son compte vient d'être créé : elle y est « Invité », et le bandeau ne dit pas qu'elle administre déjà.</div>
+        <div class="dc-note" data-note><b>Après.</b> Le même bandeau dit l'issue aux mêmes lecteurs pendant 7 jours : faite, arrêtée ou sans effet (<code>etat</code>). La coque n'a rien à calculer : auth cesse de rendre <code>nomination</code>. Il ne dit rien d'une nomination que personne n'avait vue, ni d'un rôle ôté depuis. Faite, la personne est dans la liste « Administrateur de l'installation » de STORY-1379, qui ne change pas ; son compte vient d'être créé : elle y est « Invité », et le bandeau, le même dans les deux cas, ne dit pas qu'elle administre déjà.</div>
         <div class="dc-note" data-note><b>Les courriers</b> sont ceux demandés au groupe D (<code>1406/demande-D-modeles.md</code>), montrés ici pour se relire avec l'écran. Les deux derniers partent de la centrale aux adresses du contrat.</div>
       </div>
     </div>
@@ -24052,8 +24052,7 @@
     /* Le bandeau, servi par auth, mot pour mot. */
     var TEXTE = "À la demande de votre entreprise auprès de Money Vibes, {personne} deviendra administrateur de cette installation le 19 janvier 2027. Si cela vous surprend, prévenez votre dirigeant.";
     var ISSUES = {
-      faite: "{personne} administre cette installation depuis le 19 janvier 2027. Cette nomination a été demandée par votre entreprise auprès de Money Vibes.",
-      invitee: "La nomination de {personne} comme administrateur de cette installation a eu lieu le 19 janvier 2027. Elle a été demandée par votre entreprise auprès de Money Vibes.",
+      faite: "La nomination de {personne} comme administrateur de cette installation a eu lieu le 19 janvier 2027. Elle a été demandée par votre entreprise auprès de Money Vibes.",
       arretee: "La nomination de {personne} comme administrateur de cette installation a été arrêtée le 15 janvier 2027. Rien n'a changé.",
       sansEffet: "La nomination de {personne} comme administrateur de cette installation n'a pas eu lieu. Rien n'a changé."
     };
@@ -24085,13 +24084,12 @@
       ["pendant-autre-bandeau", "Pendant, avec un bandeau plus grave", { qui: "afi", bandeau: QUI, avant: 1 }],
       ["pendant-administrateur", "Pendant, l'administrateur lit « Rôles et droits »", { qui: "afi", bandeau: QUI, admins: [AFI] }],
       ["issue-faite", "Faite : tout membre le lit pendant 7 jours", { qui: "ama", bandeau: QUI, issue: "faite" }],
-      ["issue-invitee", "Faite, invitation pas encore acceptée", { qui: "ama", bandeau: QUI, issue: "invitee" }],
       ["issue-arretee", "Arrêtée", { qui: "ama", bandeau: QUI, issue: "arretee" }],
       ["issue-sans-effet", "Refusée, sans effet", { qui: "ama", bandeau: QUI, issue: "sansEffet" }],
       ["issue-nom-long", "Arrêtée, nom long", { qui: "ama", bandeau: LONG, issue: "arretee" }],
       ["apres-membre", "Sept jours après la fin : plus de bandeau", { qui: "ama" }],
       ["apres-nomme", "Faite, la personne avait déjà un compte : « Rôles et droits »", { qui: "afi", bandeau: QUI, issue: "faite", admins: [AFI, { nom: QUI }] }],
-      ["apres-nomme-invite", "Faite, son compte vient d'être créé : « Rôles et droits »", { qui: "afi", bandeau: QUI, issue: "invitee", admins: [AFI, { nom: QUI, invite: 1 }] }],
+      ["apres-nomme-invite", "Faite, son compte vient d'être créé : « Rôles et droits »", { qui: "afi", bandeau: QUI, issue: "faite", admins: [AFI, { nom: QUI, invite: 1 }] }],
       ["apres-sans-effet", "Sans effet : « Rôles et droits », rien n'a changé", { qui: "afi", bandeau: QUI, issue: "sansEffet", admins: [AFI] }],
       ["essai", "Dans l'espace d'essai : pas de bandeau", { qui: "ama", essai: 1 }]
     ].concat(Object.keys(COURRIERS).map(function (k) { return ["courrier-" + k.replace("remplacement-administrateur-", ""), "Courrier : " + k.replace("remplacement-administrateur-", ""), { courrier: k }]; }));
@@ -24147,7 +24145,7 @@
           dit(b.length !== (o.bandeau ? 1 : 0), "bandeau, à tort ou oublié");
           if (b.length) { dit(b[0].querySelector("a, button"), "un bouton ou un lien dans le bandeau"); dit(plat(b[0].textContent) !== texteDe(o).replace("{personne}", o.bandeau), "le texte d'auth, changé"); dit(zone.lastElementChild !== b[0], "devant un bandeau plus grave"); }
           dit(o.essai && o.bandeau, "un bandeau dans l'essai");
-          dit(o.admins && o.issue && /administre cette installation depuis/.test(zone.textContent) !== !o.admins.some(function (p) { return p.nom === QUI && p.invite; }) && o.issue !== "sansEffet", "le bandeau et la liste se contredisent");
+          dit(/administre cette installation/.test(zone.textContent), "le bandeau dit qui administre : invitée, la personne n'administre encore rien");
           dit(o.courrier && $("nmnPli").querySelector("a, button"), "un lien dans un courrier");
           dit(!!cadre.querySelector(".nmn-rappel") !== !!(o.admins && o.admins.filter(function (p) { return !p.invite; }).length === 1), "le rappel « une seule personne »");
           dit(o.admins && o.admins.length === 1 && lu.indexOf("Nommez-en une seconde") < 0, "le rappel ne dit pas d'en nommer une seconde");
