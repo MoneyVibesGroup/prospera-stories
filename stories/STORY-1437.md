@@ -398,7 +398,7 @@ Les cinq PR ont été lues dans le code, aucun essai n'a été lancé. L'accord,
 **Preuves attendues avec les corrections :** un essai rouge avant et vert après pour chaque bloquant ; les faits `ouvert`, `dates-corrigees` et `clos` lus **dans les deux ordres**, dans chaque service ; un dossier avec deux
 exercices finissant la même année (30/06 et 31/12/2026), de la balance à la DSF.
 
-**Décisions.** D-1437-14 est acceptée par C, une fois D1 corrigé. D-1437-12 et D-1437-13 restent à relire par B, D-1437-11 par le fiscaliste.
+**Décisions.** D-1437-14 est acceptée par C, une fois D1 corrigé. D-1437-12 et D-1437-13 sont acceptées par B (relecture en fin de fiche), D-1437-11 reste à relire par le fiscaliste.
 **Non vérifié :** Kafka réel, états consolidés figés, connecteurs, contrats `openapi` et paquets copiés.
 
 #### Balance #246 (`4cfca01`) : quatre défauts bloquants (chemins sous `src/modules/`)
@@ -450,3 +450,28 @@ Les réponses sont conformes au client de `dossier-service` ; K-2, K-3, K-5, K-8
 - **G1 (K-7), à corriger.** `accords-de-dates.service.ts`, `accorder()` : si l'exercice n'est pas encore ouvert ici, l'`updateOne` ne trouve pas de chaîne, 300 s sont rendues et rien n'est posé. `tenue.service.ts`, `ouvrir()`, lit le dossier avant sa transaction. Ouverture commencée à 10:00:00 sur 2026 entier, correction au 30/06 à 10:00:01, fait reçu à 10:00:02 (pas de chaîne, ignoré), tenue créée à 10:00:03 avec le 31/12 : plus rien ne la corrige. Proposé : garder l'accord et la dernière version des dates hors de la chaîne, par `exerciceId` ; l'ouverture les relit dans sa transaction.
 - **G2 (K-4), à corriger.** `accueillir()` rend 0 si l'exercice d'accueil est lui-même en correction ; si celle-ci est abandonnée, rien ne replace les brouillards. Même chose pour `JOURNAL_INCONNU` quand le journal est ajouté ensuite. Proposé : `placer()` aussi à l'abandon, et à chaque fait `ouvert`, `rouvert` ou `clos`.
 - **Mineurs.** `propositions_recurrentes` ne suit pas l'écriture déplacée (à ajouter à `SUIVENT_L_ECRITURE`) ; `abandonner()` cherche `_id` par une expression non ancrée et parcourt toute la collection.
+
+## Relecture de B (2027-01-01) : D-1437-12 et D-1437-13 acceptées, trois points à corriger dans la comptabilité
+
+Lu dans le code de #104 (`6195ce6`), aucun essai lancé. À corriger sur la même branche, avec G1 et G2, avant l'intégration.
+
+- **D-1437-12 : acceptée.** Une écriture validée porte un numéro définitif : elle ne change pas d'exercice. La contre-passer est la bonne issue, et une paire annulée hors des dates ne bloque plus.
+  Cette dernière règle demande G3.
+- **D-1437-13 : acceptée, à la place de K-5.** L'index unique `une_tenue_par_exercice` interdit une seconde tenue pour le même exercice : l'ajout à la suite n'est pas possible. La piste chaînée garde les
+  anciennes dates. À ajouter aux données de `EXERCICE_DATES_CORRIGEES` : `accordId` et `version`, pour relier la trace à la correction de `dossier-service`. À corriger aussi :
+  le commentaire de `tenue-exercice.schema.ts`, qui dit encore que le début « ne bouge pas une fois l'exercice ouvert » et que STORY-1470 est la seule exception.
+
+**À corriger :**
+
+- **G3. Une paire annulée hors des dates disparaît d'une partie des livres.** Exemple : facture validée le 10/07, contre-passée le 12/07, fin avancée au 30/06. Les deux écritures restent dans 2026 avec leurs numéros
+  définitifs. La centralisation (`groupesDeCentralisation`) les compte, car elle lit par exercice. Le grand livre, la balance (`agregerParCompte`) et le fichier des écritures (`ecrituresValidees`) ne les
+  lisent pas, car ils bornent par date. Les soldes sont justes, mais les mouvements ne concordent plus et le fichier saute deux numéros. Proposé : quand la période est l'exercice entier, lire toutes les
+  écritures validées de l'exercice, sans borne de date. Essai attendu : mêmes totaux dans la centralisation, le grand livre, la balance et le fichier, et aucun numéro absent. Vérifier aussi que
+  l'import de STORY-1173 accepte ce fichier.
+- **G4. Un encaissement annulé pendant l'attente laisse sa trace nulle part.** `annulerLEncaissement()` prend l'exercice de l'écriture, donc `000…0` pour un brouillard en attente ; `retirer()` ouvre alors une chaîne
+  de piste sous cet identifiant, que personne ne peut lire ni vérifier. Proposé : consigner dans l'exercice quitté (`attendUnExercice.depuis`). S'il est clôturé, le refus laisse le fait en attente, ce qui convient.
+- **G5. Les arrêtés de caisse datés après la nouvelle fin restent sur l'exercice, sans être dits.** Un arrêté encore à signer ne pourra plus l'être : `consigner` refuse sa date. Proposé : les annoncer
+  dans `ELEMENTS_A_REVOIR` (« Arrêtés de caisse »). Ne pas les déplacer : le procès-verbal signé nomme l'exercice. Une caisse pas encore signée se recompte dans l'exercice suivant.
+
+**Intégration.** La base `MNV-1452` est déjà réunie dans la suite de la comptabilité de B (`MNV-suite-comptabilite`, manifeste 0.37.0). Après sa fusion, #104 se repose sur `dev`, et son manifeste prend la version
+suivante. B pose `JETONS_DE_SERVICE` et le topic au déploiement.
