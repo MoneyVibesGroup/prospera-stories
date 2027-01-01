@@ -1,8 +1,8 @@
 # STORY-1482 : une alerte de l'installation prévient quelqu'un
 
-Status: in-progress (groupe A). Centrale et courriers écrits le 2027-01-01, PR en brouillon ; **AC-6 pas tenu : la suite BFF et console reste à écrire**. Arbitrée par Fable le 2027-01-01, par délégation de l'utilisateur.
+Status: in-progress (groupe A). Centrale, courriers, BFF et console écrits le 2027-01-01, cinq PR en brouillon ; types, suites entières et vraie pile pas encore joués. Arbitrée par Fable le 2027-01-01, par délégation de l'utilisateur.
 
-⚠ **Aujourd'hui, ces alertes ne partent à personne** : ni au client, ni à Money Vibes. Elles se voient seulement dans la console, si quelqu'un l'ouvre.
+⚠ **Tant que les PR ne sont pas fusionnées, ces alertes ne partent à personne** : ni au client, ni à Money Vibes. Elles se voient seulement dans la console, si quelqu'un l'ouvre.
 
 **Nature :** manque. **Complexité :** moyenne. **Dépôts :** centrale-service, prospera-notification-service, admin-panel (BFF) et console pour AC-6. prospera-plateforme : rien à changer.
 **À livrer avant la première installation, dans la V1** (Fable, 31/12, `arbitrage-1434.md`).
@@ -56,50 +56,72 @@ Status: in-progress (groupe A). Centrale et courriers écrits le 2027-01-01, PR 
 |---|---|---|
 | `CERTIFICAT_DU_CLIENT_FINIT` | le client et Money Vibes | les mêmes |
 | `CERTIFICAT_DU_CLIENT_REFUSE`, `AUTORITE_A_INSTALLER` | le client et Money Vibes | aucun |
-| `CERTIFICAT_NON_RENOUVELE` | Money Vibes | le client et Money Vibes |
+| `CERTIFICAT_NON_RENOUVELE` | Money Vibes | le client et Money Vibes ; si rien n'est parti au client avant la fin, un seul courrier « a fini le » |
 | `CERTIFICAT_ABSENT`, `AUTORITE_ILLISIBLE`, `ROUTES_REFUSEES`, `ROUTES_NON_CONFIRMEES`, `ECART_SONDE` | Money Vibes | aucun |
-| `CENTRALE_MUETTE` | personne : la raison s'écrit dans le code (voir plus bas) | aucun |
+| `JAMAIS_VUE` (nature ajoutée, voir « Le silence ») | Money Vibes | aucun |
+| `CENTRALE_MUETTE` | personne : ouverte et levée au même contact, elle dirait une panne passée | aucun |
 
-Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B. L'anglais suit la règle du service des courriers.
+Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B, corrigé par le troisième complément, partie A. L'anglais est écrit en codant, non arbitré.
 
 ## Ce que le code a prouvé (01/01/2027)
 
 Lignes de code et phrases : `_passation-groupe-A/1482/a-confirmer.md`.
 
-- **Autorité** : aucun écran trouvé ne la donne ; elle se prend par une commande de l'agent, sur la machine. Aucune pièce ne peut être jointe. Le texte de repli est codé. Reste à dire par quelle voie Money Vibes la remet au client.
-- **`CENTRALE_MUETTE`** : ouverte et levée au même contact, prouvé par un essai. Codé sans courrier, raison dans le code. **À confirmer par Fable**, qui avait dit « Money Vibes seule ».
-- **`ECART_SONDE`** : la sonde compare les programmes en marche du réel à ceux de la version signée. Phrase codée, **à valider** : « Sur l'installation de {client}, au moins un programme en marche n'est pas celui de la version signée par Money Vibes. »
+- **Autorité** : elle se prend par une commande de l'agent, sur la machine. Aucun écran ne la donne, aucune pièce ne peut être jointe.
+- **Empreinte de l'autorité** : Money Vibes ne peut pas la lire de son côté. La comparer à voix haute ne s'écrit donc pas dans le guide.
+- **`AUTORITE_ILLISIBLE`** : les certificats de l'installation ne se renouvellent plus. La phrase est juste.
+- **`ROUTES_*`** : après un refus, les adresses d'avant servent encore ; sans réponse, on ne sait pas. Le titre arbitré, « ne sont plus servies comme prévu », dit donc trop. Codé tel quel, **à revoir**.
+
+### Le silence
+
+- Sans adresse de responsable informatique, le courrier du silence va déjà au dirigeant : rien à corriger, un essai le garde.
+- Une installation jamais vue n'ouvrait aucune alerte. Corrigé : `JAMAIS_VUE`, sept jours après l'approbation de sa première naissance, à Money Vibes seule. Elle se lève au premier contact. Une installation sans naissance approuvée n'alerte pas.
 
 ## Ce qui est écrit
 
 | Dépôt | PR (brouillon) | Contenu |
 |---|---|---|
-| centrale-service | #34, sur #33 | AC-1 à AC-4, AC-7 à AC-10. Les envois passent par ceux de 1433, au tour horaire |
-| prospera-notification-service | #131, sur #129 | AC-5 : sept modèles, français et anglais |
+| centrale-service | #34, sur #33 | AC-1 à AC-4, AC-7 à AC-10, `JAMAIS_VUE`. Les envois passent par ceux de 1433, au tour horaire |
+| prospera-notification-service | #131, sur #129 | AC-5 : dix modèles, français et anglais |
+| prospera-admin-panel-service | #90, sur #89 | AC-6 : le nom de chaque alerte, l'ordre, la fin du certificat, à qui va le courrier |
+| frontend-admin-panel | #89, sur #88 | AC-6 : les phrases. Aucune vue ne change de forme |
 
-Le contrat ne change pas : `GET /api/centrale/v1/alertes` rend déjà les envois par destinataire.
+Le contrat de la plateforme ne change pas : `GET /api/centrale/v1/alertes` rend déjà les envois par destinataire.
 
-## Ce qui reste à écrire
+**Ordre de mise en service** : la centrale peut passer avant les courriers, un courrier inconnu est rejoué. La console passe avant le BFF, ou en même temps : une console d'avant montrerait des clés brutes.
 
-- **BFF** : ces alertes sortent en « Une alerte que la console ne connaît pas », et ne passent pas en tête quand un courrier n'est pas parti.
-- **Console** : pour une alerte écrite à Money Vibes seule, l'écran dirait « On ne sait pas si le courrier au responsable informatique du client est parti. Appelez le client. » C'est faux.
+## Choix tranchés par Fable
 
-## Choix faits en codant, à confirmer
-
-- Certificat du client refusé, et celui de l'installation n'a pas repris : un second texte, qui ne dit pas le contraire.
-- Date déjà passée : aucun courrier « finit le » ne part au client. Pour `CERTIFICAT_NON_RENOUVELE`, si rien n'a pu partir dans les sept derniers jours, **le client n'est jamais prévenu**.
+- Certificat du client refusé, et celui de l'installation n'a pas repris : un texte à part.
+- Refusé sans date de fin connue : « Le {date}, Prospera a constaté que… ».
 - Alerte ouverte à moins de sept jours de la fin : un seul courrier, pas de rappel.
-- `ADRESSE_HORS_AUTORITE` : absent du tableau, aucune alerte, raison dans le code.
+- `ADRESSE_HORS_AUTORITE` n'écrit à personne. Raison écrite dans le code : « Un avertissement de la ligne du parc (STORY-1374) : aucune alerte ne s'ouvre. Hors du tableau arbitré des personnes prévenues. »
+
+## Reste à trancher
+
+- Les textes de `JAMAIS_VUE` et le titre de `ROUTES_*`.
+- `CERTIFICAT_NON_RENOUVELE`, avant les sept derniers jours : « Cette alerte n'écrit pas au client » est faux, il aura le rappel.
+- `FIN_DE_MAINTENANCE` (STORY-1195) reste « Une alerte que la console ne connaît pas » : aucune phrase arbitrée.
 
 ## Ce qui reste à d'autres
 
-- L'utilisateur : qui lit la boîte de Money Vibes qui reçoit ces alertes, et en combien de temps quelqu'un intervient. Aucun délai n'est promis dans un courrier.
+- A : le guide d'installation dit comment l'autorité se prend sur la machine.
+- L'utilisateur : qui, chez Money Vibes, remet l'autorité par téléphone ; qui lit la boîte de Money Vibes qui reçoit ces alertes, et en combien de temps quelqu'un intervient. Aucun délai n'est promis dans un courrier.
 - Le juriste : « Le client qui fournit son propre certificat en assure le renouvellement. »
 
 ## Preuves
 
-Joué le 01/01/2027, à l'outil léger : centrale, 53 essais neufs et 209 des fichiers touchés ou voisins, sans échec ; fautes volontaires vues (42 côté centrale, sans rejeu final d'un bloc ; 11 côté courriers).
-Pas joué : les types, eslint, les suites entières, la vraie pile.
+Joué le 01/01/2027, à l'outil léger. Les essais : après la reprise des têtes de 1434 et 1406. Les fautes de la centrale, du BFF et de la console : avant.
+
+| Dépôt | Essais, sans échec | Fautes volontaires, toutes vues |
+|---|---|---|
+| centrale | 14 fichiers, dont 63 essais neufs | 29 neuves ou changées ; les 65 pas rejouées d'un bloc |
+| notification | 1990 | 16 |
+| BFF | 170 | 28 |
+| console | 64 des phrases, 16 de la liste | 16 |
+
+Un contrôle compare les dépôts : 16 natures de la centrale, chacune a son nom au BFF et sa phrase à la console, sauf `FIN_DE_MAINTENANCE`.
+Pas joué : les types, eslint, Jest et Vitest réels, les essais de routes, les suites entières, les images, la vraie pile.
 
 ## Preuves attendues
 
