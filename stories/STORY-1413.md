@@ -1,6 +1,6 @@
 # STORY-1413 : figer la liasse d’une balance qui porte la provision d’impôt
 
-Status: in-progress (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
+Status: in-progress (groupe A) — fiche écrite le 2026-12-26 avant le code. **Bilan livré le 2027-01-01** : #261 (`9a2b887`). Restent balance #233 (à installer avant ce bilan) et l'écran FE-078.
 
 **Nature :** correction d’un défaut majeur, puis contrat pour l’écran FE-078.
 **Complexité :** forte.

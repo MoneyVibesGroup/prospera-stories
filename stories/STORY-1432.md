@@ -1,6 +1,6 @@
 # STORY-1432 : un ancien message de dossier ou d’exercice n’écrase plus un plus récent
 
-Status: ready-for-dev — fiche écrite le 2026-12-26, code après la fusion des chaînes ouvertes de balance et de bilan.
+Status: in-progress — fiche écrite le 2026-12-26. **Bilan livré le 2027-01-01** : #273 (`28cfbac`). Restent balance #238 et document-service.
 
 **Nature :** défaut réel, commun à cinq services. **Complexité :** petite par service, essais MongoDB compris.
 **Dépôts :** `balance-service`, `bilan-service`, `document-service`, puis les services de l’assurance et de la microfinance (par leur groupe).

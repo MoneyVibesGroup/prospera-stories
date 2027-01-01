@@ -1,6 +1,6 @@
 # STORY-1438 : une liasse reprend une autre balance validée
 
-Status: in-progress — serveur écrit le 2026-12-26 par C (bilan #266, pas encore passé au lot) ; écran à écrire par A. ⛔ **À livrer avant le premier client : aujourd'hui, des comptes corrigés après le figement n'entrent plus jamais dans la liasse.**
+Status: in-progress — **serveur livré le 2027-01-01** : bilan #266 (`bebbea7`). Reste l'écran (A). ⛔ **À livrer avant le premier client : sans l'écran, des comptes corrigés après le figement n'entrent pas dans la liasse.**
 
 **Nature :** blocage connu depuis STORY-381 (« à ficher ») et STORY-450 (« à trancher par le PO »), jamais fiché. Retrouvé en écrivant STORY-1437. **Complexité :** moyenne.
 **Dépôts :** `bilan-service`, `prospera-frontend-expert-comptable`.
