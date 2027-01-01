@@ -61,7 +61,7 @@ Status: in-progress (groupe A). Centrale, courriers, BFF et console écrits le 2
 | `JAMAIS_VUE` (nature ajoutée, voir « Le silence ») | Money Vibes | aucun |
 | `CENTRALE_MUETTE` | personne : ouverte et levée au même contact, elle dirait une panne passée | aucun |
 
-Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B, corrigé par le troisième complément, partie A, et le quatrième. L'anglais au client est confirmé par Fable.
+Les textes français sont arrêtés : `_passation-groupe-A/arbitrage-1434.md`, second complément du 01/01/2027, partie B, corrigé par le troisième complément, partie A, le quatrième et le cinquième. L'anglais au client est confirmé par Fable.
 
 ## Ce que le code a prouvé (01/01/2027)
 
@@ -94,16 +94,15 @@ Le contrat de la plateforme ne change pas : `GET /api/centrale/v1/alertes` rend 
 ## Choix tranchés par Fable
 
 - Certificat du client refusé, et celui de l'installation n'a pas repris : un texte à part.
-- Refusé sans date de fin connue : « Le {date}, Prospera a constaté que… ».
+- Le certificat du client ne convient pas, sans être forcément fini : « ne peut pas servir : il est fini, pas encore valable, ou il ne couvre pas les deux adresses ». « N'est plus valable depuis le » ne part que pour une date de fin connue et passée (prouvé).
 - Alerte ouverte à moins de sept jours de la fin : un seul courrier, pas de rappel.
 - `ADRESSE_HORS_AUTORITE` n'écrit à personne. Raison écrite dans le code : « Un avertissement de la ligne du parc (STORY-1374) : aucune alerte ne s'ouvre. Hors du tableau arbitré des personnes prévenues. »
-
-- `CERTIFICAT_NON_RENOUVELE` : l'écran et le courrier interne disent quand celui du client partira, ou qu'aucun ne part sans date de fin connue. Une fois la date passée, « il a fini le ».
-- `FIN_DE_MAINTENANCE` a sa phrase. Son courrier va au dirigeant.
+- `CERTIFICAT_NON_RENOUVELE` : l'écran et le courrier interne disent quand celui du client partira, ou qu'aucun ne part sans date de fin connue. La date se dit d'une seule façon, avant et après : « Fin de validité le ».
+- `FIN_DE_MAINTENANCE` a sa phrase. Son courrier est dit « au client » : la console ne sait pas si l'adresse du dirigeant manque.
 
 ## Reste à trancher
 
-Cinq phrases posées mot pour mot ne sont pas toujours vraies : `_passation-groupe-A/1482/a-confirmer.md`, § 1.
+Rien sur les textes. Les cas rares notés : `_passation-groupe-A/1482/a-confirmer.md`.
 
 ## Ce qui reste à d'autres
 
@@ -113,17 +112,17 @@ Cinq phrases posées mot pour mot ne sont pas toujours vraies : `_passation-grou
 
 ## Preuves
 
-Joué le 01/01/2027, à l'outil léger, sur les dernières têtes :
+Joué le 01/01/2027, à l'outil léger, sur les têtes réunies avec STORY-1406 :
 
 | Dépôt | Essais, sans échec | Fautes volontaires, toutes vues |
 |---|---|---|
-| centrale | 9 fichiers touchés ou voisins, dont 64 essais de cette story | 72 |
-| notification | 1602, sur les quatre fichiers touchés | 18 |
-| BFF | 169 | 38 |
-| console | 67 des phrases, 16 de la liste | 27 |
+| centrale | 14 fichiers, 446 essais, dont 66 de cette story | 77, et les 42 de STORY-1406 |
+| notification | 1604, sur les quatre fichiers touchés | 20 |
+| BFF | 186, et 138 des routes du parc | 39, les 34 de STORY-1406 et 23 de STORY-1434 |
+| console | 69 des phrases, 16 de la liste | 29 |
 
 Un contrôle compare les dépôts : 16 natures de la centrale, chacune a son nom au BFF et sa phrase à la console.
-Pas joué : les types, eslint, Jest et Vitest réels, les essais de routes, les suites entières, les images, la vraie pile.
+Pas joué : les types, eslint, Jest et Vitest réels, les suites entières, les images, la vraie pile.
 
 ## Preuves attendues
 
