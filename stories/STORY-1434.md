@@ -31,7 +31,7 @@ Status: proposed — fiche écrite le 2026-12-26 par A, relue par B. ⛔ **À li
 | AC-9 | La nouvelle adresse sert tout de suite, sans lien à cliquer. Trois courriers : à la nouvelle ; à l’ancienne, **sans lui donner la nouvelle** ; à l’autre contact du client, qui la reçoit |
 | AC-10 | La console montre le résultat du dernier envoi à chaque adresse : « parti le » ou « non parti le », jamais « reçu » |
 | AC-11 | Le formulaire demande « Demandé par » et la case « J’ai rappelé le client au numéro du contrat signé. », tracés tous les deux, même quand Money Vibes corrige de lui-même |
-| AC-12 | Une **seconde personne** de Money Vibes approuve si l’adresse du dirigeant change ou se vide, ou si les deux changent ensemble |
+| AC-12 | Une personne de Money Vibes suffit dans deux cas seulement : le nom change et aucune adresse ; ou l’adresse du responsable informatique change (posée, changée ou vidée) alors que celle du dirigeant existe et ne change pas. Tout le reste attend une **seconde personne**, y compris la première adresse d’un client. Elle approuve ou refuse ; qui a demandé peut seulement retirer. Règle du 2026-12-31 (Fable) |
 
 ## Décisions
 
