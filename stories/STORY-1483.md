@@ -3,10 +3,10 @@
 Status: ready-for-dev (groupe A) — fiche écrite le 2027-01-01 **avant le code**, arbitrée le même jour par Fable (« Arbitrage », plus bas).
 
 **Nature :** manque, et une faille à fermer. **Complexité :** moyenne.
-**Dépôts :** `prospera-plateforme` (contrats), `centrale-service`, `admin-panel` (BFF) et la console. Un ajout dans `prospera-auth-service`, `platform-catalog-service`, `agent-instance` et la coque (AC-13, la retenue de 7 jours, le bandeau).
+**Dépôts :** `prospera-plateforme` (contrats), `centrale-service`, `admin-panel` (BFF) et la console. `prospera-auth-service` pour la retenue de 7 jours et le bandeau, la coque pour les montrer. Un relais dans `platform-catalog-service` et `agent-instance` (AC-13, la marque de l'AC-21), sans aucune retenue chez eux.
 **Propriétaire :** A. **À lire après STORY-1406**, dont elle reprend la table des ordres, les deux personnes, les courriers au contrat et le second appel.
 **Dépend de :** 1405 (auth et l'agent appliquent le dirigeant signé), 1406, 1434 (les adresses du contrat). **Avant le premier client.**
-**Demandes à un autre groupe (D) :** un modèle de courrier dans `prospera-notification-service` ; dans `prospera-ia-service`, refuser de relever le plafond d'un associé pendant la retenue, et laisser le baisser.
+**Demandes à un autre groupe (D) :** un modèle de courrier dans `prospera-notification-service` ; dans `prospera-ia-service`, refuser de relever le plafond d'un associé pendant la retenue, et laisser le baisser (`_passation-groupe-A/1483/demande-D-plafonds.md`). Cette seconde demande ne bloque pas la story ; elle se fait avant le premier client.
 **Ancrage :** AD-7, AD-9, AD-13, AD-22 ; EPIC-148.
 
 ---
@@ -70,12 +70,12 @@ Le second geste ne demande ni rappel, ni demande écrite. Il n'a pas d'écran : 
 | AC-14 | Après la fin, la centrale oublie le nom et l'adresse du nouveau dirigeant ; il reste les comptes, les dates et la référence de la demande. Ni nom ni adresse au journal | essai |
 | AC-15 | L'Assistance lit où en est le changement, sans la personne ni son adresse | essai |
 | AC-16 | Le README de la centrale et les commentaires de `src/ordres.ts` disent la vraie règle | relecture |
-| AC-17 | Une installation dont le dirigeant n'a jamais été enregistré en reçoit un par le même geste, à deux personnes, avec la même retenue | essai |
-| AC-18 | ⛔ **La retenue.** Pendant 7 jours, un dirigeant posé par ce geste ne nomme ni ne retire un administrateur de l'installation, ne désigne personne, ne lève aucune suspension, ne donne aucun accord réservé au dirigeant qui ouvre un accès ou un droit, et ne compte pas parmi les deux personnes d'une ouverture de l'espace réel | un essai et une faute volontaire **par geste refusé** de la liste |
-| AC-19 | Pendant la retenue, il **coupe l'assistance, refuse, arrête, retire** ; sa connexion arrête une nomination de 1406 | un essai **par geste permis** de la liste |
-| AC-20 | **Les 7 jours partent du moment où l'installation applique le changement et envoie ses avis**, pas de la première connexion du nouveau dirigeant. Un état signé plus récent qui nomme la même personne ne les fait pas repartir. Personne ne les raccourcit, Money Vibes non plus | essai : un dirigeant attendu qui entre au huitième jour n'attend pas |
-| AC-21 | Le **premier** dirigeant d'une installation, enregistré à sa naissance, n'est pas retenu : il compte à l'ouverture de l'espace réel | essai |
-| AC-22 | Le refus dit les deux dates (« Textes ») | essai |
+| AC-17 | Une installation en service dont le dirigeant n'a jamais été enregistré en reçoit un par le même geste, à deux personnes, **avec la même retenue** (confirmé par Fable) | essai |
+| AC-18 | ⛔ **La retenue, dans auth seul.** Pendant 7 jours, un dirigeant posé par ce geste ne nomme ni ne retire un administrateur de l'installation, et ne donne par aucun rôle un droit réservé (O1 à O10) ; il ne lit ni les personnes à qui donner ce rôle (O18), ni la liste nommée des associés (O19) | un essai et une faute volontaire **par geste** : O1 à O10, O18, O19 |
+| AC-19 | Pendant la retenue, il **coupe l'assistance** (F1 à F3) et lit qui administre (F10) ; sa connexion arrête une nomination de 1406 (F9). **Ce qu'il tient d'un autre rôle, il le fait encore** : déjà administrateur de l'installation, il nomme et retire comme avant | un essai par geste permis dans auth ; un essai par geste de l'AC-18 pour une personne qui avait déjà ce pouvoir |
+| AC-20 | **Les 7 jours partent du moment où l'installation applique le changement et envoie ses avis**, pas de la première connexion du nouveau dirigeant : auth garde cette date à part, et l'entrée du dirigeant attendu ne la change pas. Un état signé plus récent qui nomme la même personne ne les fait pas repartir. Personne ne les raccourcit, Money Vibes non plus | essai : un dirigeant attendu qui entre au huitième jour n'attend pas |
+| AC-21 | ⛔ **Le premier dirigeant, posé à la naissance, n'est jamais retenu.** La retenue suit une marque, « changé en service », que la centrale écrit dans l'état signé pour ce geste seul. Sans marque (naissance, état d'une centrale antérieure) : aucune retenue | essai à la naissance, et avec un état sans marque ; faute volontaire |
+| AC-22 | Le refus dit les deux dates (« Textes »), et seulement pour un geste vraiment refusé | essai |
 | AC-23 | **Le bandeau** pendant ces 7 jours, pour toute personne connectée de l'organisation, servi par auth comme celui de 1406, sans bouton ni lien. Jamais pour un client du cabinet | essai |
 
 ## Choix faits par A
@@ -89,7 +89,7 @@ Le second geste ne demande ni rappel, ni demande écrite. Il n'a pas d'écran : 
 
 Texte entier : `_passation-groupe-A/arbitrage-1483.md`.
 
-**1. Sept jours de retenue sur le nouveau dirigeant.** Le dirigeant enregistré nomme les administrateurs de l'installation : sans retenue, une fausse demande ferait tout de suite ce que 1406 fait attendre 7 jours. La règle est « il peut fermer, pas ouvrir » (AC-18 à AC-22). Un geste que l'arbitrage n'a pas nommé suit la même règle.
+**1. Sept jours de retenue sur le nouveau dirigeant.** Le dirigeant enregistré nomme les administrateurs de l'installation : sans retenue, une fausse demande ferait tout de suite ce que 1406 fait attendre 7 jours. La règle est « il peut fermer, pas ouvrir » (AC-18 à AC-22). Le complément du même jour la ramène à auth (plus bas).
 
 - L'ancien dirigeant perd ses pouvoirs aussitôt. Les personnes qu'il avait désignées sont suspendues, sauf celles que Money Vibes maintient une par une (AC-4).
 - **Ce que la retenue ne ferme pas** : un faux changement écarte quand même le vrai dirigeant. Ce qui le protège : deux personnes de Money Vibes, deux rappels au numéro du contrat, le courrier aux adresses du contrat, l'avis de 1405 à son compte, le bandeau. Il se répare par un nouveau changement.
@@ -100,15 +100,30 @@ Texte entier : `_passation-groupe-A/arbitrage-1483.md`.
 
 ### Les gestes du dirigeant, lus dans le code
 
-Liste complète, avec fichier et ligne : `_passation-groupe-A/1483/gestes-du-dirigeant.md`. Trois services les jugent : auth, l'agent et ia ; le catalogue compte les personnes de l'ouverture. Aucun dans cabinet ni dossier. Ce que la lecture impose au code :
+Liste complète, avec fichier et ligne (O1 à O19 ouvrent, F1 à F10 ferment) : `_passation-groupe-A/1483/gestes-du-dirigeant.md`. Arbitrée geste par geste (complément d'`arbitrage-1483.md`).
+
+**Dans cette story, la retenue se juge dans auth, et seulement là** : O1 à O10, O18, O19. Cela ferme le contournement de 1406 : nommer, retirer, et tous les chemins par les rôles.
+
+**Ce qui sort de cette story :**
+
+| Gestes | Pourquoi, et où cela va |
+|---|---|
+| O11 à O15, F4 à F6 : consentements, personnes désignées, sorties de données (agent) | Aucune route ni aucun écran ne les dépose aujourd'hui. Voir la condition ci-dessous |
+| O17 : compter parmi les deux personnes d'une ouverture de l'espace réel (catalogue) | Retiré : deux personnes de Money Vibes gardent déjà chaque ouverture |
+| O16 : fixer ou relever le plafond des agents d'un associé (ia) | Demande à part au groupe D, avant le premier client. Baisser (F7, F8) reste permis |
+
+⛔ **Condition laissée à la story qui ouvrira les routes de l'agent** (consentements, désignations, sorties de données). Elle devra, avant d'ouvrir la première :
+1. **porter la retenue** : pendant les 7 jours, refuser O11 à O15 à un dirigeant changé en service, d'après la date d'auth et non une date à elle ; O12, redonner un consentement plus bas, ouvre aussi ;
+2. **admettre le dirigeant enregistré sans le droit `instance:consentement:donner` pour retirer ou refuser** (F4 à F6), comme l'agent le fait déjà pour couper l'assistance. Sans cela « il peut fermer » serait faux : aucun rôle publié ne porte ce droit, et il ne peut pas se le donner pendant la retenue ;
+3. laisser agir une personne **déjà désignée** avant le changement.
+
+Ce que la lecture impose au code :
 
 - **Une date à part dans auth.** `dirigeantSigne.depuis` repart à la première connexion d'un dirigeant attendu (`dirigeant-signe.service.ts`) : il ne peut pas porter les 7 jours. Avec une date gardée, auth connaît les deux dates de la phrase du refus.
-- **Savoir que le changement a eu lieu en service.** auth reçoit le même état signé à la naissance et lors d'un changement : sans un signe de plus, le premier dirigeant serait retenu (AC-21).
-- **L'agent doit recevoir cette date.** Il juge les consentements, les désignations et les sorties de données d'après l'état signé seul. Tant qu'il ne l'a pas, il refuse d'ouvrir.
-- **Retirer un consentement demande aujourd'hui un droit que le nouveau dirigeant n'a pas**, et qu'il ne peut pas se donner pendant la retenue. Pour retirer et refuser, l'agent doit admettre le dirigeant enregistré sans ce droit, comme pour couper l'assistance. Recommandation de A, à confirmer.
-- **Relever et baisser le plafond des agents d'un associé** passent par la même route d'ia : seule la montée est refusée.
-
-À confirmer par Fable avant le code : la fin de cette liste (« À montrer à Fable »).
+- **La marque « changé en service » dans l'état signé.** auth reçoit le même état signé à la naissance et lors d'un changement : sans elle, le premier dirigeant serait retenu (AC-21). Le catalogue et l'agent la relaient à auth, sans s'en servir. Elle reste dans les états suivants tant que le dirigeant est le même.
+- **La retenue ne porte que sur ce qu'il tient du titre de dirigeant.** `peutNommer` répond oui à un administrateur de l'installation comme au dirigeant : la retenue n'ôte que la seconde raison (AC-19). Même règle pour les rôles.
+- **Suspendre un compte** reste un pouvoir de l'administrateur de l'organisation, tenu avant le changement : rien à changer.
+- **auth rend la retenue dans `GET /moi/droits`**, pour ia : le champ est décrit dans la demande à D.
 
 ### Textes, au mot près
 
@@ -160,8 +175,9 @@ En anglais. Objet : « The registered director in Prospera is changing for {clie
 
 - Qui se sert encore de `dgEnregistre` dans `PUT …/contrat-client` : semis de démarrage, scripts d'installation, essais.
 - `dirigeantsQuittes` sert à empêcher qu'un changement d'organisation ouvre le même détour. Une fois l'AC-9 tenu, voir s'il sert encore.
+- Un agent ou un catalogue plus ancien accepte-t-il un état signé qui porte la marque ? Sinon, la version minimale de l'AC-12 monte.
 - Un changement approuvé pendant qu'un contact est en cours : l'état suivant doit le porter.
 
 ## Ordre
 
-Après la fusion de 1405 et de 1406. Confirmation de la liste des gestes, maquettes (console, et le bandeau et le refus dans la coque), puis plateforme, centrale, auth, catalogue et agent, ia, BFF, console, coque.
+Après la fusion de 1405 et de 1406. Maquettes (console, et le bandeau et le refus dans la coque), puis plateforme, centrale, auth, catalogue et agent (relais seulement), BFF, console, coque. ia suit à part, chez D.
