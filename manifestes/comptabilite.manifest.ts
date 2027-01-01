@@ -302,7 +302,9 @@ export const MANIFESTE_COMPTABILITE = {
   // neuf, aucun fait publié neuf, aucune collection neuve.
   // 0.35.0 (2026-12-25, STORY-1355, D) : le fait publié `comptabilite.arrete-de-caisse.signe` (v1), un par signature d'un
   // arrêté de caisse. Aucun droit neuf, aucune route neuve.
-  version: '0.35.0',
+  // 0.36.0 (2026-12-31, STORY-1437, poste 2) : cinq faits consommés, `dossier.exercice.*` (les écritures au
+  // brouillard laissées dehors attendent l'exercice suivant), et une lecture, `GET …/exercices/dates/suites`. Aucun droit neuf.
+  version: '0.36.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -361,6 +363,11 @@ export const MANIFESTE_COMPTABILITE = {
     'immobilisations.inventaire.publie@1', // STORY-1146 : dotations et cessions du registre
     'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
     'notification.reporting.remise@1', // STORY-1318 : ce que notification a fait de l'e-mail du reporting, gardé sur l'envoi
+    'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
+    'dossier.exercice.supprime@1', // STORY-1437 : un exercice vide supprimé
+    'dossier.exercice.ouvert@1', // STORY-1437 : les écritures en attente sont reprises, comme aux deux suivants
+    'dossier.exercice.clos@1',
+    'dossier.exercice.rouvert@1',
   ],
 
   profilCompose: 'comptabilite',
@@ -394,6 +401,7 @@ export const MANIFESTE_COMPTABILITE = {
   routesLectureSeule: [
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/referentiel',
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/tenue', // STORY-959
+    'GET /api/v1/dossiers/{dossierId}/exercices/dates/suites', // STORY-1437 : les écritures qui attendent un exercice
     'GET /api/v1/dossiers/{dossierId}/tenues', // STORY-959 : l'historique des tenues et des bascules
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/journaux', // STORY-961 : le plan de journaux
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/ecritures', // STORY-962 : les écritures de l'exercice

@@ -66,7 +66,9 @@ export const MANIFESTE_BALANCE = {
   // 1.8.0 (2026-12-31, STORY-1451) : trois droits neufs, `balance:immobilisation:gerer`, `balance:revision:preparer` et
   // `balance:revision:revoir`. Le service exige désormais les droits de ce manifeste : chaque route qui écrit déclare le
   // sien. Les deux routes de STORY-1470 (le gel des cahiers) prennent `balance:cahier:saisir`. Aucun fait neuf.
-  version: '1.8.0',
+  // 1.9.0 (2026-12-31, STORY-1437, poste 2) : le service lit `dossier.exercice.dates-corrigees` : la
+  // balance aux anciennes dates ne sert plus. Aucun droit neuf.
+  version: '1.9.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -129,6 +131,8 @@ export const MANIFESTE_BALANCE = {
     'dossier.exercice.ouvert',
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
+    'dossier.exercice.dates-corrigees', // STORY-1437 : les dates corrigées d'un exercice
+    'dossier.exercice.supprime', // STORY-1437 : l'exercice ouvert par erreur, supprimé
   ],
 
   profilCompose: 'balance',
