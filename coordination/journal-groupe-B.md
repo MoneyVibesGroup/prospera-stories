@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **poste 2** (01/01) : STORY-1437, G1 à G5 sont corrigés (comptabilité #104). À relire par B : D-1437-20, la tenue d'un exercice supprimé est marquée, pas effacée. Au déploiement : topic
+  `dossier.exercice.supprime`, et `migrate:exercice-des-declarations` une fois dans `fiscal`.
 - 🖥 **poste 2** (01/01) : STORY-1437, fait neuf `dossier.exercice.supprime` v1 (dossier #94) : topic à créer. G1 à G5 de la comptabilité sont lus, à corriger par le poste 2.
 - 🖥 **poste 2** (01/01) : STORY-1437 codée. À relire par B : une écriture validée ne bouge jamais (D-1437-12) et la tenue mise à jour sur place (D-1437-13). Au déploiement :
   `dossier-service:<jeton>` dans `JETONS_DE_SERVICE` des cinq services, groupes `document-exercice` et `comptabilite-dates-des-exercices` (détail dans la fiche).

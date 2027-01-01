@@ -293,7 +293,7 @@ reserved_ranges:
     reserved_on: "2026-12-26"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 30/12) : réservée, partie serveur. Codée par-dessus les branches de STORY-1439, 1432, 1436 et 1438 ; l'écran reste à A.
-      Aucune session du poste 1 ne la prend. Codée le 01/01/2027, non fusionnée : dossier (reprise de C), balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291. Relue par C et B : sept défauts bloquants (balance, fiscal), à corriger par le poste 2 avant l'intégration. AC-8 et AC-11 côté dossier : #94.
+      Aucune session du poste 1 ne la prend. Codée le 01/01/2027, non fusionnée : dossier (reprise de C), balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, manifestes #2291. Relue par C et B : tous les points sont corrigés et la suppression (AC-11) est dans les cinq services ; à relire par C et B, puis à intégrer. AC-8 et AC-11 côté dossier : #94, en dernier.
       Avant le premier client, après les chaînes, STORY-1432 et STORY-1436. Une route pour corriger les dates d'abord ; le refus des chevauchements seul enfermerait le cabinet.
   - range: "STORY-1438"
     status: "proposed"
