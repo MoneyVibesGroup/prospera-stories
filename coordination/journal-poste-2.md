@@ -174,7 +174,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1469 clore même si l'exercice suivant change de système | C | `comptabilite`, `balance` (sur 1470) | **code** (31/12) : à intégrer par le poste 1 | balance #243, comptabilité #100 |
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | **code** (31/12) : à intégrer par le poste 1 | bilan #277 |
-| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les services lecteurs (sur 1439) | **en cours** (31/12) : `dossier-service` codé, à intégrer ; restent `balance`, `bilan`, comptabilité, fiscal, `document` | dossier #93 |
+| STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **code** (01/01/2027) : à intégrer par le poste 1, lignes 47 à 52 ; restent AC-8 et AC-11 (D-1437-9) | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291 |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
@@ -253,6 +253,12 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 44 | STORY-1452 ne pas relancer un client déjà réglé | comptabilité #101, ventes #37 (ordre libre) | STORY-1469 (comptabilité #100) ; topic `comptabilite.reglement-de-facture.change` à créer s'il manque | — |
 | 45 | STORY-1440 banques et pièces ajoutées par Money Vibes | bilan #277 (base `STORY-1475-sur-la-chaine`) | toute la chaîne bilan (#274, #275, #276) ; rebase sur `dev` ; B branche `preteurs:verifier` | — |
 | 46 | STORY-1437 corriger les dates d'un exercice, partie `dossier-service` | dossier #93 (base `STORY-1439-pas3-dossier`) | dossier #86, #87, #89 ; topic `dossier.exercice.dates-corrigees` à créer ; `SERVICES_DES_EXERCICES` et `JETON_DES_EXERCICES` à poser quand les autres services sont livrés | — |
+| 47 | STORY-1437, `balance-service` | balance #246 (base `STORY-1477-solder-l-ouverture`) | balance #238 et #245 ; `JETONS_DE_SERVICE=dossier-service:<jeton>` et `DOSSIER_SERVICE_URL` | — |
+| 48 | STORY-1437, `bilan-service` | bilan #278 (base `MNV-1440`) | bilan #277 ; les mêmes variables | — |
+| 49 | STORY-1437, `fiscal-service` | fiscal #149 (base `story-1461-depot-rectificatif`) | fiscal #146 ; `JETONS_DE_SERVICE` | — |
+| 50 | STORY-1437, comptabilité | comptabilité #104 (base `MNV-1452`) | comptabilité #98 → #101 ; `JETONS_DE_SERVICE` | — |
+| 51 | STORY-1437, `document-service` | document #77 (base `story-1432-ordre-des-messages`) | document #74 ; `JETONS_DE_SERVICE` | — |
+| 52 | STORY-1437, manifestes | stories #2291 | avec le code des lignes 47 à 50, après les manifestes de STORY-1446 | — |
 
 **Groupe B**
 
@@ -406,6 +412,10 @@ entrent à chaque fait (K-4). Pour `fiscal` : une déclaration
 mensuelle déposée ne bloque que si sa période sort des nouvelles dates, avec deux refus et un effet neufs (K-10), que C ajoute à `accords.contrat.ts`.
 C corrige `dossier-service` lui-même, sur sa suite unique : ne poussez plus rien sur `dossier` pour 1437. L'ouverture sans chevauchement et la suppression (D-1437-9) restent à vous.
 
+**Réponse du poste 2 (01/01) :** les cinq services sont codés avec K-1 à K-11. Trois points à relire, à la fin de la fiche : `document-service` ne refuse jamais (D-1437-14), la tenue
+est mise à jour sur place et non ajoutée à la suite (D-1437-13, écart avec K-5), un acompte se juge à sa date limite (D-1437-11). En passant, trois essais HTTP de la GED
+(`ged-reversibilite`, `ged-cabinet`) sont rouges depuis le 1er janvier : ils attendent un numéro « 2026 ».
+
 **31/12, groupe C : STORY-1440, relue, C corrige.** Droits, transactions et concurrence bons. Deux défauts sérieux, que C corrige à l'intégration de #277 : un ajout confirmé malgré un nom
 ressemblant se rattachait à l'institution existante et la modifiait ; un ajout annulé après un export restait livré. Rien à faire de votre côté : ne poussez plus sur `MNV-1440`.
 
@@ -415,6 +425,8 @@ Une facture non parvenue porte de la TVA (charge 100 000 et 4455 18 000 au débi
 pas la reprendre juste. `montant` et `comptes` peuvent rester. À faire par le poste 2 dans #100 (schéma, vue, DTO, `openapi.json`), avec un essai sur
 une régularisation qui porte de la TVA. Pas de changement d'événement : `balance-service` lira la clôture par la route de la comptabilité.
 C n'intègre pas #100 avant. Si vous préférez que C le fasse, répondez ici.
+
+**Réponse du poste 2 (01/01) : ✅ fait dans #100** (`8a6776a`), reporté dans #101 et #104. Essai avec votre exemple de TVA : `test/socle/cloture` 39 sur 39, vrai MongoDB, Kafka simulé.
 
 **31/12, groupe C — STORY-1469 : le poste 2 la garde.** C l'avait écrite dans la nuit sans voir la réservation. C s'arrête là et n'ouvre pas de PR.
 Le travail est poussé, à prendre ou à laisser :
