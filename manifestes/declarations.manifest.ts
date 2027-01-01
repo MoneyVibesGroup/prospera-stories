@@ -114,6 +114,7 @@ export const MANIFESTE_DECLARATIONS = {
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
     'dossier.exercice.dates-corrigees', // STORY-1437 : les dates corrigées d'un exercice
+    'dossier.exercice.supprime', // STORY-1437 : l'exercice ouvert par erreur, supprimé
     'dossier.axes.decides', // STORY-1414 : le régime fiscal en vigueur, pour le calcul automatique des échéances
     // bilan-service et dossier-service sont lus par endpoint documenté (liasse figée, contenu de liasse,
     // liasse déposée, portefeuille), par le proxy de l'espace (C5).

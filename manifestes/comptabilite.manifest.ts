@@ -364,6 +364,7 @@ export const MANIFESTE_COMPTABILITE = {
     'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
     'notification.reporting.remise@1', // STORY-1318 : ce que notification a fait de l'e-mail du reporting, gardé sur l'envoi
     'dossier.exercice.dates-corrigees@1', // STORY-1437 : les dates corrigées d'un exercice
+    'dossier.exercice.supprime@1', // STORY-1437 : l'exercice ouvert par erreur, supprimé
   ],
 
   profilCompose: 'comptabilite',

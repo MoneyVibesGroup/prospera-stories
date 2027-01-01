@@ -96,6 +96,7 @@ export const MANIFESTE_BILAN = {
     'dossier.exercice.clos',
     'dossier.exercice.rouvert',
     'dossier.exercice.dates-corrigees', // STORY-1437 : les dates corrigées d'un exercice
+    'dossier.exercice.supprime', // STORY-1437 : l'exercice ouvert par erreur, supprimé
   ],
 
   profilCompose: 'bilan',
