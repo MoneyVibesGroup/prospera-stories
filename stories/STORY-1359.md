@@ -71,8 +71,24 @@ node dist/seeds/rearmer-un-operateur.js --compte <adresse> --motif "<motif>"
 ### 5. Ce qui casserait sinon
 
 - **La recette croisée** : `jetonDePlateforme()` (`paquets/recette-croisee/src/amorcage.ts`) lit `accessToken` après un simple mot
-  de passe. Elle doit s'enrôler, garder le secret de recette et passer le code. Chercher de même tout essai d'écran ou amorçage
-  qui se connecte en `PLATFORM_ADMIN` : la liste des lieux trouvés entre dans la PR.
+  de passe. Elle doit s'enrôler, garder le secret de recette et passer le code. De même
+  `pile.ts` et `accueil.ts`, s'ils prennent ce compte.
+- **L'amorçage de paiement** (`src/seeds/amorcage/etapes.ts`) se connecte aussi par `auth/login` : à suivre pour un compte de
+  plateforme.
+- **Le BFF de la console** : `test/kyc-chain.chain-spec.ts` (`admin-panel`).
+- **Les essais d'écran de la console** (relevé du groupe A, `a-console-suite-3`) :
+  - par l'API : `jetonAdminPartage` (`e2e/utils/session.ts`) ;
+  - par l'écran de connexion : `e2e/gate/` `exigences-bancaires`, `modele-lettre`, `referentiel-social` ;
+  - même compte, à relire un par un : dans `e2e/gate/`, `deconnexion`, `essais-ouvrir-suivre`, `kyc-motif-journal`, `metier`,
+    `mise-en-service`, `offre-installer`, `personnes` ; à la racine de `e2e/`, `integration-gate`, `entitlement-loop`, `kyc-chain`,
+    `kyc-decision`, `login`, `rbac-delegation`, `recovery-and-deposit` ;
+  - `e2e/gate/double-authentification` vérifie que « sans second facteur, la connexion n'a pas changé » avec un `PLATFORM_ADMIN` :
+    ce cas devient faux. Il passe à un membre de cabinet, et un cas neuf dit la règle de cette story.
+- **Les essais d'écran du front** (`a-front-suite`) : le compte `PLATEFORME` d'`e2e/gate/pile.ts` (`GATE_ADMIN_*`). Corriger la
+  connexion à cet endroit devrait suffire, pas vérifié.
+- **Comment** : l'amorçage de la **pile d'essai** enrôle l'administrateur par les vraies routes, puis donne la clé aux essais par une
+  variable. `e2e/utils/totp.ts` de la console calcule déjà le code. Un code ne sert qu'une fois : des essais qui se connectent à la
+  suite partagent une session. ⛔ Aucune variable d'auth-service ne pose une clé connue : elle finirait en production.
 - **Le compose commun** ne pose pas `SECOND_FACTEUR_CLE`. Sans elle, l'enrôlement répond 503 et personne de Money Vibes n'entre.
   Une valeur de développement est à poser avant l'image. Chez un client, `raccordements/auth.json` l'exige déjà.
 
@@ -110,6 +126,7 @@ Les comptes de Money Vibes y portent aussi un `platformRole` (`AccesMoneyVibesSe
 ## Ordre de livraison
 
 1. La chaîne auth de D, puis la console qui enrôle (PR #88), **en service**.
+   Les essais d'écran de la console et du front sont corrigés **avant** l'image d'auth, et passent avec ou sans la règle.
 2. Deux comptes `PLATFORM_ADMIN` au moins.
 3. L'utilisateur est **prévenu, avec la date** : il devra enrôler un téléphone et garder ses codes de secours hors ligne.
 4. L'image d'auth qui porte cette story.
