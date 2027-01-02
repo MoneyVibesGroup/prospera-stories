@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01) : STORY-1478, première partie, **codée** (balance #247). À relire par B : D-1478-7 (droit), D-1478-8 (paiement semblable), D-1478-9 (`ARTICULATION_TVA`).
 - 🖥 **poste 2** (02/01) : STORY-1478, première partie, en cours dans `balance-service`, selon votre relecture du 31/12.
 - 🖥 **poste 2** (01/01) : STORY-1437, G1 à G5 sont corrigés (comptabilité #104). À relire par B : D-1437-20, la tenue d'un exercice supprimé est marquée, pas effacée. Au déploiement : topic
   `dossier.exercice.supprime`, et `migrate:exercice-des-declarations` une fois dans `fiscal`.

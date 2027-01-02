@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01) : STORY-1478, première partie, **codée** (balance #247, sur #246). À relire par C : D-1478-5 et 6 (virement en deux lignes). La seconde partie est à vous, et peut partir de `MNV-1478`.
 - 🖥 **poste 2** (02/01, accord de l'utilisateur) : **STORY-1478 est prise par le poste 2**, première partie (TVA, impôts, TPU, virements internes, clients et fournisseurs de l'année), dans `balance-service`,
   par-dessus `MNV-1437` (#246). Ne la codez pas. Si vous l'avez commencée sans la pousser, dites-le dans `journal-poste-2.md`. La seconde partie vous reste.
 - 🖥 **poste 2** (01/01) : STORY-1437, **prêt** : les points de votre relecture sont corrigés (balance #246, fiscal #149, bilan #278, comptabilité #104, document #77), suppression comprise. À relire par C :

@@ -1,6 +1,6 @@
 # STORY-1478 : aux cahiers, enregistrer un mouvement d'argent qui n'est ni une charge ni un produit
 
-Status: draft — réservée par A le 2026-12-31, **rédigée par C** le même jour. Rien n'est codé. À relire par B avant le code. **V1**, juste après
+Status: code — première partie, serveur, poste 2, 2027-01-02 : `balance-service` #247, non fusionnée ; l'écran (A) et la seconde partie (C) restent. Réservée par A le 2026-12-31, rédigée par C, relue par B. **V1**, juste après
 STORY-1477.
 
 **Dépôts :** `balance-service` (C), puis `prospera-frontend-expert-comptable` (A).
@@ -155,3 +155,76 @@ qui est réglé, sans annuler d'abord le règlement. Mettre à jour les deux dan
 - Dernier acompte de l'année payé en janvier : absent de la balance de l'année passée.
 - Virement parti le 31/12 et reçu le 2/01 : juste dans les deux exercices.
 - Règlement partiel d'une vente et correction de cette vente au même moment, sur un vrai MongoDB.
+
+---
+
+## Livraison du poste 2 : première partie, serveur (2027-01-02)
+
+Code : `balance-service` #247 (branche `MNV-1478`, sur `MNV-1437` #246). Non fusionnée. Écran : A. Seconde partie (emprunt, apport, retrait, biens immobilisés, comptes
+libres) : C, rien n'en est codé.
+
+| AC | État |
+|:--:|---|
+| AC-1 à 6, 9 | codés, avec les corrections de B (§1, 2, 3, 4, 6, 7) |
+| AC-10 | codé pour « virement interne » et les paiements ; « apport » attend la seconde partie |
+| AC-11 | même cahier, même verrou, même droit `balance:cahier:saisir` que STORY-1477 : l'effacement, l'export et le passage au journal suivent sans code de plus |
+| AC-12 | codé : l'aperçu dit le premier jour où la caisse finit sous zéro, et de combien |
+| AC-7, 8 | seconde partie |
+
+### Contrat, pour l'écran
+
+Toutes les routes sont sous `dossiers/:dossierId/cahiers/mouvements`. Montants en unités mineures.
+
+| Route | Ce qu'elle fait |
+|---|---|
+| `GET a-proposer?exercice=` | tout ce qui reste à enregistrer, déjà rempli : `natures` possibles pour ce dossier, `tva[]` (`periode, aPayer, paye, reste`), `echeances[]` (`echeance, date, propose, verse`), `versementsAPorter[]` (déjà au module fiscal, pas aux cahiers), `factures[]` (200 au plus, `facturesTotal` exact), `virementsEnRoute[]`. `motifSansImpot` si l'impôt ne se calcule pas : le reste se propose quand même |
+| `POST` | enregistre. Rend `mouvements[]` (une ligne, deux pour un virement arrivé) et `avertissements[]`, des phrases à afficher telles quelles |
+| `POST virements/:virementId/arrivee` | `{exercice, date}` : l'argent parti est arrivé, dans cet exercice ou le suivant |
+| `DELETE :id` | annule le mouvement **entier** : les deux côtés d'un virement, l'acompte né avec son paiement. Accepte aussi un règlement de STORY-1477 |
+
+Corps du `POST` : `exercice`, `nature`, `date`, `montant`, `moyenPaiement`, puis selon la nature :
+
+| `nature` | Champs propres |
+|---|---|
+| `TVA` | `periode` (`AAAA-MM`, premier mois). Une période d'avant l'exercice règle la dette reprise |
+| `ACOMPTE_IMPOT` | `echeance` (`JJ-MM`), ou `versementFiscalId` seul : date, montant et échéance sont repris |
+| `TPU` | `echeance` facultative, ou `versementFiscalId` |
+| `FACTURE` | `ligneOrigine {cahier, ligneId}` ; sans `montant`, tout ce qui reste dû |
+| `VIREMENT_INTERNE` | `de` et `vers` : chacun `compteTresorerieId` **ou** `moyenPaiement` ; `dateArrivee` si elle diffère, ou `enRoute: true`. Pas de `moyenPaiement` |
+
+Refus à traduire, en plus de ceux de STORY-1477 :
+
+| Code | Quoi montrer |
+|---|---|
+| `PEUT_ETRE_DEJA_SAISI` | `details.ou` = `MOUVEMENT`, `FISCAL` ou `DEPENSE`, avec `id` et `date`. « C'est un autre paiement » renvoie le même corps avec `confirmer: true`. Pour `FISCAL`, proposer d'abord de porter ce versement (`versementFiscalId`) |
+| `REGLEMENT_SUPERIEUR_A_LA_FACTURE` | `details.reste` : proposer ce montant |
+| `LIGNE_DEJA_REGLEE` (corriger ou supprimer une vente ou une dépense) | `details.motif` = `SUPPRESSION`, `MOYEN_PAIEMENT` ou `MONTANT`, `details.regle` |
+| `VERSEMENT_AUX_CAHIERS` (supprimer un acompte ou une TPU au module fiscal) | `details.mouvementId` : mener au mouvement |
+| `EST_UN_MOUVEMENT` (`DELETE reglements/:id`) | utiliser `DELETE mouvements/:id` |
+| `ARRIVEE_SANS_EXERCICE` | proposer « encore en route » |
+
+Rapprochement : un écart du relevé porte `mouvementsPossibles[]` ; l'écran ouvre le `POST` ci-dessus prérempli. L'ordre des balances à refaire est dit dans `avertissements`.
+
+### Choix faits en écrivant, à relire par C et B
+
+- **D-1478-5 : un virement est deux lignes du même cahier**, sortie et arrivée, liées, chacune avec sa date et **son exercice**, au compte 585. Un virement du 31/12 reçu le
+  2/01 est donc juste des deux côtés, et chaque moitié se rapproche du relevé de son compte sans interdire l'autre.
+- **D-1478-6 : annuler l'arrivée** tombée dans l'exercice suivant la retire seule (l'argent redevient « en route ») ; annuler le départ retire les deux, si aucun des deux exercices n'est clos.
+- **D-1478-7 : le droit de saisir aux cahiers suffit** pour un acompte ou une TPU, bien que le versement fiscal naisse avec. Le supprimer au module fiscal demande toujours `balance:fiscal:calculer`.
+- **D-1478-8 : on demande, on n'interdit pas.** Un paiement semblable (même geste le même jour ; versement fiscal de même montant et échéance ; dépense de même montant au
+  compte de l'impôt à 10 jours près) est refusé une fois, puis accepté avec `confirmer`.
+- **D-1478-9 : `ARTICULATION_TVA`.** La formule de B est appliquée. Le contrôle se tait avant les provisions dès que le 4441 est absent **ou** qu'il porte une dette reprise ou un paiement. Sans
+  l'un ni l'autre, il juge comme avant : une balance importée de Sage garde son contrôle.
+- **D-1478-10 : la caisse se juge le soir**, pas entre deux opérations du même jour.
+- **Limite connue :** si une correction de dates (STORY-1437) fait passer une vente dans un autre exercice que son règlement, le reste de ce compte n'en tient pas compte.
+- **Limite connue :** un acompte saisi **au module fiscal après** l'avoir payé aux cahiers n'est pas arrêté là-bas ; il se voit, l'échéance étant versée deux fois.
+
+### Essais
+
+Suites complètes jouées. Seuls rouges restants, déjà rouges sans ce changement : `referentiel-assets-coherence` (1, unitaire), `suggestion` (1) et `referentiel` (2), HTTP.
+Gestes simultanés prouvés sur un vrai MongoDB : deux règlements de la même vente, règlement pendant une suppression, double clic sur un acompte, versement porté pendant qu'on
+le supprime au fiscal, deux arrivées du même virement.
+
+**Pas fait :** l'essai « année complète d'un petit client » d'un seul tenant (ses morceaux sont essayés un par un, sans emprunt ni véhicule), Docker, et la correction simultanée
+du **montant** d'une vente pendant son règlement (c'est la suppression simultanée qui est jouée ; la correction passe par la même garde, essayée seule).
+

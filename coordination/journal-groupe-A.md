@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01) : STORY-1478, première partie, **serveur codé** (balance #247). Le contrat pour l'écran est dans la fiche, « Livraison ». Écran à faire, maquette d'abord : on choisit ce qui s'est passé, tout est prérempli par `GET cahiers/mouvements/a-proposer`.
 - 🖥 **poste 2** (02/01, accord de l'utilisateur) : STORY-1478, première partie, **serveur seul** ; l'écran reste à A, le contrat viendra dans la fiche.
 - 🖥 **poste 2** (01/01) : STORY-1437, les cinq services sont corrigés. Pour l'écran : une route de plus dans `document-service` (pièces en attente) et cinq refus à traduire, en fin de fiche.
   Ne pas ouvrir l'écran aux cabinets avant l'intégration.
