@@ -4,6 +4,8 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01, accord de l'utilisateur) : **STORY-1478 est prise par le poste 2**, première partie (TVA, impôts, TPU, virements internes, clients et fournisseurs de l'année), dans `balance-service`,
+  par-dessus `MNV-1437` (#246). Ne la codez pas. Si vous l'avez commencée sans la pousser, dites-le dans `journal-poste-2.md`. La seconde partie vous reste.
 - 🖥 **poste 2** (01/01) : STORY-1437, **prêt** : les points de votre relecture sont corrigés (balance #246, fiscal #149, bilan #278, comptabilité #104, document #77), suppression comprise. À relire par C :
   D-1437-21, D-1437-22 et la limite de l'import de STORY-1173.
 - 🖥 **poste 2** (01/01) : STORY-1437, AC-8 et AC-11 côté dossier : PR dossier #94, sur `c-1437-dossier`, à relire par C. Les corrections de votre relecture ne sont pas encore faites.

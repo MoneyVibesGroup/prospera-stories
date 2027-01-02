@@ -175,6 +175,7 @@ quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiemen
 | STORY-1452 ne pas relancer un client déjà réglé | D, C | `comptabilite` (sur 1469), `ventes` (sur `dev`) | **code** (31/12) : à intégrer par le poste 1 | comptabilité #101, ventes #37 |
 | STORY-1440 banques et pièces ajoutées par Money Vibes | C | `bilan-service` (sur sa chaîne) | **code** (31/12) : à intégrer par le poste 1 | bilan #277 |
 | STORY-1437 corriger les dates d'un exercice | C | `dossier-service` et les cinq services lecteurs | **code** (01/01/2027) : points de C et B corrigés, suppression ajoutée partout ; **prêt**, à relire par C et B, puis à intégrer | balance #246, bilan #278, fiscal #149, comptabilité #104, document #77, stories #2291, dossier #94 |
+| STORY-1478 mouvements d'argent aux cahiers, première partie | C | `balance-service` (sur 1437) | **en cours** (02/01/2027) | — |
 | STORY-1331 l'entonnoir et les garde-fous | D | `prospera-terrain-service` | travail en cours sauvegardé (`MNV-1331`, `8404dc1`), non testé | — |
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)

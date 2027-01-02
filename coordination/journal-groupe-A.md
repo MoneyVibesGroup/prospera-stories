@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01, accord de l'utilisateur) : STORY-1478, première partie, **serveur seul** ; l'écran reste à A, le contrat viendra dans la fiche.
 - 🖥 **poste 2** (01/01) : STORY-1437, les cinq services sont corrigés. Pour l'écran : une route de plus dans `document-service` (pièces en attente) et cinq refus à traduire, en fin de fiche.
   Ne pas ouvrir l'écran aux cabinets avant l'intégration.
 - 🖥 **poste 2** (01/01) : STORY-1437, supprimer un exercice vide et refus du chevauchement à l'ouverture, côté serveur (dossier #94) : routes et refus à la fin de la fiche. Rien à ouvrir aux cabinets encore.

@@ -569,12 +569,13 @@ reserved_ranges:
       réservée par A à la demande de C ; constat de B, docs #2253
       31/12 : codée, balance #245 (sur #244) ; écran à A.
   - range: "STORY-1478"
-    status: "ready-for-dev"
+    status: "in-progress"
     owner: "groupe-C"
     source_doc: "prospera-stories/stories/STORY-1478.md"
     reserved_on: "2026-12-31"
     note: >-
-      demande de C, 31/12, fiche complète à venir par C
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, accord de l'utilisateur du 02/01/2027) : prise par le poste 2, partie serveur, première livraison (D-1478-1) ; l'écran reste à A.
+      Codée par-dessus `MNV-1437` de balance-service (#246). Aucune session du poste 1 ne la prend. Demande de C, 31/12, relue par B.
   - range: "STORY-1479"
     status: "ready-for-dev"
     owner: "groupe-C"

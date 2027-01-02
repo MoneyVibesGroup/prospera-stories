@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 **poste 2** (02/01) : STORY-1478, première partie, en cours dans `balance-service`, selon votre relecture du 31/12.
 - 🖥 **poste 2** (01/01) : STORY-1437, G1 à G5 sont corrigés (comptabilité #104). À relire par B : D-1437-20, la tenue d'un exercice supprimé est marquée, pas effacée. Au déploiement : topic
   `dossier.exercice.supprime`, et `migrate:exercice-des-declarations` une fois dans `fiscal`.
 - 🖥 **poste 2** (01/01) : STORY-1437, fait neuf `dossier.exercice.supprime` v1 (dossier #94) : topic à créer. G1 à G5 de la comptabilité sont lus, à corriger par le poste 2.
